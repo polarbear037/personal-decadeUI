@@ -54769,6 +54769,8 @@ export const dynamicSkinConfig = {
 		},
 		芳芷飒敌: {
 			name: "赵襄/芳芷飒敌/daiji2",
+			version: "3.6",
+			action: "play",
 			x: [0, 0.5],
 			y: [0, 0.5],
 			scale: 0.72,
@@ -54777,16 +54779,20 @@ export const dynamicSkinConfig = {
 			shizhounian: true,
 			chuchang: {
 				name: "赵襄/芳芷飒敌/chuchang",
+				version: "3.6",
 				scale: 0.7,
 				action: "play",
 			},
 			gongji: {
 				name: "赵襄/芳芷飒敌/chuchang",
+				version: "3.6",
 				scale: 0.8,
 				action: "play",
 			},
 			beijing: {
 				name: "赵襄/芳芷飒敌/beijing",
+				version: "3.6",
+				action: "play",
 				x: [0, 0.5],
 				y: [0, 0.5],
 				scale: 0.4,
