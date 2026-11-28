@@ -172,7 +172,8 @@ function d(t, e) {
 			if (Array.isArray(player.storage[name])) return player.storage[name].length;
 			return 0;
 		})(this, t, a);
-		e ? (n.markcount || (n.markcount = window.decadeUI.element.create("mark-count", n)), (n.markcount.textContent = e)) : n.markcount && (n.markcount.delete(), (n.markcount = void 0));
+		// 与本体 updateMark 一致，markcount 回调可以返回花色图片等 HTML。
+		e ? (n.markcount || (n.markcount = window.decadeUI.element.create("mark-count", n)), (n.markcount.innerHTML = e)) : n.markcount && (n.markcount.delete(), (n.markcount = void 0));
 	} else (n.markcount && (n.markcount.delete(), (n.markcount = void 0)), "auto" === a?.mark && this.unmarkSkill(t));
 	return this;
 }
