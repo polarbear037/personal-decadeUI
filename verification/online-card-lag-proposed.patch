@@ -1,0 +1,51 @@
+--- a/css/ol/skillBeautify.css
++++ b/css/ol/skillBeautify.css
+@@ -184,7 +184,8 @@
+ }
+ 
+ /* 原版移牌窗使用 750 高的设计坐标和同一套镜像底图。 */
+-#arena:has(>.dialog[data-lei-ol-move-frame]) { --lei-ol-move-unit: calc(100cqh / 750); }
++#arena > .dialog[data-lei-ol-move-frame],
++#arena > #dui-controls { --lei-ol-move-unit: calc(100cqh / 750); }
+ #arena>.dialog.lei-ol-skill-dialog[data-lei-ol-move-frame],
+ #arena.decadeUI[data-loading-style="dialog_ol"]>.dialog.dialog-ol-layout.dialog-ol-card-move[data-lei-ol-move-frame]:not(.dclieqiong):not(.online-faction-dialog):not(.bosscharacter) {
+     --lei-ol-move-card-unit: min(var(--lei-ol-move-unit), calc(100cqw / (120 + 139 * var(--lei-ol-move-count, 1))));
+@@ -321,7 +322,7 @@
+     margin: 0 !important;
+     height: 100%;
+ }
+-#arena:has(>.dialog[data-lei-ol-move-frame]:not(.hidden):not(.removing))>#dui-controls>.lbtn-confirm>div:is(.primary, .primary2) {
++#arena:has(>.dialog[data-lei-ol-move-frame]:not(.hidden):not(.removing))>#dui-controls>.lbtn-confirm>:is(.primary, .primary2) {
+     box-sizing: border-box;
+     width: calc(207 * var(--lei-ol-move-unit)) !important;
+     height: calc(72 * var(--lei-ol-move-unit)) !important;
+@@ -335,14 +336,14 @@
+     paint-order: stroke fill;
+     text-shadow: none;
+ }
+-#arena:has(>.dialog[data-lei-ol-move-frame]:not(.hidden):not(.removing))>#dui-controls>.lbtn-confirm>div.primary2 {
++#arena:has(>.dialog[data-lei-ol-move-frame]:not(.hidden):not(.removing))>#dui-controls>.lbtn-confirm>.primary2 {
+     width: calc(177 * var(--lei-ol-move-unit)) !important;
+     height: calc(63 * var(--lei-ol-move-unit)) !important;
+     background-image: url("../../image/skillBeautify/seatui_btns_cancel.png") !important;
+     font-size: calc(30 * var(--lei-ol-move-unit)) !important;
+     -webkit-text-stroke-color: #4b3a10;
+ }
+-#arena:has(>.dialog[data-lei-ol-move-frame]:not(.hidden):not(.removing))>#dui-controls>.lbtn-confirm>div.primary.disabled {
++#arena:has(>.dialog[data-lei-ol-move-frame]:not(.hidden):not(.removing))>#dui-controls>.lbtn-confirm>.primary.disabled {
+     background-image: url("../../image/shen_dianwei/seatui_btns_gray.png") !important;
+     filter: none;
+ }
+--- a/css/ol/quanyu.css
++++ b/css/ol/quanyu.css
+@@ -5,6 +5,10 @@
+ 
+ #arena:has(> .lei-ol-quanyu-dialog) {
+     container-type: size;
++}
++
++#arena > .lei-ol-quanyu-dialog,
++#arena > #dui-controls {
+     --lei-quanyu-unit: min(100cqh / 750, 100cqw / 944);
+ }
+ 

@@ -16,6 +16,55 @@ let hooksInstalled = false;
 const choiceEvents = new Set(["chooseBool", "chooseCard", "chooseTarget", "chooseCardTarget", "chooseButton", "chooseControl", "chooseToUse", "chooseToRespond", "chooseToDiscard", "choosePlayerCard", "chooseToCompare", "chooseToCompareMultiple"]);
 const interactiveSelector = ".popup,.button,.buttons,input,button,select,textarea,a,[onclick],[contenteditable]";
 
+const promptControls = interactiveSelector + ",.card,.player,canvas";
+const promptObservers = new Map();
+let promptHost, hostObserver;
+
+function forgetTextPrompt(dialog, observer) {
+	observer.disconnect();
+	promptObservers.delete(dialog);
+	dialog.removeAttribute("data-decade-text-prompt");
+}
+
+function watchTextPrompt(dialog) {
+	if (!dialog.matches?.(".dialog") || promptObservers.has(dialog)) return;
+	let isPrompt;
+	const sync = () => {
+		const prompt = dialog.matches(".dialog.prompt");
+		if (isPrompt !== prompt) {
+			isPrompt = prompt;
+			observer.disconnect();
+			observer.observe(dialog, prompt
+				? { subtree: true, childList: true, attributes: true, attributeFilter: ["class", "onclick", "contenteditable"] }
+				: { attributes: true, attributeFilter: ["class"] });
+		}
+		dialog.toggleAttribute("data-decade-text-prompt", prompt && !dialog.querySelector(promptControls));
+	};
+	const observer = new MutationObserver(sync);
+	promptObservers.set(dialog, observer);
+	sync();
+}
+
+// 优化提示展示期间，只监听牌桌直属窗口的增减和窗口自身的交互内容。
+function setTextPromptHost(arena) {
+	if (arena === promptHost) return;
+	hostObserver?.disconnect();
+	for (const [dialog, observer] of promptObservers) forgetTextPrompt(dialog, observer);
+	promptHost = arena;
+	if (!arena) return;
+	hostObserver = new MutationObserver(records => {
+		for (const record of records) {
+			for (const node of record.removedNodes) {
+				const observer = promptObservers.get(node);
+				if (observer && node.parentNode !== arena) forgetTextPrompt(node, observer);
+			}
+			for (const node of record.addedNodes) if (node.parentNode === arena) watchTextPrompt(node);
+		}
+	});
+	hostObserver.observe(arena, { childList: true });
+	for (const dialog of arena.querySelectorAll(":scope > .dialog")) watchTextPrompt(dialog);
+}
+
 function getParentEvent(event) {
 	try {
 		return event?.getParent?.() || event?.parent;
@@ -179,6 +228,7 @@ function closeHandTip() {
 	handTip = null;
 	activeState = null;
 	tipText = "";
+	setTextPromptHost(null);
 	if (ui.arena) delete ui.arena.dataset.decadeOptimizedActive;
 	if (tip) {
 		// 先关闭并清空正文、描边，再撤销美化样式，所有提示风格共用同一退出顺序。
@@ -274,7 +324,10 @@ function refreshOptimizedPrompt() {
 	}
 	handTip?.strokeText?.();
 	handTip?.show?.();
-	if (handTip && ui.arena) ui.arena.dataset.decadeOptimizedActive = "true";
+	if (handTip && ui.arena) {
+		setTextPromptHost(ui.arena);
+		if (ui.arena.dataset.decadeOptimizedActive !== "true") ui.arena.dataset.decadeOptimizedActive = "true";
+	}
 	return !!handTip;
 }
 

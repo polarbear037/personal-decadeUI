@@ -1,0 +1,71 @@
+{
+  "yjcm": {
+    "apk_sha256": "12a3a7bb9bef360ed8f652efb3efb13be6494ba40701b8c0b04e3a4dd25c9202",
+    "decoded_game_sha256": "23e20c1adc656591533849a0fccff66ec2262d1b8e8730492f9c0f242c2aae28",
+    "member": "app.skill.spell",
+    "member_sha256": "5550e92ed9367963d41edfbdd09f76b147bf517bbcb462385cc939a6fc0988dc",
+    "row": {
+      "SpellId": 26.0,
+      "Name": "青龙偃月刀",
+      "Active": 0.0,
+      "Range": 3.0,
+      "SkillType": 3.0,
+      "YanShiJinNang": "BOTNo",
+      "DefensiveTip": "使用<font color=#FFD979>【青龙偃月刀】</font>，继续使用<font color=#FFD979>【杀】</font>",
+      "ActiveTip": "装备这张牌（你的<font color=#FFD979>杀</font>被<font color=#FFD979>闪</font>抵消后可以接着出<font color=#FFD979>杀</font>）",
+      "light": -1.0
+    },
+    "rea_evidence": [
+      "ev_cdc393568ffed236609fce1892e4c5a41daf82757b611898e2a721131bc6eb30"
+    ]
+  },
+  "online": {
+    "apk_sha256": "14e6a8e34c3afa255315bd0db9f1a7951eaf0fb2d99c6666fffbc1b0002ef976",
+    "main_sha256": "96d15864277953305d37aa7098762ba849ee4e1aa3c518544f1e61d1825142ee",
+    "snippets": [
+      {
+        "class": "HLs",
+        "start": 22052149,
+        "end": 22053231,
+        "text": "class HLs extends pZi{constructor(){super(),this.activeMode=V5.ASK,this.requestSkill.push(J5.SHA,J5.XIANSI_SANJIANG),this.timeLimitRound=Number.MAX_VALUE,this.targetCountMax=this.targetCountMin=1,this.cardCountMax=this.cardCountMin=1,this.cardUseType=q5.USE,this.enableCancel=this.needCancel=!0,this.triggerCardUseType=q5.USE,this.requestCardType=z5.NORMAL|z5.MUNIULIUMA,this.touchSkillWhenApplyActive=!0}GetCardSelectorInstance(){return this.cardSelector||(this.cardSelector=new rzi(this)),this.cardSelector}GsCRoleOptTargetNtfResponse(t){Zkt.LastTriggerSrcSeatId=t.Param,Zkt.LastTriggerSpell=null,Zkt.LastActivateSpell=this;let i=t.Seat;return i&&t.Type==qji.OPT_SHA&&this.RequestSkills&&this.RequestSkills.length&&(i.LastAskSkill=QYt.GetInstance(this.RequestSkills[0])),!0}Use(t,i){let s=this.Seat||Zkt.SelfSeat;s&&t&&t.length&&s.Deal(t[0],i)}get AvatarSkillType(){return this.IsEquipped()?z5.NORMAL_BASIC:0}GetSkillAnimationName(t){return\"qinglongdao01\"}GetSkillAnimationName3D(t){return\"qinglongdao01\"}AnimationDelayTime(){return 1e3}get RetainRoleDataExLastParams(){return!1}}",
+        "sha256": "11561957974ba133a9ee40d6ada245804b10b40fff1b91e44d291c6da5e49e91"
+      },
+      {
+        "class": "tqt",
+        "start": 8851186,
+        "end": 8853554,
+        "text": "class tqt extends QYt{constructor(){super(),Bkt(this,\"equipActiveTip\",\"\"),this.timeLimitRound=Number.MAX_VALUE,this.cardUseTargetType=1,this.show3dEffect=!0,this.offsetSkills.push(J5.YANGJI)}getSelectTargetZone(){return this.IsEquipped()?0:this.targetZone}init(t){super.init(t),this.equipActiveTip=t.EquipActiveTip}IsEquipped(){return!(this.skillCard&&this.skillCard instanceof fqt||!this.Seat||!this.Seat.HasNoRangeVirtualEquipSkill(this.ID))||this.skillCard&&this.skillCard instanceof fqt&&this.skillCard.Equipped}IsOffsetSkill(t){return 1==this.IsEquipped()&&super.IsOffsetSkill(t)}IsThis(t){return 1==this.IsEquipped()?super.IsThis(t):this.SkillId==t}get ActiveTip(){if(1==this.IsEquipped())return this.equipActiveTip;if(this.activeTip){let t=\"\";return this.skillCard&&this.skillCard instanceof fqt&&(t=SY.GetSkillTipCardFlowerAndNumber(this.skillCard)),ht.F(this.activeTip,t)}return Laya.superGetter(tqt,this,\"ActiveTip\")}get Activated(){if(Laya.superGetter(tqt,this,\"Activated\")){if(0==this.IsEquipped()){if(this.Seat&&this.Seat.GetStateValue(oT.DATA_CAISHI)==Kji.SELF_ILLEGAL)return!(!Zkt.Is1v3||!this.IsWeapon);if(this.checkByXiBing(this.Seat))return!1;let t=this.Seat;return!(!t||this.ID!=J5.HUXINJING_GUOZHAN)||(!t||!t.HasActivatedGeneralSkill(J5.ZhanYu))&&(t&&t.HasZone(this.getTargetZone()))}let t=this.skillCard&&this.skillCard.Seat?this.skillCard.Seat:this.Seat;if(t)switch(t.RoundState){case FV.DEAL:return this.IsActive;case FV.DISCARD:return this.canUseInDiscardState;default:return this.IsPassive}}return!1}get TargetCountMax(){return 1==this.IsEquipped()?this.targetCountMax:0}get TargetCountMin(){return 1==this.IsEquipped()?this.targetCountMin:0}GetSoundUrl(t,i,s){let e=nXt.I().SoundSets;if(e&&e.CardClose)return\"\";let h=\"\",r=!1;return i==kV.Card&&(r=!0),h=CY.I().GetNormalSkillSound(this.ID,0,this.Seat?this.Seat.Gender:$U.SETMale,r),h}get soundResName(){return\"equip\"}get MName(){if(!(this.skillCard instanceof fqt)&&this.Seat&&this.Seat.HasNoRangeVirtualEquipSkill(this.ID)){let t=sK.I().GetHuaRenSpellName(this.ID);if(t)return t}return this.simpleName2?this.simpleName2:Laya.superGetter(tqt,this,\"MName\")}Use(t,i){let s=arguments.length>2&&void 0!==arguments[2]?arguments[2]:null,e=arguments.length>3&&void 0!==arguments[3]?arguments[3]:0;this.Seat?super.Use(t,i,s,e):lqt.SendUseSpell(Zkt.SelfSeatIndex,this.SkillId,i,t,Zkt.SelfSeatIndex,0)}}",
+        "sha256": "aa9d772550ac75edaa28d4c8b0544efe32437cd593c1f9508a3619e5a94530c9"
+      }
+    ],
+    "rea_evidence": [
+      "ev_b41f553e89d74366c99610447671a8efec6a80280c49ea4b6854cca43999ce4d"
+    ],
+    "configuration": {
+      "source_kind": "user-supplied-emulator-cache",
+      "installed_version": "4.0.1",
+      "resource": "/res/config/list6.sgs",
+      "member_sha256": "da3cb2ec30e707ab63eb25972b02135d7efb8fa9de50d363f0cb496e5049fac3",
+      "row": {
+        "id": 26,
+        "type": "2,4",
+        "name": "青龙偃月刀",
+        "Class": "QingLongYanYueDao",
+        "Range": 3,
+        "SkillType": 3,
+        "desc": "攻击范围：3<br><font color='#00FF00'>技能</font><br>当你使用的【杀】被目标角色使用的【闪】抵消后，你可以对其使用一张【杀】。",
+        "DefensiveTip": "{Source}发动<font color='#FFD800'>青龙偃月刀</font>对你使用<font color='#FFD800'>杀</font>，请使用一张<font color='#FFD800'>闪</font>",
+        "ActiveTip": "装备<font color='#FFD800'>青龙偃月刀{0}</font>，<font color='#FFD800'>杀</font>被<font color='#FFD800'>闪</font>可继续出<font color='#FFD800'>杀</font>",
+        "AskTip": "是否发动<font color='#FFD800'>青龙偃月刀</font>继续出<font color='#FFD800'>杀</font>",
+        "UseTip": "{Source}发动了<font color='#FFD800'>青龙偃月刀</font>，继续对{Target}使用<font color='#FFD800'>杀</font>",
+        "EquipActiveTip": "是否发动<font color='#FFD800'>青龙偃月刀</font>继续出<font color='#FFD800'>杀</font>",
+        "AssistantTips": "装备此武器，如果目标用【闪】抵消了你的【杀】你可以立即再对他使用【杀】！",
+        "Operation": "系统提示→点\"确定\"或青龙偃月刀→选中一张杀→点\"确定\"",
+        "AutoAI": 1,
+        "SimpleName2": "青龙刀"
+      }
+    }
+  },
+  "cause": "othersOff arena with online optimized prompt; online builder omitted the combined ### protocol and equipped-weapon prompt mapping.",
+  "scope": "Current APK code and verified earlier official runtime configuration are separate evidence. The older OL configuration is not claimed as packaged in 4.0.3.7. No official-client runtime observation."
+}

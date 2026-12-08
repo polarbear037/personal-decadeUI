@@ -54,7 +54,7 @@
   "skill": {
     "text": "武圣",
     "layer": 6,
-    "inlineLayer": "200"
+    "inlineLayer": ""
   },
   "layers": {
     "skill": 6,
@@ -66,7 +66,7 @@
       "full": 0
     }
   },
-  "dialogLayer": 7,
+  "dialogLayer": 8,
   "coveredByDialog": true,
   "framedLayer": 101,
   "numeric": {
@@ -127,8 +127,8 @@
       ],
       "skill": {
         "text": "武圣",
-        "layer": 9999,
-        "inlineLayer": "200"
+        "layer": 6,
+        "inlineLayer": ""
       },
       "visible": true,
       "animationFile": "animation.css",
@@ -179,8 +179,8 @@
       ],
       "skill": {
         "text": "武圣",
-        "layer": 9999,
-        "inlineLayer": "200"
+        "layer": 6,
+        "inlineLayer": ""
       },
       "visible": true,
       "animationFile": "animation.css",
@@ -231,8 +231,8 @@
       ],
       "skill": {
         "text": "武圣",
-        "layer": 9999,
-        "inlineLayer": "200"
+        "layer": 6,
+        "inlineLayer": ""
       },
       "visible": true,
       "animationFile": "animation.css",
@@ -283,8 +283,8 @@
       ],
       "skill": {
         "text": "武圣",
-        "layer": 9999,
-        "inlineLayer": "200"
+        "layer": 6,
+        "inlineLayer": ""
       },
       "visible": true,
       "animationFile": "animation.css",
@@ -335,8 +335,8 @@
       ],
       "skill": {
         "text": "武圣",
-        "layer": 9999,
-        "inlineLayer": "200"
+        "layer": 6,
+        "inlineLayer": ""
       },
       "visible": true,
       "animationFile": "animation.css",
@@ -387,8 +387,8 @@
       ],
       "skill": {
         "text": "武圣",
-        "layer": 9999,
-        "inlineLayer": "200"
+        "layer": 6,
+        "inlineLayer": ""
       },
       "visible": true,
       "animationFile": "animation.css",
@@ -439,8 +439,8 @@
       ],
       "skill": {
         "text": "武圣",
-        "layer": 9999,
-        "inlineLayer": "200"
+        "layer": 6,
+        "inlineLayer": ""
       },
       "visible": true,
       "animationFile": "animation.css",
@@ -491,8 +491,8 @@
       ],
       "skill": {
         "text": "武圣",
-        "layer": 9999,
-        "inlineLayer": "200"
+        "layer": 6,
+        "inlineLayer": ""
       },
       "visible": true,
       "animationFile": "animation.css",
@@ -543,8 +543,8 @@
       ],
       "skill": {
         "text": "武圣",
-        "layer": 9999,
-        "inlineLayer": "200"
+        "layer": 6,
+        "inlineLayer": ""
       },
       "visible": true,
       "animationFile": "animation.css",
@@ -595,8 +595,8 @@
       ],
       "skill": {
         "text": "武圣",
-        "layer": 9999,
-        "inlineLayer": "200"
+        "layer": 6,
+        "inlineLayer": ""
       },
       "visible": true,
       "animationFile": "animation.css",
@@ -647,8 +647,8 @@
       ],
       "skill": {
         "text": "武圣",
-        "layer": 9999,
-        "inlineLayer": "200"
+        "layer": 6,
+        "inlineLayer": ""
       },
       "visible": true,
       "animationFile": "animation-xinsha.css",
@@ -699,8 +699,8 @@
       ],
       "skill": {
         "text": "武圣",
-        "layer": 9999,
-        "inlineLayer": "200"
+        "layer": 6,
+        "inlineLayer": ""
       },
       "visible": true,
       "animationFile": "animation-xinsha.css",
@@ -751,8 +751,8 @@
       ],
       "skill": {
         "text": "武圣",
-        "layer": 9999,
-        "inlineLayer": "200"
+        "layer": 6,
+        "inlineLayer": ""
       },
       "visible": true,
       "animationFile": "animation-xinsha.css",
@@ -803,8 +803,8 @@
       ],
       "skill": {
         "text": "武圣",
-        "layer": 9999,
-        "inlineLayer": "200"
+        "layer": 6,
+        "inlineLayer": ""
       },
       "visible": true,
       "animationFile": "animation-xinsha.css",
@@ -855,8 +855,8 @@
       ],
       "skill": {
         "text": "武圣",
-        "layer": 9999,
-        "inlineLayer": "200"
+        "layer": 6,
+        "inlineLayer": ""
       },
       "visible": true,
       "animationFile": "animation-xinsha.css",
@@ -907,8 +907,8 @@
       ],
       "skill": {
         "text": "武圣",
-        "layer": 100,
-        "inlineLayer": "200"
+        "layer": 6,
+        "inlineLayer": ""
       },
       "visible": true,
       "animationFile": "animation-online.css",
@@ -960,7 +960,7 @@
       "skill": {
         "text": "武圣",
         "layer": 6,
-        "inlineLayer": "200"
+        "inlineLayer": ""
       },
       "visible": true,
       "animationFile": "animation-online.css",
@@ -1011,8 +1011,8 @@
       ],
       "skill": {
         "text": "武圣",
-        "layer": 100,
-        "inlineLayer": "200"
+        "layer": 6,
+        "inlineLayer": ""
       },
       "visible": true,
       "animationFile": "animation-online.css",
@@ -1063,8 +1063,8 @@
       ],
       "skill": {
         "text": "武圣",
-        "layer": 100,
-        "inlineLayer": "200"
+        "layer": 6,
+        "inlineLayer": ""
       },
       "visible": true,
       "animationFile": "animation-online.css",
@@ -1116,7 +1116,7 @@
       "skill": {
         "text": "武圣",
         "layer": 6,
-        "inlineLayer": "200"
+        "inlineLayer": ""
       },
       "visible": true,
       "animationFile": "animation-online.css",
@@ -1167,8 +1167,8 @@
       ],
       "skill": {
         "text": "武圣",
-        "layer": 9999,
-        "inlineLayer": "200"
+        "layer": 6,
+        "inlineLayer": ""
       },
       "visible": true,
       "animationFile": "animation.css",
@@ -1219,8 +1219,8 @@
       ],
       "skill": {
         "text": "武圣",
-        "layer": 9999,
-        "inlineLayer": "200"
+        "layer": 6,
+        "inlineLayer": ""
       },
       "visible": true,
       "animationFile": "animation.css",
@@ -1271,8 +1271,8 @@
       ],
       "skill": {
         "text": "武圣",
-        "layer": 9999,
-        "inlineLayer": "200"
+        "layer": 6,
+        "inlineLayer": ""
       },
       "visible": true,
       "animationFile": "animation.css",
@@ -1323,8 +1323,8 @@
       ],
       "skill": {
         "text": "武圣",
-        "layer": 9999,
-        "inlineLayer": "200"
+        "layer": 6,
+        "inlineLayer": ""
       },
       "visible": true,
       "animationFile": "animation.css",
@@ -1375,8 +1375,8 @@
       ],
       "skill": {
         "text": "武圣",
-        "layer": 9999,
-        "inlineLayer": "200"
+        "layer": 6,
+        "inlineLayer": ""
       },
       "visible": true,
       "animationFile": "animation.css",
@@ -1427,8 +1427,8 @@
       ],
       "skill": {
         "text": "武圣",
-        "layer": 9999,
-        "inlineLayer": "200"
+        "layer": 6,
+        "inlineLayer": ""
       },
       "visible": true,
       "animationFile": "animation.css",
@@ -1479,8 +1479,8 @@
       ],
       "skill": {
         "text": "武圣",
-        "layer": 9999,
-        "inlineLayer": "200"
+        "layer": 6,
+        "inlineLayer": ""
       },
       "visible": true,
       "animationFile": "animation.css",
@@ -1531,8 +1531,8 @@
       ],
       "skill": {
         "text": "武圣",
-        "layer": 9999,
-        "inlineLayer": "200"
+        "layer": 6,
+        "inlineLayer": ""
       },
       "visible": true,
       "animationFile": "animation.css",
@@ -1583,8 +1583,8 @@
       ],
       "skill": {
         "text": "武圣",
-        "layer": 9999,
-        "inlineLayer": "200"
+        "layer": 6,
+        "inlineLayer": ""
       },
       "visible": true,
       "animationFile": "animation.css",
@@ -1635,8 +1635,8 @@
       ],
       "skill": {
         "text": "武圣",
-        "layer": 9999,
-        "inlineLayer": "200"
+        "layer": 6,
+        "inlineLayer": ""
       },
       "visible": true,
       "animationFile": "animation.css",

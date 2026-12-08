@@ -1,0 +1,106 @@
+{
+  "baseline": false,
+  "cases": [
+    {
+      "zoom": 1,
+      "unit": 0.6666666666666666,
+      "height": 27.5,
+      "parentScale": 1,
+      "bar": {
+        "x": 470.671875,
+        "y": 642.5,
+        "width": 498.65625,
+        "height": 10
+      },
+      "brightBounds": {
+        "left": 518,
+        "right": 909,
+        "top": 640,
+        "bottom": 654
+      },
+      "originError": 0.010416666666628771,
+      "centerError": -6
+    },
+    {
+      "zoom": 1.5,
+      "unit": 0.6666666666666666,
+      "height": 27.5,
+      "parentScale": 1,
+      "bar": {
+        "x": 346,
+        "y": 637.5,
+        "width": 748,
+        "height": 15
+      },
+      "brightBounds": {
+        "left": 414,
+        "right": 1004,
+        "top": 634,
+        "bottom": 656
+      },
+      "originError": 0,
+      "centerError": -10.5
+    },
+    {
+      "zoom": 0.8,
+      "unit": 0.6666666666666666,
+      "height": 40,
+      "parentScale": 1,
+      "bar": {
+        "x": 520.5390625,
+        "y": 532,
+        "width": 398.921875,
+        "height": 8
+      },
+      "brightBounds": {
+        "left": 560,
+        "right": 864,
+        "top": 530,
+        "bottom": 541
+      },
+      "originError": 0.013020833333257542,
+      "centerError": -7.5
+    },
+    {
+      "zoom": 1,
+      "unit": 1,
+      "height": 20,
+      "parentScale": 1,
+      "bar": {
+        "x": 346,
+        "y": 705,
+        "width": 748,
+        "height": 15
+      },
+      "brightBounds": {
+        "left": 414,
+        "right": 1004,
+        "top": 701,
+        "bottom": 723
+      },
+      "originError": 0,
+      "centerError": -10.5
+    },
+    {
+      "zoom": 1,
+      "unit": 0.6666666666666666,
+      "height": 30,
+      "parentScale": 0.8,
+      "bar": {
+        "x": 520.5374755859375,
+        "y": 586,
+        "width": 398.925048828125,
+        "height": 8
+      },
+      "brightBounds": {
+        "left": 559,
+        "right": 864,
+        "top": 584,
+        "bottom": 595
+      },
+      "originError": 0.008351643880132542,
+      "centerError": -8
+    }
+  ],
+  "errors": []
+}

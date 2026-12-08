@@ -4,6 +4,7 @@ import { STYLE_TO_SKIN, DEFAULT_SKIN } from "../../ui/constants.js";
 const STYLE_FILES = {
 	online: new Set(["animation", "card", "component", "decadeLayout", "dialog", "effect", "equip", "layout", "meihua"]),
 	xinsha: new Set(["animation", "card", "component", "decadeLayout", "dialog", "effect", "equip", "layout", "meihua"]),
+	baby: new Set(["animation", "card", "component", "decadeLayout", "dialog", "effect", "equip", "layout", "meihua"]),
 };
 
 function getStyleFile(name, style) {

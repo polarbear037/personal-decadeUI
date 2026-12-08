@@ -38,21 +38,23 @@ function source(file, binding) {
           };
           window.lib = { assetURL: '/', config: { mode: 'identity', extension_十周年UI_newDecadeStyle: style }, element: { Player: { prototype: HTMLElement.prototype } }, character: { liubei: {}, guanyu: {}, caocao: {}, zhangliao: {} }, extensionPack: { 十周年UI: { version: 'probe' } } };
           window.ui = { css: { layout: { href: 'layout/long2/layout.css' } }, arena: document.getElementById('arena'), create: { div }, click: {} };
-          window.get = { mode: () => lib.config.mode, is: {} };
-          window.game = {};
+          window.get = { mode: () => lib.config.mode, is: {}, cnNumber: number => '零一二三四五六七八九十'[number] || String(number) };
+          window.game = { players: [], dead: [], broadcastAll: (callback, ...args) => callback(...args) };
           window.ai = {};
           window._status = {};
           window.decadeUIPath = base;
           window.decadeUI = { get: { extend(target, additions) { Object.assign(target, additions); } }, config: { dynamicSkin: false }, isMobile: () => false };
-          window.installDynamicOutcrop = window.restoreEquipPresentation = window.clearOnlineJudgeLayout = window.closeOnlineHandCards = () => {};
-          window.getBasePlayerMethods = () => ({ $uninit() { this.classList.remove('unseen', 'unseen2', 'fullskin2'); } });
+          window.installDynamicOutcrop = window.restoreEquipPresentation = window.clearOnlineJudgeLayout = window.clearXinshaJudgeLayout = window.closeOnlineHandCards = () => {};
+          window.getBasePlayerMethods = () => ({ $uninit() { this.classList.remove('unseen', 'unseen2', 'fullskin2'); }, setSeatNum: engineSeatMethods.setSeatNum });
           window.baseMethods = { lib: { element: { player: { $init(character, character2) { this.name = character; this.classList.toggle('fullskin2', !!character2); } } } } };
         }, { style, base });
         await page.evaluate(async base => { await (await import(base + 'src/core/decadeModule.js')).initDecadeModule(); }, base);
         await page.addScriptTag({ content: source('src/utils/element.js', 'window.element=n;') });
-        await page.addScriptTag({ content: source('src/ui/player-element.js', 'window.createPlayerElement=i;') });
+        const enginePlayerSource = fs.readFileSync(path.join(__dirname, '../../../noname/library/element/player.js'), 'utf8');
+        await page.addScriptTag({ content: 'window.engineSeatMethods=(class {' + enginePlayerSource.slice(enginePlayerSource.indexOf('  setSeatNum(num) {'), enginePlayerSource.indexOf('  hasSex(sex) {')) + '}).prototype;HTMLElement.prototype.getSeatNum=engineSeatMethods.getSeatNum;' });
+        await page.addScriptTag({ content: source('src/ui/player-element.js', 'window.createPlayerElement=i;window.syncBabySeat=syncBabySeat;') });
         await page.addScriptTag({ content: source('src/ui/player-init.js', 'window.playerInit=i(baseMethods);') });
-        await page.addScriptTag({ content: source('src/overrides/player/state.js', 'window.playerUninit=o;') });
+        await page.addScriptTag({ content: source('src/overrides/player/state.js', 'window.playerUninit=o;window.playerSetSeatNum=a;') });
         await page.waitForLoadState('networkidle');
         const result = await page.evaluate(async () => {
           const problems = [];
@@ -61,7 +63,7 @@ function source(file, binding) {
             checks++;
             if (player.classList.contains('decade-uninitialized') !== empty) problems.push(`${label}: wrong state`);
             if (empty) {
-              const visible = [...player.children].filter(node => getComputedStyle(node).display !== 'none');
+              const visible = [...player.children].filter(node => getComputedStyle(node).display !== 'none' && !(lib.config.extension_十周年UI_newDecadeStyle === 'babysha' && node === player.node.seat));
               if (visible.length) problems.push(`${label}: visible ${visible.map(node => node.className).join(',')}`);
               const css = getComputedStyle(player);
               if (css.display === 'none' || css.visibility === 'hidden' || css.backgroundImage === 'none') problems.push(`${label}: missing base`);
@@ -105,6 +107,43 @@ function source(file, binding) {
           return { checks, problems };
         });
         assert.deepEqual(result.problems, [], `${style}: placeholder regression`);
+        if (style === 'babysha') {
+          const engineCreateSource = fs.readFileSync(path.join(__dirname, '../../../noname/ui/create/index.js'), 'utf8');
+          await page.addScriptTag({ content: 'ui.create.players=({' + engineCreateSource.slice(engineCreateSource.indexOf('  players(numberOfPlayers) {'), engineCreateSource.indexOf('  me(hasme) {')) + '}).players;' });
+          const seats = await page.evaluate(async () => {
+            ui.create.player = () => createPlayerElement(undefined, true);
+            HTMLElement.prototype.addTempClass = function () { return this; };
+            ui.arena.setNumber = number => { ui.arena.dataset.number = number; };
+            delete game.me;
+            const players = ui.create.players(6);
+            await Promise.resolve();
+            const initial = players.map(player => ({ text: player.node.seat.textContent, visible: getComputedStyle(player.node.seat).display !== 'none', count: player.querySelectorAll(':scope>.seat').length, initialized: !player.classList.contains('decade-uninitialized') }));
+            const untouched = players.every(player => player.seatNum === undefined && player.seat === undefined) && !_status.seatNumSettled && !_status.gameStarted;
+            players[0].dataset.position = '4';
+            await Promise.resolve();
+            const moved = players[0].node.seat.textContent;
+            playerSetSeatNum.call(players[0], 2);
+            players[0].dataset.position = '0';
+            await Promise.resolve();
+            const settled = players[0].node.seat.textContent;
+            players[0].stopDynamic = players[0].decadeUI_updateShowCards = () => {};
+            playerInit.call(players[0], 'liubei');
+            const afterInit = { text: players[0].node.seat.textContent, count: players[0].querySelectorAll(':scope>.seat').length };
+            players[1].seatNum = 4;
+            players[1].stopDynamic = players[1].decadeUI_updateShowCards = () => {};
+            playerInit.call(players[1], 'liubei');
+            const directSeat = players[1].node.seat.textContent;
+            players.forEach(player => player.remove());
+            return { initial, untouched, moved, settled, afterInit, directSeat };
+          });
+          assert.deepEqual(seats.initial, Array.from('一二三四五六', text => ({ text, visible: true, count: 1, initialized: false })));
+          assert.equal(seats.untouched, true);
+          assert.equal(seats.moved, '五');
+          assert.equal(seats.settled, '二');
+          assert.deepEqual(seats.afterInit, { text: '二', count: 1 });
+          assert.equal(seats.directSeat, '四');
+          console.log('babysha: PASS (native create.players before gameStart; reorder; native setSeatNum; init; direct seatNum; no rule-seat writes)');
+        }
         assert.deepEqual(errors, [], `${style}: page errors`);
         console.log(`${style}: PASS (${result.checks} lifecycle/visibility checks)`);
       } catch (error) {

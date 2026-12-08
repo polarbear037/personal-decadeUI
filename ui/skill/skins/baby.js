@@ -8,6 +8,7 @@ import { getAvailableSkills, updateSkillUsability, isGSkillCacheSame, shouldSkip
 import { skillButtonTooltip } from "../../../src/ui/skillButtonTooltip.js";
 
 const ASSETS_PATH = "extension/十周年UI/ui/assets/skill/baby";
+const HUD_ASSETS = "extension/十周年UI/image/ui/baby";
 
 export function createBabySkillPlugin(lib, game, ui, get, ai, _status, app) {
 	const base = createBaseSkillPlugin(lib, game, ui, get, ai, _status, app);
@@ -174,7 +175,7 @@ export function createBabySkillPlugin(lib, game, ui, get, ai, _status, app) {
 
 					if (shouldSkipEquipSkill(skillId, eSkills, { lib, game, ui, get, ai, _status })) return;
 
-					const skillName = get.translation(skillId).slice(0, 2);
+					const skillName = lib.translate[skillId + "_ab"] || get.translation(skillId);
 					const cls = info.limited ? ".xiandingji.enable-skill" : ".skillitem.enable-skill";
 					const node = ui.create.div(cls, this.node.combined, skillName);
 					node.dataset.id = skillId;
@@ -262,7 +263,7 @@ export function createBabySkillPlugin(lib, game, ui, get, ai, _status, app) {
 			},
 
 			createEnableSkillNode(item) {
-				const skillName = get.translation(item.name).slice(0, 2);
+				const skillName = lib.translate[item.id + "_ab"] || get.translation(item.name);
 				const cls = lib.skill[item.id].limited ? ".xiandingji.enable-skill" : ".skillitem.enable-skill";
 				const node = ui.create.div(cls, this.node.combined, skillName);
 				node.dataset.id = item.id;
@@ -284,7 +285,7 @@ export function createBabySkillPlugin(lib, game, ui, get, ai, _status, app) {
 				if (!item.info || !item.translation) return;
 				if (eSkills?.includes(item.id)) return;
 
-				const skillName = get.translation(item.name).slice(0, 2);
+				const skillName = lib.translate[item.id + "_ab"] || get.translation(item.name);
 				const node = ui.create.div(".skillitem.trigger-skill", this.node.combined, skillName);
 				node.dataset.id = item.id;
 
@@ -300,54 +301,17 @@ export function createBabySkillPlugin(lib, game, ui, get, ai, _status, app) {
 
 				node.style.position = "relative";
 
-				// 限定技图标
-				if (info.limited || info.intro?.content === "limited") {
-					const img = document.createElement("img");
-					img.className = "skill-xianding-icon";
-					img.src = `${ASSETS_PATH}/xiandingjihs.png`;
-					Object.assign(img.style, {
-						position: "absolute",
-						top: "0",
-						left: "0",
-						width: "16px",
-						height: "16px",
-					});
-					node.appendChild(img);
-				}
+				let icon;
+				if (info.limited || info.intro?.content === "limited") icon = "XianDing";
+				else if (info.juexingji || info.dutySkill) icon = "JueXing";
+				else if (info.zhuanhuanji) icon = "Yang";
+				if (!icon) return;
 
-				// 觉醒技图标
-				if (info.juexingji || info.dutySkill) {
-					const img = document.createElement("img");
-					img.className = "skill-juexing-icon";
-					img.src = `${ASSETS_PATH}/juexingjihs.png`;
-					Object.assign(img.style, {
-						position: "absolute",
-						top: "0",
-						left: "0",
-						width: "16px",
-						height: "16px",
-					});
-					node.appendChild(img);
-				}
-
-				// 转换技图标
-				if (info.zhuanhuanji) {
-					let imgType = "yang";
-					const markNode = game.me?.node?.xSkillMarks?.querySelector(`.skillMarkItem.zhuanhuanji[data-id="${skillId}"]`);
-					if (markNode?.classList.contains("yin")) imgType = "ying";
-
-					const img = document.createElement("img");
-					img.className = "skill-zhuanhuan-icon";
-					img.src = imgType === "yang" ? `${ASSETS_PATH}/mark_yanghs.png` : `${ASSETS_PATH}/mark_yinghs.png`;
-					Object.assign(img.style, {
-						position: "absolute",
-						top: "0",
-						left: "0",
-						width: "16px",
-						height: "16px",
-					});
-					node.appendChild(img);
-				}
+				const img = document.createElement("img");
+				img.className = "baby-skill-type-icon";
+				img.alt = "";
+				img.src = `${lib.assetURL}${HUD_ASSETS}/SeatSate_${icon}.png`;
+				node.appendChild(img);
 			},
 
 			update() {
@@ -368,11 +332,33 @@ export function createBabySkillPlugin(lib, game, ui, get, ai, _status, app) {
 
 				updateSkillUsability(this.node.combined.childNodes, skills, { lib, game, ui, get, ai, _status });
 
-				const count = this.node.combined.childNodes.length;
-				const level = count > 2 ? 4 : count > 0 ? 2 : 0;
-				ui.arena.dataset.sclevel = level;
+				for (const node of combinedNodes) {
+					const icon = node.querySelector(".baby-skill-type-icon");
+					if (!icon || !game.me) continue;
+					const id = node.dataset.id;
+					const info = lib.skill[id];
+					let name;
+					if (info.limited || info.intro?.content === "limited") {
+						name = game.me.awakenedSkills.includes(id) ? "XianDing_Grey" : "XianDing";
+					} else if (info.juexingji || info.dutySkill) {
+						name = game.me.awakenedSkills.includes(id) ? "JueXing_Grey" : "JueXing";
+					} else {
+						name = game.me.node.xSkillMarks?.querySelector(`.skillMarkItem.yin[data-id="${id}"]`) ? "Yin" : "Yang";
+					}
+					icon.src = `${lib.assetURL}${HUD_ASSETS}/SeatSate_${name}.png`;
+				}
 
-				// 超过8个启用滚动
+				const count = combinedNodes.length;
+				const rowsPerColumn = 4;
+				const rows = Math.min(count || 1, rowsPerColumn);
+				combinedNodes.forEach((node, index) => {
+					const column = Math.floor(index / rowsPerColumn);
+					const columnSize = Math.min(count - column * rowsPerColumn, rowsPerColumn);
+					node.style.gridColumnStart = column + 1;
+					node.style.gridRowStart = rows - columnSize + index % rowsPerColumn + 1;
+				});
+				ui.arena.dataset.sclevel = count > 2 ? 4 : count ? 2 : 0;
+				this.node.combined.style.setProperty("--baby-skill-rows", rows);
 				this.node.combined.classList.toggle("scroll-enabled", count > 8);
 			},
 

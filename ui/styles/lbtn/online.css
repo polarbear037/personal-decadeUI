@@ -887,8 +887,18 @@ body[data-style="onlineUI"] .online-game-menu .controls {
 	filter: grayscale(100%);
 }
 
+/*
+ * 灰底九宫格由扩展以 border-image 绘制。控制栏整体带 translate 定位时，
+ * 伪元素会被按分数像素栅格化，左右切片与中段交界出现 1px 亮缝。
+ * 给灰底单独建立合成层后接缝消失，不影响按钮布局和文字。
+ */
+#dui-controls>.control>div.disabled:not([data-type="endButton"])::before {
+	transform: translateZ(0);
+}
+
 /* OL lki / ens：九宫格底板、牌堆图标、牌数、轮次及计时。 */
 body[data-style="onlineUI"] #window>.cardRoundNumber {
+	contain: layout size;
 	top: 13px;
 	right: calc(10px + 170px* 2 / 3);
 	width: 96px;

@@ -374,7 +374,9 @@ export function createOnlineLbtnPlugin(lib, game, ui, get, ai, _status, app) {
 		// 更新身份显示
 		updateIdentityShow() {
 			// 更新玩家昵称
+			const identityCounts = new Map();
 			game.countPlayer(player => {
+				identityCounts.set(player.identity, (identityCounts.get(player.identity) || 0) + 1);
 				if (!player.nickname) {
 					const nicknames = ["缘之空", "小小恐龙", "自然萌", "海边的ebao", "小云云", "点点", "猫猫虫", "小爱莉", "冰佬", "鹿鹿", "黎佬", "浮牢师", "U佬", "蓝宝", "影宝", "柳下跖", "无语", "小曦", "墨渊", "k9", "扶苏", "皇叔", "龙哥", "🦅🦅🦅"];
 					player.nickname = player === game.me ? lib.config.connect_nickname : nicknames.randomGet();
@@ -387,25 +389,27 @@ export function createOnlineLbtnPlugin(lib, game, ui, get, ai, _status, app) {
 			const isHappy2v2 = versusMode === "two" || versusMode === "2v2";
 			if (mode === "guozhan" || ["siguo", "jiange"].includes(versusMode)) {
 				Object.entries(IDENTITY_COLORS).forEach(([key, color]) => {
-					const count = game.countPlayer(p => p.identity === key);
+					const count = identityCounts.get(key) || 0;
 					if (count > 0) counts += `<span style="color:${color}">${get.translation(key)}${count}</span> `;
 				});
 			} else if (mode !== "doudizhu" && !isHappy2v2) {
 				Object.values(IDENTITY_INFO).forEach(({ label, color, aliases }) => {
-					const count = game.countPlayer(p => aliases.includes(p.identity));
+					const count = aliases.reduce((sum, id) => sum + (identityCounts.get(id) || 0), 0);
 					if (mode === "identity" || count > 0) counts += `<span style="color:${color}">${label}</span>${count}`;
 				});
 			}
 			const countNode = ui.identityShow.querySelector(".online-identity-count");
-			countNode.innerHTML = counts;
-			countNode.hidden = !counts;
+			if (countNode.innerHTML !== counts) countNode.innerHTML = counts;
+			if (countNode.hidden !== !counts) countNode.hidden = !counts;
 
 			const identity = game.me?.identity;
 			let goal = "";
 			if (mode === "doudizhu") goal = MODE_CONFIGS.doudizhu[identity];
 			else if (isHappy2v2) goal = MODE_CONFIGS.versus.undefined;
 			else if (game.me) goal = lib.translate[identity + "_win_option"];
-			ui.identityShow.querySelector(".online-identity-goal").textContent = goal || "消灭所有敌方";
+			const goalNode = ui.identityShow.querySelector(".online-identity-goal");
+			const text = goal || "消灭所有敌方";
+			if (goalNode.textContent !== text) goalNode.textContent = text;
 		},
 
 		// 创建菜单按钮
@@ -631,7 +635,8 @@ export function createOnlineLbtnPlugin(lib, game, ui, get, ai, _status, app) {
 
 			game.updateRoundNum = () => {
 				const num = Math.max(1, game.roundNumber || 1);
-				roundNode.textContent = `第${num > 10 ? num : get.cnNumber(num, true)}轮`;
+				const round = `第${num > 10 ? num : get.cnNumber(num, true)}轮`;
+				if (roundNode.textContent !== round) roundNode.textContent = round;
 				ui.cardRoundTimeNode.style.display = "block";
 			};
 
@@ -646,14 +651,21 @@ export function createOnlineLbtnPlugin(lib, game, ui, get, ai, _status, app) {
 						cardPileNode.interval = setTimeout(() => game.updateCardNum(num, step), step);
 					}
 				}
-				cardCount.textContent = cardPileNode._num;
+				const count = String(cardPileNode._num);
+				if (cardCount.textContent !== count) cardCount.textContent = count;
 			};
 
 			// 时间更新
 			const updateTime = () => {
 				if (!ui.timeNode.starttime) ui.timeNode.starttime = get.utc();
 				const num = Math.round((get.utc() - ui.timeNode.starttime) / 1000);
-				ui.timeNode.textContent = formatTime(num);
+				const time = formatTime(num);
+				const child = ui.timeNode.firstChild;
+				if (child?.nodeType === Node.TEXT_NODE && !child.nextSibling) {
+					if (child.data !== time) child.data = time;
+				} else {
+					ui.timeNode.textContent = time;
+				}
 			};
 			updateTime();
 			setInterval(updateTime, 1000);
@@ -964,7 +976,8 @@ export function createOnlineLbtnPlugin(lib, game, ui, get, ai, _status, app) {
 					const limit = game.me.getHandcardLimit() || 0;
 					const color = current > limit ? "red" : "white";
 					const displayLimit = limit === Infinity ? "∞" : limit;
-					this.node.cardNumber.innerHTML = `<span><font color="${color}">${current}</font><sp style="font-size:15px;font-family:yuanli;color:#FFFCF5;">/</sp>${displayLimit}</span>`;
+					const html = `<span><font color="${color}">${current}</font><sp style="font-size:15px;font-family:yuanli;color:#FFFCF5;">/</sp>${displayLimit}</span>`;
+					if (this.node.cardNumber.innerHTML !== html) this.node.cardNumber.innerHTML = html;
 					this.show();
 					game.addVideo("updateCardnumber", null, { cardNumber: limit });
 				};

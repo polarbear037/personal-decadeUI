@@ -1,0 +1,26 @@
+{
+  "style": "onlineUI",
+  "title": "秉法",
+  "event": "chooseButton",
+  "changed": [
+    {
+      "selector": "#arena.decadeUI[data-loading-style=\"dialog_ol\"] > .dialog.dialog-ol-layout:not(.dclieqiong):not(.online-faction-dialog):not(.bosscharacter)::before",
+      "before": "polygon(-2px -2px,\r\n\t\t\tcalc(50% - var(--dialog-ol-title-original-width) / 2) -2px,\r\n\t\t\tcalc(50% - var(--dialog-ol-title-original-width) / 2) var(--dialog-ol-title-height),\r\n\t\t\tcalc(50% + var(--dialog-ol-title-original-width) / 2) var(--dialog-ol-title-height),\r\n\t\t\tcalc(50% + var(--dialog-ol-title-original-width) / 2) -2px,\r\n\t\t\tcalc(100% + 2px) -2px, calc(100% + 2px) calc(100% + 2px), -2px calc(100% + 2px))"
+    }
+  ],
+  "afterClip": "polygon(-2px -2px, calc(50% - 194.632px) -2px, calc(50% - 194.632px) calc(min(60.1094px, 40%) * 60 * 0.0136986), calc(50% - 155.706px) calc(min(60.1094px, 40%) * 60 * 0.0136986), calc(50% - 155.706px) calc(-1px + min(60.1094px, 40%) * 60 * 0.0136986), calc(50% + 155.706px) calc(-1px + min(60.1094px, 40%) * 60 * 0.0136986), calc(50% + 155.706px) calc(min(60.1094px, 40%) * 60 * 0.0136986), calc(50% + 194.632px) calc(min(60.1094px, 40%) * 60 * 0.0136986), calc(50% + 194.632px) -2px, calc(100% + 2px) -2px, calc(100% + 2px) calc(100% + 2px), -2px calc(100% + 2px))",
+  "beforeBounds": [
+    0,
+    144.37971698113208,
+    1341.98427672956,
+    207.02908805031447
+  ],
+  "afterBounds": [
+    0,
+    144.37971698113208,
+    1341.98427672956,
+    207.02908805031447
+  ],
+  "handCount": 4,
+  "stateUnchanged": true
+}

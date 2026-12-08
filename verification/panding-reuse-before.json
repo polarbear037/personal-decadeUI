@@ -1,0 +1,158 @@
+{
+  "rows": [
+    {
+      "action": "play",
+      "canvases": 1,
+      "attachments": [
+        {
+          "slot": "shengxiao",
+          "attachment": "shengxiao",
+          "alpha": 0.24999994970858366
+        },
+        {
+          "slot": "shengxiao4",
+          "attachment": "shengxiao2",
+          "alpha": 1
+        }
+      ],
+      "animations": [
+        {
+          "name": "play",
+          "duration": 0.6666666865348816
+        },
+        {
+          "name": "play2",
+          "duration": 0.6666666865348816
+        }
+      ],
+      "greenPixels": 1619
+    },
+    {
+      "action": "play2",
+      "canvases": 1,
+      "attachments": [
+        {
+          "slot": "shengxiao",
+          "attachment": "shengxiao",
+          "alpha": 0.24999994970858366
+        },
+        {
+          "slot": "shengxiao4",
+          "attachment": "shengxiao2",
+          "alpha": 1
+        },
+        {
+          "slot": "shi3",
+          "attachment": "shi1",
+          "alpha": 0.24999994970858366
+        },
+        {
+          "slot": "shi5",
+          "attachment": "shi2",
+          "alpha": 1
+        },
+        {
+          "slot": "shi7",
+          "attachment": "shi2",
+          "alpha": 1
+        }
+      ],
+      "animations": [
+        {
+          "name": "play",
+          "duration": 0.6666666865348816
+        },
+        {
+          "name": "play2",
+          "duration": 0.6666666865348816
+        }
+      ],
+      "greenPixels": 710
+    },
+    {
+      "action": "play",
+      "canvases": 1,
+      "attachments": [
+        {
+          "slot": "shengxiao",
+          "attachment": "shengxiao",
+          "alpha": 0.24999994970858366
+        },
+        {
+          "slot": "shengxiao4",
+          "attachment": "shengxiao2",
+          "alpha": 1
+        },
+        {
+          "slot": "shi3",
+          "attachment": "shi1",
+          "alpha": 0.24999994970858366
+        },
+        {
+          "slot": "shi5",
+          "attachment": "shi2",
+          "alpha": 1
+        },
+        {
+          "slot": "shi7",
+          "attachment": "shi2",
+          "alpha": 1
+        }
+      ],
+      "animations": [
+        {
+          "name": "play",
+          "duration": 0.6666666865348816
+        },
+        {
+          "name": "play2",
+          "duration": 0.6666666865348816
+        }
+      ],
+      "greenPixels": 710
+    },
+    {
+      "action": "play2",
+      "canvases": 1,
+      "attachments": [
+        {
+          "slot": "shengxiao",
+          "attachment": "shengxiao",
+          "alpha": 0.24999994970858366
+        },
+        {
+          "slot": "shengxiao4",
+          "attachment": "shengxiao2",
+          "alpha": 1
+        },
+        {
+          "slot": "shi3",
+          "attachment": "shi1",
+          "alpha": 0.24999994970858366
+        },
+        {
+          "slot": "shi5",
+          "attachment": "shi2",
+          "alpha": 1
+        },
+        {
+          "slot": "shi7",
+          "attachment": "shi2",
+          "alpha": 1
+        }
+      ],
+      "animations": [
+        {
+          "name": "play",
+          "duration": 0.6666666865348816
+        },
+        {
+          "name": "play2",
+          "duration": 0.6666666865348816
+        }
+      ],
+      "greenPixels": 746
+    }
+  ],
+  "errors": []
+}

@@ -1,4 +1,5 @@
 import { lib } from "noname";
+import { initializeUiSizeSettings } from "../config/handlers/ui-size-handlers.js";
 import { SVG_NS as SVG_NS, CLIP_PATHS as CLIP_PATHS } from "./constants.js";
 function n() {
 	const n = document.body.appendChild(document.createElementNS(SVG_NS, "svg")).appendChild(document.createElementNS(SVG_NS, "defs"));
@@ -32,7 +33,8 @@ const o = ctx => {
 	sensorNode.id = "decadeUI-body-sensor";
 	const bodySensor = new ctx.ResizeSensor(sensorNode);
 	(n(), document.addEventListener("click", e => decadeUI.set.activeElement(e.target), !0));
-	const handTipHeight = lib.config["extension_十周年UI_handTipHeight"] || "20";
+	const handTipHeight = lib.config["extension_十周年UI_handTipHeight"] ?? "20";
+	initializeUiSizeSettings();
 	return (document.documentElement.style.setProperty("--hand-tip-bottom", `calc(${handTipHeight}% + 10px)`), i(ctx), bodySensor);
 };
 export { n as initSvgClipPaths, o as initializeDecadeUIEnvironment, i as patchGlobalMethods };

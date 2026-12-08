@@ -25,7 +25,7 @@
 	display: none !important;
 }
 
-#arena.decadeUI[data-decade-optimized-active="true"] > .dialog.prompt:not(:has(.button, .buttons, .popup, .card, .player, input, button, select, textarea, a, canvas, [onclick], [contenteditable])) {
+#arena.decadeUI[data-decade-optimized-active="true"] > .dialog.prompt[data-decade-text-prompt] {
 	visibility: hidden !important;
 	pointer-events: none !important;
 }
@@ -65,7 +65,7 @@ body #window #arena.decadeUI > .hand-tip.decade-optimized-hand-tip[data-optimize
 	height: auto;
 	line-height: 1.25;
 	font-family: "dui-xinsha-prompt-label", serif !important;
-	font-size: calc(28 * var(--yjcm-unit, .714286px)) !important;
+	font-size: var(--hand-tip-font-size, calc(28 * var(--yjcm-unit, .714286px))) !important;
 	font-weight: normal !important;
 	font-style: normal;
 	letter-spacing: 0;
@@ -102,12 +102,12 @@ body #window #arena.decadeUI > .hand-tip[data-optimized-prompt-style="xinsha"] >
 
 body #window #arena.decadeUI > .hand-tip[data-optimized-prompt-style="xinsha"] span[data-type="skill"] {
 	font-family: "dui-xinsha-prompt-skill", serif !important;
-	font-size: calc(32 * var(--yjcm-unit, .714286px)) !important;
+	font-size: var(--hand-tip-font-size, calc(32 * var(--yjcm-unit, .714286px))) !important;
 }
 
 /* windowSnitch 收起后仍使用同一操作提示与字体配色。 */
 body[data-style="othersOff"] #window #arena.decadeUI > .hand-tip[data-optimized-prompt-style="xinsha"][data-official-prompt-field="windowSnitch.initUI"] {
-	font-size: calc(30 * var(--yjcm-unit, 1px)) !important;
+	font-size: var(--hand-tip-font-size, calc(30 * var(--yjcm-unit, 1px))) !important;
 	line-height: 1;
 	color: #fff3de;
 }

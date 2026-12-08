@@ -1,0 +1,24 @@
+@font-face {
+	font-family: "FZZhunYuan-M02S";
+	src: url("../assets/fonts/FZZhunYuan-M02S.ttf") format("truetype");
+	font-display: swap;
+}
+
+body[data-style="babysha"],
+body[data-style="babysha"] *,
+body[data-style="babysha"] #window #arena * {
+	font-family: "FZZhunYuan-M02S", sans-serif !important;
+}
+
+body[data-style="babysha"] *::before,
+body[data-style="babysha"] *::after {
+	font-family: inherit !important;
+}
+
+/* 对话框和确认按钮各自带有主题字体声明，明确覆盖到实际承载文字的节点。 */
+body[data-style="babysha"] #arena.decadeUI > .dialog.dialog-ol-layout,
+body[data-style="babysha"] #arena.decadeUI > .dialog.dialog-ol-layout :where(*),
+body[data-style="babysha"] #arena #dui-controls .lbtn-confirm > :is(.primary, .primary2),
+body[data-style="babysha"] #arena #dui-controls .lbtn-confirm > :is(.primary, .primary2) :where(*) {
+	font-family: "FZZhunYuan-M02S", sans-serif !important;
+}

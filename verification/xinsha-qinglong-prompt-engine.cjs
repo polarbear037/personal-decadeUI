@@ -10,13 +10,16 @@ async function run() {
 	const browser = await chromium.launch({ channel: "msedge", headless: true, args: ["--enable-unsafe-swiftshader"] });
 	const results = {};
 	try {
-		for (const style of baseline ? ["othersOff"] : ["othersOff", "onlineUI"]) {
-			Object.assign(seed, { mode: "identity", characters: ["standard"], cards: ["standard", "extra"], touchscreen: false, extension_十周年UI_newDecadeStyle: style, extension_十周年UI_optimizePrompt: style === "othersOff" ? "xinsha" : "online" });
+		for (const [style, promptStyle] of baseline ? [["othersOff", "xinsha"]] : process.argv.includes('--online-only') ? [["othersOff", "online"]] : [["othersOff", "xinsha"], ["othersOff", "online"], ["onlineUI", "online"]]) {
+			Object.assign(seed, { mode: "identity", characters: ["standard"], cards: ["standard", "extra"], touchscreen: false, extension_十周年UI_newDecadeStyle: style, extension_十周年UI_optimizePrompt: promptStyle });
 			const page = await browser.newPage({ viewport: { width: 1500, height: 800 } });
 			const errors = [];
 			page.on("pageerror", error => errors.push(error.message));
 			page.on("dialog", dialog => dialog.accept());
 			await dependencies(page);
+			for (const file of ['core-js-bundle@3.48.0/node_modules/core-js-bundle/index.js', 'stackframe@1.3.4/node_modules/stackframe/stackframe.js', 'error-stack-parser@2.1.4/node_modules/error-stack-parser/error-stack-parser.js', 'stacktrace-gps@3.1.2/node_modules/stacktrace-gps/stacktrace-gps.js']) {
+				if (/as __require/.test(fs.readFileSync(path.resolve(__dirname, '../../../node_modules/.pnpm', file), 'utf8'))) await page.unroute('**/node_modules/.pnpm/' + file);
+			}
 			if (baseline) await page.route(/\/src\/ui\/xinshaPrompt\.js/, route => route.fulfill({ contentType: "text/javascript", body: fs.readFileSync(path.resolve(__dirname, "../.codex-tmp/qinglong-prompt/xinshaPrompt.before.js"), "utf8") }));
 			await page.goto(`http://127.0.0.1:${server.address().port}/player-tips-probe`);
 			await page.locator("#arena > .player").nth(1).waitFor({ state: "attached", timeout: 45000 });
@@ -25,6 +28,7 @@ async function run() {
 				const { Content } = await import("/noname/library/element/content.js");
 				const prompts = await import("/extension/十周年UI/src/ui/optimizedPrompt.js");
 				const { buildXinshaPrompt } = await import("/extension/十周年UI/src/ui/xinshaPrompt.js");
+				const { buildOfficialPrompt } = await import("/extension/十周年UI/src/ui/officialPrompt.js");
 				game.pause(); game.resume = () => {};
 				for (const dialog of [...ui.dialogs]) dialog.close();
 				for (const control of [...ui.controls]) control.close();
@@ -59,7 +63,9 @@ async function run() {
 				const tip = () => document.querySelector(".decade-optimized-hand-tip:not(.hidden)");
 				const read = () => {
 					const node = tip(), main = node?.querySelector(".decade-official-main");
-					return { text: main?.textContent || "", detail: node?.querySelector(".decade-official-detail")?.textContent || "", id: node?.dataset.officialSkillId, field: node?.dataset.officialPromptField, font: node && getComputedStyle(node).fontFamily, lineHeight: node && parseFloat(getComputedStyle(node).lineHeight), height: node?.getBoundingClientRect().height, spans: [...(main?.children || [])].map(span => ({ text: span.textContent, color: getComputedStyle(span).color })) };
+					const rect=node?.getBoundingClientRect();
+					const buttons=[ui.confirm,...(ui.confirm?.children||[])].filter(Boolean).map(button=>button.getBoundingClientRect()).filter(r=>r.width&&r.height);
+					return { text: main?.textContent || "", detail: node?.querySelector(".decade-official-detail")?.textContent || "", id: node?.dataset.officialSkillId, field: node?.dataset.officialPromptField, font: node && getComputedStyle(node).fontFamily, lineHeight: node && parseFloat(getComputedStyle(node).lineHeight), height: rect?.height, buttons:buttons.length, overlapsButtons:rect&&buttons.some(r=>rect.left<r.right&&rect.right>r.left&&rect.top<r.bottom&&rect.bottom>r.top), spans: [...(main?.children || [])].map(span => ({ text: span.textContent, color: getComputedStyle(span).color })) };
 				};
 				prompts.refreshOptimizedPrompt();
 				const early = read();
@@ -111,6 +117,8 @@ async function run() {
 					virtual = { name: get.card()?.name, targets: ui.selected.targets.map(player => player.name), locked: !target.classList.contains("selectable") };
 				}
 				const custom = buildXinshaPrompt(choice, "追刀的额外条件：只可使用红色杀", "qinglong_skill", "必须保留的说明");
+				const customOnline = buildOfficialPrompt(choice, "###追刀的额外条件：只可使用红色杀###必须保留的说明", "qinglong_skill");
+				const genericCombined = buildOfficialPrompt({name:'chooseBool',player:game.me}, "###自定义标题###独立补充条件");
 				ui.click.cancel();
 				// 转化技能的首次取消返回追刀选牌，第二次取消才结束本次追刀。
 				if (tip()) ui.click.cancel();
@@ -119,12 +127,12 @@ async function run() {
 				delete choice.result; choice.finished = false; _status.imchoosing = true;
 				prompts.refreshOptimizedPrompt();
 				decadeUI.showHandTip = originalTip;
-				return { bodyStyle: document.body.dataset.style, nativePrompt: choice.prompt, early, opened, selected, multi, autoOff, ordinary, virtual, rendered, custom, cancelled };
+				return { bodyStyle: document.body.dataset.style, nativePrompt: choice.prompt, early, opened, selected, multi, autoOff, ordinary, virtual, rendered, custom, customOnline, genericCombined, cancelled };
 			});
 			if (baseline) {
 				assert.match(result.early.text, /###/);
 				console.log("QINGLONG_BASELINE", JSON.stringify({ early: result.early.text, opened: result.opened.text, detail: result.opened.detail }));
-			} else if (style === "othersOff") {
+			} else if (promptStyle === "xinsha") {
 				for (const step of [result.early, result.opened, result.selected]) {
 					assert.equal(step.text, "使用【青龙偃月刀】，继续使用【杀】");
 					assert.equal(step.detail, "");
@@ -147,14 +155,23 @@ async function run() {
 				assert.equal(result.custom.main, "追刀的额外条件：只可使用红色杀"); assert.equal(result.custom.detail, "必须保留的说明");
 				assert.equal(result.cancelled, true);
 			} else {
-				assert.match(result.opened.font, /dui-official-prompt/);
-				assert.notEqual(result.opened.text, "使用【青龙偃月刀】，继续使用【杀】");
-				assert.deepEqual(result.selected.targets, []);
+				assert.match(result.opened.font, style === 'othersOff' ? /dui-yjcm-label/ : /dui-official-prompt/);
+				for (const step of [result.early, result.opened, result.selected]) {
+					assert.equal(step.text, "是否发动青龙偃月刀继续出杀");
+					assert.equal(step.detail, "");
+					assert.equal(step.id, "26"); assert.equal(step.field, "EquipActiveTip");
+				}
+				assert.ok(result.rendered.every(text => !/###|当你使用的/.test(text)));
+				assert.equal(result.selected.addCount, false);
+				if (style === 'onlineUI') assert.deepEqual(result.selected.targets, []);
 			}
 			assert.deepEqual(errors, []);
-			if (!baseline) await page.screenshot({ path: path.join(__dirname, `xinsha-qinglong-prompt-${style}.png`) });
-			results[style] = { ...result, errors };
-			console.log("QINGLONG_PROMPT_OK", style);
+			assert.equal(result.customOnline.main,'追刀的额外条件：只可使用红色杀');assert.equal(result.customOnline.detail,'必须保留的说明');
+			assert.equal(result.genericCombined.main,'自定义标题');assert.equal(result.genericCombined.detail,'独立补充条件');
+			assert.equal(result.opened.overlapsButtons,false);
+			if (!baseline) await page.screenshot({ path: path.join(__dirname, `xinsha-qinglong-prompt-${style}-${promptStyle}.png`) });
+			results[style + '/' + promptStyle] = { ...result, errors };
+			console.log("QINGLONG_PROMPT_OK", style, promptStyle);
 			await page.close();
 		}
 		if (!baseline) fs.writeFileSync(path.join(__dirname, "xinsha-qinglong-prompt-results.json"), JSON.stringify(results, null, 2));

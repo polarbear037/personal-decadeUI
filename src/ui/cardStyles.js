@@ -28,7 +28,7 @@ function s(card, player, isMe = !1) {
 	})(player, isMe);
 	if (border) {
 		const borderUrl = `${lib.assetURL}extension/十周年UI/image/ui/card/${border}.png`;
-		Object.assign(card.style, { width: "108px", height: "150px", border: "1px solid", borderRadius: "10px", borderImageSource: `url('${borderUrl}')`, borderImageSlice: "17", borderImageWidth: "16px" });
+		Object.assign(card.style, { width: "108px", height: "150px", border: "1px solid transparent", borderRadius: "10px", borderImageSource: `url('${borderUrl}')`, borderImageSlice: "17", borderImageWidth: "16px" });
 	}
 	const bg = a(player, isMe);
 	if (bg && !card.dataset.identityCard && (card.classList.contains("infohidden") || card.classList.contains("infoflip") || !card.childElementCount)) {
@@ -40,7 +40,7 @@ function d() {
 	const r = lib.config.extension_十周年UI_cardkmh,
 		o = lib.config.extension_十周年UI_cardbj,
 		i = ".hand-cards > .handcards > .card";
-	e = t(e, ((borderName, selector, imageWidth) => (borderName && "off" !== borderName ? `${selector} { width: 108px; height: 150px; border: 1px solid; border-radius: 10px; border-image-source: url('${lib.assetURL}extension/十周年UI/image/ui/card/${borderName}.png'); border-image-slice: 17; border-image-width: ${imageWidth}px; }` : ""))(r, i, 20));
+	e = t(e, ((borderName, selector, imageWidth) => (borderName && "off" !== borderName ? `${selector} { width: 108px; height: 150px; border: 1px solid transparent; border-radius: 10px; border-image-source: url('${lib.assetURL}extension/十周年UI/image/ui/card/${borderName}.png'); border-image-slice: 17; border-image-width: ${imageWidth}px; }` : ""))(r, i, 20));
 	const a = o ? `${i}:empty, ${i}.infohidden { background: url('${lib.assetURL}extension/十周年UI/image/ui/card/${o}.png'); background-size: 100% 100% !important; }` : "";
 	n = t(n, a);
 }

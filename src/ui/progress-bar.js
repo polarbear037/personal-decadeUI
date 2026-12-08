@@ -3,6 +3,7 @@ import { initGTBB as initGTBB } from "./gtbb.js";
 import { initPhaseTipsSkills as initPhaseTipsSkills } from "./phase-tips.js";
 import { initOnlinePlayerTips } from "./online-player-tips.js";
 import { initXinshaPlayerTips, refreshXinshaPlayerTips } from "./xinsha-player-tips.js";
+import { createOnlineProgress } from "./progress-bar-online.js";
 
 const a = "jindutiaopl";
 const i = [0, 0, 100, 100];
@@ -55,8 +56,12 @@ const h = (className, imgName) => {
 
 function m() {
 	game.Jindutiaoplayer = options => {
+		if (lib.config.extension_十周年UI_newDecadeStyle === "onlineUI" && String(lib.config.extension_十周年UI_jindutiaoYangshi) === "5") return createOnlineProgress(options);
 		const xinsha = lib.config.extension_十周年UI_newDecadeStyle === "othersOff";
 		const isolated = options && typeof options === "object";
+		// 独立技能窗口只覆盖本次时长/储备条，不写回用户配置或牌局计时器。
+		const durationMs = isolated && Number.isFinite(options.durationMs) && options.durationMs > 0 ? options.durationMs : 0;
+		const disableMoon = isolated && options.disableMoon === true;
 		const barId = isolated && options.id ? options.id : a;
 		const parent = isolated && options.parent?.appendChild ? options.parent : document.body;
 		let isolatedTimer = null;
@@ -93,14 +98,14 @@ function m() {
 				1: {
 					container: {
 						backgroundColor: "rgba(0,0,0,0.4)",
-						width: "620px",
+						width: "var(--dui-progress-width, 620px)",
 						height: "12.3px",
 						borderRadius: "1000px",
 						boxShadow: "0px 0px 9px #2e2b27 inset,0px 0px 2.1px #FFFFD5",
 						overflow: "hidden",
 						border: "1.2px solid #000000",
 						position: "fixed",
-						left: "calc(50% - 300px)",
+						left: "calc(50% - 300 * var(--dui-progress-x))",
 						bottom: bottom,
 					},
 					progressBar: {
@@ -111,61 +116,61 @@ function m() {
 				},
 				2: {
 					container: {
-						width: "400px",
+						width: "var(--dui-progress-width, 400px)",
 						height: "24px",
 						display: "block",
-						left: "calc(50% - 197px)",
+						left: "calc(50% - 197 * var(--dui-progress-x))",
 						position: "fixed",
 						bottom: bottom,
 					},
 					progressBar: {
 						data: 300,
-						style: "width:280px;height:4.3px;margin:14px 0 0 85px;background-color:#E2E20A;border-right:5px solid #FFF;position:absolute;top:-3.5px;",
+						style: "width:calc(280 * var(--dui-progress-x));height:4.3px;margin:14px 0 0 calc(85 * var(--dui-progress-x));background-color:#E2E20A;border-right:5px solid #FFF;position:absolute;top:-3.5px;",
 					},
 					backgroundImage: {
 						src: "extension/十周年UI/ui/assets/lbtn/uibutton/jindutiao.png",
-						style: "--w:400px;--h:calc(var(--w)*44/759);width:var(--w);height:var(--h);position:absolute;top:0;",
+						style: "width:100%;height:calc(400px*44/759);position:absolute;top:0;",
 					},
 					clearSpecial: true,
 				},
 				3: {
 					container: {
-						width: "400px",
+						width: "var(--dui-progress-width, 400px)",
 						height: "13px",
 						display: "block",
 						boxShadow: "0 0 4px #000000",
 						margin: "0 0 !important",
 						position: "fixed",
-						left: "calc(50% - 197px)",
+						left: "calc(50% - 197 * var(--dui-progress-x))",
 						bottom: bottom,
 					},
 					progressBar: {
 						data: 395,
-						style: "z-index:1;width:399px;height:8px;margin:0 0 0 1px;background-color:#F4C336;border-top:3px solid #EBE1A7;border-bottom:2px solid #73640D;border-left:1px solid #73640D;position:absolute;top:0px;border-radius:3px;",
+						style: "z-index:1;width:calc(399 * var(--dui-progress-x));height:8px;margin:0 0 0 calc(1 * var(--dui-progress-x));background-color:#F4C336;border-top:3px solid #EBE1A7;border-bottom:2px solid #73640D;border-left:1px solid #73640D;position:absolute;top:0px;border-radius:3px;",
 					},
 					secondaryBar: {
 						data: 395,
-						style: "width:399px;height:0.1px;margin:0 0 0 0.5px;background-color:#fff;opacity:0.8;border-top:1px solid #FFF;border-bottom:1px solid #FFF;border-left:1px solid #FFF;position:absolute;top:17px;border-radius:2px;",
+						style: "width:calc(399 * var(--dui-progress-x));height:0.1px;margin:0 0 0 calc(.5 * var(--dui-progress-x));background-color:#fff;opacity:0.8;border-top:1px solid #FFF;border-bottom:1px solid #FFF;border-left:1px solid #FFF;position:absolute;top:17px;border-radius:2px;",
 					},
 					backgroundImages: [
 						{
 							src: "extension/十周年UI/ui/assets/lbtn/uibutton/jindutiao2.1.png",
-							style: "width:400px;height:4px;position:absolute;top:16px;z-index:-1;",
+							style: "width:100%;height:4px;position:absolute;top:16px;z-index:-1;",
 						},
 						{
 							src: "extension/十周年UI/ui/assets/lbtn/uibutton/jindutiao2.png",
-							style: "width:400px;height:13px;position:absolute;top:0;opacity:0;",
+							style: "width:100%;height:13px;position:absolute;top:0;opacity:0;",
 						},
 						{
 							src: "extension/十周年UI/ui/assets/lbtn/uibutton/jindutiao2.1.png",
-							style: "width:400px;height:14px;position:absolute;top:0;z-index:-1;",
+							style: "width:100%;height:14px;position:absolute;top:0;z-index:-1;",
 						},
 					],
 					setSpecial: true,
 				},
 				4: {
 					container: {
-						width: "var(--yjcm-progress-width, 582px)",
+						width: "var(--dui-progress-width, var(--yjcm-progress-width, 582px))",
 						height: xinsha ? "calc(var(--yjcm-progress-height, 17) * var(--yjcm-unit, 1px))" : "13px",
 						display: "block",
 						margin: "0 0 !important",
@@ -193,11 +198,11 @@ function m() {
 				/*新增 5号进度条样式*/
 				5: {
 					container: {
-						width: "568px",
+						width: "var(--dui-progress-width, 568px)",
 						height: "8px",
 						display: "block",
 						position: "fixed",
-						left: "calc(50% - 284px)",
+						left: "calc(50% - 284 * var(--dui-progress-x))",
 						bottom: bottom,
 						backgroundColor: "#413d34",
 						borderRadius: "0px",
@@ -205,7 +210,7 @@ function m() {
 					},
 					progressBar: {
 						data: 568,
-						style: "z-index:1;width:568px;height:8px;background:linear-gradient(to right,#b05327,#dba03a);border-top:1.5px outset #da6629;border-left:2px outset #da6629;position:absolute;top:0;border-radius:2px;",
+						style: "z-index:1;width:100%;height:8px;background:linear-gradient(to right,#b05327,#dba03a);border-top:1.5px outset #da6629;border-left:2px outset #da6629;position:absolute;top:0;border-radius:2px;",
 					},
 					clearSpecial: true,
 					flameElement: {
@@ -213,6 +218,23 @@ function m() {
 					},
 				},
 				/*结束*/
+				6: {
+					container: {
+						width: "var(--dui-progress-width, 381px)",
+						height: "12px",
+						position: "fixed",
+						left: "50%",
+						transform: "translateX(-50%)",
+						bottom,
+					},
+					progressBar: {
+						// 保持现有计时速度的步数；显示宽度独立于倒计时。
+						data: 395,
+						proportionalWidth: true,
+						style: "width:calc(100% - 4.5px);",
+					},
+					clearSpecial: true,
+				},
 			};
 			return configs[styleType] ?? configs[1];
 		})();
@@ -227,7 +249,30 @@ function m() {
 		}
 
 		Object.assign(e.style, t.container);
+		const babyProgress = e.dataset.yjcmProgress === "6";
+		if (babyProgress) {
+			e.classList.add("decade-baby-progress");
+			if (!isolated) document.documentElement.style.setProperty("--dui-baby-progress-height", t.container.bottom.replace("%", "vh"));
+		}
+		// 横向尺寸独立于倒计时步数与条高；已显示的条也随根节点设置即时更新。
+		const nativeWidth = ({ 1: 620, 2: 400, 3: 400, 4: 582, 5: 568, 6: 381 })[e.dataset.yjcmProgress] || 620;
+		e.style.setProperty("--dui-progress-x", `calc(var(--dui-progress-width, ${nativeWidth}px) / ${nativeWidth})`);
+		if (xinsha && String(lib.config.extension_十周年UI_jindutiaoYangshi) === "4") {
+			// 保留普通条锚点；原版月光条没有普通条额外的factorX横向缩放。
+			e.style.setProperty("--dui-normal-progress-width", "var(--dui-progress-width, var(--yjcm-progress-width, 582px))");
+			e.style.setProperty("--dui-normal-progress-height", "calc(var(--yjcm-progress-height, 17) * var(--yjcm-unit, 1px))");
+			e.style.setProperty("--dui-moon-progress-width", "calc(var(--dui-normal-progress-width) * 520 / 501 / var(--yjcm-progress-factor-x, 1))");
+			e.style.setProperty("--dui-moon-progress-height", "calc(var(--dui-normal-progress-height) * 26 / 17)");
+		}
 		const i = c(t.progressBar.data, t.progressBar.style);
+		if (babyProgress) {
+			i.className = "decade-baby-progress-fill";
+			const clip = document.createElement("div");
+			clip.className = "decade-baby-progress-clip";
+			i.appendChild(clip);
+		}
+		// 窗口可能继承居中文字；显式锚定填充，避免绝对定位的auto起点随宽度居中。
+		if (durationMs && !babyProgress) i.style.left = "0px";
 		e.appendChild(i);
 		// GameSelfSeatUi：普通条用圆头 _3 和独立九宫格底图；技能窗另用方头 _1。
 		let normalBackground;
@@ -238,7 +283,7 @@ function m() {
 			e.appendChild(normalBackground);
 		}
 		// 原版 UILoadingBar 裁切整张渐变图，倒计时不能把剩余部分重新拉伸。
-		const progressImage = t.progressBar.image ? d(t.progressBar.image, "position:absolute;left:0;top:0;width:var(--yjcm-progress-width, 582px);height:100%;pointer-events:none;") : null;
+		const progressImage = t.progressBar.image ? d(t.progressBar.image, "position:absolute;left:0;top:0;width:var(--dui-progress-width, var(--yjcm-progress-width, 582px));height:100%;pointer-events:none;") : null;
 		if (progressImage) {
 			// 普通条和技能窗口条共用纹理节点，明度也由同一处调整，原图保留。
 			if (lib.config.extension_十周年UI_newDecadeStyle === "othersOff") progressImage.style.filter = "brightness(1.1)";
@@ -246,9 +291,12 @@ function m() {
 		}
 		let warning = false;
 		// 官方 moonTimeBar 使用独立贴图；提前加载，普通倒计时耗尽时直接接续。
-		const moonImage = t.moonBar ? d(t.moonBar.image, "position:absolute;left:0;top:0;width:var(--yjcm-progress-width, 582px);height:100%;pointer-events:none;") : null;
-		const moonBackground = t.moonBar ? d(t.moonBar.backgroundImage, "position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:0;display:none;") : null;
-		if (xinsha && moonBackground) { moonBackground.style.top = "-3.84615%"; moonBackground.style.height = "107.6923%"; }
+		const moonImage = t.moonBar && !disableMoon ? d(t.moonBar.image, "position:absolute;left:0;top:0;width:var(--dui-progress-width, var(--yjcm-progress-width, 582px));height:100%;pointer-events:none;") : null;
+		const moonBackground = t.moonBar && !disableMoon ? d(t.moonBar.backgroundImage, "position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:0;display:none;") : null;
+		if (xinsha && moonBackground) {
+			moonImage.style.width = "var(--dui-moon-progress-width)";
+			moonBackground.style.cssText = "position:absolute;left:calc((100% - var(--dui-moon-progress-width) * 522 / 520) / 2);top:auto;bottom:calc(var(--dui-normal-progress-height) / -17);width:calc(var(--dui-moon-progress-width) * 522 / 520);height:calc(var(--dui-normal-progress-height) * 28 / 17);pointer-events:none;z-index:0;display:none;";
+		}
 		if (moonBackground) e.appendChild(moonBackground);
 		let moonTicks = 0;
 		let moonStopped = false;
@@ -282,13 +330,16 @@ function m() {
 
 		parent.appendChild(e);
 		const p = parseFloat(lib.config.extension_十周年UI_jindutiaoST);
+		const started = performance.now();
+		const interval = durationMs ? 16 : p;
 
 		const updateProgress = () => {
 			if (disposed || moonStopped) return;
+			if (isolated && !e.isConnected) return dispose();
 			if (e.dataset.yjcmMoonProgress === "true") {
 				// 同一倒计时间隔，每次只消耗原来的1/5，最后精确停在剩余5%。
 				i.data = Math.max(t.progressBar.data * 0.05, t.progressBar.data - ++moonTicks / 5);
-				i.style.width = `${i.data / t.progressBar.data * 100}%`;
+				i.style.width = xinsha ? `calc(var(--dui-moon-progress-width) * ${i.data / t.progressBar.data})` : `${i.data / t.progressBar.data * 100}%`;
 				if (i.data <= t.progressBar.data * 0.05) {
 					moonStopped = true;
 					if (isolated) {
@@ -298,26 +349,38 @@ function m() {
 				}
 				return;
 			}
+			if (durationMs) i.data = t.progressBar.data * Math.max(0, 1 - (performance.now() - started) / durationMs);
 			// 一将条的视觉宽度随原版画幅缩放，倒计时仍沿用449步，避免加宽后延长时长。
-			i.style.width = t.progressBar.proportionalWidth ? `${i.data / t.progressBar.data * 100}%` : `${i.data}px`;
-			if (progressImage) {
+			const remaining = i.data / t.progressBar.data;
+			i.style.width = babyProgress ? `calc((100% - 4.5px) * ${remaining})` : t.progressBar.proportionalWidth ? `${remaining * 100}%` : `calc(${i.data} * var(--dui-progress-x))`;
+			if (babyProgress) {
+				if (!warning && i.data <= t.progressBar.data / 3) {
+					warning = true;
+					e.classList.add("decade-baby-progress-warning");
+				}
+			} else if (progressImage) {
 				if (!warning && i.data <= s) {
 					warning = true;
 					progressImage.src = `${lib.assetURL}${t.progressBar.warningImage}`;
 				}
 			} else i.style.backgroundColor = i.data <= s ? "rgba(230,56,65,0.88)" : "rgb(230,151,91)";
-			if (0 === --i.data) {
+			if (durationMs ? i.data <= 0 : 0 === --i.data) {
 				if (moonImage) {
 					e.dataset.yjcmMoonProgress = "true";
-					if (xinsha) e.style.setProperty("--yjcm-progress-height", "26");
-					if (xinsha) i.style.height = "100%";
+					if (xinsha) {
+						i.style.left = "calc((100% - var(--dui-moon-progress-width)) / 2)";
+						i.style.top = "auto";
+						i.style.bottom = "0px";
+						i.style.height = "var(--dui-moon-progress-height)";
+					}
 					if (normalBackground) normalBackground.hidden = true;
 					i.data = t.progressBar.data;
-					i.style.width = "100%";
+					i.style.width = xinsha ? "var(--dui-moon-progress-width)" : "100%";
 					progressImage.replaceWith(moonImage);
 					moonBackground.style.display = "";
 					return;
 				}
+				if (durationMs) return dispose();
 				if (isolated) {
 					isolatedTimer && clearInterval(isolatedTimer);
 					isolatedTimer = null;
@@ -328,14 +391,16 @@ function m() {
 				}
 			}
 		};
-		if (isolated) isolatedTimer = setInterval(updateProgress, p);
+		if (isolated) isolatedTimer = setInterval(updateProgress, interval);
 		else window.timer = setInterval(updateProgress, p);
 
 		if ((isolated ? isolatedSpecial : window.jindutiaoTeshu) && o && l) {
 			const updateSecondary = () => {
 				if (disposed) return;
-				o.style.width = --o.data + "px";
-				if (0 === o.data) {
+				if (durationMs) o.data = t.secondaryBar.data * Math.max(0, 1 - (performance.now() - started) * 2 / durationMs);
+				else --o.data;
+				o.style.width = `calc(${o.data} * var(--dui-progress-x))`;
+				if (o.data <= 0) {
 					if (isolated) {
 						isolatedTimer2 && clearInterval(isolatedTimer2);
 						isolatedTimer2 = null;
@@ -347,7 +412,7 @@ function m() {
 					l.remove();
 				}
 			};
-			if (isolated) isolatedTimer2 = setInterval(updateSecondary, p / 2);
+			if (isolated) isolatedTimer2 = setInterval(updateSecondary, durationMs ? 16 : p / 2);
 			else window.timer2 = setInterval(updateSecondary, p / 2);
 		}
 		if (!isolated) return;

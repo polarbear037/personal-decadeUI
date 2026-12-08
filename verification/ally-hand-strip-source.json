@@ -1,0 +1,58 @@
+{
+  "online": {
+    "apk": "yoka.game_g_android_4.0.4.apk",
+    "sha256": "10adaccf13d098d40e16c3852df344a6445c6b9d6dcd0994e26a8c6753b53de7",
+    "rea": "ev_fd5510ca4a6041e5b70bb53bfcf520dcbfb4903d4a392332d00f70830a0b6586",
+    "member": "assets/cache/https.__web.sanguosha.com_220_sgsolApp/217defbb!main.sgs",
+    "member_sha256": "96d15864277953305d37aa7098762ba849ee4e1aa3c518544f1e61d1825142ee",
+    "class": "dQi.initUI/onShowCardLine, PNs.createHandCardSpr, CH.Create",
+    "strip": [
+      47,
+      108
+    ],
+    "name": {
+      "size": 20,
+      "color": "#ccb78e",
+      "top": 5,
+      "font": "Desktop simsun, Laya mobile fzlbgbk",
+      "letter_spacing": 1,
+      "leading": 0
+    },
+    "dots": {
+      "size": 22,
+      "bottom_box_height": 30,
+      "align": "middle center",
+      "minimum_cards": 5
+    },
+    "names": 4,
+    "anchor": "Seat bottom, 5 units to the side. PNs uses WEST/NORTH_WEST and ShowTeamcard to choose side. DOM uses the existing inner-side seat placement.",
+    "dom_scale": 0.72,
+    "short_names": "OL spell config in local list6.sgs cache, cha_spell.al. Config source is separate from inspected APK JS. DOM fits three-character short names to one row."
+  },
+  "xinsha": {
+    "apk": "yoka_sgs.x_g_android_6.4.5.apk",
+    "sha256": "12a3a7bb9bef360ed8f652efb3efb13be6494ba40701b8c0b04e3a4dd25c9202",
+    "rea": "ev_9b08bcac20f74c2ee539d61f373402221a671a7f52248443ecef492b0d6071dc",
+    "member": "assets/res/lib/game.zip",
+    "module": "app.view.game.GameSeatCcb",
+    "module_sha256": "0f54477bcff860404681e61cba1677bfd409234cf8abc44b136061ea98e35ff5",
+    "layout": "0.107 updateTeammateCardIds, CENTER_BOTTOM(-25 or seat.width+30,8); 0.108 createHandCardsShow 40x136; list 40x125 from (0,10); centered 40x25 rows; dot centered (20,7).",
+    "names": "0.108.1 inserts getShortName, then shows dots and breaks when 5 <= count, including exactly five.",
+    "name": {
+      "size": 18,
+      "font": "fnt/fzbw.ttf",
+      "color": "#fff0d5",
+      "center": [
+        20,
+        12.5
+      ]
+    },
+    "mapping": "Local visible frame origin (21,8), width 164 in the 190x252 CCB; see yjcm-equip-layout-source.json. Uniform scale from local player width. Longer extension names scale within one row.",
+    "atlas": "assets/res/new/tex/plist/gameinfo.plist and gameinfo.pvr.ccz with separate ETC1 alpha",
+    "assets": {
+      "landlord_handcards_seat.png": "047ff8d9c8f0cd614b4c44e1a6f74117c4f5bc829b255d593ec4d82660c74f95",
+      "landlord_handcards_seat_dot.png": "a0265b97342d6f7a16f7193e6353fe2d247c26c5c3d098e12d99f68633fa3de4"
+    }
+  },
+  "scope": "Packaged code and assets. Browser checks use the local game entry and controlled teammate hands."
+}

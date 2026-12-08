@@ -1,8 +1,11 @@
-import { lib, ui, game } from "noname";
+import { lib, ui, game, _status } from "noname";
 import { updateXinshaCardName, clearXinshaCardName } from "./cardAlternateName-xinsha.js";
+import { updateOnlineCardNames } from "./cardAlternateName-online.js";
+import { installHandCardRuler } from "./handCardRuler-online.js";
 
 const handKeys = ["handcards1", "handcards2"];
 let observedZones = [], observers = [];
+let onlineRuler;
 const taggedCards = new Set();
 
 function updateVisibility() {
@@ -10,6 +13,7 @@ function updateVisibility() {
 	if (zones.length !== observedZones.length || zones.some((zone, index) => zone !== observedZones[index])) {
 		observers.forEach(observer => observer.disconnect());
 		for (const zone of observedZones) {
+			if (zone.dataset.cardAlternateNameStyle === "online") updateOnlineCardNames(zone, [], false);
 			delete zone.dataset.cardAlternateNameVisible;
 			delete zone.dataset.cardAlternateNameStyle;
 		}
@@ -26,7 +30,21 @@ function updateVisibility() {
 		cardsByZone = zones.map(zone => [...zone.children].filter(card => card.classList.contains("card") && !card.classList.contains("removing"))),
 		count = zones.reduce((sum, zone) => sum + zone.childElementCount, 0),
 		activeTags = new Set();
+	const online = style === "onlineUI";
+	if (online && enabled && zones.length && window.decadeUI?.layout && lib.hooks) {
+		onlineRuler ??= installHandCardRuler({ lib, game, ui, _status });
+	} else if (onlineRuler) {
+		onlineRuler.dispose();
+		onlineRuler = null;
+	}
 	zones.forEach((zone, index) => {
+		if (online) {
+			const visible = updateOnlineCardNames(zone, cardsByZone[index], enabled && !_status.video && !_status.over && !game.observe) ? "on" : "off";
+			if (zone.dataset.cardAlternateNameStyle !== "online") zone.dataset.cardAlternateNameStyle = "online";
+			if (zone.dataset.cardAlternateNameVisible !== visible) zone.dataset.cardAlternateNameVisible = visible;
+			return;
+		}
+		if (zone.dataset.cardAlternateNameStyle === "online") updateOnlineCardNames(zone, [], false);
 		// 原版 SelfCardsArea 按当前页 >=15 张；其他风格沿用原有总数门槛与样式。
 		const visible = enabled && (xinsha ? cardsByZone[index].length : count) >= 15 ? "on" : "off";
 		if (zone.dataset.cardAlternateNameVisible !== visible) zone.dataset.cardAlternateNameVisible = visible;
@@ -41,6 +59,7 @@ function updateVisibility() {
 	for (const card of taggedCards) if (!activeTags.has(card)) clearXinshaCardName(card);
 	taggedCards.clear();
 	for (const card of activeTags) taggedCards.add(card);
+	onlineRuler?.refresh();
 	return zones.length > 0;
 }
 

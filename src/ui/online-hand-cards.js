@@ -4,6 +4,15 @@ import { game, get, lib, ui, _status } from "noname";
 const scale = 0.72;
 const trackedPlayers = new Set();
 const recommendations = new Map();
+// OL 牌配置中与全名前两字不同的 SimpleName。
+const onlineShortNames = new Map(Object.entries({
+	过河拆桥: "过拆", 乐不思蜀: "乐", 诸葛连弩: "连弩", 朱雀羽扇: "羽扇", 笑里藏刀: "藏刀", 联军盛宴: "盛宴",
+	无双方天戟: "无双戟", 束发紫金冠: "紫金冠", 红锦百花袍: "百花袍", 玲珑狮蛮带: "狮蛮带", 鬼龙斩月刀: "鬼龙刀",
+	国风玉袍: "国风袍", 赤炎镇魂琴: "镇魂琴", 奇门八阵: "奇门阵", 绝尘金戈: "绝尘戈", 修罗炼狱戟: "炼狱戟",
+	虚妄之冕: "虚妄冕", 赤血青锋: "青锋", 勠力同心: "同心", 鸾凤和鸣剑: "鸾凤剑", 以逸待劳: "待劳",
+	挟天子以令诸侯: "挟天子", 火烧连营: "连营", 增兵减灶: "减灶", 金蝉脱壳: "脱壳", 党同伐异: "伐异",
+	商鞅变法: "变法", 金乌落日弓: "金乌弓", 刑天破军斧: "刑天斧", 故步自封: "自封", 攻守兼备: "兼备", 长安大舰: "长安舰",
+}));
 let popup, timer, installed = false;
 
 function isOnlineStyle() {
@@ -26,7 +35,8 @@ function cardName(card) {
 		if (nature === "thunder") return "雷杀";
 		if (nature === "ice") return "冰杀";
 	}
-	return (get.translation(card.name) || "").slice(0, 2);
+	const name = get.translation(card.name) || "";
+	return onlineShortNames.get(name) || name.slice(0, 2);
 }
 
 function signature(cards) {
@@ -138,7 +148,7 @@ function updateOnlineHandCards(player, cards) {
 	panel.classList.toggle("online-handdisplays", isOnlineStyle());
 	if (!isOnlineStyle()) {
 		delete panel.dataset.cards;
-		panel.style.top = "90px";
+		panel.style.top = "var(--handdisplays-top, 90px)";
 		panel.style.removeProperty("bottom");
 		panel.removeAttribute("role");
 		panel.removeAttribute("tabindex");
@@ -173,6 +183,7 @@ function updateOnlineHandCards(player, cards) {
 			const label = document.createElement("div");
 			label.className = "handcard";
 			label.textContent = cardName(card);
+			if (label.textContent.length > 2) label.classList.add("handcard-long");
 			label.classList.toggle("dui-mate-recommended-label", recommendations.has(card));
 			panel.appendChild(label);
 		}
@@ -180,6 +191,7 @@ function updateOnlineHandCards(player, cards) {
 			const more = document.createElement("div");
 			more.className = "handcard-more";
 			more.textContent = "...";
+			more.classList.toggle("dui-mate-recommended-label", cards.slice(4).some(card => recommendations.has(card)));
 			panel.appendChild(more);
 		}
 	}

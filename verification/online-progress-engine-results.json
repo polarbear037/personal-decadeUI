@@ -1,0 +1,31 @@
+{
+  "errors": [],
+  "assetFailures": [],
+  "normal": {
+    "theme": "onlineUI",
+    "width": 498.65625,
+    "height": 10,
+    "config": "5",
+    "event": "chooseToUse"
+  },
+  "reserve": {
+    "connected": true,
+    "remaining": 0.9982394366197183,
+    "eventUnchanged": true,
+    "resultUnset": true,
+    "flame": ""
+  },
+  "cancel": {
+    "result": false,
+    "nextChoice": false
+  },
+  "gameOver": {
+    "removed": true,
+    "timerCleared": true
+  },
+  "faction": {
+    "created": true,
+    "width": 499,
+    "removed": true
+  }
+}

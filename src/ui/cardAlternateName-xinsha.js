@@ -16,10 +16,14 @@ const shortNames = {
 	望梅止渴: "望梅", 至死方休: "至死", 火上浇油: "浇油",
 };
 
-function updateXinshaCardName(card) {
+function xinshaCardShortName(card) {
 	let name = get.translation(card.name);
 	if (card.name === "sha" && card.nature) name = get.natureList(card.nature).map(nature => get.translation(nature)).join("") + name;
-	name = shortNames[name] || name;
+	return shortNames[name] || name;
+}
+
+function updateXinshaCardName(card) {
+	const name = xinshaCardShortName(card);
 	let tag = card.querySelector(":scope > .dui-xinsha-card-name");
 	if (!tag) {
 		tag = document.createElement("span");
@@ -37,4 +41,4 @@ function clearXinshaCardName(card) {
 	card.querySelector(":scope > .dui-xinsha-card-name")?.remove();
 }
 
-export { updateXinshaCardName, clearXinshaCardName };
+export { xinshaCardShortName, updateXinshaCardName, clearXinshaCardName };

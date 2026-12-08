@@ -1,4 +1,10 @@
 import "noname";
+// 优化提示已由独立行节点排版，读取文字不需要同步浏览器布局。
+function promptText(node) {
+	if (node.nodeName === "BR") return "\n";
+	if (node.nodeType === 3) return node.textContent;
+	return Array.from(node.childNodes, promptText).join("");
+}
 function t(t, n) {
 	const e = n.statics?.handTips || [];
 	let i;
@@ -35,10 +41,10 @@ function t(t, n) {
 						return ((span.textContent = text), (span.dataset.type = type), this.appendChild(span));
 					}),
 					(tip.strokeText = function () {
-						// 一将优化提示直接给各行描边，不使用伪元素；innerText 会在每次选牌时强制排版。
-						const text = this.dataset.optimizedPromptStyle === "xinsha"
-							? Array.from(this.children, line => line.textContent).join("\n")
-							: this.innerText;
+						// 两种优化提示均有明确行节点；保留行内 BR，不用 innerText 强制排版。
+						const style = this.dataset.optimizedPromptStyle;
+						const text = style === "online" ? Array.from(this.children, promptText).join("\n")
+							: style === "xinsha" ? Array.from(this.children, line => line.textContent).join("\n") : this.innerText;
 						if (this.dataset.text !== text) this.dataset.text = text;
 					}),
 					(tip.show = function () {

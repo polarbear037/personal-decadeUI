@@ -9,7 +9,8 @@ let restoreOwner;
 let activeDialog;
 
 function usesXinshaControls(arena) {
-	return arena?.getAttribute("data-loading-style") === "dialog_xinsha" || document.body?.dataset.style === "othersOff";
+	const style = arena?.dataset.loadingStyle;
+	return style !== "dialog_欢杀" && (style === "dialog_xinsha" || document.body?.dataset.style === "othersOff");
 }
 
 function positionXinshaControl(button, parent) {
@@ -31,6 +32,7 @@ function clearXinshaPromptLayout(state) {
 	state.promptLayout = null;
 	layout.mutations.disconnect();
 	layout.resize.disconnect();
+	document.removeEventListener("decade-ui-size-change", layout.onSizeChange);
 	cancelAnimationFrame(layout.frame);
 	layout.frame = 0;
 	for (const copy of layout.copies.values()) copy.remove();
@@ -47,7 +49,7 @@ function clearXinshaPromptLayout(state) {
 
 function syncXinshaPromptLayout(state) {
 	const { dialog, arena, windowElement } = state;
-	if (document.body.dataset.style !== "othersOff" || state.collapsed || dialog.hidden ||
+	if (document.body.dataset.style !== "othersOff" || arena?.dataset.loadingStyle === "dialog_欢杀" || state.collapsed || dialog.hidden ||
 		dialog.classList.contains("hidden") || dialog.classList.contains("removing") ||
 		dialog.classList.contains("lei-yijiang-sc-closing") || arena?.classList.contains("choose-character") && !dialog.classList.contains("xinsha-faction-dialog") ||
 		typeof dialog.getCurrentCapt === "function" || !dialog.isConnected) {
@@ -60,6 +62,7 @@ function syncXinshaPromptLayout(state) {
 	const placements = state.promptPlacements ||= new WeakMap();
 	let placementKey, bodyPlacementKey;
 	let promptLayer = "104";
+	let moonPromptLift = 0;
 	const px = value => `${Number(value.toPrecision(6))}px`;
 	state.promptLayout = layout;
 	const set = (node, key, value) => {
@@ -85,10 +88,13 @@ function syncXinshaPromptLayout(state) {
 			placements.set(node, origin);
 		}
 		const { sx, sy } = origin;
+		const configuredWidth = parseFloat(document.documentElement.style.getPropertyValue("--dui-progress-width"));
+		if (node.dataset.yjcmProgress && configuredWidth > 0) width = configuredWidth * sx;
 		set(node, "width", px(width / sx));
 		set(node, "height", height ? px(height / sy) : "auto");
 		if (fontSize) {
-			set(node, "font-size", px(fontSize / sy));
+			const configuredFont = parseFloat(document.documentElement.style.getPropertyValue("--hand-tip-font-size"));
+			set(node, "font-size", px(configuredFont > 0 ? configuredFont : fontSize / sy));
 			set(node, "line-height", "1");
 			set(node, "color", "rgb(255, 243, 222)");
 			set(node, "text-align", "center");
@@ -107,6 +113,7 @@ function syncXinshaPromptLayout(state) {
 	// 保留原提示节点供本体、布局和关闭流程使用；同一 body 浮层绘制无交互副本，
 	// 避免 footer 被 dialog(101) 的 stacking context 限制而压在 body 进度条下面。
 	const paintTip = (node, center, bottom, width, scale, measureOnly = false) => {
+		bottom -= moonPromptLift;
 		place(node, center, bottom, width, 0, 30 * scale, "103", measureOnly);
 		if (node.hidden || node.classList.contains("hidden") || !node.textContent.trim() || getComputedStyle(node).display === "none") {
 			layout.copies.get(node)?.remove();
@@ -175,7 +182,9 @@ function syncXinshaPromptLayout(state) {
 		}
 		// 本体 div 的 transition:all 可能让计算值仍停在旧层级，同时计入行内目标值。
 		promptLayer = String(Math.max(103, ...[...stackingNodes].map(node => Math.max(parseInt(node.style.zIndex) || 0, parseInt(getComputedStyle(node).zIndex) || 0))) + 1);
-		const progressHeight = bars.some(bar => bar.dataset.yjcmMoonProgress === "true") ? 26 : 17;
+		// 原版月光条与普通条底部锚点相同。只把文字抬高，不能再挪动条的锚点。
+		moonPromptLift = bars.some(bar => bar.dataset.yjcmMoonProgress === "true") ? 9 * scale : 0;
+		const progressHeight = 17;
 		const progressExtent = progressHeight + 7;
 		const controls = arena.querySelector("#dui-controls");
 		const visibleActionRect = node => {
@@ -296,10 +305,11 @@ function syncXinshaPromptLayout(state) {
 			const image = fill?.querySelector("img");
 			if (!image) continue;
 			const moon = bar.dataset.yjcmMoonProgress === "true";
-			const height = moon ? 26 : 17;
+			const height = 17;
 			const { sx } = place(bar, center, tipBottom + (height + 7) * scale, 560 * scale, height * scale);
+			set(bar, "--dui-normal-progress-height", bar.style.height);
+			set(bar, "--dui-moon-progress-width", "calc(var(--dui-normal-progress-width, var(--dui-progress-width, var(--yjcm-progress-width, 560px))) * 520 / 560)");
 			for (const [key, value] of Object.entries({ "--yjcm-progress-width": `${560 * scale / sx}px`, "background-color": "transparent", "border-radius": "0px", "box-shadow": "none", "background-image": moon ? "none" : 'url("' + new URL("xf_newTimeBar_bg_1.png", image.src).href + '")', "background-size": "101.071% 129.412%", "background-position": "center center", "background-repeat": "no-repeat" })) set(bar, key, value);
-			if (fill) { set(fill, "top", "0px"); set(fill, "height", "100%"); }
 			const backdrop = bar.querySelector("[data-yjcm-progress-backdrop='normal']");
 			if (backdrop) set(backdrop, "display", "none");
 			set(image, "content", moon ? "normal" : 'url("' + new URL("xf_newTimeBar" + (image.getAttribute("src").includes("_red_") ? "_red_1.png" : "_1.png"), image.src).href + '")');
@@ -317,6 +327,8 @@ function syncXinshaPromptLayout(state) {
 	const schedule = () => {
 		if (state.promptLayout === layout && !layout.frame) layout.frame = requestAnimationFrame(() => { layout.frame = 0; layout.update(); });
 	};
+	layout.onSizeChange = () => layout.update();
+	document.addEventListener("decade-ui-size-change", layout.onSizeChange);
 	layout.mutations = new MutationObserver(records => {
 		if (!dialog.isConnected || document.body.dataset.style !== "othersOff") return clearXinshaPromptLayout(state);
 		if (records.some(record => record.type !== "attributes" || record.target === dialog || record.target === arena || record.target === windowElement || record.target === document.body || record.attributeName === "src" || record.target.closest?.(".hand-tip,.hand-tip-info,.dialog-ol-footer,#dui-controls,#jindutiaopl,[data-yjcm-progress]"))) schedule();
@@ -385,6 +397,7 @@ function getRestoreButton(windowElement, arena) {
 	if (parent && restoreButton.parentNode !== parent) parent.appendChild(restoreButton);
 	const xinsha = usesXinshaControls(arena);
 	restoreButton.classList.toggle("dialog-xinsha-restore", xinsha);
+	restoreButton.classList.toggle("dialog-baby-restore", arena?.dataset.loadingStyle === "dialog_欢杀");
 	if (xinsha && parent) positionXinshaControl(restoreButton, parent);
 	else clearXinshaControlPosition(restoreButton);
 	return restoreButton;
@@ -402,7 +415,9 @@ function cleanupDialog(dialog, state, restoreVisible) {
 	state.cleaning = true;
 	clearXinshaPromptLayout(state);
 	releaseDialogOlLayout(dialog);
-	if (restoreVisible && state.collapsed) callOriginal(state, "show", dialog);
+	const inlineCollapse = dialog.classList.contains("dialog-baby-collapsed");
+	dialog.classList.remove("dialog-baby-collapsed");
+	if (restoreVisible && state.collapsed && !inlineCollapse) callOriginal(state, "show", dialog);
 	state.collapsed = false;
 	removeArrow(state, dialog);
 	state.arrow?.remove();
@@ -440,6 +455,15 @@ function bindArrow(dialog, state) {
 	state.arrow.addEventListener("click", event => {
 		event.preventDefault();
 		event.stopPropagation();
+		if (state.arena?.dataset.loadingStyle === "dialog_欢杀" && state.caption) {
+			state.collapsed = dialog.classList.toggle("dialog-baby-collapsed");
+			state.arrow.setAttribute("aria-expanded", String(!state.collapsed));
+			const label = state.collapsed ? "展开窗口" : "收起窗口";
+			state.arrow.setAttribute("aria-label", label);
+			state.arrow.title = label;
+			if (state.collapsed) dialog.contentContainer?.scrollTo(0, 0);
+			return;
+		}
 		if (state.collapsed) return;
 		state.collapsed = true;
 		state.arrow.hidden = true;
@@ -501,7 +525,9 @@ function hasVisibleDialogBackground(dialog) {
 }
 
 function hasDialogOlBackground(dialog, arena) {
-	if (arena?.getAttribute("data-loading-style") !== "dialog_ol" && !usesXinshaControls(arena)) return true;
+	const style = arena?.dataset.loadingStyle;
+	if (style === "dialog_欢杀" && !dialog.classList.contains("dialog-ol-layout")) return false;
+	if (style !== "dialog_ol" && style !== "dialog_欢杀" && !usesXinshaControls(arena)) return true;
 	return hasVisibleDialogBackground(dialog);
 }
 
@@ -511,6 +537,7 @@ function installDialogHooks(dialog, state) {
 	if (typeof state.original.show === "function") state.wrapped.show = function (...args) {
 		if (state.collapsed) {
 			state.collapsed = false;
+			this.classList.remove("dialog-baby-collapsed");
 			state.arrow.hidden = false;
 			hideRestoreButton();
 		}
@@ -519,6 +546,10 @@ function installDialogHooks(dialog, state) {
 		return result;
 	};
 	if (typeof state.original.hide === "function") state.wrapped.hide = function (...args) {
+		if (this.classList.contains("dialog-baby-collapsed")) {
+			this.classList.remove("dialog-baby-collapsed");
+			state.collapsed = false;
+		}
 		const result = callOriginal(state, "hide", this, args);
 		clearXinshaPromptLayout(state);
 		if (!state.collapsed && restoreOwner === this) hideRestoreButton();
@@ -527,6 +558,7 @@ function installDialogHooks(dialog, state) {
 	if (typeof state.original.open === "function") state.wrapped.open = function (...args) {
 		if (state.collapsed) {
 			state.collapsed = false;
+			this.classList.remove("dialog-baby-collapsed");
 			state.arrow.hidden = false;
 			hideRestoreButton();
 		}
@@ -580,11 +612,15 @@ function syncCaption(state, dialog) {
 	}
 	createArrow(state);
 	state.arrow.classList.remove("dialog-xinsha-hide");
-	state.arrow.setAttribute("aria-label", "收起窗口");
-	state.arrow.title = "收起窗口";
+	const inlineCollapsed = dialog.classList.contains("dialog-baby-collapsed");
+	const label = inlineCollapsed ? "展开窗口" : "收起窗口";
+	state.arrow.setAttribute("aria-label", label);
+	if (state.arena?.dataset.loadingStyle === "dialog_欢杀") state.arrow.setAttribute("aria-expanded", String(!inlineCollapsed));
+	else state.arrow.removeAttribute("aria-expanded");
+	state.arrow.title = label;
 	clearXinshaControlPosition(state.arrow);
 	bindArrow(dialog, state);
-	state.arrow.hidden = state.collapsed;
+	state.arrow.hidden = state.collapsed && !inlineCollapsed;
 	const parent = caption || dialog;
 	if (state.arrow.parentNode !== parent) parent.appendChild(state.arrow);
 }
@@ -623,7 +659,7 @@ export function syncDialogOlControls(dialog, arena, windowElement, update) {
 	state.update = update;
 	syncCaption(state, dialog);
 	syncXinshaPromptLayout(state);
-	if (state.collapsed) {
+	if (state.collapsed && !dialog.classList.contains("dialog-baby-collapsed")) {
 		const restore = getRestoreButton(windowElement, arena);
 		restoreOwner = dialog;
 		restore.hidden = false;

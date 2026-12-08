@@ -48,8 +48,12 @@ export function updateXinshaDiscardMotion(placements) {
 	});
 	for (const placement of updates) syncXinshaDiscardAnimationTime(motions.get(placement.card)?.animation, now);
 	for (const placement of updates) {
-		const animation = motions.get(placement.card)?.animation;
+		const state = motions.get(placement.card), animation = state?.animation;
 		Object.assign(placement, {
+			state,
+			elapsed: animation ? Math.max(0, animation.currentTime || 0) : 0,
+			previousDuration: animation?.effect.getTiming().duration,
+			previousFrames: animation?.effect.getKeyframes(),
 			// 重排延续本次飞行的截止时间，不能每换一个终点就重新计满300ms。
 			duration: animation ? Math.max(0, animation.effect.getTiming().duration - Math.max(0, animation.currentTime || 0)) : 300,
 			reflow: targets.has(placement.card),
@@ -62,34 +66,53 @@ export function updateXinshaDiscardMotion(placements) {
 	// 途中牌也不能因重排反复延长飞行。新入场的牌仍保留完整300ms。
 	const reflowDuration = Math.min(300, ...updates.filter(update => update.reflow).map(update => update.duration));
 	for (const { card, transform } of updates) {
-		// 重排只是衔接同一次飞行，不能冒充完成事件。
-		// 否则原生 lose 会提前继续，moveTo 与仍在播放的新动画同时写位置。
-		finishXinshaDiscardMotion(card, false);
+		// 保留正在播放/等待首帧的同一个动画，不能因旧牌清理而取消并重新起播。
 		card.style.setProperty("transition-property", "opacity, left, top", "important");
 		card.style.transform = transform;
 		targets.set(card, { transform, applied: card.style.transform });
 	}
 	// 一次提交所有底层终点，避免原来的460ms CSS过渡在WAAPI结束后继续移动。
 	if (updates.length) getComputedStyle(updates[0].card).transform;
-	for (const { card, transform, from, duration, reflow, saved, priority } of updates) {
+	for (const { card, transform, from, duration, reflow, saved, priority, state, elapsed, previousDuration, previousFrames } of updates) {
 		if (saved) card.style.setProperty("transition-property", saved, priority);
 		else card.style.removeProperty("transition-property");
 		const to = new DOMMatrix(transform);
+		const remaining = reflow ? reflowDuration : duration;
+		const total = elapsed + remaining;
 		// 原版 spawn(EaseSineOut(MoveTo(.3)), scaleTo(.3))：位置正弦减速，缩放线性。
 		// 5ms采样交给浏览器插值，不逐帧读取布局或写DOM；最大位置误差<0.00009路程。
 		const keyframes = Array.from({ length: 61 }, (_, index) => {
 			const progress = index / 60, move = Math.sin(progress * Math.PI / 2);
-			return { offset: progress, transform: `translate(${from.e + (to.e - from.e) * move}px,${from.f + (to.f - from.f) * move}px) scale(${from.a + (to.a - from.a) * progress},${from.d + (to.d - from.d) * progress})` };
+			return { offset: total ? (elapsed + remaining * progress) / total : progress, transform: `translate(${from.e + (to.e - from.e) * move}px,${from.f + (to.f - from.f) * move}px) scale(${from.a + (to.a - from.a) * progress},${from.d + (to.d - from.d) * progress})` };
 		});
-		const animation = card.animate(keyframes, { duration: reflow ? reflowDuration : duration, easing: "linear", fill: "both" });
+		if (state) {
+			// 过去的帧只保留到交接点，未来从实际绘制位置接续；currentTime/startTime不归零。
+			const prefix = elapsed && total ? previousFrames.filter(frame => frame.offset * previousDuration < elapsed)
+				.map(frame => ({ offset: frame.offset * previousDuration / total, transform: frame.transform })) : [];
+			state.animation.effect.setKeyframes(prefix.concat(keyframes));
+			state.animation.effect.updateTiming({ duration: total });
+			if (remaining < 0.001) {
+				// 已到截止时间的待起播动画不能再play（浏览器会将其自动倒回0）。
+				pendingStarts.delete(state);
+				state.animation.finish();
+			}
+			continue;
+		}
+		const animation = card.animate(keyframes, { duration: remaining, easing: "linear", fill: "both" });
 		animation.id = "xinsha-discard-motion";
 		animation.pause();
 		animation.currentTime = 0;
-		const state = { card, animation };
-		motions.set(card, state);
+		const next = { card, animation };
+		motions.set(card, next);
 		animation.onfinish = animation.oncancel = () => finishXinshaDiscardMotion(card);
+		// 已在展示区的旧牌与正在重排的牌共用剩余截止时间，不再额外等一帧。
+		if (reflow) {
+			if (remaining < 0.001) animation.finish();
+			else { animation.play(); animation.startTime = now; }
+			continue;
+		}
 		// 结算长任务不能消耗尚未绘制的动画；首个可绘制帧即起播，不再追加计时器。
-		pendingStarts.add(state);
+		pendingStarts.add(next);
 	}
 	if (pendingStarts.size && !startFrame) startFrame = requestAnimationFrame(() => {
 		startFrame = 0;

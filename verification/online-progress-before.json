@@ -1,0 +1,13 @@
+{
+  "baseline": true,
+  "errors": [],
+  "normal": {
+    "width": 568,
+    "height": 8,
+    "canvas": 0
+  },
+  "exhausted": {
+    "removed": true,
+    "moon": false
+  }
+}

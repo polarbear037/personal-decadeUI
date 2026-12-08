@@ -1,0 +1,17 @@
+{
+  "applied": true,
+  "style": "onlineUI",
+  "nodes": [
+    {
+      "id": "jindutiaopl",
+      "state": "normal",
+      "before": "calc(-255 * var(--online-progress-unit))",
+      "after": "calc(50% - 400 * var(--online-progress-unit))"
+    }
+  ],
+  "wrapped": true,
+  "eventUnchanged": true,
+  "timerUnchanged": true,
+  "selectionUnchanged": true,
+  "handsUnchanged": true
+}

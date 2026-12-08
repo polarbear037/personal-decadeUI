@@ -31,6 +31,13 @@ export { loadCardSpineRuntime };
 export function playCardSpineTo(pool, element, animation, position) {
 	if (!element?.isConnected) return null;
 	element._cardSpineEffect?.cancel();
+	// 切换运行库时旧播放器会等下一帧才清空；先隐藏本牌旧画布，避免两套结果叠画。
+	const previous = element._ap;
+	if (previous?.canvas?.parentNode === element) {
+		previous.stopSpineAll?.();
+		previous.canvas.style.visibility = "hidden";
+		previous.canvas.remove();
+	}
 	const entries = pool.cardSpinePlayers ||= [];
 	let entry = entries.find(item => !item.busy);
 	if (!entry) {
@@ -120,6 +127,10 @@ export function playCardSpineTo(pool, element, animation, position) {
 				if (settled || !element.isConnected || !ready) { finish(false); release(); return; }
 				node = ready;
 				handle.node = node;
+				// 播放池复用骨骼时，另一动作未设关键帧的插槽会保留上次贴图/颜色。
+				// 先恢复完整初始姿态，再应用已选轨道，避免“生效”与“失效”同时可见。
+				node.skeleton.setToSetupPose();
+				node.skeleton.state.apply(node.skeleton);
 				updateSize();
 				resolveStarted(true);
 				clearTimeout(timer);

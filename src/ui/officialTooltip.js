@@ -1,7 +1,10 @@
 import { lib, ui } from "noname";
+import { setScale9Background } from "./scale9-background.js";
 
 // 山河图 card-ui.css / hero.css：保留原始设计坐标和 0.8 展示比例。
 const SCALE = 0.8;
+const cardBackground = new URL("../../image/ui/tooltip/tool_tips_bg.png", import.meta.url).href;
+const skillBackground = new URL("../../image/ui/tooltip/tip_bg.png", import.meta.url).href;
 
 export function isOnlineTooltip() {
 	return (document.body.dataset.style || lib.config.extension_十周年UI_newDecadeStyle) === "onlineUI";
@@ -120,6 +123,12 @@ export function layoutOfficialTooltip(host) {
 	panel.style.height = `${height}px`;
 	host.style.width = `${(card ? 416 : 491) * SCALE}px`;
 	host.style.height = `${height * SCALE}px`;
+	if (isOnlineTooltip() && panel.isConnected) {
+		// 技能图左切片31px，但原CSS边框是29px；保留原来的显示宽度。
+		panel._decadeBackgroundReady = setScale9Background(panel, card ? cardBackground : skillBackground,
+			card ? [28, 28, 28, 28] : [29, 29, 29, 31], card ? [28, 28, 28, 28] : [29, 29, 29, 29])
+			.catch(error => console.warn(error));
+	}
 }
 
 export function positionOfficialTooltip(host, event) {
@@ -127,7 +136,8 @@ export function positionOfficialTooltip(host, event) {
 	host._decadeTooltipPoint = event;
 	layoutOfficialTooltip(host);
 	const parent = host.offsetParent || ui.window;
-	const rect = parent.getBoundingClientRect();
+	// clientX/Y 是视口坐标；皮肤切换可能把 getBoundingClientRect 改成已除缩放的坐标。
+	const rect = parent.getClientRects()[0] || parent.getBoundingClientRect();
 	const scaleX = rect.width / parent.offsetWidth || 1;
 	const scaleY = rect.height / parent.offsetHeight || 1;
 	const point = event?.touches?.[0] || event || {};
@@ -139,6 +149,49 @@ export function positionOfficialTooltip(host, event) {
 	host.style.left = `${left}px`;
 	host.style.top = `${Math.max(5, Math.min(y - height / 2, parent.offsetHeight - height - 10))}px`;
 	return true;
+}
+
+export function bindOfficialCardIntroDismiss(host, source) {
+	if (!isOnlineTooltip() || lib.config.touchscreen || host?.dataset.decadeTooltip !== "card" || host.clickintro || host._decadeCardIntroCleanup) return;
+	const layer = host.nextElementSibling;
+	if (!layer?.classList.contains("poplayer") || typeof host._close !== "function") return;
+	const previousClose = host._onclose;
+	const cleanup = () => {
+		document.removeEventListener("mousemove", onMove, true);
+		window.removeEventListener("blur", close);
+		observer.disconnect();
+		if (host._onclose === onClose) host._onclose = previousClose;
+		delete host._decadeCardIntroCleanup;
+	};
+	const close = () => {
+		// 复用原生遮罩的关闭入口，移除遮罩并恢复暂停状态。
+		if (layer.isConnected) host._close.call(layer);
+		// 原生 touchpopping 保护拒绝关闭时，继续保留监听，等待下一次移出。
+		if (!layer.isConnected) cleanup();
+	};
+	const onClose = function () {
+		cleanup();
+		return previousClose?.apply(this, arguments);
+	};
+	const onMove = event => {
+		if (!isOnlineTooltip() || !source.isConnected || !host.isConnected || !layer.isConnected) return close();
+		const card = source.getClientRects()[0], popup = host.getClientRects()[0];
+		if (!card || !popup) return close();
+		// 保留牌到浮窗之间的通路；不依赖鼠标曾进入浮窗才产生 mouseleave。
+		if (event.clientX < Math.min(card.left, popup.left) || event.clientX > Math.max(card.right, popup.right) ||
+			event.clientY < Math.min(card.top, popup.top) || event.clientY > Math.max(card.bottom, popup.bottom)) close();
+	};
+	const observer = new MutationObserver(() => {
+		if (!host.isConnected || !source.isConnected || !layer.isConnected) close();
+	});
+	observer.observe(host.parentNode, { childList: true });
+	if (source.parentNode !== host.parentNode) observer.observe(source.parentNode, { childList: true });
+	const sourceParent = source.closest(".dialog")?.parentNode || source.parentNode;
+	if (sourceParent && sourceParent !== host.parentNode) observer.observe(sourceParent, { childList: true });
+	host._onclose = onClose;
+	host._decadeCardIntroCleanup = cleanup;
+	document.addEventListener("mousemove", onMove, true);
+	window.addEventListener("blur", close);
 }
 
 export function applyOfficialNodeIntro(dialog, source) {

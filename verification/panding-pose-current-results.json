@@ -1,0 +1,51 @@
+{
+  "result": {
+    "rows": [
+      {
+        "action": "play",
+        "visibleSlots": [
+          "shengxiao",
+          "shengxiao4"
+        ],
+        "overlap": false,
+        "canvases": 1
+      },
+      {
+        "action": "play2",
+        "visibleSlots": [
+          "shi3",
+          "shi5",
+          "shi7"
+        ],
+        "overlap": false,
+        "canvases": 1
+      },
+      {
+        "action": "play",
+        "visibleSlots": [
+          "shengxiao",
+          "shengxiao4"
+        ],
+        "overlap": false,
+        "canvases": 1
+      },
+      {
+        "action": "play2",
+        "visibleSlots": [
+          "shi3",
+          "shi5",
+          "shi7"
+        ],
+        "overlap": false,
+        "canvases": 1
+      }
+    ],
+    "over": true,
+    "eventUnchanged": true,
+    "overUnchanged": true,
+    "selectionUnchanged": true,
+    "handsUnchanged": true,
+    "thrownUnchanged": true
+  },
+  "errors": []
+}

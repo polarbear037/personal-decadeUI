@@ -1,0 +1,2153 @@
+{
+  "clients": {
+    "online": {
+      "apk": "G:/yoka.game_g_android_4.0.3.7.apk",
+      "apk_sha256": "14e6a8e34c3afa255315bd0db9f1a7951eaf0fb2d99c6666fffbc1b0002ef976",
+      "main_member": "assets/cache/https.__web.sanguosha.com_220_sgsolApp/217defbb!main.sgs",
+      "main_sha256": "96d15864277953305d37aa7098762ba849ee4e1aa3c518544f1e61d1825142ee",
+      "rea_evidence": "ev_6f7eb9d4ada2282773ac84e17a4de2e6246e3334e71116fc00a8b3d4a2d4fa21"
+    },
+    "xinsha": {
+      "apk": "G:/yoka_sgs.x_g_android_6.4.5.apk",
+      "apk_sha256": "12a3a7bb9bef360ed8f652efb3efb13be6494ba40701b8c0b04e3a4dd25c9202",
+      "packed_sha256": "df9af4ec01e45b7a2bca47b4fa22c1537c8c8365199b8ba2f764224d5e696d04",
+      "decoded_cache_matches_apk": true,
+      "rea_evidence": "ev_207f70388174dcfa30c7cd0fcfe52e3cbe5e959ffe096d32d3cf7138cc263e23"
+    }
+  },
+  "xinsha": {
+    "frames": {
+      "xf_newTimeBar_3.png": {
+        "frame": "{{120,842},{501,17}}",
+        "offset": "{0,0}",
+        "rotated": true,
+        "sourceColorRect": "{{0,0},{501,17}}",
+        "sourceSize": "{501,17}"
+      },
+      "xf_newTimeBar_1.png": {
+        "frame": "{{91,272},{560,17}}",
+        "offset": "{0,0}",
+        "rotated": false,
+        "sourceColorRect": "{{0,0},{560,17}}",
+        "sourceSize": "{560,17}"
+      },
+      "newTimeBar.png": {
+        "frame": "{{1301,33},{520,26}}",
+        "offset": "{0,0}",
+        "rotated": false,
+        "sourceColorRect": "{{0,0},{520,26}}",
+        "sourceSize": "{520,26}"
+      },
+      "newTimeBarBg.png": {
+        "frame": "{{692,166},{522,28}}",
+        "offset": "{0,0}",
+        "rotated": false,
+        "sourceColorRect": "{{0,0},{522,28}}",
+        "sourceSize": "{522,28}"
+      }
+    },
+    "modules": [
+      {
+        "member": "app.view.game.GameSelfSeatUi",
+        "sha256": "e7c812fcb76fc79acfa3faf81ba1715cf3ee137737cc3a424f0f4d2209d317bf",
+        "functions": [
+          {
+            "id": "0.120",
+            "line": 3060,
+            "last_line": 3212,
+            "header": [
+              5,
+              1,
+              0,
+              17
+            ],
+            "constants": [
+              "buttonBar",
+              "new",
+              "hide",
+              "align",
+              "display",
+              "CENTER_BOTTOM",
+              "width",
+              2.0,
+              194.0,
+              "addTo",
+              9.0,
+              "cc",
+              "p",
+              200.0,
+              0.0,
+              "convertToNodeSpace",
+              "ignoreWuxieBtn",
+              "setPositionX",
+              "x",
+              40.0,
+              560.0,
+              "selfCardsArea",
+              "isHandCard",
+              true,
+              "CENTER",
+              "selfDingCardsArea",
+              "muNiuCardsArea",
+              130.0,
+              "isMuNiu",
+              "guoZhanStateCardsArea",
+              "require",
+              "app.view.game.seat.GameAllSeatView",
+              "spellArea",
+              "RIGHT_BOTTOM",
+              "DESIGN_WIDTH",
+              "CCBWIDTH",
+              "XOrderMoveOff",
+              10.0,
+              72.0,
+              "selectAllBtn",
+              "ui",
+              "newSimpleBtn",
+              "#gameinfo_btn_sort_cardsnew.png",
+              "soundApplyType",
+              "enumStr",
+              "ApplyType",
+              "CardSortAndSelectAll",
+              "onButtonClicked",
+              "Handler",
+              "onClickAddAll",
+              380.0,
+              4.0,
+              50.0,
+              "newLabel",
+              "text",
+              "全选手牌",
+              "color",
+              "c3b",
+              193.0,
+              174.0,
+              142.0,
+              "size",
+              24.0,
+              "setButtonLabel",
+              "sortBtn",
+              "onClickSort",
+              510.0,
+              "整理手牌",
+              "judgeCardNode",
+              "newNode",
+              "LEFT_BOTTOM",
+              275.0,
+              185.0,
+              "gameJudge",
+              "app",
+              "lobbyManager",
+              "getModeData",
+              "isFuqin",
+              "fuQinEffectNode",
+              "app.view.activity.zhouyu.FuqinGameEffectNode",
+              100.0,
+              175.0,
+              "setPositionY",
+              260.0,
+              "judeCards",
+              "moonTimeBar",
+              "bar",
+              "#newTimeBar.png",
+              "bg",
+              "#newTimeBarBg.png",
+              195.0,
+              "timeBar",
+              "#xf_newTimeBar_3.png",
+              "bgScale9",
+              "img",
+              "#new_timebar_bg_scale9.png",
+              "rect",
+              15.0,
+              20.0,
+              "callback",
+              "handler",
+              "onTimeOut",
+              "isCircle",
+              "setScaleX",
+              "factorX",
+              1.0,
+              "moonTimeBarLine",
+              "#xf_progressm_line.png",
+              "#xf_progressm_line_bg.png",
+              190.0,
+              "tuoguan",
+              "newSprite",
+              "tex/bg/game_tuoguan.png",
+              "tuoguanTips",
+              "RichLabel",
+              "fontName",
+              "fnt/fzbw.ttf",
+              "fontSize",
+              "fontColor",
+              "c4b",
+              255.0,
+              "charSpace",
+              "outline",
+              "2,#3f3318",
+              "getWidth",
+              "sgs",
+              "utils",
+              "addClickedEventToNode",
+              "onTuoGuanClicked",
+              "device",
+              "isYjcm",
+              "layoutYJCM"
+            ],
+            "instructions": [
+              {
+                "pc": 288,
+                "op": "getupval",
+                "a": 9,
+                "b": 4,
+                "c": 0
+              },
+              {
+                "pc": 289,
+                "op": "gettable",
+                "a": 9,
+                "b": 9,
+                "c": 257,
+                "constant_operands": {
+                  "c": "new"
+                }
+              },
+              {
+                "pc": 290,
+                "op": "newtable",
+                "a": 10,
+                "b": 0,
+                "c": 2
+              },
+              {
+                "pc": 291,
+                "op": "settable",
+                "a": 10,
+                "b": 342,
+                "c": 343,
+                "constant_operands": {
+                  "b": "bar",
+                  "c": "#newTimeBar.png"
+                }
+              },
+              {
+                "pc": 292,
+                "op": "settable",
+                "a": 10,
+                "b": 344,
+                "c": 345,
+                "constant_operands": {
+                  "b": "bg",
+                  "c": "#newTimeBarBg.png"
+                }
+              },
+              {
+                "pc": 293,
+                "op": "call",
+                "a": 9,
+                "b": 2,
+                "c": 2
+              },
+              {
+                "pc": 294,
+                "op": "self",
+                "a": 9,
+                "b": 9,
+                "c": 259,
+                "constant_operands": {
+                  "c": "align"
+                }
+              },
+              {
+                "pc": 295,
+                "op": "getglobal",
+                "a": 11,
+                "b": 0,
+                "c": 4,
+                "constant": "display"
+              },
+              {
+                "pc": 296,
+                "op": "gettable",
+                "a": 11,
+                "b": 11,
+                "c": 261,
+                "constant_operands": {
+                  "c": "CENTER_BOTTOM"
+                }
+              },
+              {
+                "pc": 297,
+                "op": "gettable",
+                "a": 12,
+                "b": 0,
+                "c": 262,
+                "constant_operands": {
+                  "c": "width"
+                }
+              },
+              {
+                "pc": 298,
+                "op": "div",
+                "a": 12,
+                "b": 12,
+                "c": 263,
+                "constant_operands": {
+                  "c": 2.0
+                }
+              },
+              {
+                "pc": 299,
+                "op": "loadk",
+                "a": 13,
+                "b": 0,
+                "c": 90,
+                "constant": 195.0
+              },
+              {
+                "pc": 300,
+                "op": "call",
+                "a": 9,
+                "b": 5,
+                "c": 2
+              },
+              {
+                "pc": 301,
+                "op": "self",
+                "a": 9,
+                "b": 9,
+                "c": 258,
+                "constant_operands": {
+                  "c": "hide"
+                }
+              },
+              {
+                "pc": 302,
+                "op": "call",
+                "a": 9,
+                "b": 2,
+                "c": 2
+              },
+              {
+                "pc": 303,
+                "op": "self",
+                "a": 9,
+                "b": 9,
+                "c": 265,
+                "constant_operands": {
+                  "c": "addTo"
+                }
+              },
+              {
+                "pc": 304,
+                "op": "move",
+                "a": 11,
+                "b": 0,
+                "c": 0
+              },
+              {
+                "pc": 305,
+                "op": "call",
+                "a": 9,
+                "b": 3,
+                "c": 2
+              },
+              {
+                "pc": 306,
+                "op": "settable",
+                "a": 0,
+                "b": 341,
+                "c": 9,
+                "constant_operands": {
+                  "b": "moonTimeBar"
+                }
+              },
+              {
+                "pc": 307,
+                "op": "getupval",
+                "a": 9,
+                "b": 4,
+                "c": 0
+              },
+              {
+                "pc": 308,
+                "op": "gettable",
+                "a": 9,
+                "b": 9,
+                "c": 257,
+                "constant_operands": {
+                  "c": "new"
+                }
+              },
+              {
+                "pc": 309,
+                "op": "newtable",
+                "a": 10,
+                "b": 0,
+                "c": 4
+              },
+              {
+                "pc": 310,
+                "op": "settable",
+                "a": 10,
+                "b": 342,
+                "c": 348,
+                "constant_operands": {
+                  "b": "bar",
+                  "c": "#xf_newTimeBar_3.png"
+                }
+              },
+              {
+                "pc": 311,
+                "op": "newtable",
+                "a": 11,
+                "b": 0,
+                "c": 2
+              },
+              {
+                "pc": 312,
+                "op": "settable",
+                "a": 11,
+                "b": 350,
+                "c": 351,
+                "constant_operands": {
+                  "b": "img",
+                  "c": "#new_timebar_bg_scale9.png"
+                }
+              },
+              {
+                "pc": 313,
+                "op": "getglobal",
+                "a": 12,
+                "b": 0,
+                "c": 11,
+                "constant": "cc"
+              },
+              {
+                "pc": 314,
+                "op": "gettable",
+                "a": 12,
+                "b": 12,
+                "c": 352,
+                "constant_operands": {
+                  "c": "rect"
+                }
+              },
+              {
+                "pc": 315,
+                "op": "loadk",
+                "a": 13,
+                "b": 0,
+                "c": 97,
+                "constant": 15.0
+              },
+              {
+                "pc": 316,
+                "op": "loadk",
+                "a": 14,
+                "b": 0,
+                "c": 14,
+                "constant": 0.0
+              },
+              {
+                "pc": 317,
+                "op": "loadk",
+                "a": 15,
+                "b": 0,
+                "c": 7,
+                "constant": 2.0
+              },
+              {
+                "pc": 318,
+                "op": "loadk",
+                "a": 16,
+                "b": 0,
+                "c": 98,
+                "constant": 20.0
+              },
+              {
+                "pc": 319,
+                "op": "call",
+                "a": 12,
+                "b": 5,
+                "c": 2
+              },
+              {
+                "pc": 320,
+                "op": "settable",
+                "a": 11,
+                "b": 352,
+                "c": 12,
+                "constant_operands": {
+                  "b": "rect"
+                }
+              },
+              {
+                "pc": 321,
+                "op": "settable",
+                "a": 10,
+                "b": 349,
+                "c": 11,
+                "constant_operands": {
+                  "b": "bgScale9"
+                }
+              },
+              {
+                "pc": 322,
+                "op": "getglobal",
+                "a": 11,
+                "b": 0,
+                "c": 100,
+                "constant": "handler"
+              },
+              {
+                "pc": 323,
+                "op": "move",
+                "a": 12,
+                "b": 0,
+                "c": 0
+              },
+              {
+                "pc": 324,
+                "op": "gettable",
+                "a": 13,
+                "b": 0,
+                "c": 357,
+                "constant_operands": {
+                  "c": "onTimeOut"
+                }
+              },
+              {
+                "pc": 325,
+                "op": "call",
+                "a": 11,
+                "b": 3,
+                "c": 2
+              },
+              {
+                "pc": 326,
+                "op": "settable",
+                "a": 10,
+                "b": 355,
+                "c": 11,
+                "constant_operands": {
+                  "b": "callback"
+                }
+              },
+              {
+                "pc": 327,
+                "op": "settable",
+                "a": 10,
+                "b": 358,
+                "c": 279,
+                "constant_operands": {
+                  "b": "isCircle",
+                  "c": true
+                }
+              },
+              {
+                "pc": 328,
+                "op": "call",
+                "a": 9,
+                "b": 2,
+                "c": 2
+              },
+              {
+                "pc": 329,
+                "op": "self",
+                "a": 9,
+                "b": 9,
+                "c": 259,
+                "constant_operands": {
+                  "c": "align"
+                }
+              },
+              {
+                "pc": 330,
+                "op": "getglobal",
+                "a": 11,
+                "b": 0,
+                "c": 4,
+                "constant": "display"
+              },
+              {
+                "pc": 331,
+                "op": "gettable",
+                "a": 11,
+                "b": 11,
+                "c": 261,
+                "constant_operands": {
+                  "c": "CENTER_BOTTOM"
+                }
+              },
+              {
+                "pc": 332,
+                "op": "gettable",
+                "a": 12,
+                "b": 0,
+                "c": 262,
+                "constant_operands": {
+                  "c": "width"
+                }
+              },
+              {
+                "pc": 333,
+                "op": "div",
+                "a": 12,
+                "b": 12,
+                "c": 263,
+                "constant_operands": {
+                  "c": 2.0
+                }
+              },
+              {
+                "pc": 334,
+                "op": "loadk",
+                "a": 13,
+                "b": 0,
+                "c": 90,
+                "constant": 195.0
+              },
+              {
+                "pc": 335,
+                "op": "call",
+                "a": 9,
+                "b": 5,
+                "c": 2
+              },
+              {
+                "pc": 336,
+                "op": "self",
+                "a": 9,
+                "b": 9,
+                "c": 258,
+                "constant_operands": {
+                  "c": "hide"
+                }
+              },
+              {
+                "pc": 337,
+                "op": "call",
+                "a": 9,
+                "b": 2,
+                "c": 2
+              },
+              {
+                "pc": 338,
+                "op": "self",
+                "a": 9,
+                "b": 9,
+                "c": 265,
+                "constant_operands": {
+                  "c": "addTo"
+                }
+              },
+              {
+                "pc": 339,
+                "op": "move",
+                "a": 11,
+                "b": 0,
+                "c": 0
+              },
+              {
+                "pc": 340,
+                "op": "call",
+                "a": 9,
+                "b": 3,
+                "c": 2
+              },
+              {
+                "pc": 341,
+                "op": "settable",
+                "a": 0,
+                "b": 347,
+                "c": 9,
+                "constant_operands": {
+                  "b": "timeBar"
+                }
+              },
+              {
+                "pc": 342,
+                "op": "gettable",
+                "a": 9,
+                "b": 0,
+                "c": 347,
+                "constant_operands": {
+                  "c": "timeBar"
+                }
+              },
+              {
+                "pc": 343,
+                "op": "self",
+                "a": 9,
+                "b": 9,
+                "c": 359,
+                "constant_operands": {
+                  "c": "setScaleX"
+                }
+              },
+              {
+                "pc": 344,
+                "op": "getglobal",
+                "a": 11,
+                "b": 0,
+                "c": 40,
+                "constant": "ui"
+              },
+              {
+                "pc": 345,
+                "op": "gettable",
+                "a": 11,
+                "b": 11,
+                "c": 360,
+                "constant_operands": {
+                  "c": "factorX"
+                }
+              },
+              {
+                "pc": 346,
+                "op": "loadk",
+                "a": 12,
+                "b": 0,
+                "c": 105,
+                "constant": 1.0
+              },
+              {
+                "pc": 347,
+                "op": "call",
+                "a": 11,
+                "b": 2,
+                "c": 0
+              },
+              {
+                "pc": 348,
+                "op": "call",
+                "a": 9,
+                "b": 0,
+                "c": 1
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "member": "app.ui.TimeBar",
+        "sha256": "fa2f8fd9559d38408cad2c46579fc22bde2da346fe3d48730c04d3c15ad4e5ae",
+        "functions": [
+          {
+            "id": "0.1",
+            "line": 13,
+            "last_line": 35,
+            "header": [
+              0,
+              2,
+              0,
+              6
+            ],
+            "constants": [
+              "cc",
+              "addComponent",
+              "components.behavior.EventProtocol",
+              "exportMethods",
+              "bg",
+              "pre",
+              "barFrame",
+              "bar",
+              "seat",
+              "app",
+              "gameManager",
+              "getSelfSeat",
+              "callback",
+              "onPercent",
+              "bgScale9",
+              "ui",
+              "getFrameSize",
+              "width",
+              "height",
+              "size",
+              "createChildren",
+              "setNodeEventEnabled"
+            ],
+            "instructions": [
+              {
+                "pc": 1,
+                "op": "getglobal",
+                "a": 2,
+                "b": 0,
+                "c": 0,
+                "constant": "cc"
+              },
+              {
+                "pc": 2,
+                "op": "move",
+                "a": 3,
+                "b": 0,
+                "c": 0
+              },
+              {
+                "pc": 3,
+                "op": "call",
+                "a": 2,
+                "b": 2,
+                "c": 2
+              },
+              {
+                "pc": 4,
+                "op": "self",
+                "a": 2,
+                "b": 2,
+                "c": 257,
+                "constant_operands": {
+                  "c": "addComponent"
+                }
+              },
+              {
+                "pc": 5,
+                "op": "loadk",
+                "a": 4,
+                "b": 0,
+                "c": 2,
+                "constant": "components.behavior.EventProtocol"
+              },
+              {
+                "pc": 6,
+                "op": "call",
+                "a": 2,
+                "b": 3,
+                "c": 2
+              },
+              {
+                "pc": 7,
+                "op": "self",
+                "a": 2,
+                "b": 2,
+                "c": 259,
+                "constant_operands": {
+                  "c": "exportMethods"
+                }
+              },
+              {
+                "pc": 8,
+                "op": "call",
+                "a": 2,
+                "b": 2,
+                "c": 1
+              },
+              {
+                "pc": 9,
+                "op": "gettable",
+                "a": 2,
+                "b": 1,
+                "c": 260,
+                "constant_operands": {
+                  "c": "bg"
+                }
+              },
+              {
+                "pc": 10,
+                "op": "settable",
+                "a": 0,
+                "b": 260,
+                "c": 2,
+                "constant_operands": {
+                  "b": "bg"
+                }
+              },
+              {
+                "pc": 11,
+                "op": "gettable",
+                "a": 2,
+                "b": 1,
+                "c": 261,
+                "constant_operands": {
+                  "c": "pre"
+                }
+              },
+              {
+                "pc": 12,
+                "op": "settable",
+                "a": 0,
+                "b": 261,
+                "c": 2,
+                "constant_operands": {
+                  "b": "pre"
+                }
+              },
+              {
+                "pc": 13,
+                "op": "gettable",
+                "a": 2,
+                "b": 1,
+                "c": 263,
+                "constant_operands": {
+                  "c": "bar"
+                }
+              },
+              {
+                "pc": 14,
+                "op": "settable",
+                "a": 0,
+                "b": 262,
+                "c": 2,
+                "constant_operands": {
+                  "b": "barFrame"
+                }
+              },
+              {
+                "pc": 15,
+                "op": "gettable",
+                "a": 2,
+                "b": 1,
+                "c": 264,
+                "constant_operands": {
+                  "c": "seat"
+                }
+              },
+              {
+                "pc": 16,
+                "op": "test",
+                "a": 2,
+                "b": 0,
+                "c": 1
+              },
+              {
+                "pc": 17,
+                "op": "jmp",
+                "a": 0,
+                "b": 256,
+                "c": 3
+              },
+              {
+                "pc": 18,
+                "op": "getglobal",
+                "a": 2,
+                "b": 0,
+                "c": 9,
+                "constant": "app"
+              },
+              {
+                "pc": 19,
+                "op": "gettable",
+                "a": 2,
+                "b": 2,
+                "c": 266,
+                "constant_operands": {
+                  "c": "gameManager"
+                }
+              },
+              {
+                "pc": 20,
+                "op": "self",
+                "a": 2,
+                "b": 2,
+                "c": 267,
+                "constant_operands": {
+                  "c": "getSelfSeat"
+                }
+              },
+              {
+                "pc": 21,
+                "op": "call",
+                "a": 2,
+                "b": 2,
+                "c": 2
+              },
+              {
+                "pc": 22,
+                "op": "settable",
+                "a": 0,
+                "b": 264,
+                "c": 2,
+                "constant_operands": {
+                  "b": "seat"
+                }
+              },
+              {
+                "pc": 23,
+                "op": "gettable",
+                "a": 2,
+                "b": 1,
+                "c": 268,
+                "constant_operands": {
+                  "c": "callback"
+                }
+              },
+              {
+                "pc": 24,
+                "op": "settable",
+                "a": 0,
+                "b": 268,
+                "c": 2,
+                "constant_operands": {
+                  "b": "callback"
+                }
+              },
+              {
+                "pc": 25,
+                "op": "gettable",
+                "a": 2,
+                "b": 1,
+                "c": 269,
+                "constant_operands": {
+                  "c": "onPercent"
+                }
+              },
+              {
+                "pc": 26,
+                "op": "settable",
+                "a": 0,
+                "b": 269,
+                "c": 2,
+                "constant_operands": {
+                  "b": "onPercent"
+                }
+              },
+              {
+                "pc": 27,
+                "op": "gettable",
+                "a": 2,
+                "b": 1,
+                "c": 270,
+                "constant_operands": {
+                  "c": "bgScale9"
+                }
+              },
+              {
+                "pc": 28,
+                "op": "settable",
+                "a": 0,
+                "b": 270,
+                "c": 2,
+                "constant_operands": {
+                  "b": "bgScale9"
+                }
+              },
+              {
+                "pc": 29,
+                "op": "getglobal",
+                "a": 2,
+                "b": 0,
+                "c": 15,
+                "constant": "ui"
+              },
+              {
+                "pc": 30,
+                "op": "gettable",
+                "a": 2,
+                "b": 2,
+                "c": 272,
+                "constant_operands": {
+                  "c": "getFrameSize"
+                }
+              },
+              {
+                "pc": 31,
+                "op": "gettable",
+                "a": 3,
+                "b": 0,
+                "c": 262,
+                "constant_operands": {
+                  "c": "barFrame"
+                }
+              },
+              {
+                "pc": 32,
+                "op": "call",
+                "a": 2,
+                "b": 2,
+                "c": 2
+              },
+              {
+                "pc": 33,
+                "op": "gettable",
+                "a": 3,
+                "b": 2,
+                "c": 273,
+                "constant_operands": {
+                  "c": "width"
+                }
+              },
+              {
+                "pc": 34,
+                "op": "settable",
+                "a": 0,
+                "b": 273,
+                "c": 3,
+                "constant_operands": {
+                  "b": "width"
+                }
+              },
+              {
+                "pc": 35,
+                "op": "gettable",
+                "a": 3,
+                "b": 2,
+                "c": 274,
+                "constant_operands": {
+                  "c": "height"
+                }
+              },
+              {
+                "pc": 36,
+                "op": "settable",
+                "a": 0,
+                "b": 274,
+                "c": 3,
+                "constant_operands": {
+                  "b": "height"
+                }
+              },
+              {
+                "pc": 37,
+                "op": "self",
+                "a": 3,
+                "b": 0,
+                "c": 275,
+                "constant_operands": {
+                  "c": "size"
+                }
+              },
+              {
+                "pc": 38,
+                "op": "move",
+                "a": 5,
+                "b": 2,
+                "c": 0
+              },
+              {
+                "pc": 39,
+                "op": "call",
+                "a": 3,
+                "b": 3,
+                "c": 1
+              },
+              {
+                "pc": 40,
+                "op": "self",
+                "a": 3,
+                "b": 0,
+                "c": 276,
+                "constant_operands": {
+                  "c": "createChildren"
+                }
+              },
+              {
+                "pc": 41,
+                "op": "call",
+                "a": 3,
+                "b": 2,
+                "c": 1
+              },
+              {
+                "pc": 42,
+                "op": "self",
+                "a": 3,
+                "b": 0,
+                "c": 277,
+                "constant_operands": {
+                  "c": "setNodeEventEnabled"
+                }
+              },
+              {
+                "pc": 43,
+                "op": "loadbool",
+                "a": 5,
+                "b": 1,
+                "c": 0
+              },
+              {
+                "pc": 44,
+                "op": "call",
+                "a": 3,
+                "b": 3,
+                "c": 1
+              },
+              {
+                "pc": 45,
+                "op": "return",
+                "a": 0,
+                "b": 1,
+                "c": 0
+              }
+            ]
+          },
+          {
+            "id": "0.9",
+            "line": 110,
+            "last_line": 134,
+            "header": [
+              0,
+              1,
+              0,
+              9
+            ],
+            "constants": [
+              "bar",
+              "cc",
+              "ui",
+              "UILoadingBar",
+              "new",
+              "image",
+              "barFrame",
+              "viewRect",
+              "rect",
+              0.0,
+              "width",
+              "height",
+              "pos",
+              "addTo",
+              1.0,
+              "bg",
+              "display",
+              "newSprite",
+              "align",
+              "CENTER",
+              2.0,
+              "bgScale9",
+              "getFrameSize",
+              "img",
+              "newScale9Sprite",
+              "size",
+              0.5,
+              "pre",
+              3.0
+            ],
+            "instructions": [
+              {
+                "pc": 1,
+                "op": "getglobal",
+                "a": 1,
+                "b": 0,
+                "c": 1,
+                "constant": "cc"
+              },
+              {
+                "pc": 2,
+                "op": "gettable",
+                "a": 1,
+                "b": 1,
+                "c": 258,
+                "constant_operands": {
+                  "c": "ui"
+                }
+              },
+              {
+                "pc": 3,
+                "op": "gettable",
+                "a": 1,
+                "b": 1,
+                "c": 259,
+                "constant_operands": {
+                  "c": "UILoadingBar"
+                }
+              },
+              {
+                "pc": 4,
+                "op": "gettable",
+                "a": 1,
+                "b": 1,
+                "c": 260,
+                "constant_operands": {
+                  "c": "new"
+                }
+              },
+              {
+                "pc": 5,
+                "op": "newtable",
+                "a": 2,
+                "b": 0,
+                "c": 2
+              },
+              {
+                "pc": 6,
+                "op": "gettable",
+                "a": 3,
+                "b": 0,
+                "c": 262,
+                "constant_operands": {
+                  "c": "barFrame"
+                }
+              },
+              {
+                "pc": 7,
+                "op": "settable",
+                "a": 2,
+                "b": 261,
+                "c": 3,
+                "constant_operands": {
+                  "b": "image"
+                }
+              },
+              {
+                "pc": 8,
+                "op": "getglobal",
+                "a": 3,
+                "b": 0,
+                "c": 1,
+                "constant": "cc"
+              },
+              {
+                "pc": 9,
+                "op": "gettable",
+                "a": 3,
+                "b": 3,
+                "c": 264,
+                "constant_operands": {
+                  "c": "rect"
+                }
+              },
+              {
+                "pc": 10,
+                "op": "loadk",
+                "a": 4,
+                "b": 0,
+                "c": 9,
+                "constant": 0.0
+              },
+              {
+                "pc": 11,
+                "op": "loadk",
+                "a": 5,
+                "b": 0,
+                "c": 9,
+                "constant": 0.0
+              },
+              {
+                "pc": 12,
+                "op": "gettable",
+                "a": 6,
+                "b": 0,
+                "c": 266,
+                "constant_operands": {
+                  "c": "width"
+                }
+              },
+              {
+                "pc": 13,
+                "op": "gettable",
+                "a": 7,
+                "b": 0,
+                "c": 267,
+                "constant_operands": {
+                  "c": "height"
+                }
+              },
+              {
+                "pc": 14,
+                "op": "call",
+                "a": 3,
+                "b": 5,
+                "c": 2
+              },
+              {
+                "pc": 15,
+                "op": "settable",
+                "a": 2,
+                "b": 263,
+                "c": 3,
+                "constant_operands": {
+                  "b": "viewRect"
+                }
+              },
+              {
+                "pc": 16,
+                "op": "call",
+                "a": 1,
+                "b": 2,
+                "c": 2
+              },
+              {
+                "pc": 17,
+                "op": "self",
+                "a": 1,
+                "b": 1,
+                "c": 268,
+                "constant_operands": {
+                  "c": "pos"
+                }
+              },
+              {
+                "pc": 18,
+                "op": "loadk",
+                "a": 3,
+                "b": 0,
+                "c": 9,
+                "constant": 0.0
+              },
+              {
+                "pc": 19,
+                "op": "loadk",
+                "a": 4,
+                "b": 0,
+                "c": 9,
+                "constant": 0.0
+              },
+              {
+                "pc": 20,
+                "op": "call",
+                "a": 1,
+                "b": 4,
+                "c": 2
+              },
+              {
+                "pc": 21,
+                "op": "self",
+                "a": 1,
+                "b": 1,
+                "c": 269,
+                "constant_operands": {
+                  "c": "addTo"
+                }
+              },
+              {
+                "pc": 22,
+                "op": "move",
+                "a": 3,
+                "b": 0,
+                "c": 0
+              },
+              {
+                "pc": 23,
+                "op": "loadk",
+                "a": 4,
+                "b": 0,
+                "c": 14,
+                "constant": 1.0
+              },
+              {
+                "pc": 24,
+                "op": "call",
+                "a": 1,
+                "b": 4,
+                "c": 2
+              },
+              {
+                "pc": 25,
+                "op": "settable",
+                "a": 0,
+                "b": 256,
+                "c": 1,
+                "constant_operands": {
+                  "b": "bar"
+                }
+              },
+              {
+                "pc": 26,
+                "op": "gettable",
+                "a": 1,
+                "b": 0,
+                "c": 271,
+                "constant_operands": {
+                  "c": "bg"
+                }
+              },
+              {
+                "pc": 27,
+                "op": "test",
+                "a": 1,
+                "b": 0,
+                "c": 0
+              },
+              {
+                "pc": 28,
+                "op": "jmp",
+                "a": 0,
+                "b": 256,
+                "c": 15
+              },
+              {
+                "pc": 29,
+                "op": "getglobal",
+                "a": 1,
+                "b": 0,
+                "c": 16,
+                "constant": "display"
+              },
+              {
+                "pc": 30,
+                "op": "gettable",
+                "a": 1,
+                "b": 1,
+                "c": 273,
+                "constant_operands": {
+                  "c": "newSprite"
+                }
+              },
+              {
+                "pc": 31,
+                "op": "gettable",
+                "a": 2,
+                "b": 0,
+                "c": 271,
+                "constant_operands": {
+                  "c": "bg"
+                }
+              },
+              {
+                "pc": 32,
+                "op": "call",
+                "a": 1,
+                "b": 2,
+                "c": 2
+              },
+              {
+                "pc": 33,
+                "op": "self",
+                "a": 1,
+                "b": 1,
+                "c": 274,
+                "constant_operands": {
+                  "c": "align"
+                }
+              },
+              {
+                "pc": 34,
+                "op": "getglobal",
+                "a": 3,
+                "b": 0,
+                "c": 16,
+                "constant": "display"
+              },
+              {
+                "pc": 35,
+                "op": "gettable",
+                "a": 3,
+                "b": 3,
+                "c": 275,
+                "constant_operands": {
+                  "c": "CENTER"
+                }
+              },
+              {
+                "pc": 36,
+                "op": "gettable",
+                "a": 4,
+                "b": 0,
+                "c": 266,
+                "constant_operands": {
+                  "c": "width"
+                }
+              },
+              {
+                "pc": 37,
+                "op": "div",
+                "a": 4,
+                "b": 4,
+                "c": 276,
+                "constant_operands": {
+                  "c": 2.0
+                }
+              },
+              {
+                "pc": 38,
+                "op": "gettable",
+                "a": 5,
+                "b": 0,
+                "c": 267,
+                "constant_operands": {
+                  "c": "height"
+                }
+              },
+              {
+                "pc": 39,
+                "op": "div",
+                "a": 5,
+                "b": 5,
+                "c": 276,
+                "constant_operands": {
+                  "c": 2.0
+                }
+              },
+              {
+                "pc": 40,
+                "op": "call",
+                "a": 1,
+                "b": 5,
+                "c": 2
+              },
+              {
+                "pc": 41,
+                "op": "self",
+                "a": 1,
+                "b": 1,
+                "c": 269,
+                "constant_operands": {
+                  "c": "addTo"
+                }
+              },
+              {
+                "pc": 42,
+                "op": "move",
+                "a": 3,
+                "b": 0,
+                "c": 0
+              },
+              {
+                "pc": 43,
+                "op": "call",
+                "a": 1,
+                "b": 3,
+                "c": 1
+              },
+              {
+                "pc": 44,
+                "op": "jmp",
+                "a": 0,
+                "b": 256,
+                "c": 33
+              },
+              {
+                "pc": 45,
+                "op": "gettable",
+                "a": 1,
+                "b": 0,
+                "c": 277,
+                "constant_operands": {
+                  "c": "bgScale9"
+                }
+              },
+              {
+                "pc": 46,
+                "op": "test",
+                "a": 1,
+                "b": 0,
+                "c": 0
+              },
+              {
+                "pc": 47,
+                "op": "jmp",
+                "a": 0,
+                "b": 256,
+                "c": 30
+              },
+              {
+                "pc": 48,
+                "op": "getglobal",
+                "a": 1,
+                "b": 0,
+                "c": 2,
+                "constant": "ui"
+              },
+              {
+                "pc": 49,
+                "op": "gettable",
+                "a": 1,
+                "b": 1,
+                "c": 278,
+                "constant_operands": {
+                  "c": "getFrameSize"
+                }
+              },
+              {
+                "pc": 50,
+                "op": "gettable",
+                "a": 2,
+                "b": 0,
+                "c": 277,
+                "constant_operands": {
+                  "c": "bgScale9"
+                }
+              },
+              {
+                "pc": 51,
+                "op": "gettable",
+                "a": 2,
+                "b": 2,
+                "c": 279,
+                "constant_operands": {
+                  "c": "img"
+                }
+              },
+              {
+                "pc": 52,
+                "op": "call",
+                "a": 1,
+                "b": 2,
+                "c": 2
+              },
+              {
+                "pc": 53,
+                "op": "getglobal",
+                "a": 2,
+                "b": 0,
+                "c": 16,
+                "constant": "display"
+              },
+              {
+                "pc": 54,
+                "op": "gettable",
+                "a": 2,
+                "b": 2,
+                "c": 280,
+                "constant_operands": {
+                  "c": "newScale9Sprite"
+                }
+              },
+              {
+                "pc": 55,
+                "op": "gettable",
+                "a": 3,
+                "b": 0,
+                "c": 277,
+                "constant_operands": {
+                  "c": "bgScale9"
+                }
+              },
+              {
+                "pc": 56,
+                "op": "gettable",
+                "a": 3,
+                "b": 3,
+                "c": 279,
+                "constant_operands": {
+                  "c": "img"
+                }
+              },
+              {
+                "pc": 57,
+                "op": "loadk",
+                "a": 4,
+                "b": 0,
+                "c": 9,
+                "constant": 0.0
+              },
+              {
+                "pc": 58,
+                "op": "loadk",
+                "a": 5,
+                "b": 0,
+                "c": 9,
+                "constant": 0.0
+              },
+              {
+                "pc": 59,
+                "op": "getglobal",
+                "a": 6,
+                "b": 0,
+                "c": 1,
+                "constant": "cc"
+              },
+              {
+                "pc": 60,
+                "op": "gettable",
+                "a": 6,
+                "b": 6,
+                "c": 281,
+                "constant_operands": {
+                  "c": "size"
+                }
+              },
+              {
+                "pc": 61,
+                "op": "gettable",
+                "a": 7,
+                "b": 0,
+                "c": 266,
+                "constant_operands": {
+                  "c": "width"
+                }
+              },
+              {
+                "pc": 62,
+                "op": "gettable",
+                "a": 8,
+                "b": 1,
+                "c": 267,
+                "constant_operands": {
+                  "c": "height"
+                }
+              },
+              {
+                "pc": 63,
+                "op": "call",
+                "a": 6,
+                "b": 3,
+                "c": 2
+              },
+              {
+                "pc": 64,
+                "op": "gettable",
+                "a": 7,
+                "b": 0,
+                "c": 277,
+                "constant_operands": {
+                  "c": "bgScale9"
+                }
+              },
+              {
+                "pc": 65,
+                "op": "gettable",
+                "a": 7,
+                "b": 7,
+                "c": 264,
+                "constant_operands": {
+                  "c": "rect"
+                }
+              },
+              {
+                "pc": 66,
+                "op": "call",
+                "a": 2,
+                "b": 6,
+                "c": 2
+              },
+              {
+                "pc": 67,
+                "op": "self",
+                "a": 2,
+                "b": 2,
+                "c": 274,
+                "constant_operands": {
+                  "c": "align"
+                }
+              },
+              {
+                "pc": 68,
+                "op": "getglobal",
+                "a": 4,
+                "b": 0,
+                "c": 16,
+                "constant": "display"
+              },
+              {
+                "pc": 69,
+                "op": "gettable",
+                "a": 4,
+                "b": 4,
+                "c": 275,
+                "constant_operands": {
+                  "c": "CENTER"
+                }
+              },
+              {
+                "pc": 70,
+                "op": "gettable",
+                "a": 5,
+                "b": 0,
+                "c": 266,
+                "constant_operands": {
+                  "c": "width"
+                }
+              },
+              {
+                "pc": 71,
+                "op": "div",
+                "a": 5,
+                "b": 5,
+                "c": 276,
+                "constant_operands": {
+                  "c": 2.0
+                }
+              },
+              {
+                "pc": 72,
+                "op": "gettable",
+                "a": 6,
+                "b": 0,
+                "c": 267,
+                "constant_operands": {
+                  "c": "height"
+                }
+              },
+              {
+                "pc": 73,
+                "op": "div",
+                "a": 6,
+                "b": 6,
+                "c": 276,
+                "constant_operands": {
+                  "c": 2.0
+                }
+              },
+              {
+                "pc": 74,
+                "op": "sub",
+                "a": 6,
+                "b": 6,
+                "c": 282,
+                "constant_operands": {
+                  "c": 0.5
+                }
+              },
+              {
+                "pc": 75,
+                "op": "call",
+                "a": 2,
+                "b": 5,
+                "c": 2
+              },
+              {
+                "pc": 76,
+                "op": "self",
+                "a": 2,
+                "b": 2,
+                "c": 269,
+                "constant_operands": {
+                  "c": "addTo"
+                }
+              },
+              {
+                "pc": 77,
+                "op": "move",
+                "a": 4,
+                "b": 0,
+                "c": 0
+              },
+              {
+                "pc": 78,
+                "op": "call",
+                "a": 2,
+                "b": 3,
+                "c": 1
+              },
+              {
+                "pc": 79,
+                "op": "gettable",
+                "a": 1,
+                "b": 0,
+                "c": 283,
+                "constant_operands": {
+                  "c": "pre"
+                }
+              },
+              {
+                "pc": 80,
+                "op": "test",
+                "a": 1,
+                "b": 0,
+                "c": 0
+              },
+              {
+                "pc": 81,
+                "op": "jmp",
+                "a": 0,
+                "b": 256,
+                "c": 15
+              },
+              {
+                "pc": 82,
+                "op": "getglobal",
+                "a": 1,
+                "b": 0,
+                "c": 16,
+                "constant": "display"
+              },
+              {
+                "pc": 83,
+                "op": "gettable",
+                "a": 1,
+                "b": 1,
+                "c": 273,
+                "constant_operands": {
+                  "c": "newSprite"
+                }
+              },
+              {
+                "pc": 84,
+                "op": "gettable",
+                "a": 2,
+                "b": 0,
+                "c": 283,
+                "constant_operands": {
+                  "c": "pre"
+                }
+              },
+              {
+                "pc": 85,
+                "op": "call",
+                "a": 1,
+                "b": 2,
+                "c": 2
+              },
+              {
+                "pc": 86,
+                "op": "self",
+                "a": 1,
+                "b": 1,
+                "c": 274,
+                "constant_operands": {
+                  "c": "align"
+                }
+              },
+              {
+                "pc": 87,
+                "op": "getglobal",
+                "a": 3,
+                "b": 0,
+                "c": 16,
+                "constant": "display"
+              },
+              {
+                "pc": 88,
+                "op": "gettable",
+                "a": 3,
+                "b": 3,
+                "c": 275,
+                "constant_operands": {
+                  "c": "CENTER"
+                }
+              },
+              {
+                "pc": 89,
+                "op": "gettable",
+                "a": 4,
+                "b": 0,
+                "c": 266,
+                "constant_operands": {
+                  "c": "width"
+                }
+              },
+              {
+                "pc": 90,
+                "op": "div",
+                "a": 4,
+                "b": 4,
+                "c": 276,
+                "constant_operands": {
+                  "c": 2.0
+                }
+              },
+              {
+                "pc": 91,
+                "op": "gettable",
+                "a": 5,
+                "b": 0,
+                "c": 267,
+                "constant_operands": {
+                  "c": "height"
+                }
+              },
+              {
+                "pc": 92,
+                "op": "div",
+                "a": 5,
+                "b": 5,
+                "c": 276,
+                "constant_operands": {
+                  "c": 2.0
+                }
+              },
+              {
+                "pc": 93,
+                "op": "call",
+                "a": 1,
+                "b": 5,
+                "c": 2
+              },
+              {
+                "pc": 94,
+                "op": "self",
+                "a": 1,
+                "b": 1,
+                "c": 269,
+                "constant_operands": {
+                  "c": "addTo"
+                }
+              },
+              {
+                "pc": 95,
+                "op": "move",
+                "a": 3,
+                "b": 0,
+                "c": 0
+              },
+              {
+                "pc": 96,
+                "op": "loadk",
+                "a": 4,
+                "b": 0,
+                "c": 28,
+                "constant": 3.0
+              },
+              {
+                "pc": 97,
+                "op": "call",
+                "a": 1,
+                "b": 4,
+                "c": 1
+              },
+              {
+                "pc": 98,
+                "op": "return",
+                "a": 0,
+                "b": 1,
+                "c": 0
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "relation": {
+      "normal": [
+        501,
+        17
+      ],
+      "window_normal": [
+        560,
+        17
+      ],
+      "moon": [
+        520,
+        26
+      ],
+      "moon_background": [
+        522,
+        28
+      ],
+      "anchor": "both CENTER_BOTTOM(width/2,195)",
+      "normal_scale_x": "ui.factorX(1)",
+      "moon_scale_x": 1,
+      "main_width_ratio": "520 / (501 * factorX)",
+      "height_ratio": "26 / 17",
+      "bottom_delta": 0
+    },
+    "adaptation": "Skill-window normal art is560x17; no separate native skill-window moon switch was observed. Local skill-window reserve uses520/560,26/17 and the existing ordinary-bar bottom anchor."
+  },
+  "online": {
+    "excerpts": {
+      "DQi": "class DQi extends BZt{constructor(){super(),Bkt(this,\"tweenPos\",0),Bkt(this,\"maskEndW\",0),Bkt(this,\"maskStartW\",0),Bkt(this,\"reserveTime\",0),Bkt(this,\"reserveTimeMax\",0),Bkt(this,\"passedTime\",0),Bkt(this,\"top\",2),Bkt(this,\"offY\",0),Bkt(this,\"left\",1),Bkt(this,\"onReserveTime\",!1),Bkt(this,\"usingBar\",0),Bkt(this,\"isEventDispatch\",!1),Bkt(this,\"needEff\",!1),Bkt(this,\"hourglassTime\",0),Bkt(this,\"hourglassPaused\",!1),Bkt(this,\"showTailEff\",!1),this.mouseEnabled=this.mouseThrough=!1,this.initExtraUI(),this.init()}init(){this.bg=new xZt(Kkt.GetRes(\"sliderBar_bg_newgame\")),this.addDrawChild(this.bg),this.bar=new gzt,this.bar.source=Kkt.GetRes(\"sliderBar_bar_newgame\"),this.addChild(this.bar),this.bar.FillType=TP.hz,this.bar.FillOrigin=CP.Left,this.bar.FillAmount=0,this.barHead=new gzt,this.barHead.source=Kkt.GetRes(\"sliderBar_bar_newgame_light\"),this.barHead.pivot(67,0),this.barHead.visible=!1,this.addChild(this.barHead),this.barEx=new gzt,this.barEx.source=Kkt.GetRes(\"other_excountdown_bar_new\"),this.barEx.height=this.bar.height,this.barEx.FillAmount=0,this.barEx.y=this.bar.y,this.barEx.x=this.bar.x,this.barEx.size(.01,this.bar.height),this.barEx.FillType=TP.hz,this.barEx.FillOrigin=CP.Left,this.barEx.FillAmount=0,this.addChild(this.barEx)}initExtraUI(){this.taildEndSprite=new SH,this.addChild(this.taildEndSprite),Zkt.IsMatchOB&&(this.hourglassItem=new zNs,this.hourglassItem.visible=!1,this.hourglassItem.zOrder=zU.layerMax,this.hourglassItem.pos(-80,-35),this.addChild(this.hourglassItem))}get TotalTime(){return this.maxValue}SetSeat(t){this.seat=t}get RemainValue(){return this.remain}set RemainValue(t){this.remain=t,this.seat&&(this.seat.RemainValue=t)}get HasTime(){return this.remain&&this.remain>0}SetActualSize(t,i){this.width=t,this.height=i,this.bg.width=t,this.bg.height=i,this.maskStartW=t,this.bar.size(this.barWidth,i-2*this.top),this.bar.FillAmount=1-this.tweenPos,this.bar.pos(this.left,this.offY),this.bar.FillType=TP.hz,this.barEx&&(this.barEx.size(this.barWidth,this.bar.height),this.barEx.FillAmount=this.bar.FillAmount,this.barEx.pos(this.bar.x,this.bar.y)),this.reserveTimeBar&&(this.reserveTimeBar.SetBarActualSize(t,t,50,t),this.countTween&&this.countTween.update&&this.countTween.update.method.apply(this.countTween.update.caller,this.countTween.update.args)),this.addTimeBtn&&(this.addTimeBtn.x=this.width+70),this.taildEndSprite.width=this.width,this.taildEndSprite.height=this.height,this.layout()}get Bar(){return 1==this.usingBar?this.barEx:this.bar}NeedShowAddBtn(){return!(!this.seat||!this.seat.IsSelf)&&(!!Zkt.IsSDC&&(!(!this.seat.HasSdcTime||this.seat.SdcRemainTime<=0)&&hZt.I().CanUseAddTimeItem()))}ShowAddTimeBtn(){this.addTimeBtn&&this.addTimeBtn.visible||(this.addTimeBtn||(this.addTimeBtn=new nji,this.addTimeBtn.InitSkin(\"seatui_btns_confirm\",\"\",\"\",\"\",\"\",\"\",\"\"),this.addTimeBtn.UseColorFilter=!0,this.addTimeBtn.label=Mkt.M_ADD_EXTRAT_TIME,this.addTimeBtn.labelSize=30,this.addTimeBtn.labelColors=\"#FEEFCF,#FEEFCF,#FEEFCF,#FEEFCF\",this.addTimeBtn.strokeColors=\"#B75C29,#B75C29,#B75C29,#B75C29\",this.addTimeBtn.labelStroke=2,this.addTimeBtn.size(177,63),this.addTimeBtn.Anchors(.5,.5),this.addTimeBtn.pos(this.width+10,-55),this.addTimeBtn.on(Laya.Event.CLICK,this,this.onAddTime),this.addChild(this.addTimeBtn)),this.addTimeBtn.visible=!0,this.mouseEnabled=!0)}HideAddTimeBtn(){this.mouseEnabled=!1,this.addTimeBtn&&(this.addTimeBtn.visible=!1)}onAddTime(){if(Zkt.IsSDC)return hZt.I().NetManager.SendUseItem(hZt.ADD_TIME_ITEM_ID),void this.HideAddTimeBtn()}ShowCountdown(t){let i=arguments.length>1&&void 0!==arguments[1]?arguments[1]:0,s=arguments.length>2&&void 0!==arguments[2]?arguments[2]:0,e=arguments.length>3&&void 0!==arguments[3]?arguments[3]:0;this.Bar&&(this.onReserveTime=!1,this.Stop(),this.visible=!0,console.log(\"-------remain:\"+(t-i)+\"-------maxValue:\"+t+\"------passedTime:\"+i+\"-------reservetime:\"+s+\"------reserveTimeMax:\"+e),this.isEventDispatch=!1,this.reserveTimeMax=Math.max(e,15),this.reserveTime=s,Laya.timer.clear(this,this.aiHelpCall),Zkt.CanOperationInGame()&&Zkt.AiHelpAlwaysOn&&this.seat&&this.seat.IsSelf&&!this.seat.IsAiControl&&(this.isEventDispatch=!0,Laya.timer.once(50,this,this.aiHelpCall)),this.NeedShowAddBtn()?this.ShowAddTimeBtn():this.HideAddTimeBtn(),s>0&&e>0?(this.reserveTimeBar||this.createReserveTime(),this.setReserveTimePos(),this.reserveTimeBar.visible=!0,this.reserveTimeBar.ShowStep(!0)):this.reserveTimeBar&&(this.reserveTimeBar.visible=!1),this.barEx&&(this.barEx.visible=!1),s>0&&e>0?this.hourglassItem&&(this.hourglassItem.visible=!0,this.hourglassItem.Time=this.reserveTime):this.hourglassItem&&(this.hourglassItem.visible=!1),this.createDoTween(t,i))}createDoTween(t){let i=arguments.length>1&&void 0!==arguments[1]?arguments[1]:0;this.clearTween(),this.maxValue=t,this.passedTime=i;let s=this.maxValue-i;this.tweenPos=i/this.maxValue,this.Bar.FillAmount=1-this.tweenPos,this.completeHandler||(this.completeHandler=Laya.Handler.create(this,this.onComplete,null,!1));let e=1e3*s;this.countTween=Laya.Tween.to(this,{tweenPos:1},e,null,this.completeHandler,0,!1,!1),this.updateHandler||(this.updateHandler=Laya.Handler.create(this,this.onUpdate,null,!1)),this.countTween.update=this.updateHandler,this.Bar.visible=!0,this.bg.visible=!0,this.mask&&(this.mask.visible=!0)}aiHelpCall(){uXt.I().IsWindowShow(\"ShouQiKaAskWindow\")||kz.I().event(Gz.SHOW_HL_AI_HELP_ALERT_EVENT)}createReserveTime(){this.reserveTimeBar||(this.seat&&this.seat.Index!=Zkt.SelfSeatIndex?this.reserveTimeBar=new vQi(!1):this.reserveTimeBar=new vQi,this.addChild(this.reserveTimeBar))}setReserveTimePos(){this.reserveTimeBar&&this.reserveTimeBar.SetBarActualSize(this.width*this.reserveTime/this.reserveTimeMax,this.width,50,this.width)}showReserveCountDown(){if(this.destroyed||!this.reserveTimeBar)return;this.Stop(),this.onReserveTime=!0,this.bar&&(this.bar.visible=!1),this.barHead&&(this.barHead.visible=!1),this.bg&&(this.bg.visible=!1),this.mask&&(this.mask.visible=!1);let t=9,i=145,s=\"play\";this.seat&&!this.seat.IsSelf&&(s=\"play2\",t=10,i=82),this.skeleton?(this.skeleton.visible=!0,this.skeleton.off(Laya.Event.STOPPED,this,this.startReserveTimeTween),this.skeleton.InitEffect(\"res/assets/animate/game/fight/yuguangbaohe.skel\",s,!1,!1),this.skeleton.playEffect(),this.skeleton.on(Laya.Event.STOPPED,this,this.startReserveTimeTween)):(this.skeleton=new aH,this.skeleton.AutoReleaseRes=!0,this.skeleton.AnimteMode=1,this.skeleton.InitEffect(\"res/assets/animate/game/fight/yuguangbaohe.skel\",s,!1,!1),this.reserveTimeBar.addChild(this.skeleton),this.skeleton.playEffect(),this.skeleton.on(Laya.Event.STOPPED,this,this.startReserveTimeTween)),this.skeleton.pos(i,t),this.clearTween(),this.reserveTimeBar.ShowStep(!1)}startReserveTimeTween(){if(!this.onReserveTime)return;let t=9,i=\"play3\";this.seat&&!this.seat.IsSelf&&(i=\"play4\",t=7),this.skeleton?(this.skeleton.visible=!0,this.skeleton.off(Laya.Event.STOPPED,this,this.startReserveTimeTween),this.skeleton.InitEffect(\"res/assets/animate/game/fight/yuguangbaohe.skel\",i,!0,!1,this.reserveTime),this.skeleton.playEffect()):(this.skeleton=new aH,this.skeleton.AutoReleaseRes=!0,this.skeleton.AnimteMode=1,this.skeleton.InitEffect(\"res/assets/animate/game/fight/yuguangbaohe.skel\",i,!0,!1,this.reserveTime),this.reserveTimeBar.addChild(this.skeleton),this.skeleton.playEffect()),this.skeleton.x=0,this.skeleton.y=t,this.maxValue=this.reserveTimeMax,this.passedTime=this.reserveTimeMax-this.reserveTime;let s=this.maxValue-this.passedTime;this.clearTween(),this.tweenPos=this.passedTime/this.maxValue,this.remainCompleteHandler||(this.remainCompleteHandler=Laya.Handler.create(this,this.onReserveComplete,null,!1)),this.remainUpdate||(this.remainUpdate=Laya.Handler.create(this,this.onReserveTimeUpdata,null,!1));let e=1e3*s;this.countTween=Laya.Tween.to(this,{tweenPos:1},e,null,this.remainCompleteHandler,0,!1,!1),this.countTween.update=this.remainUpdate,this.reserveTimeBar.ShowStep(!1)}clearTween(){this.countTween&&Laya.Tween.clear(this.countTween),this.countTween=null,Laya.timer.clear(this,this.hourglassFunc),this.hourglassItem&&(this.hourglassItem.EffEabled=!1)}onReserveTimeUpdata(){let t=this.bg.width*(1-this.tweenPos);this.skeleton.x=this.reserveTimeBar.SetBarWidth(t)}onUpdate(){if(this.destroyed)return;let t=this.tweenPos*this.getSpeed();if(t>=1&&(t=1),this.Bar.FillAmount=1-t,this.RemainValue=(this.maxValue-this.passedTime)*(1-t),this.updateTailEndEff(t),this.onUpdateHeadBar(),!this.isEventDispatch){let i=xX.I().NewBieTriggerTime||5;(this.maxValue-this.passedTime)*t>i&&this.seat&&this.seat.IsSelf&&(this.isEventDispatch=!0,this.seat.event(sY.SEAT_GUIDE_CARD2))}if(this.isEventDispatch||Zkt.AiHelpAlwaysOn||Zkt.IsStepPractice||(this.maxValue-this.passedTime)*t>2.5&&this.seat&&this.seat.IsSelf&&(this.isEventDispatch=!0,kz.I().event(Gz.SHOW_HL_AI_HELP_ALERT_EVENT)),this.seat&&this.seat.InGameTipsVo){let i=this.seat.InGameTipsVo;(this.maxValue-this.passedTime)*t>i.spendtime&&(vqt.I().SaveInGameTipInfo(i.id),ot.I().event(ot.SHOW_INGAME_TIPS_EVENT,i),this.seat.InGameTipsVo=null)}1==t&&this.getSpeed()>1&&(this.Stop(),this.onReserveTime?this.event(VV.COUNT_ENDED,new VV(VV.COUNT_ENDED)):this.onComplete())}onReserveComplete(){this.destroyed||this.onReserveTime&&this.countTween&&(this.onReserveTime=!1,this.skeleton&&(this.skeleton.off(Laya.Event.STOPPED,this,this.startReserveTimeTween),this.skeleton.stop(),this.skeleton.visible=!1),this.clearTween(),this.event(VV.COUNT_ENDED,new VV(VV.COUNT_ENDED)))}playHourglassEff(){this.hourglassItem&&(this.hourglassItem.Time=this.reserveTime,this.hourglassTime=Math.ceil(this.reserveTime),Laya.timer.loop(1e3,this,this.hourglassFunc),this.hourglassItem.EffEabled=!0,this.hourglassItem.visible=!0)}hourglassFunc(){this.hourglassPaused||(this.hourglassTime--,this.hourglassTime<=0&&(this.hourglassTime=0,this.hourglassItem&&(this.hourglassItem.EffEabled=!1),Laya.timer.clear(this,this.hourglassFunc)),this.hourglassItem&&(this.hourglassItem.Time=this.hourglassTime))}onComplete(){if(!this.destroyed){if(this.clearTween(),this.reserveTime>0&&this.maxValue>=.01){if(this.seat&&!this.seat.IsSelf)return this.maxValue=this.reserveTimeMax,this.passedTime=this.reserveTimeMax-this.reserveTime,this.usingBar=1,this.createDoTween(this.maxValue,this.passedTime),void this.playHourglassEff();this.showReserveCountDown()}else this.event(VV.COUNT_ENDED,new VV(VV.COUNT_ENDED));1==this.usingBar&&(this.usingBar=0)}}onUpdateHeadBar(){this.barHead&&!this.onReserveTime&&(this.barHead.visible=!0,this.barHead.pos(this.bar.x+this.bar.FillAmount*this.bar.width+5,this.bar.y-5))}updateTailEndEff(t){this.needEff&&(t>1-WB.I().LongThink&&0==this.showTailEff&&(this.showTailEff=!0,this.startTailEff()),this.showTailEff&&this.tailEndEffBarHead&&(this.tailEndEffBarHead.x=(1-t)*this.width,this.tailEndEffBarHead.y=this.height>>1))}startTailEff(){if(!this.tailEndEffBg){let t=new aH;t.AutoReleaseRes=!0,this.taildEndSprite.addChild(t),this.tailEndEffBg=t,this.tailEndEffBg.pos(this.width>>1,this.height>>1),this.tailEndEffBg.scale(1.1,1),t=new aH,t.AutoReleaseRes=!0,this.taildEndSprite.addChild(t),this.tailEndEffBarHead=t}this.tailEndEffBg.InitEffect(\"res/assets/animate/game/seat/FX_paiju_sikaozhong_jindutiaokuang.skel\",\"play\",!0,!1),this.tailEndEffBarHead.InitEffect(\"res/assets/animate/game/seat/FX_paiju_sikaozhong_jindutiao.skel\",\"play\",!0,!1),this.tailEndEffBg.playEffect(),this.tailEndEffBarHead.playEffect(),this.tailEndEffBg.visible=this.tailEndEffBarHead.visible=!0,this.bar.texture=Kkt.GetRes(\"seatui_countdown_others_red\")}setTaildEndEffActive(t){this.tailEndEffBg&&(this.tailEndEffBg.visible=this.tailEndEffBarHead.visible=t,t||(this.bar.texture=Kkt.GetRes(\"seatui_countdown_others_yellow\")))}clearTailEndEff(){this.tailEndEffBg&&(this.tailEndEffBg.stop(),this.tailEndEffBg.destroy(),this.tailEndEffBg=null),this.tailEndEffBarHead&&(this.tailEndEffBarHead.stop(),this.tailEndEffBarHead.destroy(),this.tailEndEffBarHead=null)}set NeedEff(t){this.needEff=t}get NeedEff(){return this.needEff}Stop(){this.usingBar=0,this.clearTween(),this.setTaildEndEffActive(!1),this.showTailEff=!1,this.clearTailEndEff(),this.skeleton&&(this.skeleton.off(Laya.Event.STOPPED,this,this.startReserveTimeTween),this.skeleton.stop(),this.skeleton.visible=!1),this.hourglassItem&&(this.hourglassItem.visible=!1)}getSpeed(){return aXt.I().IsReplaying?aXt.I().Speed:1}PauseOrResume(t){this.hourglassPaused=t,this.countTween&&(t?this.countTween.pause():this.countTween.resume())}PauseTimer(t){this.hourglassPaused=t,this.countTween&&(t?this.countTween.pause():this.countTween.resume())}Restart(){this.countTween&&this.countTween.restart()}destroy(){this.clearTween(),this.skeleton&&(this.skeleton.offAll(),this.skeleton.destroy(),this.skeleton=null),this.timeExtratSkeleton&&(this.timeExtratSkeleton.offAll(),this.timeExtratSkeleton.clear(),this.timeExtratSkeleton=null),this.clearTailEndEff(),this.seat=null,this.usingBar=0,Laya.timer.clear(this,this.hourglassFunc),this.hourglassItem&&(this.hourglassItem.destroy(),this.hourglassItem=null),this.addTimeBtn&&(this.addTimeBtn.off(Laya.Event.CLICK,this,this.onAddTime),this.addTimeBtn=null),super.destroy(),this.extratTimeHandle2&&(this.extratTimeHandle2.recover(),this.extratTimeHandle2=null),this.remainUpdate&&(this.remainUpdate.recover(),this.remainUpdate=null),this.remainCompleteHandler&&(this.remainCompleteHandler.recover(),this.remainCompleteHandler=null),this.extratAniHandler&&(this.extratAniHandler.recover(),this.extratAniHandler=null),this.extratTimeHandle1&&(this.extratTimeHandle1.recover(),this.extratTimeHandle1=null),this.updateHandler&&(this.updateHandler.recover(),this.updateHandler=null),this.completeHandler&&(this.completeHandler.recover(),this.completeHandler=null)}get barWidth(){return this.maskStartW-this.maskEndW-2*this.left}ShowExtratCountdownTimer(t){}}",
+      "vQi": "class vQi extends BZt{constructor(){let t=!(arguments.length>0&&void 0!==arguments[0])||arguments[0];super(),Bkt(this,\"self\",!0),this.self=t,this.createImage(t)}createImage(){var t=[\"self_old_excountdown_bg\",\"self_old_excountdown_bar\"];this.left=42,this.right=15,this.reserveTimeMoveBg=new xZt(Kkt.GetRes(t[0])),this.reserveTimeMoveBg.sizeGrid=\"0,28,0,42,0\",this.reserveTimeMoveBg.posInteger(0,-6),this.reserveTimeMoveBg.size(114,28),this.addDrawChild(this.reserveTimeMoveBg),this.reserveTimeMoveBar=new xZt(Kkt.GetRes(t[1])),this.reserveTimeMoveBar.sizeGrid=\"0,11,0,11,0\",this.reserveTimeMoveBar.x=this.left,this.reserveTimeMoveBar.size(.01,11),this.addDrawChild(this.reserveTimeMoveBar)}SetBarActualSize(t,i,s,e){this.reserveTimeMoveBar.width=i-this.left-this.right,this.reserveTimeMoveBg.width=(e-(this.left+this.right))/e*i+(this.left+this.right),super.SetActualSize(i,s)}ShowStep(t){this.reserveTimeMoveBar.visible=!t,this.reserveTimeMoveBg.visible=!t}SetBarWidth(t){var i=this.left+this.right;return t=(this.width-i)/this.width*t,this.reserveTimeMoveBar.width=t,this.left+t}}"
+    },
+    "constructor": "createCountdownTimer(){this.countdownTimer||(this.countdownTimer=new JNs,this.countdownTimer.SetActualSize(748,15),this.countdownTimer.SetSeat(this.seat))}",
+    "relation": {
+      "normal": [
+        748,
+        15
+      ],
+      "normal_fill": [
+        1,
+        0,
+        746,
+        11
+      ],
+      "moon_fill": [
+        42,
+        0,
+        691,
+        11
+      ],
+      "moon_background": [
+        0,
+        -6,
+        748,
+        28
+      ],
+      "container": [
+        748,
+        50
+      ],
+      "background_caps": [
+        42,
+        28
+      ],
+      "fill_caps": [
+        11,
+        11
+      ]
+    },
+    "adaptation": "Use actual current ordinary width/748 and height/15 independently, including texture caps and effect offsets. Keep the existing centered APNG origin adaptation and original animation/timer behavior."
+  },
+  "limitation": "Static packaged JavaScript/Lua bytecode and original atlas geometry; not an official Android runtime observation."
+}

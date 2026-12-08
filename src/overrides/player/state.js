@@ -87,11 +87,21 @@ function h() {
 				hp = player.hp,
 				hpMax = hidden ? 1 : player.maxHp,
 				hpNode = player.node.hp,
-				useTextStyle = hpMax > 5 || (lib.config.extension_十周年UI_newDecadeStyle !== "onlineUI" && player.hujia && hpMax > 3);
+				style = lib.config.extension_十周年UI_newDecadeStyle,
+				useTextStyle = hpMax > 5 || (style !== "onlineUI" && style !== "babysha" && player.hujia && hpMax > 3);
 			if (!player.storage.nohp && useTextStyle) {
 				const t = isNaN(hp) ? "×" : hp === 1 / 0 ? "∞" : hp,
 					s = isNaN(hpMax) ? "×" : hpMax === 1 / 0 ? "∞" : hpMax;
-				((hpNode.innerHTML = `${t}<br>/<br>${s}<div></div>`), 0 === hp && hpNode.lastChild.classList.add("lost"), hpNode.classList.add("textstyle"));
+				if (style === "babysha") {
+					hpNode.replaceChildren();
+					ui.create.div(".baby-hp-number", hpNode).textContent = `${t}\n/\n${s}`;
+					ui.create.div(hpNode);
+				} else hpNode.innerHTML = `${t}<br>/<br>${s}<div></div>`;
+				if (hp === 0 && style !== "babysha") hpNode.lastChild.classList.add("lost");
+				hpNode.classList.add("textstyle");
+			}
+			if (style === "babysha" && !hidden && !player.storage.nohp) {
+				hpNode.dataset.condition = hp > 0 && hpMax === Infinity ? "high" : hp <= Math.floor(hpMax / 3) ? "low" : hp <= Math.floor(hpMax / 3 * 2) ? "mid" : "high";
 			}
 			player.dataset.maxHp = useTextStyle ? 4 : hpMax;
 		})(this),

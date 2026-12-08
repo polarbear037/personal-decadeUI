@@ -1,0 +1,11 @@
+{
+  "apk": "yoka.game_g_android_4.0.4.apk",
+  "apk_sha256": "10adaccf13d098d40e16c3852df344a6445c6b9d6dcd0994e26a8c6753b53de7",
+  "rea_evidence": "ev_d8abb5c747d2d8d847874b5e9eb380ed799a54ccf616d6416e579bfae49ce56c",
+  "member": "assets/cache/https.__web.sanguosha.com_220_sgsolApp/217defbb!main.sgs",
+  "main_sha256": "96d15864277953305d37aa7098762ba849ee4e1aa3c518544f1e61d1825142ee",
+  "dialog": "Nhi (winBgRes = skill2025_bg_big)",
+  "title": "this.windowTitleTxt=$zt.Create(this.contentSprite,t,38,\"#C99D69\",0,30,LH.SemiBold,!0)",
+  "factory": "$zt.Create(t,i,s,e,h,r,n) assigns u.fontSize=s and r&&(u.height=r)",
+  "stage": "G4.APP_DESIGN_HEIGHT = 750"
+}

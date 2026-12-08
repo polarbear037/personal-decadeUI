@@ -1,6 +1,7 @@
 import { game, lib, _status, get } from "noname";
 import { showOnlinePhaseTip, clearOnlinePhaseTips } from "./online-phase-tips.js";
 import { showXinshaPhaseTip, clearXinshaPhaseTips } from "./xinsha-phase-tips.js";
+import { showBabyPhaseTip } from "./baby-phase-tips.js";
 const e = () => {
 		(game.as_removeImage(), _status.as_showImage_phase && game.showJDTsImage(_status.as_showImage_phase, !0));
 	},
@@ -43,12 +44,13 @@ function d() {
 	};
 	((game.showJDTsImage = (e, s) => {
 		if (d() && isXinshaPhaseStyle()) return showXinshaPhaseTip(e, s);
+		if (style() === "4") return showBabyPhaseTip(e, s);
 		if (d() && style() === "3") {
 			if (lib.config.extension_十周年UI_newDecadeStyle === "onlineUI") return showOnlinePhaseTip(e, s);
 		}
 		d() &&
 			game.as_showImage(
-				(imageName => `extension/十周年UI/ui/assets/lbtn/tips/${imageName}.${{ 2: "png", 3: "webp", 4: "jpeg" }[lib.config.extension_十周年UI_JDTSYangshi] || "jpg"}`)(e),
+				(imageName => `extension/十周年UI/ui/assets/lbtn/tips/${imageName}.${{ 2: "png", 3: "webp" }[lib.config.extension_十周年UI_JDTSYangshi] || "jpg"}`)(e),
 				(() => {
 					if ("1" === lib.config.extension_十周年UI_JDTSYangshi) return "taixuhuanjing" === get.mode() || lib.config.extension_EngEX_SSServant ? [10, 58, 7, 6] : [3, 58, 7, 6];
 					return [7, 61.5, 8, 4.4];
@@ -68,7 +70,7 @@ function d() {
 				filter: (e, player) => d() && a(player),
 				async content() {
 					var a;
-					((a = style() === "3" || isXinshaPhaseStyle() ? s : e), game.showJDTsImage(a, !0), (_status.as_showImage_phase = s));
+					((a = ["3", "4"].includes(style()) || isXinshaPhaseStyle() ? s : e), game.showJDTsImage(a, !0), (_status.as_showImage_phase = s));
 				},
 			};
 		}),

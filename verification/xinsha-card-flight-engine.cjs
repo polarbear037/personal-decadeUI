@@ -17,7 +17,7 @@ const frames = [], removals = [], motions = [];
 const context = vm.createContext({ lib, game, DOMMatrix: Matrix, Math, performance: { now: () => 901 },
   getComputedStyle: c => ({ transform: c.style.transform }), requestAnimationFrame: f => frames.push(f),
 });
-vm.runInContext(source.replace(/^import[^\n]*\n/, '').replace('export function', 'function'), context);
+vm.runInContext(source.replace(/^import[^\n]*\n/, '').replaceAll('export function', 'function'), context);
 function card() {
   const properties = new Map([['transition-property', ['transform, opacity', 'important']]]);
   return { isConnected: true, remove() { this.isConnected = false; }, style: { transform: 'matrix(0.8,0,0,0.8,20,40)',
@@ -68,5 +68,5 @@ for (let i = 0; i < 120; i++) for (let n = 1; n < 10; n++) {
 }
 assert(maxError < 0.000022);
 const routes = fs.readFileSync(path.join(root, 'src/overrides/player/card-movement-xinsha.js'), 'utf8');
-for (const call of ['moveXinshaCardsToSeat(r,player,c)', 'moveXinshaCardsToSeat(t,player,o)', 'moveXinshaCardsToSeat(e,t,s,player===game.me)']) assert(routes.includes(call));
+for (const call of ['queueXinshaCardsToSeat(r,player,c)', 'queueXinshaCardsToSeat(t,player,o)', 'queueXinshaCardsToSeat(e,t,s,player===game.me)']) assert(routes.includes(call));
 console.log(`XINSHA_CARD_FLIGHT_ENGINE_OK: 433/600ms EaseSineIn, independent scale, first-frame clock, batch start, cleanup, local/Online isolation; curve error ${maxError}`);

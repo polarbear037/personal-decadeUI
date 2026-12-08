@@ -1,0 +1,459 @@
+{
+  "cases": [
+    {
+      "style": "onlineUI",
+      "success": true,
+      "replaced": false,
+      "initial": [],
+      "effects": [
+        {
+          "name": "panding",
+          "action": "play",
+          "version": "4.0",
+          "json": false,
+          "speed": 1,
+          "loop": false,
+          "scale": 0.8571428571428571,
+          "target": "final"
+        }
+      ],
+      "text": "八卦阵判定生效",
+      "apcardCleared": true,
+      "attached": true
+    },
+    {
+      "style": "onlineUI",
+      "success": true,
+      "replaced": true,
+      "initial": [],
+      "effects": [
+        {
+          "name": "panding",
+          "action": "play",
+          "version": "4.0",
+          "json": false,
+          "speed": 1,
+          "loop": false,
+          "scale": 0.8571428571428571,
+          "target": "final"
+        }
+      ],
+      "text": "八卦阵判定生效",
+      "apcardCleared": true,
+      "attached": true
+    },
+    {
+      "style": "onlineUI",
+      "success": false,
+      "replaced": false,
+      "initial": [],
+      "effects": [
+        {
+          "name": "panding",
+          "action": "play2",
+          "version": "4.0",
+          "json": false,
+          "speed": 1,
+          "loop": false,
+          "scale": 0.8571428571428571,
+          "target": "final"
+        }
+      ],
+      "text": "八卦阵判定失效",
+      "apcardCleared": true,
+      "attached": true
+    },
+    {
+      "style": "onlineUI",
+      "success": false,
+      "replaced": true,
+      "initial": [],
+      "effects": [
+        {
+          "name": "panding",
+          "action": "play2",
+          "version": "4.0",
+          "json": false,
+          "speed": 1,
+          "loop": false,
+          "scale": 0.8571428571428571,
+          "target": "final"
+        }
+      ],
+      "text": "八卦阵判定失效",
+      "apcardCleared": true,
+      "attached": true
+    },
+    {
+      "style": "othersOff",
+      "success": true,
+      "replaced": false,
+      "initial": [
+        {
+          "name": "effect_panding",
+          "action": "play",
+          "loop": true,
+          "target": "final"
+        }
+      ],
+      "effects": [
+        {
+          "name": "effect_panding",
+          "action": "play",
+          "loop": true,
+          "target": "final"
+        },
+        {
+          "name": "effect_panding",
+          "action": "play4",
+          "target": "final"
+        }
+      ],
+      "text": "八卦阵判定牌",
+      "apcardCleared": true,
+      "attached": true
+    },
+    {
+      "style": "othersOff",
+      "success": true,
+      "replaced": true,
+      "initial": [
+        {
+          "name": "effect_panding",
+          "action": "play",
+          "loop": true,
+          "target": "original"
+        }
+      ],
+      "effects": [
+        {
+          "name": "effect_panding",
+          "action": "play",
+          "loop": true,
+          "target": "original"
+        },
+        {
+          "name": "effect_panding",
+          "action": "play4",
+          "target": "final"
+        }
+      ],
+      "text": "八卦阵判定牌",
+      "apcardCleared": true,
+      "attached": true
+    },
+    {
+      "style": "othersOff",
+      "success": false,
+      "replaced": false,
+      "initial": [
+        {
+          "name": "effect_panding",
+          "action": "play",
+          "loop": true,
+          "target": "final"
+        }
+      ],
+      "effects": [
+        {
+          "name": "effect_panding",
+          "action": "play",
+          "loop": true,
+          "target": "final"
+        },
+        {
+          "name": "effect_panding",
+          "action": "play5",
+          "target": "final"
+        }
+      ],
+      "text": "八卦阵判定牌",
+      "apcardCleared": true,
+      "attached": true
+    },
+    {
+      "style": "othersOff",
+      "success": false,
+      "replaced": true,
+      "initial": [
+        {
+          "name": "effect_panding",
+          "action": "play",
+          "loop": true,
+          "target": "original"
+        }
+      ],
+      "effects": [
+        {
+          "name": "effect_panding",
+          "action": "play",
+          "loop": true,
+          "target": "original"
+        },
+        {
+          "name": "effect_panding",
+          "action": "play5",
+          "target": "final"
+        }
+      ],
+      "text": "八卦阵判定牌",
+      "apcardCleared": true,
+      "attached": true
+    },
+    {
+      "style": "on",
+      "success": true,
+      "replaced": false,
+      "initial": [
+        {
+          "name": "effect_panding",
+          "action": "play",
+          "loop": true,
+          "target": "final"
+        }
+      ],
+      "effects": [
+        {
+          "name": "effect_panding",
+          "action": "play",
+          "loop": true,
+          "target": "final"
+        },
+        {
+          "name": "effect_panding",
+          "action": "play4",
+          "target": "final"
+        }
+      ],
+      "text": "八卦阵判定生效",
+      "apcardCleared": true,
+      "attached": true
+    },
+    {
+      "style": "on",
+      "success": true,
+      "replaced": true,
+      "initial": [
+        {
+          "name": "effect_panding",
+          "action": "play",
+          "loop": true,
+          "target": "original"
+        }
+      ],
+      "effects": [
+        {
+          "name": "effect_panding",
+          "action": "play",
+          "loop": true,
+          "target": "original"
+        },
+        {
+          "name": "effect_panding",
+          "action": "play4",
+          "target": "final"
+        }
+      ],
+      "text": "八卦阵判定生效",
+      "apcardCleared": true,
+      "attached": true
+    },
+    {
+      "style": "on",
+      "success": false,
+      "replaced": false,
+      "initial": [
+        {
+          "name": "effect_panding",
+          "action": "play",
+          "loop": true,
+          "target": "final"
+        }
+      ],
+      "effects": [
+        {
+          "name": "effect_panding",
+          "action": "play",
+          "loop": true,
+          "target": "final"
+        },
+        {
+          "name": "effect_panding",
+          "action": "play5",
+          "target": "final"
+        }
+      ],
+      "text": "八卦阵判定失效",
+      "apcardCleared": true,
+      "attached": true
+    },
+    {
+      "style": "on",
+      "success": false,
+      "replaced": true,
+      "initial": [
+        {
+          "name": "effect_panding",
+          "action": "play",
+          "loop": true,
+          "target": "original"
+        }
+      ],
+      "effects": [
+        {
+          "name": "effect_panding",
+          "action": "play",
+          "loop": true,
+          "target": "original"
+        },
+        {
+          "name": "effect_panding",
+          "action": "play5",
+          "target": "final"
+        }
+      ],
+      "text": "八卦阵判定失效",
+      "apcardCleared": true,
+      "attached": true
+    },
+    {
+      "style": "off",
+      "success": true,
+      "replaced": false,
+      "initial": [
+        {
+          "name": "effect_panding",
+          "action": "play",
+          "loop": true,
+          "target": "final"
+        }
+      ],
+      "effects": [
+        {
+          "name": "effect_panding",
+          "action": "play",
+          "loop": true,
+          "target": "final"
+        },
+        {
+          "name": "effect_panding",
+          "action": "play4",
+          "target": "final"
+        }
+      ],
+      "text": "八卦阵判定生效",
+      "apcardCleared": true,
+      "attached": true
+    },
+    {
+      "style": "off",
+      "success": true,
+      "replaced": true,
+      "initial": [
+        {
+          "name": "effect_panding",
+          "action": "play",
+          "loop": true,
+          "target": "original"
+        }
+      ],
+      "effects": [
+        {
+          "name": "effect_panding",
+          "action": "play",
+          "loop": true,
+          "target": "original"
+        },
+        {
+          "name": "effect_panding",
+          "action": "play4",
+          "target": "final"
+        }
+      ],
+      "text": "八卦阵判定生效",
+      "apcardCleared": true,
+      "attached": true
+    },
+    {
+      "style": "off",
+      "success": false,
+      "replaced": false,
+      "initial": [
+        {
+          "name": "effect_panding",
+          "action": "play",
+          "loop": true,
+          "target": "final"
+        }
+      ],
+      "effects": [
+        {
+          "name": "effect_panding",
+          "action": "play",
+          "loop": true,
+          "target": "final"
+        },
+        {
+          "name": "effect_panding",
+          "action": "play5",
+          "target": "final"
+        }
+      ],
+      "text": "八卦阵判定失效",
+      "apcardCleared": true,
+      "attached": true
+    },
+    {
+      "style": "off",
+      "success": false,
+      "replaced": true,
+      "initial": [
+        {
+          "name": "effect_panding",
+          "action": "play",
+          "loop": true,
+          "target": "original"
+        }
+      ],
+      "effects": [
+        {
+          "name": "effect_panding",
+          "action": "play",
+          "loop": true,
+          "target": "original"
+        },
+        {
+          "name": "effect_panding",
+          "action": "play5",
+          "target": "final"
+        }
+      ],
+      "text": "八卦阵判定失效",
+      "apcardCleared": true,
+      "attached": true
+    }
+  ],
+  "errors": [],
+  "realSpine": [
+    {
+      "success": true,
+      "canvases": 1,
+      "nodes": [
+        {
+          "name": "panding",
+          "action": "play"
+        }
+      ]
+    },
+    {
+      "success": false,
+      "canvases": 1,
+      "nodes": [
+        {
+          "name": "panding",
+          "action": "play2"
+        }
+      ]
+    }
+  ]
+}

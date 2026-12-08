@@ -1,5 +1,5 @@
 {
-  "othersOff": {
+  "othersOff/xinsha": {
     "bodyStyle": "othersOff",
     "nativePrompt": "###是否对马超发动【青龙偃月刀】？###当你使用的【杀】被目标角色使用的【闪】抵消时，你可以对其使用一张【杀】（无距离限制）。",
     "early": {
@@ -10,6 +10,8 @@
       "font": "dui-xinsha-prompt-label, serif",
       "lineHeight": 37.3333,
       "height": 37.3125,
+      "buttons": 0,
+      "overlapsButtons": false,
       "spans": [
         {
           "text": "使用",
@@ -37,6 +39,8 @@
       "font": "dui-xinsha-prompt-label, serif",
       "lineHeight": 37.3333,
       "height": 37.3125,
+      "buttons": 3,
+      "overlapsButtons": false,
       "spans": [
         {
           "text": "使用",
@@ -64,6 +68,8 @@
       "font": "dui-xinsha-prompt-label, serif",
       "lineHeight": 37.3333,
       "height": 37.3125,
+      "buttons": 3,
+      "overlapsButtons": false,
       "spans": [
         {
           "text": "使用",
@@ -253,111 +259,312 @@
       "skill": "青龙偃月刀",
       "official": null
     },
+    "customOnline": {
+      "main": "追刀的额外条件：只可使用红色杀",
+      "detail": "必须保留的说明",
+      "skill": "青龙偃月刀",
+      "official": null
+    },
+    "genericCombined": {
+      "main": "自定义标题",
+      "detail": "独立补充条件",
+      "skill": "",
+      "official": null
+    },
     "cancelled": true,
     "errors": []
   },
-  "onlineUI": {
-    "bodyStyle": "onlineUI",
+  "othersOff/online": {
+    "bodyStyle": "othersOff",
     "nativePrompt": "###是否对马超发动【青龙偃月刀】？###当你使用的【杀】被目标角色使用的【闪】抵消时，你可以对其使用一张【杀】（无距离限制）。",
     "early": {
-      "text": "###是否对马超发动【青龙偃月刀】？###当你使用的【杀】被目标角色使用的【闪】抵消时，你可以对其使用一张【杀】（无距离限制）。",
+      "text": "是否发动青龙偃月刀继续出杀",
       "detail": "",
-      "font": "dui-official-prompt, sans-serif",
-      "lineHeight": 26,
-      "height": 26,
+      "id": "26",
+      "field": "EquipActiveTip",
+      "font": "dui-yjcm-label, serif",
+      "lineHeight": 24,
+      "height": 24,
+      "buttons": 0,
+      "overlapsButtons": false,
       "spans": [
         {
-          "text": "###是否对",
-          "color": "rgb(249, 236, 206)"
-        },
-        {
-          "text": "马超",
-          "color": "rgb(228, 168, 64)"
-        },
-        {
-          "text": "发动【",
-          "color": "rgb(249, 236, 206)"
+          "text": "是否发动",
+          "color": "rgb(255, 255, 255)"
         },
         {
           "text": "青龙偃月刀",
           "color": "rgb(255, 216, 0)"
         },
         {
-          "text": "】？###当你使用的",
-          "color": "rgb(249, 236, 206)"
+          "text": "继续出",
+          "color": "rgb(255, 255, 255)"
         },
         {
-          "text": "【杀】",
+          "text": "杀",
           "color": "rgb(255, 216, 0)"
-        },
-        {
-          "text": "被目标角色使用的",
-          "color": "rgb(249, 236, 206)"
-        },
-        {
-          "text": "【闪】",
-          "color": "rgb(255, 216, 0)"
-        },
-        {
-          "text": "抵消时，你可以对其使用一张",
-          "color": "rgb(249, 236, 206)"
-        },
-        {
-          "text": "【杀】",
-          "color": "rgb(255, 216, 0)"
-        },
-        {
-          "text": "（无距离限制）。",
-          "color": "rgb(249, 236, 206)"
         }
       ]
     },
     "opened": {
-      "text": "是否对马超发动【青龙偃月刀】？",
+      "text": "是否发动青龙偃月刀继续出杀",
       "detail": "",
-      "font": "dui-official-prompt, sans-serif",
-      "lineHeight": 26,
-      "height": 26,
+      "id": "26",
+      "field": "EquipActiveTip",
+      "font": "dui-yjcm-label, serif",
+      "lineHeight": 24,
+      "height": 24,
+      "buttons": 3,
+      "overlapsButtons": false,
       "spans": [
         {
-          "text": "是否对",
-          "color": "rgb(249, 236, 206)"
-        },
-        {
-          "text": "马超",
-          "color": "rgb(228, 168, 64)"
-        },
-        {
-          "text": "发动【",
-          "color": "rgb(249, 236, 206)"
+          "text": "是否发动",
+          "color": "rgb(255, 255, 255)"
         },
         {
           "text": "青龙偃月刀",
           "color": "rgb(255, 216, 0)"
         },
         {
-          "text": "】？",
-          "color": "rgb(249, 236, 206)"
+          "text": "继续出",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "text": "杀",
+          "color": "rgb(255, 216, 0)"
         }
       ]
     },
     "selected": {
-      "text": "是否对马超发动【青龙偃月刀】？",
+      "text": "是否发动青龙偃月刀继续出杀",
       "detail": "",
+      "id": "26",
+      "field": "EquipActiveTip",
+      "font": "dui-yjcm-label, serif",
+      "lineHeight": 24,
+      "height": 24,
+      "buttons": 3,
+      "overlapsButtons": false,
+      "spans": [
+        {
+          "text": "是否发动",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "text": "青龙偃月刀",
+          "color": "rgb(255, 216, 0)"
+        },
+        {
+          "text": "继续出",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "text": "杀",
+          "color": "rgb(255, 216, 0)"
+        }
+      ],
+      "cards": 1,
+      "targetAllowed": true,
+      "addCount": false,
+      "targets": [
+        "machao"
+      ],
+      "locked": true
+    },
+    "multi": {
+      "range": [
+        1,
+        2
+      ],
+      "extraSelectable": true,
+      "targets": [
+        "machao",
+        "zhangfei"
+      ],
+      "originalLocked": true,
+      "afterOriginalClick": [
+        "machao",
+        "zhangfei"
+      ],
+      "afterExtraClick": [],
+      "cardsAfterExtraClick": 0,
+      "afterReselectCard": [
+        "machao"
+      ]
+    },
+    "autoOff": true,
+    "ordinary": 0,
+    "virtual": {
+      "name": "sha",
+      "targets": [
+        "machao"
+      ],
+      "locked": true
+    },
+    "rendered": [
+      "是否发动青龙偃月刀继续出杀",
+      "是否发动青龙偃月刀继续出杀",
+      "是否发动青龙偃月刀继续出杀",
+      "是否发动青龙偃月刀继续出杀",
+      "是否发动青龙偃月刀继续出杀",
+      "",
+      "是否发动青龙偃月刀继续出杀",
+      "是否发动青龙偃月刀继续出杀",
+      "是否发动青龙偃月刀继续出杀",
+      "是否发动青龙偃月刀继续出杀",
+      "是否发动青龙偃月刀继续出杀",
+      "是否发动青龙偃月刀继续出杀",
+      "是否发动青龙偃月刀继续出杀",
+      "是否发动青龙偃月刀继续出杀",
+      "",
+      "",
+      "是否发动青龙偃月刀继续出杀",
+      "是否发动青龙偃月刀继续出杀",
+      "是否发动青龙偃月刀继续出杀",
+      "是否发动青龙偃月刀继续出杀",
+      "是否发动青龙偃月刀继续出杀",
+      "是否发动青龙偃月刀继续出杀",
+      "是否发动青龙偃月刀继续出杀",
+      "是否发动青龙偃月刀继续出杀",
+      "是否发动青龙偃月刀继续出杀",
+      "",
+      "",
+      "",
+      "是否对马超发动【青龙偃月刀】？",
+      "是否对马超发动【青龙偃月刀】？",
+      "是否对马超发动【青龙偃月刀】？",
+      "是否对马超发动【青龙偃月刀】？",
+      "是否对马超发动【青龙偃月刀】？",
+      "是否对马超发动【青龙偃月刀】？",
+      "是否对马超发动【青龙偃月刀】？",
+      "是否对马超发动【青龙偃月刀】？",
+      "",
+      "",
+      "",
+      "",
+      "是否发动青龙偃月刀继续出杀",
+      "是否发动青龙偃月刀继续出杀",
+      "是否发动青龙偃月刀继续出杀",
+      "是否发动青龙偃月刀继续出杀",
+      "是否发动青龙偃月刀继续出杀",
+      "是否发动青龙偃月刀继续出杀",
+      "是否发动青龙偃月刀继续出杀",
+      "是否发动青龙偃月刀继续出杀",
+      "是否发动青龙偃月刀继续出杀",
+      "是否发动青龙偃月刀继续出杀",
+      "是否发动青龙偃月刀继续出杀",
+      "是否发动青龙偃月刀继续出杀",
+      "是否发动青龙偃月刀继续出杀",
+      "是否发动青龙偃月刀继续出杀",
+      "是否发动青龙偃月刀继续出杀",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "是否发动青龙偃月刀继续出杀",
+      "是否发动青龙偃月刀继续出杀",
+      "是否发动青龙偃月刀继续出杀",
+      "是否发动青龙偃月刀继续出杀",
+      "是否发动青龙偃月刀继续出杀",
+      "是否发动青龙偃月刀继续出杀",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "将一张红色牌当杀使用或打出",
+      "将一张红色牌当杀使用或打出",
+      "将一张红色牌当杀使用或打出",
+      "将一张红色牌当杀使用或打出",
+      "将一张红色牌当杀使用或打出",
+      "将一张红色牌当杀使用或打出",
+      "将一张红色牌当杀使用或打出",
+      "将一张红色牌当杀使用或打出",
+      "将一张红色牌当杀使用或打出",
+      "将一张红色牌当杀使用或打出",
+      "将一张红色牌当杀使用或打出",
+      "将一张红色牌当杀使用或打出",
+      "将一张红色牌当杀使用或打出",
+      "将一张红色牌当杀使用或打出",
+      "将一张红色牌当杀使用或打出",
+      "将一张红色牌当杀使用或打出",
+      "将一张红色牌当杀使用或打出",
+      "将一张红色牌当杀使用或打出",
+      "将一张红色牌当杀使用或打出",
+      "将一张红色牌当杀使用或打出",
+      "将一张红色牌当杀使用或打出",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "是否发动青龙偃月刀继续出杀",
+      "是否发动青龙偃月刀继续出杀",
+      "是否发动青龙偃月刀继续出杀",
+      "是否发动青龙偃月刀继续出杀",
+      "是否发动青龙偃月刀继续出杀",
+      "是否发动青龙偃月刀继续出杀",
+      "是否发动青龙偃月刀继续出杀",
+      "是否发动青龙偃月刀继续出杀",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "是否发动青龙偃月刀继续出杀",
+      "是否发动青龙偃月刀继续出杀",
+      "是否发动青龙偃月刀继续出杀",
+      "是否发动青龙偃月刀继续出杀",
+      "是否发动青龙偃月刀继续出杀",
+      "是否发动青龙偃月刀继续出杀",
+      "是否发动青龙偃月刀继续出杀",
+      "是否发动青龙偃月刀继续出杀",
+      "是否发动青龙偃月刀继续出杀"
+    ],
+    "custom": {
+      "main": "追刀的额外条件：只可使用红色杀",
+      "detail": "必须保留的说明",
+      "skill": "青龙偃月刀",
+      "official": null
+    },
+    "customOnline": {
+      "main": "追刀的额外条件：只可使用红色杀",
+      "detail": "必须保留的说明",
+      "skill": "青龙偃月刀",
+      "official": null
+    },
+    "genericCombined": {
+      "main": "自定义标题",
+      "detail": "独立补充条件",
+      "skill": "",
+      "official": null
+    },
+    "cancelled": true,
+    "errors": []
+  },
+  "onlineUI/online": {
+    "bodyStyle": "onlineUI",
+    "nativePrompt": "###是否对马超发动【青龙偃月刀】？###当你使用的【杀】被目标角色使用的【闪】抵消时，你可以对其使用一张【杀】（无距离限制）。",
+    "early": {
+      "text": "是否发动青龙偃月刀继续出杀",
+      "detail": "",
+      "id": "26",
+      "field": "EquipActiveTip",
       "font": "dui-official-prompt, sans-serif",
       "lineHeight": 26,
       "height": 26,
+      "buttons": 0,
+      "overlapsButtons": false,
       "spans": [
         {
-          "text": "是否对",
-          "color": "rgb(249, 236, 206)"
-        },
-        {
-          "text": "马超",
-          "color": "rgb(228, 168, 64)"
-        },
-        {
-          "text": "发动【",
+          "text": "是否发动",
           "color": "rgb(249, 236, 206)"
         },
         {
@@ -365,8 +572,70 @@
           "color": "rgb(255, 216, 0)"
         },
         {
-          "text": "】？",
+          "text": "继续出",
           "color": "rgb(249, 236, 206)"
+        },
+        {
+          "text": "杀",
+          "color": "rgb(255, 216, 0)"
+        }
+      ]
+    },
+    "opened": {
+      "text": "是否发动青龙偃月刀继续出杀",
+      "detail": "",
+      "id": "26",
+      "field": "EquipActiveTip",
+      "font": "dui-official-prompt, sans-serif",
+      "lineHeight": 26,
+      "height": 26,
+      "buttons": 3,
+      "overlapsButtons": false,
+      "spans": [
+        {
+          "text": "是否发动",
+          "color": "rgb(249, 236, 206)"
+        },
+        {
+          "text": "青龙偃月刀",
+          "color": "rgb(255, 216, 0)"
+        },
+        {
+          "text": "继续出",
+          "color": "rgb(249, 236, 206)"
+        },
+        {
+          "text": "杀",
+          "color": "rgb(255, 216, 0)"
+        }
+      ]
+    },
+    "selected": {
+      "text": "是否发动青龙偃月刀继续出杀",
+      "detail": "",
+      "id": "26",
+      "field": "EquipActiveTip",
+      "font": "dui-official-prompt, sans-serif",
+      "lineHeight": 26,
+      "height": 26,
+      "buttons": 3,
+      "overlapsButtons": false,
+      "spans": [
+        {
+          "text": "是否发动",
+          "color": "rgb(249, 236, 206)"
+        },
+        {
+          "text": "青龙偃月刀",
+          "color": "rgb(255, 216, 0)"
+        },
+        {
+          "text": "继续出",
+          "color": "rgb(249, 236, 206)"
+        },
+        {
+          "text": "杀",
+          "color": "rgb(255, 216, 0)"
         }
       ],
       "cards": 1,
@@ -380,16 +649,28 @@
     "ordinary": null,
     "virtual": null,
     "rendered": [
-      "是否对马超发动【青龙偃月刀】？",
-      "是否对马超发动【青龙偃月刀】？",
+      "是否发动青龙偃月刀继续出杀",
+      "是否发动青龙偃月刀继续出杀",
       "",
-      "是否对马超发动【青龙偃月刀】？",
-      "是否对马超发动【青龙偃月刀】？"
+      "是否发动青龙偃月刀继续出杀",
+      "是否发动青龙偃月刀继续出杀"
     ],
     "custom": {
       "main": "追刀的额外条件：只可使用红色杀",
       "detail": "必须保留的说明",
       "skill": "青龙偃月刀",
+      "official": null
+    },
+    "customOnline": {
+      "main": "追刀的额外条件：只可使用红色杀",
+      "detail": "必须保留的说明",
+      "skill": "青龙偃月刀",
+      "official": null
+    },
+    "genericCombined": {
+      "main": "自定义标题",
+      "detail": "独立补充条件",
+      "skill": "",
       "official": null
     },
     "cancelled": true,

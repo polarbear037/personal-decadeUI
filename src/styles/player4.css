@@ -956,6 +956,12 @@
 	-webkit-clip-path: inset(0 0 0 0 round 8px);*/
 }
 
+body[data-style="onlineUI"] #arena[data-dynamic-skin-outcrop="off"]>.player>.dynamic-wrap {
+	top: 0;
+	height: auto;
+	overflow: hidden;
+}
+
 #arena[data-dynamic-skin-outcrop="on"]>.player>.dynamic-wrap>.animation-player {
 	height: 184px;
 	clip-path: none;

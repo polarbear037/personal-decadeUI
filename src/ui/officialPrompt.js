@@ -33,6 +33,15 @@ function skillNameForPrompt(skill, player) {
 	return name === source && !lib.translate?.[source] && !/[\u3400-\u9fff]/.test(name) ? "" : name;
 }
 
+function translatePromptSkillNames(text, player) {
+	// 自定义询问可能直接拼接 cost/backup 事件名；只补全已注册技能的名称。
+	return text.replace(/【([A-Za-z_]\w*)】/g, (original, id) => {
+		if (!lib.skill?.[id] && !lib.skill?.[id.replace(/_(?:backup|cost)$/, "")]) return original;
+		const name = skillNameForPrompt(id, player);
+		return name ? `【${name}】` : original;
+	});
+}
+
 function selectionRange(value, ...args) {
 	if (value == null) return null;
 	try {
@@ -97,7 +106,13 @@ function wuxiePrompt(event) {
 }
 
 function buildOfficialPrompt(event, main = "", skill = "", detail = "") {
-	main = plainPrompt(main);
+	// 本体 check 可先于窗口创建，标题和说明仍是同一条 ### 协议，不能当正文绘制。
+	if (typeof main === "string" && main.startsWith("###")) {
+		const separator = main.indexOf("###", 3);
+		if (separator >= 0) { detail ||= main.slice(separator + 3); main = main.slice(3, separator); }
+	}
+	if (!skill && event.logSkill === "qinglong_skill") skill = event.logSkill;
+	main = translatePromptSkillNames(plainPrompt(main), event.player);
 	const name = skillNameForPrompt(skill, event.player);
 	const selected = ui.selected || {};
 	const card = cardForPrompt(event);
@@ -109,7 +124,7 @@ function buildOfficialPrompt(event, main = "", skill = "", detail = "") {
 	// 本体在未设置 prompt 时自行创建默认 dialog；该标题不能盖过实时卡牌提示。
 	const nativePhasePrompt = isPhase && !event.skill && event.prompt == null;
 	const isGeneric = nativePhasePrompt || !main || main === officialText("DealCard_Opt_Msg") || main === name || (name && main.replace(/[【】“”‘’《》？?：:\s]/g, "") === `是否发动${name}`) || /^(?:请选择要使用的(?:卡)?牌|请选择一张卡牌|请选择一张牌|请选择目标|请选择一名角色|选择目标)$/.test(main);
-	const official = getOfficialScenePrompt(event, { skill, name, card, cardName, cards, targets, generic: !!isGeneric });
+	const official = getOfficialScenePrompt(event, { skill, name, main, card, cardName, cards, targets, generic: !!isGeneric });
 	if (official) {
 		main = plainPrompt(official.richMain);
 	} else if (event.type === "wuxie") {
@@ -150,6 +165,8 @@ function buildOfficialPrompt(event, main = "", skill = "", detail = "") {
 	const skillDescription = baseSkill && (get.skillInfoTranslation?.(baseSkill, event.player) || lib.translate?.[baseSkill + "_info"]);
 	// 保持“优化提示”原有的短提示用途；完整技能说明不重复挤到牌区上方。
 	if (detailText && detailText.replace(/\s/g, "") === plainPrompt(skillDescription).replace(/\s/g, "")) detailText = "";
+	// 转化技能窗口打开后，追刀父窗口里的装备说明仍不能混入当前操作提示。
+	if (event.logSkill === "qinglong_skill" && detailText.replace(/[\s\p{P}\p{S}]/gu, "") === plainPrompt(lib.translate?.qinglong_skill_info).replace(/[\s\p{P}\p{S}]/gu, "")) detailText = "";
 	return { main, detail: detailText, skill: name, official };
 }
 
@@ -204,11 +221,11 @@ function renderOfficialPrompt(tip, prompt, event, richMain = "") {
 		if (!text) return;
 		const line = document.createElement("span");
 		line.className = className;
-		if (rich && plainPrompt(text) === prompt.main) {
+		if (rich && translatePromptSkillNames(plainPrompt(text), event.player) === prompt.main) {
 			const holder = document.createElement("div");
 			holder.innerHTML = text;
 			const walk = (node, color = "") => {
-				if (node.nodeType === 3) appendSemanticText(line, node.textContent, tokens, color);
+				if (node.nodeType === 3) appendSemanticText(line, translatePromptSkillNames(node.textContent, event.player), tokens, color);
 				else if (node.nodeName === "BR") line.appendChild(document.createElement("br"));
 				else if (!["SCRIPT", "STYLE", "IFRAME", "OBJECT"].includes(node.nodeName)) {
 					const own = node.getAttribute?.("color") || node.style?.color;
@@ -220,7 +237,7 @@ function renderOfficialPrompt(tip, prompt, event, richMain = "") {
 		} else appendSemanticText(line, text, tokens);
 		tip.appendChild(line);
 	};
-	const useRichMain = !!richMain && plainPrompt(richMain) === prompt.main;
+	const useRichMain = !!richMain && translatePromptSkillNames(plainPrompt(richMain), event.player) === prompt.main;
 	appendLine(useRichMain ? richMain : prompt.main, "decade-official-main", useRichMain);
 	if (prompt.detail && prompt.detail !== prompt.main) appendLine(prompt.detail, "decade-official-detail");
 	tip.strokeText?.();

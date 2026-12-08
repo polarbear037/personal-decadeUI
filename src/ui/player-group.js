@@ -12,13 +12,13 @@ function updateCampName(group) {
 		const plain = get.plainText(label);
 		campName.innerHTML = plain.length <= 2 ? label : label.replaceAll(plain, plain[0]);
 	};
-	if (!campIdentityImageMode || newDecadeStyle === "onlineUI") {
+	if (!campIdentityImageMode || newDecadeStyle === "onlineUI" || newDecadeStyle === "babysha") {
 		this._lastCampTask = null;
 		showText();
 		return;
 	}
 
-	const prefix = newDecadeStyle === "off" ? "image/styles/shousha/name2_" : newDecadeStyle === "babysha" ? "image/styles/baby/hs_" : "image/styles/decade/name_";
+	const prefix = newDecadeStyle === "off" ? "image/styles/shousha/name2_" : "image/styles/decade/name_";
 	const task = (async () => {
 		const showImage = async url => {
 			if (!url) return false;

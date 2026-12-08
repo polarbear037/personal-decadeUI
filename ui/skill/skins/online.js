@@ -9,6 +9,7 @@ import { skillButtonTooltip } from "../../../src/ui/skillButtonTooltip.js";
 import { syncOnlineJudgeLayout } from "../../../src/ui/online-judge-layout.js";
 
 const ASSETS_PATH = "extension/十周年UI/ui/assets/skill/online";
+let limitedEffectSequence = 0;
 
 function getOnlineConversionState(skillId) {
 	const markNode = game.me?.node?.xSkillMarks?.querySelector(`.skillMarkItem.zhuanhuanji[data-id="${skillId}"]`);
@@ -119,11 +120,7 @@ function updateSkillUsabilityEffects(container) {
 		const activeSkillResolving = type === "active" && skillActive;
 		node.classList.toggle("skill-actively-resolving", activeSkillResolving);
 		node.classList.toggle("skill-passively-resolving", type === "passive" && skillActive);
-		if (!usable) {
-			node.classList.remove("has-skill-usability-fx", "skill-actively-resolving", "skill-passively-resolving");
-			continue;
-		}
-		node.classList.add("has-skill-usability-fx");
+		node.classList.toggle("has-skill-usability-fx", usable);
 	}
 }
 
@@ -442,45 +439,48 @@ export function createOnlineSkillPlugin(lib, game, ui, get, ai, _status, app) {
 
 		_extendUI() {
 			ui.updateSkillControl = (player, clear) => {
-				const eSkills = player.getSkills("e", true, false).slice(0);
-				eSkills.addArray(plugin._getExtraEquipSkills(player));
-				let skills = player.getSkills("invisible", null, false);
-				let gSkills = ui.skills2?.skills.length ? ui.skills2.skills.filter(skill => skill !== "_recasting") : null;
-
-				skills = skills.filter(skill => {
-					const info = get.info(skill);
-					return !info?.nopop || info.enable || skill.startsWith("olhedao_tianshu_");
-				});
-
-				const iSkills = player.invisibleSkills.slice(0);
-				game.expandSkills(iSkills);
-				skills.addArray(iSkills.filter(s => get.info(s)?.enable));
-
-				// 过滤掉通过global关联的技能，避免重复
-				if (gSkills) {
-					const globalSkills = new Set();
-					skills.forEach(s => {
-						const info = get.info(s);
-						if (info?.global) {
-							const globals = Array.isArray(info.global) ? info.global : [info.global];
-							globals.forEach(g => globalSkills.add(g));
-						}
-					});
-					gSkills = gSkills.filter(s => !globalSkills.has(s));
-				}
-
+				const playerSkills = player.getSkills("invisible", null, false);
 				if (player === game.me) {
-					const skillControl = ui.create.skillControl(clear);
-					skillControl.add(skills, eSkills);
-					if (gSkills?.length) skillControl.setGSkills(gSkills, eSkills);
-					skillControl.addCachedGSkills(eSkills);
-					skillControl.update();
+					const eSkills = player.getSkills("e", true, false).slice(0);
+					eSkills.addArray(plugin._getExtraEquipSkills(player));
+					let skills = playerSkills;
+					let gSkills = ui.skills2?.skills.length ? ui.skills2.skills.filter(skill => skill !== "_recasting") : null;
+
+					skills = skills.filter(skill => {
+						const info = get.info(skill);
+						return !info?.nopop || info.enable || skill.startsWith("olhedao_tianshu_");
+					});
+
+					const iSkills = player.invisibleSkills.slice(0);
+					game.expandSkills(iSkills);
+					skills.addArray(iSkills.filter(s => get.info(s)?.enable));
+
+					// 过滤掉通过global关联的技能，避免重复
+					if (gSkills) {
+						const globalSkills = new Set();
+						skills.forEach(s => {
+							const info = get.info(s);
+							if (info?.global) {
+								const globals = Array.isArray(info.global) ? info.global : [info.global];
+								globals.forEach(g => globalSkills.add(g));
+							}
+						});
+						gSkills = gSkills.filter(s => !globalSkills.has(s));
+					}
+
+					const control = ui.create.skillControl();
+					if (gSkills?.length) control.setGSkills(gSkills);
+					const buttons = new Map();
+					control.add(skills, eSkills, buttons);
+					control.addCachedGSkills(eSkills, buttons);
+					control.renderButtons(buttons, clear);
+					control.update();
 					game.addVideo("updateSkillControl", player, clear);
 				}
 
 				const xiandingji = {};
 				const juexingji = {};
-				player.getSkills("invisible", null, false).forEach(skill => {
+				playerSkills.forEach(skill => {
 					const info = get.info(skill);
 					if (!info) return;
 					if (get.is.zhuanhuanji(skill, player) || info.limited || info.intro?.content === "limited") {
@@ -527,209 +527,111 @@ export function createOnlineSkillPlugin(lib, game, ui, get, ai, _status, app) {
 			},
 
 			// 添加缓存的gskill到DOM
-			addCachedGSkills(eSkills) {
-				if (!this._cachedGSkills?.length) return this;
-				const nativeSkillSet = plugin.getNativeSkillSet();
-
-				this._cachedGSkills.forEach(skillId => {
-					if (this.querySelector(`[data-id="${skillId}"]`)) return;
-
-					const info = get.info(skillId);
-					if (!info) return;
-
-					if (shouldSkipEquipSkill(skillId, eSkills, { lib, game, ui, get, ai, _status })) return;
-
-					const skillName = get.translation(skillId);
-					let finalName = skillName.slice(0, 2);
-
-					if (lib.skill[skillId]?.zhuanhuanji) {
-						const imgType = getOnlineConversionState(skillId);
-						const imgPath = `${ASSETS_PATH}/skillitem_yinyang_${imgType === "yang" ? "bg1" : "bg2"}.png`;
-						finalName = `<img src="${imgPath}" class="skill-zhuanhuanji-img">${skillName}`;
-					}
-
-					const cls = info.limited ? ".xiandingji.enable-skill" : ".skillitem.enable-skill";
-					const node = ui.create.div(cls, this.node.combined);
-					node.innerHTML = finalName;
-					ensureSkillLabelContent(node);
-					node.dataset.id = skillId;
-					node.dataset.gskill = "true";
-
-					if (info.limited) {
-						const passImg = document.createElement("img");
-						passImg.className = "skill-xianding-pass";
-						passImg.src = `${ASSETS_PATH}/skillitem_xianding_active.png`;
-						node.style.position = "relative";
-						node.appendChild(passImg);
-					}
-
-					if (!nativeSkillSet.has(skillId)) {
-						const dot = document.createElement("img");
-						dot.className = "skill-yellow-dot";
-						dot.src = `${ASSETS_PATH}/skillitem_extra_active.png`;
-						node.style.position = "relative";
-						node.appendChild(dot);
-					}
-
-					app.listen(node, plugin.clickSkill);
-
-					// 添加悬浮提示
-					skillButtonTooltip.attach(node, skillId, game.me);
-				});
+			addCachedGSkills(eSkills, buttons) {
+				const planned = buttons || new Map();
+				for (const id of this._cachedGSkills || []) {
+					if (planned.has(id) || !get.info(id)) continue;
+					if (shouldSkipEquipSkill(id, eSkills, { lib, game, ui, get, ai, _status })) continue;
+					planned.set(id, { active: true, global: true, name: get.translation(id) });
+				}
+				if (!buttons) this.renderButtons(planned);
 				return this;
 			},
 
-			add(skill, eSkills) {
-				if (Array.isArray(skill)) {
-					skill.forEach(s => this.add(s, eSkills));
-					return this;
+			add(skill, eSkills, buttons) {
+				const planned = buttons || new Map();
+				const separateEquip = lib.config.extension_十周年UI_aloneEquip && eSkills?.length;
+				const equipped = new Set(separateEquip ? game.expandSkills(eSkills.slice()) : []);
+				for (const id of Array.isArray(skill) ? skill : [skill]) {
+					if (separateEquip && game.expandSkills([id]).some(s => equipped.has(s))) continue;
+					const info = get.info(id);
+					const related = [id];
+					for (const group of [info?.group, info?.global]) {
+						if (group) related.push(...[].concat(group).filter(s => lib.skill[s]));
+					}
+					const items = related.map(s => app.get.skillInfo(s));
+					const active = items.filter(item => item.type === "enable");
+					for (const item of active.length ? active : items) {
+						if (planned.has(item.id) || equipped.has(item.id)) continue;
+						if (!active.length && (!item.info || !item.translation || eSkills?.includes(item.id))) continue;
+						planned.set(item.id, { active: !!active.length, global: false, name: get.translation(item.name) });
+					}
 				}
-				if (lib.config["extension_十周年UI_aloneEquip"] && eSkills?.length) {
-					const expandedE = game.expandSkills(eSkills.slice());
-					const expandedS = game.expandSkills([skill]);
-					if (expandedS.some(s => expandedE.includes(s))) return this;
-				}
+				if (!buttons) this.renderButtons(planned);
+				return this;
+			},
 
-				// 展开技能(含group/global)
-				const expandWithGlobal = skillId => {
-					const result = [skillId];
-					const info = get.info(skillId);
-					if (info?.group) {
-						const groups = Array.isArray(info.group) ? info.group : [info.group];
-						groups.forEach(g => {
-							if (lib.skill[g]) result.push(g);
-						});
+			renderButtons(buttons, clear) {
+				const container = this.node.combined;
+				const existing = new Map(Array.from(container.children, node => [node.dataset.id, node]));
+				const native = plugin.getNativeSkillSet();
+				const ordered = [];
+				for (const [id, item] of buttons) {
+					const conversion = lib.skill[id]?.zhuanhuanji ? getOnlineConversionState(id) : "";
+					const label = conversion ? item.name : item.name.slice(0, 2);
+					const limited = !!lib.skill[id]?.limited;
+					const extra = !native.has(id);
+					let node = existing.get(id);
+					existing.delete(id);
+					const old = node?._onlineButton;
+					if (node && (!clear || old?.player === game.me && old.label === label && old.conversion === conversion &&
+						old.active === item.active && old.global === item.global && old.limited === limited && old.extra === extra)) {
+						ordered.push(node);
+						continue;
 					}
-					if (info?.global) {
-						const globals = Array.isArray(info.global) ? info.global : [info.global];
-						globals.forEach(g => {
-							if (lib.skill[g]) result.push(g);
-						});
-					}
-					return result;
-				};
-
-				const nativeSkillSet = plugin.getNativeSkillSet();
-				const skills = expandWithGlobal(skill).map(s => app.get.skillInfo(s));
-				const enableSkills = skills.filter(s => s.type === "enable");
-				// 优先显示主动技能
-				const showSkills = enableSkills.length ? enableSkills : skills;
-
-				// 排序：主动技 > 被动技
-				showSkills.sort((a, b) => {
-					const aIsEnable = a.type === "enable";
-					const bIsEnable = b.type === "enable";
-					if (aIsEnable && !bIsEnable) return -1;
-					if (!aIsEnable && bIsEnable) return 1;
-					return 0;
-				});
-
-				showSkills.forEach(item => {
-					let node = this.querySelector(`[data-id="${item.id}"]`);
-					if (node) return;
-					if (lib.config["extension_十周年UI_aloneEquip"] && eSkills?.length) {
-						if (game.expandSkills(eSkills.slice()).includes(item.id)) return;
-					}
-
-					const skillName = get.translation(item.name);
-					let finalName = skillName.slice(0, 2);
-
-					// 转换技图标
-					if (lib.skill[item.id]?.zhuanhuanji) {
-						const imgType = getOnlineConversionState(item.id);
-						const imgPath = `${ASSETS_PATH}/skillitem_yinyang_${imgType === "yang" ? "bg1" : "bg2"}.png`;
-						finalName = `<img src="${imgPath}" class="skill-zhuanhuanji-img">${skillName}`;
-					}
-
-					if (item.type === "enable") {
-						const cls = lib.skill[item.id].limited ? ".xiandingji.enable-skill" : ".skillitem.enable-skill";
-						node = ui.create.div(cls, this.node.combined);
-						node.innerHTML = finalName;
-						ensureSkillLabelContent(node);
-						node.dataset.id = item.id;
-
-						// 限定技pass图标
-						if (lib.skill[item.id].limited) {
-							const passImg = document.createElement("img");
-							passImg.className = "skill-xianding-pass";
-							passImg.src = `${ASSETS_PATH}/skillitem_xianding_active.png`;
-							node.style.position = "relative";
-							node.appendChild(passImg);
-						}
-
-						// 额外技能黄点
-						if (!nativeSkillSet.has(item.id)) {
-							const dot = document.createElement("img");
-							dot.className = "skill-yellow-dot";
-							dot.src = `${ASSETS_PATH}/skillitem_extra_active.png`;
-							node.style.position = "relative";
-							node.appendChild(dot);
-						}
-
-						app.listen(node, plugin.clickSkill);
-
-						// 添加悬浮提示
-						skillButtonTooltip.attach(node, item.id, game.me);
-
-						return;
-					}
-
-					if (!item.info || !item.translation) return;
-					if (eSkills?.includes(item.id)) return;
-
-					node = ui.create.div(".skillitem.trigger-skill", this.node.combined, finalName);
+					node?.remove();
+					const cls = item.active ? (limited ? ".xiandingji.enable-skill" : ".skillitem.enable-skill") : ".skillitem.trigger-skill";
+					node = ui.create.div(cls, container);
+					node.dataset.id = id;
+					if (item.global) node.dataset.gskill = "true";
+					node.innerHTML = conversion ? `<img src="${ASSETS_PATH}/skillitem_yinyang_${conversion === "yang" ? "bg1" : "bg2"}.png" class="skill-zhuanhuanji-img">${label}` : label;
 					ensureSkillLabelContent(node);
-					node.dataset.id = item.id;
-
-					// 添加悬浮提示
-					skillButtonTooltip.attach(node, item.id, game.me);
-
-					// 限定技pass图标
-					if (lib.skill[item.id].limited) {
-						const passImg = document.createElement("img");
-						passImg.className = "skill-xianding-pass";
-						passImg.src = `${ASSETS_PATH}/skillitem_xianding_active.png`;
-						node.style.position = "relative";
-						node.appendChild(passImg);
+					if (limited || extra) node.style.position = "relative";
+					if (limited) {
+						const pass = document.createElement("img");
+						pass.className = "skill-xianding-pass";
+						pass.src = `${ASSETS_PATH}/skillitem_xianding_active.png`;
+						node.appendChild(pass);
 					}
-
-					// 额外技能黄点
-					if (!nativeSkillSet.has(item.id)) {
+					if (extra) {
 						const dot = document.createElement("img");
 						dot.className = "skill-yellow-dot";
 						dot.src = `${ASSETS_PATH}/skillitem_extra_active.png`;
-						node.style.position = "relative";
 						node.appendChild(dot);
 					}
+					if (item.active) app.listen(node, plugin.clickSkill);
+					skillButtonTooltip.attach(node, id, game.me);
+					node._onlineButton = { player: game.me, label, conversion, active: item.active, global: item.global, limited, extra };
+					ordered.push(node);
+				}
+				if (clear) {
+					for (const stale of existing.values()) stale.remove();
+					this.orderButtons(ordered);
+				}
+			},
 
-					// 添加悬浮提示
-					skillButtonTooltip.attach(node, item.id, game.me);
-				});
-				return this;
+			orderButtons(nodes) {
+				const container = this.node.combined;
+				const ordered = nodes.sort((a, b) => Number(b.classList.contains("enable-skill")) - Number(a.classList.contains("enable-skill")));
+				for (let i = 0; i < ordered.length; i++) {
+					const current = container.children[i];
+					if (ordered[i] !== current) container.insertBefore(ordered[i], current || null);
+				}
 			},
 
 			update() {
 				const skills = getAvailableSkills(ui);
 
-				// 重新排序
-				const combinedNodes = Array.from(this.node.combined.childNodes);
-				if (combinedNodes.length > 1) {
-					combinedNodes.sort((a, b) => {
-						const aIsEnable = a.classList.contains("enable-skill");
-						const bIsEnable = b.classList.contains("enable-skill");
-						if (aIsEnable && !bIsEnable) return -1;
-						if (!aIsEnable && bIsEnable) return 1;
-						return 0;
-					});
-					combinedNodes.forEach(node => this.node.combined.appendChild(node));
+				// 增量 add 可能追加主动技；已排好时不移动节点，保留动图与指针状态。
+				if (this.node.combined.querySelector(":scope > .trigger-skill ~ .enable-skill")) {
+					this.orderButtons(Array.from(this.node.combined.children));
 				}
-
 				updateSkillUsability(this.node.combined.childNodes, skills, { lib, game, ui, get, ai, _status });
 				updateSkillUsabilityEffects(this.node.combined);
 
 				const count = this.node.combined.childNodes.length;
 				const level = count > 2 ? 4 : count > 0 ? 2 : 0;
-				ui.arena.dataset.sclevel = level;
+				if (ui.arena.dataset.sclevel !== String(level)) ui.arena.dataset.sclevel = level;
 				syncOnlineJudgeLayout(game.me);
 
 				// >6个技能时滚动，否则关闭滚动并启用回弹
@@ -818,11 +720,32 @@ export function createOnlineSkillPlugin(lib, game, ui, get, ai, _status, app) {
 				if (player.hiddenSkills.includes(skill) && player !== game.me) return;
 				const info = lib.skill[skill];
 				let item = node.querySelector(`[data-id="${skill}"]`);
+				const justUsed = used && item && !item.classList.contains("used");
 				if (!item) {
 					if (info.zhuanhuanji) {
 						item = ui.create.div(".skillMarkItem.zhuanhuanji", node, "");
 					} else {
 						item = ui.create.div(".skillMarkItem.xiandingji", node, get.translation(skill).slice(0, 2));
+					}
+				}
+				if (player === game.me && info.limited && info.enable) {
+					const button = used && !_status.over && lib.config.extension_十周年UI_newDecadeStyle === "onlineUI"
+						&& ui.skillControl?.node.combined.querySelector(`.xiandingji.enable-skill[data-id="${skill}"]`);
+					if (button) {
+						// 技能栏定时重建，复用同一张动图，让单次动画播完并停在末帧。
+						if (justUsed) {
+							const effect = new Image();
+							effect.className = "skill-xianding-effect";
+							effect.alt = "";
+							// 每次真实消耗单独计帧，避免浏览器复用上次已停在末帧的资源。
+							effect.src = `${ASSETS_PATH}/fx_UI_AnNIu_XianDing_new_play_once.png?use=${++limitedEffectSequence}`;
+							item._limitedButtonEffect = effect;
+						}
+						const effect = item._limitedButtonEffect;
+						if (effect && effect.parentNode !== button) button.appendChild(effect);
+					} else if (item._limitedButtonEffect) {
+						item._limitedButtonEffect.remove();
+						delete item._limitedButtonEffect;
 					}
 				}
 				item.classList.toggle("used", used);
@@ -832,7 +755,7 @@ export function createOnlineSkillPlugin(lib, game, ui, get, ai, _status, app) {
 					item.classList.toggle("yang", state === "yang");
 					item._decadeUIConversionState = state;
 				}
-				item.dataset.id = skill;
+				if (item.dataset.id !== skill) item.dataset.id = skill;
 			});
 
 			Array.from(node.querySelectorAll(".juexingji")).forEach(item => {
@@ -845,7 +768,7 @@ export function createOnlineSkillPlugin(lib, game, ui, get, ai, _status, app) {
 				const info = lib.skill[skill];
 				const cls = info.dutySkill ? ".skillMarkItem.duty" : ".skillMarkItem.juexingji";
 				const item = ui.create.div(cls, node, get.translation(skill).charAt(0));
-				item.dataset.id = skill;
+				if (item.dataset.id !== skill) item.dataset.id = skill;
 			});
 		},
 

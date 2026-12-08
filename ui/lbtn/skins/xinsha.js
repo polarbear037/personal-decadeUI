@@ -113,6 +113,7 @@ export function createXinshaLbtnPlugin(lib, game, ui, get, ai, _status, app) {
 				document.body.style.setProperty("--yjcm-unit", `${unit}px`);
 				// 采用参考图中 LuckCardView 的582宽条，横向乘ui.factorX(1)=USE_WIDTH/1334。
 				document.body.style.setProperty("--yjcm-progress-width", `${582 * sceneWidth / 1334 * unit}px`);
+				document.body.style.setProperty("--yjcm-progress-factor-x", String(sceneWidth / 1334));
 				ui.window.style.setProperty("--yjcm-scene-x", `${insetX}px`);
 				ui.window.style.setProperty("--yjcm-scene-y", `${insetY}px`);
 				// arena 有内缩，官方锚点按完整游戏窗口换算，不能直接套 arena 百分比。

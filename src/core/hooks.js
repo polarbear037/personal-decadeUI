@@ -1,6 +1,7 @@
 import { lib, _status, get, ui } from "noname";
 import { isHandCardAvailable } from "../ui/handcard-selection.js";
 import { createXinshaPlayerAvatar } from "../ui/xinsha-player-avatar.js";
+import { syncBabyActionButtons } from "../ui/baby-action-buttons.js";
 function e() {
 	if (globalThis.decadeUI?.create) globalThis.decadeUI.create.playerAvatar = createXinshaPlayerAvatar;
 	lib.hooks.checkCard.push(function (card, event) {
@@ -27,10 +28,12 @@ function e() {
 		1 == card.dataset.views || (card.number == a && card.suit == s) || decadeUI.cardTempSuitNum(card, s, a);
 	}),
 		lib.hooks.checkEnd.push(function () {
+			syncBabyActionButtons(ui.confirm);
 			if ("chooseToUse" !== _status.event?.name || "phase" !== _status.event.type || "cancel" !== ui.confirm?.lastChild.link) return;
 			const e = lib.config.extension_十周年UI_newDecadeStyle;
 			let t = "回合结束";
 			("onlineUI" === e ? (t = "取消") : _status.event.skill || (ui.selected?.cards ?? []).length > 0 || (e === "othersOff" && (ui.selected.targets.length || ui.selected.buttons.length)) ? (t = "off" === e ? `<img draggable='false' src=${lib.assetURL}extension/十周年UI/ui/assets/lbtn/uibutton/QX.png>` : "取消") : "off" === e && (t = `<img draggable='false' src=${lib.assetURL}extension/十周年UI/ui/assets/lbtn/uibutton/jscp.png>`), (ui.confirm.lastChild.innerHTML = t));
+			syncBabyActionButtons(ui.confirm);
 			const n = ui.confirm.custom;
 			ui.confirm.custom = function (...args) {
 				("function" == typeof n && n(...args), ui.cardDialog && (ui.cardDialog.close(), delete ui.cardDialog));

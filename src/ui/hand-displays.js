@@ -8,7 +8,6 @@ export function positionHandDisplays(player) {
 	// 两者使用相同的坐标系，兼容 documentZoom 及皮肤切换的 DOMRect 包装。
 	const host = (ui.window || document.documentElement).getBoundingClientRect();
 	const onRight = bounds.left + bounds.width / 2 >= host.left + host.width / 2;
-	const offset = "calc(100% + var(--handdisplays-gap, 20px))";
-	panel.style.left = onRight ? "auto" : offset;
-	panel.style.right = onRight ? offset : "auto";
+	panel.style.left = onRight ? "auto" : "calc(100% + var(--handdisplays-right-gap, var(--handdisplays-gap, 20px)))";
+	panel.style.right = onRight ? "calc(100% + var(--handdisplays-gap, 20px))" : "auto";
 }

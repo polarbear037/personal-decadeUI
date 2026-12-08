@@ -4,10 +4,14 @@
  */
 import { lib, game, ui, get, ai, _status } from "noname";
 import { createBaseLbtnPlugin } from "./base.js";
+import { syncBabyActionButtons } from "../../../src/ui/baby-action-buttons.js";
+import { createBabyBackgroundSelector } from "./baby-backgrounds.js";
 
 export function createBabyLbtnPlugin(lib, game, ui, get, ai, _status, app) {
 	const base = createBaseLbtnPlugin(lib, game, ui, get, ai, _status, app);
 	const assetPath = "extension/十周年UI/ui/assets/lbtn/";
+	const hudAssets = `${lib.assetURL}extension/十周年UI/image/ui/baby/`;
+	const backgrounds = createBabyBackgroundSelector(lib, game, ui, get, _status);
 
 	return {
 		...base,
@@ -40,12 +44,12 @@ export function createBabyLbtnPlugin(lib, game, ui, get, ai, _status, app) {
 		initArenaReady() {
 			const self = this;
 			lib.arenaReady.push(() => {
+				backgrounds.restore();
+				if (_status.connectMode) lib.hooks.gameStart.add(backgrounds.restore);
 				self.initRoundUpdate();
 				self.initPlayerNicknames();
-				self.createConfigButton();
-				self.createSortButton();
-				self.createSelectAllButton();
-				self.createTopRightMenu();
+				self.createTableTools();
+				self.createTopLeftMenu();
 			});
 		},
 
@@ -88,82 +92,37 @@ export function createBabyLbtnPlugin(lib, game, ui, get, ai, _status, app) {
 			else lib.arenaReady?.push(initObserver);
 		},
 
-		// 创建配置按钮
-		createConfigButton() {
-			const btn = ui.create.node("div");
-			btn.style.cssText = "display:block;--w:56px;--h:calc(var(--w)*74/71);width:var(--w);height:var(--h);position:absolute;bottom:13%;left:53px;right:auto;background-color:transparent;z-index:1;";
-
-			btn.onclick = () => {
-				game.playAudio(`../${assetPath}CD/button.mp3`);
-				ui.click.configMenu?.();
-				ui.system1.classList.remove("shown");
-				ui.system2.classList.remove("shown");
-			};
-
-			document.body.appendChild(btn);
-		},
-
-		// 创建整理手牌按钮
-		createSortButton() {
-			const self = this;
-			const isRight = lib.config["extension_十周年UI_rightLayout"] === "on";
-
-			const btn = ui.create.node("img");
-			btn.src = `${lib.assetURL}${assetPath}uibutton/hs_zhengli.png`;
-			btn.style.cssText = `display:block;position:absolute;background-color:transparent;width:85px;height:50px;bottom:18%;left:22px;z-index:4;right:auto;${isRight ? "right:calc(100% - 380px);z-index:3;" : "right:calc(100% - 1260px);z-index:3;"}`;
-
-			btn.onclick = () => self.sortHandCards();
-
-			document.body.appendChild(btn);
-		},
-
-		// 创建全选按钮
-		createSelectAllButton() {
-			const self = this;
-			const isRight = lib.config["extension_十周年UI_rightLayout"] === "on";
-
-			const btn = ui.create.node("img");
-
-			const updateImage = () => {
-				btn.src = ui.selected.cards.length > 0 ? `${lib.assetURL}${assetPath}uibutton/fanxuanhs.png` : `${lib.assetURL}${assetPath}uibutton/quanxuanhs.png`;
-			};
-			updateImage();
-
-			btn.style.cssText = `display:none;position:absolute;background-color:transparent;width:85px;height:50px;bottom:26%;left:22px;z-index:4;right:auto;${isRight ? "right:calc(100% - 295px);z-index:3;" : "right:calc(100% - 1175px);z-index:3;"}`;
-
-			btn.onclick = () => {
+		createTableTools() {
+			const tools = ui.create.div(".baby-table-tools", ui.arena);
+			const all = ui.create.div(".baby-select-all-button", "全选", tools, () => {
 				game.playAudio("../extension/十周年UI/audio/card_click.mp3");
-				self.toggleSelectAllCards(updateImage);
-			};
+				this.toggleSelectAllCards(updateSelectAll);
+			});
+			ui.create.div(".baby-sort-button", "整理", tools, () => this.sortHandCards());
+			ui.create.div(".meiguiButton_new", tools).setAttribute("aria-label", "互动");
+			ui.create.div(".jiluButton_new", tools, ui.click.pause).setAttribute("aria-label", "交流");
 
-			// 定时检测是否显示
-			setInterval(() => {
+			function updateSelectAll() {
 				const event = _status.event;
-				if (!event?.isMine?.() || !event.allowChooseAll || event.complexCard || event.complexSelect) {
-					btn.style.display = "none";
-					return;
-				}
-				const selectCard = event.selectCard;
-				if (!selectCard) {
-					btn.style.display = "none";
-					return;
-				}
-				const range = get.select(selectCard);
-				btn.style.display = range[1] > 1 ? "block" : "none";
-				updateImage();
-			}, 100);
-
-			document.body.appendChild(btn);
+				const available = event?.isMine?.() && event.allowChooseAll && !event.complexCard && !event.complexSelect
+					&& event.selectCard && get.select(event.selectCard)[1] > 1;
+				all.hidden = !available;
+				const selected = ui.selected.cards.length > 0;
+				all.classList.toggle("selected", selected);
+				const label = selected ? "反选" : "全选";
+				if (all.textContent !== label) all.textContent = label;
+			}
+			updateSelectAll();
+			setInterval(updateSelectAll, 100);
 		},
 
-		// 创建右上角菜单
-		createTopRightMenu() {
-			const self = this;
-
+		createTopLeftMenu() {
 			const menuBtn = ui.create.node("img");
-			menuBtn.src = `${lib.assetURL}${assetPath}CD/hs_caidan.png`;
-			menuBtn.style.cssText = "display:block;--w:56px;--h:calc(var(--w)*74/71);width:var(--w);height:var(--h);position:absolute;top:10px;left:40px;background-color:transparent;z-index:3;";
-			document.body.appendChild(menuBtn);
+			menuBtn.classList.add("baby-game-menu-button");
+			menuBtn.alt = "菜单";
+			menuBtn.tabIndex = 0;
+			menuBtn.src = `${hudAssets}menuBtn.png`;
+			ui.window.appendChild(menuBtn);
 
 			let menuPopup = null;
 
@@ -178,10 +137,10 @@ export function createBabyLbtnPlugin(lib, game, ui, get, ai, _status, app) {
 					closeMenu();
 				});
 
-				ui.create.div(".HOME", menuPopup);
+				const toolbar = ui.create.div(".baby-menu-tools", menuPopup);
 
 				// 设置
-				const szBtn = ui.create.div(".SZ", menuPopup);
+				const szBtn = ui.create.div(".SZ", toolbar);
 				szBtn.addEventListener("click", () => {
 					game.playAudio(`../${assetPath}CD/button.mp3`);
 					ui.click.configMenu?.();
@@ -191,28 +150,32 @@ export function createBabyLbtnPlugin(lib, game, ui, get, ai, _status, app) {
 				});
 
 				// 离开
-				const lkBtn = ui.create.div(".LK", menuPopup);
+				const lkBtn = ui.create.div(".LK", toolbar);
 				lkBtn.addEventListener("click", () => {
 					game.playAudio(`../${assetPath}CD/button.mp3`);
 					window.location.reload();
 				});
 
-				// 背景
-				const bjBtn = ui.create.div(".BJ", menuPopup);
-				bjBtn.addEventListener("click", () => {
+				// “反馈”贴图是欢杀桌面切换的入口。
+				const bjBtn = ui.create.div(".BJ", toolbar);
+				bjBtn.setAttribute("aria-label", "切换桌面");
+				bjBtn.addEventListener("click", event => {
+					event.stopPropagation();
 					game.playAudio(`../${assetPath}CD/button.mp3`);
-					self.openBackgroundSelector(`../${assetPath}shousha/caidan.mp3`);
+					closeMenu();
+					backgrounds.open(menuBtn);
 				});
 
 				// 投降
-				const txBtn = ui.create.div(".TX", menuPopup);
+				const txBtn = ui.create.div(".TX", toolbar);
 				txBtn.addEventListener("click", () => {
 					game.playAudio(`../${assetPath}CD/button.mp3`);
 					game.over();
 				});
 
 				// 托管
-				const tgBtn = ui.create.div(".TG", menuPopup);
+				const tgBtn = ui.create.div(".TG.tuoguanButton", toolbar);
+				toolbar.append(tgBtn, txBtn, bjBtn, lkBtn);
 				tgBtn.addEventListener("click", () => {
 					game.playAudio(`../${assetPath}CD/button.mp3`);
 					ui.click.auto();
@@ -227,32 +190,30 @@ export function createBabyLbtnPlugin(lib, game, ui, get, ai, _status, app) {
 			};
 
 			menuBtn.onclick = () => (menuPopup ? closeMenu() : openMenu());
+			menuBtn.onkeydown = event => {
+				if (event.key !== "Enter" && event.key !== " ") return;
+				event.preventDefault();
+				menuBtn.click();
+			};
 		},
 
 		create: {
 			control() {},
 
 			confirm() {
-				return base.create.confirm();
+				const confirm = base.create.confirm();
+				const update = confirm.update;
+				confirm.update = function (...args) {
+					const result = update.apply(this, args);
+					syncBabyActionButtons(this);
+					return result;
+				};
+				syncBabyActionButtons(confirm);
+				return confirm;
 			},
 
 			handcardNumber() {
 				const isRight = lib.config["extension_十周年UI_rightLayout"] === "on";
-
-				// 设置按钮
-				ui.create.div(".settingButton", ui.arena);
-
-				// 功能按钮
-				if (isRight) {
-					ui.create.div(".jiluButton_new", ui.arena, ui.click.pause);
-					ui.create.div(".meiguiButton_new", ui.arena);
-				} else {
-					ui.create.div(".jiluButton_new1", ui.arena, ui.click.pause);
-					ui.create.div(".meiguiButton_new1", ui.arena);
-				}
-
-				// 托管按钮
-				ui.create.div(".tuoguanButton", ui.arena, ui.click.auto);
 
 				// 手牌数量
 				const className = isRight ? ".handcardNumber" : ".handcardNumber1";
@@ -280,11 +241,12 @@ export function createBabyLbtnPlugin(lib, game, ui, get, ai, _status, app) {
 			},
 
 			cardRoundTime() {
-				const node = ui.create.div(".cardRoundNumber", ui.arena, ui.click.pause).hide();
+				const node = ui.create.div(".cardRoundNumber", ui.window, ui.click.pause).hide();
 				node.node = {
 					cardPileNumber: ui.create.div(".cardPileNumber", node),
 					roundNumber: ui.create.div(".roundNumber", node),
 					time: ui.create.div(".time", node),
+					record: ui.create.div(".baby-record-label", "记录", node),
 				};
 
 				node.updateRoundCard = function () {

@@ -10,7 +10,7 @@ const e = {
 			const e = "off" === lib.config.extension_十周年UI_newDecadeStyle,
 				effectName = e ? "effect_youxikaishi_shousha" : "effect_youxikaishi",
 				audioSetting = lib.config.extension_十周年UI_gameStartAudio,
-				audio = "shousha" === audioSetting ? "audio/game_start_shousha.mp3" : "online" === audioSetting ? "audio/kaizhan.ogg" : "audio/game_start.mp3",
+				audio = "shousha" === audioSetting ? "audio/game_start_shousha.mp3" : "online" === audioSetting ? "audio/kaizhan.ogg" : "baby" === audioSetting ? "audio/game_start_baby.mp3" : "audio/game_start.mp3",
 				scaleFactor = e ? 1.5 : 0.76;
 			const playGameStartAudio = () => game.playAudio("../extension", decadeUI.extensionName, audio);
 			if ("online" !== audioSetting) playGameStartAudio();

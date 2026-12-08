@@ -1,0 +1,1035 @@
+{
+  "errors": [],
+  "cases": [
+    {
+      "style": "onlineUI",
+      "promptStyle": "off",
+      "lines": 1,
+      "arenaHeight": 720,
+      "samples": [
+        {
+          "value": 0,
+          "saved": 0,
+          "bottom": 710,
+          "cssBottom": 10
+        },
+        {
+          "value": 5,
+          "saved": 5,
+          "bottom": 674,
+          "cssBottom": 46
+        },
+        {
+          "value": 10,
+          "saved": 10,
+          "bottom": 638,
+          "cssBottom": 82
+        },
+        {
+          "value": 15,
+          "saved": 15,
+          "bottom": 602,
+          "cssBottom": 118
+        },
+        {
+          "value": 20,
+          "saved": 20,
+          "bottom": 566,
+          "cssBottom": 154
+        },
+        {
+          "value": 30,
+          "saved": 30,
+          "bottom": 494,
+          "cssBottom": 226
+        },
+        {
+          "value": 40,
+          "saved": 40,
+          "bottom": 422,
+          "cssBottom": 298
+        },
+        {
+          "value": 100,
+          "saved": 100,
+          "bottom": -10,
+          "cssBottom": 730
+        }
+      ]
+    },
+    {
+      "style": "onlineUI",
+      "promptStyle": "off",
+      "lines": 3,
+      "arenaHeight": 720,
+      "samples": [
+        {
+          "value": 0,
+          "saved": 0,
+          "bottom": 710,
+          "cssBottom": 10
+        },
+        {
+          "value": 5,
+          "saved": 5,
+          "bottom": 674,
+          "cssBottom": 46
+        },
+        {
+          "value": 10,
+          "saved": 10,
+          "bottom": 638,
+          "cssBottom": 82
+        },
+        {
+          "value": 15,
+          "saved": 15,
+          "bottom": 602,
+          "cssBottom": 118
+        },
+        {
+          "value": 20,
+          "saved": 20,
+          "bottom": 566,
+          "cssBottom": 154
+        },
+        {
+          "value": 30,
+          "saved": 30,
+          "bottom": 494,
+          "cssBottom": 226
+        },
+        {
+          "value": 40,
+          "saved": 40,
+          "bottom": 422,
+          "cssBottom": 298
+        },
+        {
+          "value": 100,
+          "saved": 100,
+          "bottom": -10,
+          "cssBottom": 730
+        }
+      ]
+    },
+    {
+      "style": "onlineUI",
+      "promptStyle": "online",
+      "lines": 1,
+      "arenaHeight": 720,
+      "samples": [
+        {
+          "value": 0,
+          "saved": 0,
+          "bottom": 710,
+          "cssBottom": 10
+        },
+        {
+          "value": 5,
+          "saved": 5,
+          "bottom": 674,
+          "cssBottom": 46
+        },
+        {
+          "value": 10,
+          "saved": 10,
+          "bottom": 638,
+          "cssBottom": 82
+        },
+        {
+          "value": 15,
+          "saved": 15,
+          "bottom": 602,
+          "cssBottom": 118
+        },
+        {
+          "value": 20,
+          "saved": 20,
+          "bottom": 566,
+          "cssBottom": 154
+        },
+        {
+          "value": 30,
+          "saved": 30,
+          "bottom": 494,
+          "cssBottom": 226
+        },
+        {
+          "value": 40,
+          "saved": 40,
+          "bottom": 422,
+          "cssBottom": 298
+        },
+        {
+          "value": 100,
+          "saved": 100,
+          "bottom": -10,
+          "cssBottom": 730
+        }
+      ]
+    },
+    {
+      "style": "onlineUI",
+      "promptStyle": "online",
+      "lines": 3,
+      "arenaHeight": 720,
+      "samples": [
+        {
+          "value": 0,
+          "saved": 0,
+          "bottom": 710,
+          "cssBottom": 10
+        },
+        {
+          "value": 5,
+          "saved": 5,
+          "bottom": 674,
+          "cssBottom": 46
+        },
+        {
+          "value": 10,
+          "saved": 10,
+          "bottom": 638,
+          "cssBottom": 82
+        },
+        {
+          "value": 15,
+          "saved": 15,
+          "bottom": 602,
+          "cssBottom": 118
+        },
+        {
+          "value": 20,
+          "saved": 20,
+          "bottom": 566,
+          "cssBottom": 154
+        },
+        {
+          "value": 30,
+          "saved": 30,
+          "bottom": 494,
+          "cssBottom": 226
+        },
+        {
+          "value": 40,
+          "saved": 40,
+          "bottom": 422,
+          "cssBottom": 298
+        },
+        {
+          "value": 100,
+          "saved": 100,
+          "bottom": -10,
+          "cssBottom": 730
+        }
+      ]
+    },
+    {
+      "style": "onlineUI",
+      "promptStyle": "xinsha",
+      "lines": 1,
+      "arenaHeight": 720,
+      "samples": [
+        {
+          "value": 0,
+          "saved": 0,
+          "bottom": 710,
+          "cssBottom": 10
+        },
+        {
+          "value": 5,
+          "saved": 5,
+          "bottom": 674,
+          "cssBottom": 46
+        },
+        {
+          "value": 10,
+          "saved": 10,
+          "bottom": 638,
+          "cssBottom": 82
+        },
+        {
+          "value": 15,
+          "saved": 15,
+          "bottom": 602,
+          "cssBottom": 118
+        },
+        {
+          "value": 20,
+          "saved": 20,
+          "bottom": 566,
+          "cssBottom": 154
+        },
+        {
+          "value": 30,
+          "saved": 30,
+          "bottom": 494,
+          "cssBottom": 226
+        },
+        {
+          "value": 40,
+          "saved": 40,
+          "bottom": 422,
+          "cssBottom": 298
+        },
+        {
+          "value": 100,
+          "saved": 100,
+          "bottom": -10,
+          "cssBottom": 730
+        }
+      ]
+    },
+    {
+      "style": "onlineUI",
+      "promptStyle": "xinsha",
+      "lines": 3,
+      "arenaHeight": 720,
+      "samples": [
+        {
+          "value": 0,
+          "saved": 0,
+          "bottom": 710,
+          "cssBottom": 10
+        },
+        {
+          "value": 5,
+          "saved": 5,
+          "bottom": 674,
+          "cssBottom": 46
+        },
+        {
+          "value": 10,
+          "saved": 10,
+          "bottom": 638,
+          "cssBottom": 82
+        },
+        {
+          "value": 15,
+          "saved": 15,
+          "bottom": 602,
+          "cssBottom": 118
+        },
+        {
+          "value": 20,
+          "saved": 20,
+          "bottom": 566,
+          "cssBottom": 154
+        },
+        {
+          "value": 30,
+          "saved": 30,
+          "bottom": 494,
+          "cssBottom": 226
+        },
+        {
+          "value": 40,
+          "saved": 40,
+          "bottom": 422,
+          "cssBottom": 298
+        },
+        {
+          "value": 100,
+          "saved": 100,
+          "bottom": -10,
+          "cssBottom": 730
+        }
+      ]
+    },
+    {
+      "style": "othersOff",
+      "promptStyle": "off",
+      "lines": 1,
+      "arenaHeight": 720,
+      "samples": [
+        {
+          "value": 0,
+          "saved": 0,
+          "bottom": 710,
+          "cssBottom": 10
+        },
+        {
+          "value": 5,
+          "saved": 5,
+          "bottom": 674,
+          "cssBottom": 46
+        },
+        {
+          "value": 10,
+          "saved": 10,
+          "bottom": 638,
+          "cssBottom": 82
+        },
+        {
+          "value": 15,
+          "saved": 15,
+          "bottom": 602,
+          "cssBottom": 118
+        },
+        {
+          "value": 20,
+          "saved": 20,
+          "bottom": 566,
+          "cssBottom": 154
+        },
+        {
+          "value": 30,
+          "saved": 30,
+          "bottom": 494,
+          "cssBottom": 226
+        },
+        {
+          "value": 40,
+          "saved": 40,
+          "bottom": 422,
+          "cssBottom": 298
+        },
+        {
+          "value": 100,
+          "saved": 100,
+          "bottom": -10,
+          "cssBottom": 730
+        }
+      ]
+    },
+    {
+      "style": "othersOff",
+      "promptStyle": "off",
+      "lines": 3,
+      "arenaHeight": 720,
+      "samples": [
+        {
+          "value": 0,
+          "saved": 0,
+          "bottom": 710,
+          "cssBottom": 10
+        },
+        {
+          "value": 5,
+          "saved": 5,
+          "bottom": 674,
+          "cssBottom": 46
+        },
+        {
+          "value": 10,
+          "saved": 10,
+          "bottom": 638,
+          "cssBottom": 82
+        },
+        {
+          "value": 15,
+          "saved": 15,
+          "bottom": 602,
+          "cssBottom": 118
+        },
+        {
+          "value": 20,
+          "saved": 20,
+          "bottom": 566,
+          "cssBottom": 154
+        },
+        {
+          "value": 30,
+          "saved": 30,
+          "bottom": 494,
+          "cssBottom": 226
+        },
+        {
+          "value": 40,
+          "saved": 40,
+          "bottom": 422,
+          "cssBottom": 298
+        },
+        {
+          "value": 100,
+          "saved": 100,
+          "bottom": -10,
+          "cssBottom": 730
+        }
+      ]
+    },
+    {
+      "style": "othersOff",
+      "promptStyle": "online",
+      "lines": 1,
+      "arenaHeight": 720,
+      "samples": [
+        {
+          "value": 0,
+          "saved": 0,
+          "bottom": 710,
+          "cssBottom": 10
+        },
+        {
+          "value": 5,
+          "saved": 5,
+          "bottom": 674,
+          "cssBottom": 46
+        },
+        {
+          "value": 10,
+          "saved": 10,
+          "bottom": 638,
+          "cssBottom": 82
+        },
+        {
+          "value": 15,
+          "saved": 15,
+          "bottom": 602,
+          "cssBottom": 118
+        },
+        {
+          "value": 20,
+          "saved": 20,
+          "bottom": 566,
+          "cssBottom": 154
+        },
+        {
+          "value": 30,
+          "saved": 30,
+          "bottom": 494,
+          "cssBottom": 226
+        },
+        {
+          "value": 40,
+          "saved": 40,
+          "bottom": 422,
+          "cssBottom": 298
+        },
+        {
+          "value": 100,
+          "saved": 100,
+          "bottom": -10,
+          "cssBottom": 730
+        }
+      ]
+    },
+    {
+      "style": "othersOff",
+      "promptStyle": "online",
+      "lines": 3,
+      "arenaHeight": 720,
+      "samples": [
+        {
+          "value": 0,
+          "saved": 0,
+          "bottom": 710,
+          "cssBottom": 10
+        },
+        {
+          "value": 5,
+          "saved": 5,
+          "bottom": 674,
+          "cssBottom": 46
+        },
+        {
+          "value": 10,
+          "saved": 10,
+          "bottom": 638,
+          "cssBottom": 82
+        },
+        {
+          "value": 15,
+          "saved": 15,
+          "bottom": 602,
+          "cssBottom": 118
+        },
+        {
+          "value": 20,
+          "saved": 20,
+          "bottom": 566,
+          "cssBottom": 154
+        },
+        {
+          "value": 30,
+          "saved": 30,
+          "bottom": 494,
+          "cssBottom": 226
+        },
+        {
+          "value": 40,
+          "saved": 40,
+          "bottom": 422,
+          "cssBottom": 298
+        },
+        {
+          "value": 100,
+          "saved": 100,
+          "bottom": -10,
+          "cssBottom": 730
+        }
+      ]
+    },
+    {
+      "style": "othersOff",
+      "promptStyle": "xinsha",
+      "lines": 1,
+      "arenaHeight": 720,
+      "samples": [
+        {
+          "value": 0,
+          "saved": 0,
+          "bottom": 710,
+          "cssBottom": 10
+        },
+        {
+          "value": 5,
+          "saved": 5,
+          "bottom": 674,
+          "cssBottom": 46
+        },
+        {
+          "value": 10,
+          "saved": 10,
+          "bottom": 638,
+          "cssBottom": 82
+        },
+        {
+          "value": 15,
+          "saved": 15,
+          "bottom": 602,
+          "cssBottom": 118
+        },
+        {
+          "value": 20,
+          "saved": 20,
+          "bottom": 566,
+          "cssBottom": 154
+        },
+        {
+          "value": 30,
+          "saved": 30,
+          "bottom": 494,
+          "cssBottom": 226
+        },
+        {
+          "value": 40,
+          "saved": 40,
+          "bottom": 422,
+          "cssBottom": 298
+        },
+        {
+          "value": 100,
+          "saved": 100,
+          "bottom": -10,
+          "cssBottom": 730
+        }
+      ]
+    },
+    {
+      "style": "othersOff",
+      "promptStyle": "xinsha",
+      "lines": 3,
+      "arenaHeight": 720,
+      "samples": [
+        {
+          "value": 0,
+          "saved": 0,
+          "bottom": 710,
+          "cssBottom": 10
+        },
+        {
+          "value": 5,
+          "saved": 5,
+          "bottom": 674,
+          "cssBottom": 46
+        },
+        {
+          "value": 10,
+          "saved": 10,
+          "bottom": 638,
+          "cssBottom": 82
+        },
+        {
+          "value": 15,
+          "saved": 15,
+          "bottom": 602,
+          "cssBottom": 118
+        },
+        {
+          "value": 20,
+          "saved": 20,
+          "bottom": 566,
+          "cssBottom": 154
+        },
+        {
+          "value": 30,
+          "saved": 30,
+          "bottom": 494,
+          "cssBottom": 226
+        },
+        {
+          "value": 40,
+          "saved": 40,
+          "bottom": 422,
+          "cssBottom": 298
+        },
+        {
+          "value": 100,
+          "saved": 100,
+          "bottom": -10,
+          "cssBottom": 730
+        }
+      ]
+    },
+    {
+      "style": "on",
+      "promptStyle": "off",
+      "lines": 1,
+      "arenaHeight": 720,
+      "samples": [
+        {
+          "value": 0,
+          "saved": 0,
+          "bottom": 710,
+          "cssBottom": 10
+        },
+        {
+          "value": 5,
+          "saved": 5,
+          "bottom": 674,
+          "cssBottom": 46
+        },
+        {
+          "value": 10,
+          "saved": 10,
+          "bottom": 638,
+          "cssBottom": 82
+        },
+        {
+          "value": 15,
+          "saved": 15,
+          "bottom": 602,
+          "cssBottom": 118
+        },
+        {
+          "value": 20,
+          "saved": 20,
+          "bottom": 566,
+          "cssBottom": 154
+        },
+        {
+          "value": 30,
+          "saved": 30,
+          "bottom": 494,
+          "cssBottom": 226
+        },
+        {
+          "value": 40,
+          "saved": 40,
+          "bottom": 422,
+          "cssBottom": 298
+        },
+        {
+          "value": 100,
+          "saved": 100,
+          "bottom": -10,
+          "cssBottom": 730
+        }
+      ]
+    },
+    {
+      "style": "on",
+      "promptStyle": "off",
+      "lines": 3,
+      "arenaHeight": 720,
+      "samples": [
+        {
+          "value": 0,
+          "saved": 0,
+          "bottom": 710,
+          "cssBottom": 10
+        },
+        {
+          "value": 5,
+          "saved": 5,
+          "bottom": 674,
+          "cssBottom": 46
+        },
+        {
+          "value": 10,
+          "saved": 10,
+          "bottom": 638,
+          "cssBottom": 82
+        },
+        {
+          "value": 15,
+          "saved": 15,
+          "bottom": 602,
+          "cssBottom": 118
+        },
+        {
+          "value": 20,
+          "saved": 20,
+          "bottom": 566,
+          "cssBottom": 154
+        },
+        {
+          "value": 30,
+          "saved": 30,
+          "bottom": 494,
+          "cssBottom": 226
+        },
+        {
+          "value": 40,
+          "saved": 40,
+          "bottom": 422,
+          "cssBottom": 298
+        },
+        {
+          "value": 100,
+          "saved": 100,
+          "bottom": -10,
+          "cssBottom": 730
+        }
+      ]
+    },
+    {
+      "style": "on",
+      "promptStyle": "online",
+      "lines": 1,
+      "arenaHeight": 720,
+      "samples": [
+        {
+          "value": 0,
+          "saved": 0,
+          "bottom": 710,
+          "cssBottom": 10
+        },
+        {
+          "value": 5,
+          "saved": 5,
+          "bottom": 674,
+          "cssBottom": 46
+        },
+        {
+          "value": 10,
+          "saved": 10,
+          "bottom": 638,
+          "cssBottom": 82
+        },
+        {
+          "value": 15,
+          "saved": 15,
+          "bottom": 602,
+          "cssBottom": 118
+        },
+        {
+          "value": 20,
+          "saved": 20,
+          "bottom": 566,
+          "cssBottom": 154
+        },
+        {
+          "value": 30,
+          "saved": 30,
+          "bottom": 494,
+          "cssBottom": 226
+        },
+        {
+          "value": 40,
+          "saved": 40,
+          "bottom": 422,
+          "cssBottom": 298
+        },
+        {
+          "value": 100,
+          "saved": 100,
+          "bottom": -10,
+          "cssBottom": 730
+        }
+      ]
+    },
+    {
+      "style": "on",
+      "promptStyle": "online",
+      "lines": 3,
+      "arenaHeight": 720,
+      "samples": [
+        {
+          "value": 0,
+          "saved": 0,
+          "bottom": 710,
+          "cssBottom": 10
+        },
+        {
+          "value": 5,
+          "saved": 5,
+          "bottom": 674,
+          "cssBottom": 46
+        },
+        {
+          "value": 10,
+          "saved": 10,
+          "bottom": 638,
+          "cssBottom": 82
+        },
+        {
+          "value": 15,
+          "saved": 15,
+          "bottom": 602,
+          "cssBottom": 118
+        },
+        {
+          "value": 20,
+          "saved": 20,
+          "bottom": 566,
+          "cssBottom": 154
+        },
+        {
+          "value": 30,
+          "saved": 30,
+          "bottom": 494,
+          "cssBottom": 226
+        },
+        {
+          "value": 40,
+          "saved": 40,
+          "bottom": 422,
+          "cssBottom": 298
+        },
+        {
+          "value": 100,
+          "saved": 100,
+          "bottom": -10,
+          "cssBottom": 730
+        }
+      ]
+    },
+    {
+      "style": "on",
+      "promptStyle": "xinsha",
+      "lines": 1,
+      "arenaHeight": 720,
+      "samples": [
+        {
+          "value": 0,
+          "saved": 0,
+          "bottom": 710,
+          "cssBottom": 10
+        },
+        {
+          "value": 5,
+          "saved": 5,
+          "bottom": 674,
+          "cssBottom": 46
+        },
+        {
+          "value": 10,
+          "saved": 10,
+          "bottom": 638,
+          "cssBottom": 82
+        },
+        {
+          "value": 15,
+          "saved": 15,
+          "bottom": 602,
+          "cssBottom": 118
+        },
+        {
+          "value": 20,
+          "saved": 20,
+          "bottom": 566,
+          "cssBottom": 154
+        },
+        {
+          "value": 30,
+          "saved": 30,
+          "bottom": 494,
+          "cssBottom": 226
+        },
+        {
+          "value": 40,
+          "saved": 40,
+          "bottom": 422,
+          "cssBottom": 298
+        },
+        {
+          "value": 100,
+          "saved": 100,
+          "bottom": -10,
+          "cssBottom": 730
+        }
+      ]
+    },
+    {
+      "style": "on",
+      "promptStyle": "xinsha",
+      "lines": 3,
+      "arenaHeight": 720,
+      "samples": [
+        {
+          "value": 0,
+          "saved": 0,
+          "bottom": 710,
+          "cssBottom": 10
+        },
+        {
+          "value": 5,
+          "saved": 5,
+          "bottom": 674,
+          "cssBottom": 46
+        },
+        {
+          "value": 10,
+          "saved": 10,
+          "bottom": 638,
+          "cssBottom": 82
+        },
+        {
+          "value": 15,
+          "saved": 15,
+          "bottom": 602,
+          "cssBottom": 118
+        },
+        {
+          "value": 20,
+          "saved": 20,
+          "bottom": 566,
+          "cssBottom": 154
+        },
+        {
+          "value": 30,
+          "saved": 30,
+          "bottom": 494,
+          "cssBottom": 226
+        },
+        {
+          "value": 40,
+          "saved": 40,
+          "bottom": 422,
+          "cssBottom": 298
+        },
+        {
+          "value": 100,
+          "saved": 100,
+          "bottom": -10,
+          "cssBottom": 730
+        }
+      ]
+    }
+  ],
+  "initialization": [
+    {
+      "value": 0,
+      "actual": "calc(0% + 10px)"
+    },
+    {
+      "value": "0",
+      "actual": "calc(0% + 10px)"
+    },
+    {
+      "value": 15,
+      "actual": "calc(15% + 10px)"
+    },
+    {
+      "value": 40,
+      "actual": "calc(40% + 10px)"
+    },
+    {
+      "value": null,
+      "actual": "calc(20% + 10px)"
+    }
+  ]
+}

@@ -83,6 +83,7 @@ function i(t, n) {
 					{ isTitle: !0, name: "尺寸调整" },
 					{ key: "cardScale", name: "手牌大小", type: "input" },
 					{ key: "discardScale", name: "弃牌堆卡牌大小", type: "input" },
+					{ key: "handTipFontSize", name: "出牌信息字体大小", type: "input" },
 					{ key: "handTipHeight", name: "出牌信息提示高度", type: "input" },
 					{ key: "handFoldMin", name: "手牌折叠", type: "input" },
 				],
@@ -91,6 +92,7 @@ function i(t, n) {
 					{ key: "jindutiaoYangshi", name: "进度条样式", type: "select" },
 					{ key: "jindutiaoST", name: "进度条速度", type: "select" },
 					{ key: "jindutiaoSet", name: "进度条高度", type: "input" },
+					{ key: "jindutiaoWidth", name: "进度条宽度", type: "input" },
 					{ isTitle: !0, name: "界面元素" },
 					{ key: "JDTSYangshi", name: "阶段提示", type: "select" },
 					{ key: "GTBBYangshi", name: "狗托播报", type: "select" },
@@ -195,7 +197,7 @@ function i(t, n) {
 			const e = document.createElement("input");
 			((e.type = "text"),
 				(e.className = "decade-config-input"),
-				(e.value = lib.config[configKey] ?? configDef.init),
+				(e.value = configDef.getValue ? configDef.getValue() : lib.config[configKey] ?? configDef.init),
 				e.addEventListener("blur", function () {
 					const newValue = this.value.trim();
 					newValue && (configDef.onblur ? configDef.onblur.call(this) : game.saveConfig(configKey, newValue), configDef.update && configDef.update());

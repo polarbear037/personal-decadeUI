@@ -1,0 +1,224 @@
+{
+  "apk_sha256": "14e6a8e34c3afa255315bd0db9f1a7951eaf0fb2d99c6666fffbc1b0002ef976",
+  "main_member": "assets/cache/https.__web.sanguosha.com_220_sgsolApp/217defbb!main.sgs",
+  "main_sha256": "96d15864277953305d37aa7098762ba849ee4e1aa3c518544f1e61d1825142ee",
+  "rea_evidence": [
+    "ev_b41f553e89d74366c99610447671a8efec6a80280c49ea4b6854cca43999ce4d"
+  ],
+  "excerpts": {
+    "DQi": "class DQi extends BZt{constructor(){super(),Bkt(this,\"tweenPos\",0),Bkt(this,\"maskEndW\",0),Bkt(this,\"maskStartW\",0),Bkt(this,\"reserveTime\",0),Bkt(this,\"reserveTimeMax\",0),Bkt(this,\"passedTime\",0),Bkt(this,\"top\",2),Bkt(this,\"offY\",0),Bkt(this,\"left\",1),Bkt(this,\"onReserveTime\",!1),Bkt(this,\"usingBar\",0),Bkt(this,\"isEventDispatch\",!1),Bkt(this,\"needEff\",!1),Bkt(this,\"hourglassTime\",0),Bkt(this,\"hourglassPaused\",!1),Bkt(this,\"showTailEff\",!1),this.mouseEnabled=this.mouseThrough=!1,this.initExtraUI(),this.init()}init(){this.bg=new xZt(Kkt.GetRes(\"sliderBar_bg_newgame\")),this.addDrawChild(this.bg),this.bar=new gzt,this.bar.source=Kkt.GetRes(\"sliderBar_bar_newgame\"),this.addChild(this.bar),this.bar.FillType=TP.hz,this.bar.FillOrigin=CP.Left,this.bar.FillAmount=0,this.barHead=new gzt,this.barHead.source=Kkt.GetRes(\"sliderBar_bar_newgame_light\"),this.barHead.pivot(67,0),this.barHead.visible=!1,this.addChild(this.barHead),this.barEx=new gzt,this.barEx.source=Kkt.GetRes(\"other_excountdown_bar_new\"),this.barEx.height=this.bar.height,this.barEx.FillAmount=0,this.barEx.y=this.bar.y,this.barEx.x=this.bar.x,this.barEx.size(.01,this.bar.height),this.barEx.FillType=TP.hz,this.barEx.FillOrigin=CP.Left,this.barEx.FillAmount=0,this.addChild(this.barEx)}initExtraUI(){this.taildEndSprite=new SH,this.addChild(this.taildEndSprite),Zkt.IsMatchOB&&(this.hourglassItem=new zNs,this.hourglassItem.visible=!1,this.hourglassItem.zOrder=zU.layerMax,this.hourglassItem.pos(-80,-35),this.addChild(this.hourglassItem))}get TotalTime(){return this.maxValue}SetSeat(t){this.seat=t}get RemainValue(){return this.remain}set RemainValue(t){this.remain=t,this.seat&&(this.seat.RemainValue=t)}get HasTime(){return this.remain&&this.remain>0}SetActualSize(t,i){this.width=t,this.height=i,this.bg.width=t,this.bg.height=i,this.maskStartW=t,this.bar.size(this.barWidth,i-2*this.top),this.bar.FillAmount=1-this.tweenPos,this.bar.pos(this.left,this.offY),this.bar.FillType=TP.hz,this.barEx&&(this.barEx.size(this.barWidth,this.bar.height),this.barEx.FillAmount=this.bar.FillAmount,this.barEx.pos(this.bar.x,this.bar.y)),this.reserveTimeBar&&(this.reserveTimeBar.SetBarActualSize(t,t,50,t),this.countTween&&this.countTween.update&&this.countTween.update.method.apply(this.countTween.update.caller,this.countTween.update.args)),this.addTimeBtn&&(this.addTimeBtn.x=this.width+70),this.taildEndSprite.width=this.width,this.taildEndSprite.height=this.height,this.layout()}get Bar(){return 1==this.usingBar?this.barEx:this.bar}NeedShowAddBtn(){return!(!this.seat||!this.seat.IsSelf)&&(!!Zkt.IsSDC&&(!(!this.seat.HasSdcTime||this.seat.SdcRemainTime<=0)&&hZt.I().CanUseAddTimeItem()))}ShowAddTimeBtn(){this.addTimeBtn&&this.addTimeBtn.visible||(this.addTimeBtn||(this.addTimeBtn=new nji,this.addTimeBtn.InitSkin(\"seatui_btns_confirm\",\"\",\"\",\"\",\"\",\"\",\"\"),this.addTimeBtn.UseColorFilter=!0,this.addTimeBtn.label=Mkt.M_ADD_EXTRAT_TIME,this.addTimeBtn.labelSize=30,this.addTimeBtn.labelColors=\"#FEEFCF,#FEEFCF,#FEEFCF,#FEEFCF\",this.addTimeBtn.strokeColors=\"#B75C29,#B75C29,#B75C29,#B75C29\",this.addTimeBtn.labelStroke=2,this.addTimeBtn.size(177,63),this.addTimeBtn.Anchors(.5,.5),this.addTimeBtn.pos(this.width+10,-55),this.addTimeBtn.on(Laya.Event.CLICK,this,this.onAddTime),this.addChild(this.addTimeBtn)),this.addTimeBtn.visible=!0,this.mouseEnabled=!0)}HideAddTimeBtn(){this.mouseEnabled=!1,this.addTimeBtn&&(this.addTimeBtn.visible=!1)}onAddTime(){if(Zkt.IsSDC)return hZt.I().NetManager.SendUseItem(hZt.ADD_TIME_ITEM_ID),void this.HideAddTimeBtn()}ShowCountdown(t){let i=arguments.length>1&&void 0!==arguments[1]?arguments[1]:0,s=arguments.length>2&&void 0!==arguments[2]?arguments[2]:0,e=arguments.length>3&&void 0!==arguments[3]?arguments[3]:0;this.Bar&&(this.onReserveTime=!1,this.Stop(),this.visible=!0,console.log(\"-------remain:\"+(t-i)+\"-------maxValue:\"+t+\"------passedTime:\"+i+\"-------reservetime:\"+s+\"------reserveTimeMax:\"+e),this.isEventDispatch=!1,this.reserveTimeMax=Math.max(e,15),this.reserveTime=s,Laya.timer.clear(this,this.aiHelpCall),Zkt.CanOperationInGame()&&Zkt.AiHelpAlwaysOn&&this.seat&&this.seat.IsSelf&&!this.seat.IsAiControl&&(this.isEventDispatch=!0,Laya.timer.once(50,this,this.aiHelpCall)),this.NeedShowAddBtn()?this.ShowAddTimeBtn():this.HideAddTimeBtn(),s>0&&e>0?(this.reserveTimeBar||this.createReserveTime(),this.setReserveTimePos(),this.reserveTimeBar.visible=!0,this.reserveTimeBar.ShowStep(!0)):this.reserveTimeBar&&(this.reserveTimeBar.visible=!1),this.barEx&&(this.barEx.visible=!1),s>0&&e>0?this.hourglassItem&&(this.hourglassItem.visible=!0,this.hourglassItem.Time=this.reserveTime):this.hourglassItem&&(this.hourglassItem.visible=!1),this.createDoTween(t,i))}createDoTween(t){let i=arguments.length>1&&void 0!==arguments[1]?arguments[1]:0;this.clearTween(),this.maxValue=t,this.passedTime=i;let s=this.maxValue-i;this.tweenPos=i/this.maxValue,this.Bar.FillAmount=1-this.tweenPos,this.completeHandler||(this.completeHandler=Laya.Handler.create(this,this.onComplete,null,!1));let e=1e3*s;this.countTween=Laya.Tween.to(this,{tweenPos:1},e,null,this.completeHandler,0,!1,!1),this.updateHandler||(this.updateHandler=Laya.Handler.create(this,this.onUpdate,null,!1)),this.countTween.update=this.updateHandler,this.Bar.visible=!0,this.bg.visible=!0,this.mask&&(this.mask.visible=!0)}aiHelpCall(){uXt.I().IsWindowShow(\"ShouQiKaAskWindow\")||kz.I().event(Gz.SHOW_HL_AI_HELP_ALERT_EVENT)}createReserveTime(){this.reserveTimeBar||(this.seat&&this.seat.Index!=Zkt.SelfSeatIndex?this.reserveTimeBar=new vQi(!1):this.reserveTimeBar=new vQi,this.addChild(this.reserveTimeBar))}setReserveTimePos(){this.reserveTimeBar&&this.reserveTimeBar.SetBarActualSize(this.width*this.reserveTime/this.reserveTimeMax,this.width,50,this.width)}showReserveCountDown(){if(this.destroyed||!this.reserveTimeBar)return;this.Stop(),this.onReserveTime=!0,this.bar&&(this.bar.visible=!1),this.barHead&&(this.barHead.visible=!1),this.bg&&(this.bg.visible=!1),this.mask&&(this.mask.visible=!1);let t=9,i=145,s=\"play\";this.seat&&!this.seat.IsSelf&&(s=\"play2\",t=10,i=82),this.skeleton?(this.skeleton.visible=!0,this.skeleton.off(Laya.Event.STOPPED,this,this.startReserveTimeTween),this.skeleton.InitEffect(\"res/assets/animate/game/fight/yuguangbaohe.skel\",s,!1,!1),this.skeleton.playEffect(),this.skeleton.on(Laya.Event.STOPPED,this,this.startReserveTimeTween)):(this.skeleton=new aH,this.skeleton.AutoReleaseRes=!0,this.skeleton.AnimteMode=1,this.skeleton.InitEffect(\"res/assets/animate/game/fight/yuguangbaohe.skel\",s,!1,!1),this.reserveTimeBar.addChild(this.skeleton),this.skeleton.playEffect(),this.skeleton.on(Laya.Event.STOPPED,this,this.startReserveTimeTween)),this.skeleton.pos(i,t),this.clearTween(),this.reserveTimeBar.ShowStep(!1)}startReserveTimeTween(){if(!this.onReserveTime)return;let t=9,i=\"play3\";this.seat&&!this.seat.IsSelf&&(i=\"play4\",t=7),this.skeleton?(this.skeleton.visible=!0,this.skeleton.off(Laya.Event.STOPPED,this,this.startReserveTimeTween),this.skeleton.InitEffect(\"res/assets/animate/game/fight/yuguangbaohe.skel\",i,!0,!1,this.reserveTime),this.skeleton.playEffect()):(this.skeleton=new aH,this.skeleton.AutoReleaseRes=!0,this.skeleton.AnimteMode=1,this.skeleton.InitEffect(\"res/assets/animate/game/fight/yuguangbaohe.skel\",i,!0,!1,this.reserveTime),this.reserveTimeBar.addChild(this.skeleton),this.skeleton.playEffect()),this.skeleton.x=0,this.skeleton.y=t,this.maxValue=this.reserveTimeMax,this.passedTime=this.reserveTimeMax-this.reserveTime;let s=this.maxValue-this.passedTime;this.clearTween(),this.tweenPos=this.passedTime/this.maxValue,this.remainCompleteHandler||(this.remainCompleteHandler=Laya.Handler.create(this,this.onReserveComplete,null,!1)),this.remainUpdate||(this.remainUpdate=Laya.Handler.create(this,this.onReserveTimeUpdata,null,!1));let e=1e3*s;this.countTween=Laya.Tween.to(this,{tweenPos:1},e,null,this.remainCompleteHandler,0,!1,!1),this.countTween.update=this.remainUpdate,this.reserveTimeBar.ShowStep(!1)}clearTween(){this.countTween&&Laya.Tween.clear(this.countTween),this.countTween=null,Laya.timer.clear(this,this.hourglassFunc),this.hourglassItem&&(this.hourglassItem.EffEabled=!1)}onReserveTimeUpdata(){let t=this.bg.width*(1-this.tweenPos);this.skeleton.x=this.reserveTimeBar.SetBarWidth(t)}onUpdate(){if(this.destroyed)return;let t=this.tweenPos*this.getSpeed();if(t>=1&&(t=1),this.Bar.FillAmount=1-t,this.RemainValue=(this.maxValue-this.passedTime)*(1-t),this.updateTailEndEff(t),this.onUpdateHeadBar(),!this.isEventDispatch){let i=xX.I().NewBieTriggerTime||5;(this.maxValue-this.passedTime)*t>i&&this.seat&&this.seat.IsSelf&&(this.isEventDispatch=!0,this.seat.event(sY.SEAT_GUIDE_CARD2))}if(this.isEventDispatch||Zkt.AiHelpAlwaysOn||Zkt.IsStepPractice||(this.maxValue-this.passedTime)*t>2.5&&this.seat&&this.seat.IsSelf&&(this.isEventDispatch=!0,kz.I().event(Gz.SHOW_HL_AI_HELP_ALERT_EVENT)),this.seat&&this.seat.InGameTipsVo){let i=this.seat.InGameTipsVo;(this.maxValue-this.passedTime)*t>i.spendtime&&(vqt.I().SaveInGameTipInfo(i.id),ot.I().event(ot.SHOW_INGAME_TIPS_EVENT,i),this.seat.InGameTipsVo=null)}1==t&&this.getSpeed()>1&&(this.Stop(),this.onReserveTime?this.event(VV.COUNT_ENDED,new VV(VV.COUNT_ENDED)):this.onComplete())}onReserveComplete(){this.destroyed||this.onReserveTime&&this.countTween&&(this.onReserveTime=!1,this.skeleton&&(this.skeleton.off(Laya.Event.STOPPED,this,this.startReserveTimeTween),this.skeleton.stop(),this.skeleton.visible=!1),this.clearTween(),this.event(VV.COUNT_ENDED,new VV(VV.COUNT_ENDED)))}playHourglassEff(){this.hourglassItem&&(this.hourglassItem.Time=this.reserveTime,this.hourglassTime=Math.ceil(this.reserveTime),Laya.timer.loop(1e3,this,this.hourglassFunc),this.hourglassItem.EffEabled=!0,this.hourglassItem.visible=!0)}hourglassFunc(){this.hourglassPaused||(this.hourglassTime--,this.hourglassTime<=0&&(this.hourglassTime=0,this.hourglassItem&&(this.hourglassItem.EffEabled=!1),Laya.timer.clear(this,this.hourglassFunc)),this.hourglassItem&&(this.hourglassItem.Time=this.hourglassTime))}onComplete(){if(!this.destroyed){if(this.clearTween(),this.reserveTime>0&&this.maxValue>=.01){if(this.seat&&!this.seat.IsSelf)return this.maxValue=this.reserveTimeMax,this.passedTime=this.reserveTimeMax-this.reserveTime,this.usingBar=1,this.createDoTween(this.maxValue,this.passedTime),void this.playHourglassEff();this.showReserveCountDown()}else this.event(VV.COUNT_ENDED,new VV(VV.COUNT_ENDED));1==this.usingBar&&(this.usingBar=0)}}onUpdateHeadBar(){this.barHead&&!this.onReserveTime&&(this.barHead.visible=!0,this.barHead.pos(this.bar.x+this.bar.FillAmount*this.bar.width+5,this.bar.y-5))}updateTailEndEff(t){this.needEff&&(t>1-WB.I().LongThink&&0==this.showTailEff&&(this.showTailEff=!0,this.startTailEff()),this.showTailEff&&this.tailEndEffBarHead&&(this.tailEndEffBarHead.x=(1-t)*this.width,this.tailEndEffBarHead.y=this.height>>1))}startTailEff(){if(!this.tailEndEffBg){let t=new aH;t.AutoReleaseRes=!0,this.taildEndSprite.addChild(t),this.tailEndEffBg=t,this.tailEndEffBg.pos(this.width>>1,this.height>>1),this.tailEndEffBg.scale(1.1,1),t=new aH,t.AutoReleaseRes=!0,this.taildEndSprite.addChild(t),this.tailEndEffBarHead=t}this.tailEndEffBg.InitEffect(\"res/assets/animate/game/seat/FX_paiju_sikaozhong_jindutiaokuang.skel\",\"play\",!0,!1),this.tailEndEffBarHead.InitEffect(\"res/assets/animate/game/seat/FX_paiju_sikaozhong_jindutiao.skel\",\"play\",!0,!1),this.tailEndEffBg.playEffect(),this.tailEndEffBarHead.playEffect(),this.tailEndEffBg.visible=this.tailEndEffBarHead.visible=!0,this.bar.texture=Kkt.GetRes(\"seatui_countdown_others_red\")}setTaildEndEffActive(t){this.tailEndEffBg&&(this.tailEndEffBg.visible=this.tailEndEffBarHead.visible=t,t||(this.bar.texture=Kkt.GetRes(\"seatui_countdown_others_yellow\")))}clearTailEndEff(){this.tailEndEffBg&&(this.tailEndEffBg.stop(),this.tailEndEffBg.destroy(),this.tailEndEffBg=null),this.tailEndEffBarHead&&(this.tailEndEffBarHead.stop(),this.tailEndEffBarHead.destroy(),this.tailEndEffBarHead=null)}set NeedEff(t){this.needEff=t}get NeedEff(){return this.needEff}Stop(){this.usingBar=0,this.clearTween(),this.setTaildEndEffActive(!1),this.showTailEff=!1,this.clearTailEndEff(),this.skeleton&&(this.skeleton.off(Laya.Event.STOPPED,this,this.startReserveTimeTween),this.skeleton.stop(),this.skeleton.visible=!1),this.hourglassItem&&(this.hourglassItem.visible=!1)}getSpeed(){return aXt.I().IsReplaying?aXt.I().Speed:1}PauseOrResume(t){this.hourglassPaused=t,this.countTween&&(t?this.countTween.pause():this.countTween.resume())}PauseTimer(t){this.hourglassPaused=t,this.countTween&&(t?this.countTween.pause():this.countTween.resume())}Restart(){this.countTween&&this.countTween.restart()}destroy(){this.clearTween(),this.skeleton&&(this.skeleton.offAll(),this.skeleton.destroy(),this.skeleton=null),this.timeExtratSkeleton&&(this.timeExtratSkeleton.offAll(),this.timeExtratSkeleton.clear(),this.timeExtratSkeleton=null),this.clearTailEndEff(),this.seat=null,this.usingBar=0,Laya.timer.clear(this,this.hourglassFunc),this.hourglassItem&&(this.hourglassItem.destroy(),this.hourglassItem=null),this.addTimeBtn&&(this.addTimeBtn.off(Laya.Event.CLICK,this,this.onAddTime),this.addTimeBtn=null),super.destroy(),this.extratTimeHandle2&&(this.extratTimeHandle2.recover(),this.extratTimeHandle2=null),this.remainUpdate&&(this.remainUpdate.recover(),this.remainUpdate=null),this.remainCompleteHandler&&(this.remainCompleteHandler.recover(),this.remainCompleteHandler=null),this.extratAniHandler&&(this.extratAniHandler.recover(),this.extratAniHandler=null),this.extratTimeHandle1&&(this.extratTimeHandle1.recover(),this.extratTimeHandle1=null),this.updateHandler&&(this.updateHandler.recover(),this.updateHandler=null),this.completeHandler&&(this.completeHandler.recover(),this.completeHandler=null)}get barWidth(){return this.maskStartW-this.maskEndW-2*this.left}ShowExtratCountdownTimer(t){}}",
+    "JNs": "class JNs extends DQi{constructor(){super(),this.left=1}ShowCountdown(t){let i=arguments.length>1&&void 0!==arguments[1]?arguments[1]:0,s=arguments.length>2&&void 0!==arguments[2]?arguments[2]:0,e=arguments.length>3&&void 0!==arguments[3]?arguments[3]:0;super.ShowCountdown(t,i,s,e)}}",
+    "vQi": "class vQi extends BZt{constructor(){let t=!(arguments.length>0&&void 0!==arguments[0])||arguments[0];super(),Bkt(this,\"self\",!0),this.self=t,this.createImage(t)}createImage(){var t=[\"self_old_excountdown_bg\",\"self_old_excountdown_bar\"];this.left=42,this.right=15,this.reserveTimeMoveBg=new xZt(Kkt.GetRes(t[0])),this.reserveTimeMoveBg.sizeGrid=\"0,28,0,42,0\",this.reserveTimeMoveBg.posInteger(0,-6),this.reserveTimeMoveBg.size(114,28),this.addDrawChild(this.reserveTimeMoveBg),this.reserveTimeMoveBar=new xZt(Kkt.GetRes(t[1])),this.reserveTimeMoveBar.sizeGrid=\"0,11,0,11,0\",this.reserveTimeMoveBar.x=this.left,this.reserveTimeMoveBar.size(.01,11),this.addDrawChild(this.reserveTimeMoveBar)}SetBarActualSize(t,i,s,e){this.reserveTimeMoveBar.width=i-this.left-this.right,this.reserveTimeMoveBg.width=(e-(this.left+this.right))/e*i+(this.left+this.right),super.SetActualSize(i,s)}ShowStep(t){this.reserveTimeMoveBar.visible=!t,this.reserveTimeMoveBg.visible=!t}SetBarWidth(t){var i=this.left+this.right;return t=(this.width-i)/this.width*t,this.reserveTimeMoveBar.width=t,this.left+t}}",
+    "aH": "class aH extends(XZt(Laya.SpineSkeleton)){get Inited(){return this.inited}get ignoreSize(){return this._ignoreSize}set ignoreSize(t){if(this._ignoreSize=t,t){const t=0!==this.width||0!==this.height;this.width=0,this.height=0,t&&(this._rWidth.ForceUpdate(0),this._rHeight.ForceUpdate(0))}this.refreshSizeCheck()}get alwaysCheckSize(){return this._alwaysCheckSize}set alwaysCheckSize(t){this._alwaysCheckSize=t,this.refreshSizeCheck()}set AnimteMode(t){this.animteMode=t}set NeedAddSceneTemp(t){this.needAddSceneTemp=t}get EffectUrl(){return this.effectUrl}get NeedAddSceneTemp(){return this.needAddSceneTemp}get AnimteMode(){return this.animteMode}get AutoReleaseRes(){return this.autoReleaseRes}set AutoReleaseRes(t){this.autoReleaseRes=t}getCrtNameOrIndex(){return this.nameOrIndex}SetSlotSkin(t,i){let s=arguments.length>2&&void 0!==arguments[2]?arguments[2]:null;this.slotSkinFunc=t,this.slotSkinObj=i,this.slotSkinParams=s}get useKtx(){return this._useKtx&&Config.useKTX}set useKtx(t){this._useKtx=t}get UseDds(){return this._useDds&&Zkt.IsLayaClassic}get useVat(){return this._useVat}set useVat(t){this._useVat=t}ReleaseVatRef(){let t=!(arguments.length>0&&void 0!==arguments[0])||arguments[0];const i=Laya.VatSpine;i&&i.releaseInstance&&i.releaseInstance(this,t)}get forceUpdate(){return this._forceUpdate}set forceUpdate(t){this._forceUpdate=t}constructor(){let t=arguments.length>0&&void 0!==arguments[0]&&arguments[0],i=arguments.length>1&&void 0!==arguments[1]&&arguments[1],s=arguments.length>2&&void 0!==arguments[2]&&arguments[2];super(),Bkt(this,\"nameOrIndex\",0),Bkt(this,\"loop\",!1),Bkt(this,\"autoDestroy\",!0),Bkt(this,\"AutoStart\",!0),Bkt(this,\"animteMode\",1),Bkt(this,\"autoToLastFrame\",\"\"),Bkt(this,\"needAddSceneTemp\",!1),Bkt(this,\"startTime\",0),Bkt(this,\"_ignoreSize\",!0),Bkt(this,\"_alwaysCheckSize\",!1),Bkt(this,\"anchorX\",.5),Bkt(this,\"anchorY\",.5),Bkt(this,\"anchorLocalX\",0),Bkt(this,\"anchorLocalY\",0),Bkt(this,\"hasMetadataAnchor\",!1),Bkt(this,\"resAutoReleaseList\",[]),Bkt(this,\"autoReleaseRes\",!0),Bkt(this,\"_useKtx\",!1),Bkt(this,\"_useDds\",!1),Bkt(this,\"_useVat\",!1),Bkt(this,\"_forceUpdate\",!1),this._useDds=t,this._useKtx=i,this._useVat=s,this.animationFrameInterval=30,this.initChilds(),dkt.Get(dkt.SPINE_PERF).RegisterSpine(this)}initChilds(){this.render&&this.on(cH.SPINE_LOAD_COMPLETE,this,this.onAnimateLoadComplete)}PlayAni(t,i,s){let e=!(arguments.length>3&&void 0!==arguments[3])||arguments[3],h=arguments.length>4?arguments[4]:void 0;t&&this.inited?(this.applySlotSet(),this.onPlaycheck(i,s),this.refreshSizeCheck()):(this.InitEffect(t,i,s,e,h),this.playEffect())}applySlotSet(){this.slotSkinFunc&&this.slotSkinObj&&this.slotSkinFunc.apply(this.slotSkinObj,this.slotSkinParams),this.slotSkinFunc=null,this.slotSkinObj=null,this.slotSkinParams=null}InitEffect(t,i,s){let e=!(arguments.length>3&&void 0!==arguments[3])||arguments[3],h=arguments.length>4?arguments[4]:void 0;this.effectUrl!=t&&(this.inited=!1,this.hasMetadataAnchor=!1),0!=this.inited&&this.stop(),this.effectUrl=t,this.autoReleaseRes&&this.resAutoReleaseList.indexOf(t)<0&&(cH.GetInstane().AddSpine(t),this.resAutoReleaseList.push(t)),this.nameOrIndex=i,this.loop=s,this.autoDestroy=e,h>0&&Laya.timer.once(h,this,this.onComplete)}playEffect(){this.inited?(this.off(Laya.Event.STOPPED,this,this.onComplete),this.applySlotSet(),this.loop||this.on(Laya.Event.STOPPED,this,this.onComplete),this.onPlaycheck(this.nameOrIndex,this.loop),this.startPlay(),this.event(aH.SPINE_EFFECT_LOAD_COMPLETE)):cH.GetInstane().LoadAnimate(this.effectUrl,this,this.useKtx,this.UseDds,this.useVat)}playEffectWithStartTime(t){this.startTime=t,this.inited?(this.off(Laya.Event.STOPPED,this,this.onComplete),this.applySlotSet(),this.loop||this.on(Laya.Event.STOPPED,this,this.onComplete),this.onPlaycheck(this.nameOrIndex,this.loop,!1,t),this.startPlay(),this.event(aH.SPINE_EFFECT_LOAD_COMPLETE)):cH.GetInstane().LoadAnimate(this.effectUrl,this,this.useKtx,this.UseDds,this.useVat)}startPlay(){this.refreshSizeCheck(),this.event(Laya.Event.START,this)}refreshSizeCheck(){Laya.timer.clear(this,this.updateBoundsByFrame),!this.destroyed&&this.inited&&!this.ignoreSize&&this.alwaysCheckSize&&this.playState===Laya.SpineSkeleton.playing&&Laya.timer.frameLoop(1,this,this.updateBoundsByFrame)}updateSizeByBounds(){if(this.ignoreSize)return;const t=this.getSelfBounds();if(!t)return;this.updateAnchorsByMetadata();const i=Math.max(0,t.width),s=Math.max(0,t.height),e=i>0?(this.anchorLocalX-t.x)/i:this.anchorX,h=s>0?(this.anchorLocalY-t.y)/s:this.anchorY,r=this.width!==i||this.height!==s,n=this.anchorX!==e||this.anchorY!==h;this.anchorX=e,this.anchorY=h,this.width=i,this.height=s,(r||n)&&(this._rWidth.ForceUpdate(this.width),this._rHeight.ForceUpdate(this.height))}updateBoundsByFrame(){this.inited&&!this.ignoreSize&&this.alwaysCheckSize?this.updateSizeByBounds():Laya.timer.clear(this,this.updateBoundsByFrame)}updateAnchorsByMetadata(){if(this.hasMetadataAnchor)return;const t=this.templet&&this.templet.skeletonData;if(!t||t.width<=0||t.height<=0)return;const i=t.x,s=-(t.y+t.height),e=-t.x/t.width,h=1+t.y/t.height;this.anchorLocalX=i+e*t.width,this.anchorLocalY=s+h*t.height,this.hasMetadataAnchor=!0}onComplete(){this.inited&&!this.ignoreSize&&this.alwaysCheckSize&&this.updateSizeByBounds(),Laya.timer.clear(this,this.updateBoundsByFrame),this.autoDestroy?this.destroy():this.autoToLastFrame&&this.autoToLastFrame.length&&(this.off(Laya.Event.STOPPED,this,this.onComplete),this.gotoLastFrame(this.autoToLastFrame))}onAnimateLoadComplete(t){if(!t||\"string\"==typeof t)return this.onComplete(),console.log(t,\"骨骼动画加载失败~\"),void this.event(Laya.Event.STOPPED);if(this.needAddSceneTemp&&!this.autoReleaseRes&&sG.I().AddSpineTemplet(t.name),this.off(Laya.Event.STOPPED,this,this.onComplete),this.destroyChildren(),this.init(t),this.applySlotSet(),this.inited=!0,this.loop||this.on(Laya.Event.STOPPED,this,this.onComplete),this.AutoStart){if(!this.onCheckAnimHasName(this.nameOrIndex))return this.event(Laya.Event.STOPPED),void(this.autoDestroy&&this.onComplete());this.startTime?this.onPlaycheck(this.nameOrIndex,this.loop,!1,this.startTime):this.onPlaycheck(this.nameOrIndex,this.loop),this.startPlay()}this.ignoreSize||this.updateSizeByBounds(),this.event(aH.SPINE_EFFECT_LOAD_COMPLETE,this)}onPlaycheck(t,i,s,e,h,r,n){this.onCheckAnimHasName(t)&&this.play(t,i,s,e,h,r,n)}onCheckAnimHasName(t){if(this.templet&&this.templet.skeletonData&&this.templet.skeletonData.animations){let i=this.templet.skeletonData.animations;if(\"string\"==typeof t){for(let s=0;s<i.length;s++)if(i[s].name==t)return this.event(aH.PLAY_NAME_SUC,[this.effectUrl,t]),!0}else if(\"number\"==typeof t&&t<i.length)return this.event(aH.PLAY_NAME_SUC,[this.effectUrl,t]),!0}return console.log(\"动画资源缺失动作\",t),this.event(aH.PLAY_NAME_LOSE,[this.effectUrl,t]),!1}gotoLastFrame(t){const i=t||this.nameOrIndex;if(this.inited&&this.onCheckAnimHasName(i)&&this.templet&&this.templet.skeletonData){const s=this.templet.skeletonData.findAnimation(i);if(s&&s.duration>0){const i=Math.max(0,s.duration-.0016);this.play(t,!0,!0,1e3*i,1e3*s.duration),this.paused()}}}get AnchorsX(){return this.anchorX}set AnchorsX(t){Number.isFinite(t)&&(this.anchorX=t)}get AnchorsY(){return this.anchorY}set AnchorsY(t){Number.isFinite(t)&&(this.anchorY=t)}destroy(){if(!this.destroyed){if(dkt.Get(dkt.SPINE_PERF).Unregister(this),this.inited=!1,this.hasMetadataAnchor=!1,Laya.timer.clear(this,this.updateBoundsByFrame),Laya.timer.clear(this,this.onComplete),this.off(Laya.Event.STOPPED,this,this.onComplete),this.off(cH.SPINE_LOAD_COMPLETE,this,this.onAnimateLoadComplete),super.destroy(),this.autoReleaseRes){for(let t=0;t<this.resAutoReleaseList.length;t++)cH.GetInstane().ClearSpine(this.resAutoReleaseList[t]);this.resAutoReleaseList.length=0}this.effectUrl=null}}}Bkt(aH,\"PLAY_NAME_LOSE\",\"PLAY_NAME_LOSE\"),Bkt(aH,\"PLAY_NAME_SUC\",\"PLAY_NAME_SUC\"),Bkt(aH,\"SPINE_EFFECT_LOAD_COMPLETE\",\"SPINE_EFFECT_LOAD_COMPLETE\"),function(t){t[t.Default=0]=\"Default\",t[t.Auto=1]=\"Auto\",t[t.FixedWidth=2]=\"FixedWidth\",t[t.FixedHeight=3]=\"FixedHeight\",t[t.Custom=4]=\"Custom\"}(YU||(YU={})),function(t){t[t.SHOP_MAIN=1]=\"SHOP_MAIN\",t[t.SHOP_GENERAL=2]=\"SHOP_GENERAL\",t[t.SHOP_PROP=3]=\"SHOP_PROP\",t[t.SHOP_DRESS=4]=\"SHOP_DRESS\",t[t.GUILD_SHOP=14]=\"GUILD_SHOP\",t[t.GUILD_WAR=15]=\"GUILD_WAR\",t[t.GUILD_DRUM=16]=\"GUILD_DRUM\",t[t.RELI=30]=\"RELI\",t[t.BLESS=31]=\"BLESS\",t[t.JGQY=112]=\"JGQY\",t[t.WLGF=114]=\"WLGF\",t[t.WURENMATCH=10045]=\"WURENMATCH\",t[t.GENERALTRIAL=10051]=\"GENERALTRIAL\",t[t.ROGUELIKE=10061]=\"ROGUELIKE\",t[t.SETTING_UPDATE=241]=\"SETTING_UPDATE\"}(XU||(XU={}));"
+  },
+  "resources": [
+    {
+      "resource": "/res/assets/game/gameBase.atlas",
+      "member": "assets/cache/https.__web.sanguosha.com_220_sgsolApp/48fbc971",
+      "sha256": "aaf0fdcaa048241a47c90163ec85849e2674897e69d03b74999c773249d11504"
+    },
+    {
+      "resource": "/res/assets/game/gameBase.ktx",
+      "member": "assets/cache/https.__web.sanguosha.com_220_sgsolApp/e4d3aa43",
+      "sha256": "8961923649b54165914573d57ce2469a2aee7a36b1609f8abb2183d7934b22d1"
+    },
+    {
+      "resource": "/res/assets/animate/game/fight/yuguangbaohe.skel",
+      "member": "assets/cache/https.__web.sanguosha.com_220_sgsolApp/e2fb22cb",
+      "sha256": "4b2860b1656b7d27cf71d74b29b8284ce8f68a22f31adb43556c5c65b344545f"
+    },
+    {
+      "resource": "/res/assets/animate/game/fight/yuguangbaohe.atlas.txt",
+      "member": "assets/cache/https.__web.sanguosha.com_220_sgsolApp/94479f05",
+      "sha256": "2a268a9d7ea88d78678c9da011531693a274cd5c7a1f45641eff6ec654adee25"
+    },
+    {
+      "resource": "/res/assets/animate/game/fight/yuguangbaohe.ktx",
+      "member": "assets/cache/https.__web.sanguosha.com_220_sgsolApp/f05b3f0c",
+      "sha256": "e7e205eed918379b46f2d3437ff095f05bed28842fc5efa983ded5873ba5a819"
+    }
+  ],
+  "frames": [
+    {
+      "name": "sliderBar_bg_newgame",
+      "frame": {
+        "frame": {
+          "h": 18,
+          "idx": 0,
+          "w": 785,
+          "x": 209,
+          "y": 427
+        },
+        "sourceSize": {
+          "h": 18,
+          "w": 785
+        },
+        "spriteSourceSize": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      "file": "image/ui/progress/online/sliderBar_bg_newgame.png",
+      "sha256": "1510c1b9a03fe5c78ad1d2c28ee802aca0ac3b58336623bf52584b8c229576a0"
+    },
+    {
+      "name": "sliderBar_bar_newgame",
+      "frame": {
+        "frame": {
+          "h": 11,
+          "idx": 0,
+          "w": 778,
+          "x": 0,
+          "y": 970
+        },
+        "sourceSize": {
+          "h": 11,
+          "w": 778
+        },
+        "spriteSourceSize": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      "file": "image/ui/progress/online/sliderBar_bar_newgame.png",
+      "sha256": "ae2d15ea39616aad2b90934185b3d3e3b037d5876bbc6643b5ad0ee348a740d8"
+    },
+    {
+      "name": "sliderBar_bar_newgame_light",
+      "frame": {
+        "frame": {
+          "h": 19,
+          "idx": 0,
+          "w": 67,
+          "x": 328,
+          "y": 393
+        },
+        "sourceSize": {
+          "h": 19,
+          "w": 67
+        },
+        "spriteSourceSize": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      "file": "image/ui/progress/online/sliderBar_bar_newgame_light.png",
+      "sha256": "f1e43c13926824095fb501e3b8196b76b5787399daa64bfa68df6b64f51b40d8"
+    },
+    {
+      "name": "self_old_excountdown_bg",
+      "frame": {
+        "frame": {
+          "h": 28,
+          "idx": 0,
+          "w": 604,
+          "x": 0,
+          "y": 283
+        },
+        "sourceSize": {
+          "h": 28,
+          "w": 604
+        },
+        "spriteSourceSize": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      "file": "image/ui/progress/online/self_old_excountdown_bg.png",
+      "sha256": "b56601dc2b02662dd444fd4c075bbc720f152c53d02a39a1c2bdfc290b3479fb"
+    },
+    {
+      "name": "self_old_excountdown_bar",
+      "frame": {
+        "frame": {
+          "h": 11,
+          "idx": 0,
+          "w": 23,
+          "x": 886,
+          "y": 836
+        },
+        "sourceSize": {
+          "h": 11,
+          "w": 23
+        },
+        "spriteSourceSize": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      "file": "image/ui/progress/online/self_old_excountdown_bar.png",
+      "sha256": "07bc729140de41bfb9ceff94ef182ee94041eba7646ac246f0a4a64a14d6363c"
+    }
+  ],
+  "official": {
+    "normal_size": [
+      748,
+      15
+    ],
+    "fill_rect": [
+      1,
+      0,
+      746,
+      11
+    ],
+    "head_pivot": [
+      67,
+      0
+    ],
+    "head_offset": [
+      5,
+      -5
+    ],
+    "reserve_insets": [
+      42,
+      15
+    ],
+    "reserve_background_y": -6,
+    "entry_action": "play",
+    "entry_pos": [
+      145,
+      9
+    ],
+    "loop_action": "play3",
+    "loop_y": 9
+  },
+  "adaptation": "OL controls use 28/42=2/3 of official design pixels. Normal duration retains 568 ticks. Reserve follows existing local five-times duration and stops at 5 percent. 30fps APNGs render original Spine4.0.56 with original ASTC4x4 texture. No official Android runtime observation.",
+  "clips": [
+    {
+      "name": "play",
+      "duration": 0.5,
+      "count": 15,
+      "bounds": {
+        "minX": -400,
+        "minY": -55,
+        "maxX": 399,
+        "maxY": 59
+      },
+      "file": "image/ui/progress/online/yuguangbaohe_play.png",
+      "sha256": "fe50366fbb28020d30bf55234bf7275fcca06615c9f28666083d19150b4ed9ce"
+    },
+    {
+      "name": "play3",
+      "duration": 1,
+      "count": 30,
+      "bounds": {
+        "minX": -19,
+        "minY": -23,
+        "maxX": 65,
+        "maxY": 29
+      },
+      "file": "image/ui/progress/online/yuguangbaohe_play3.png",
+      "sha256": "fe3c9fa6519438381deefae7db1266bbab41999b30cbddd3d2ea030b8b778d85"
+    }
+  ],
+  "entry_alignment": {
+    "origin_in_apng": [
+      400,
+      59
+    ],
+    "local_anchor": "current progress width / 2, y=9 design units",
+    "local_left": "50% - 400 design units",
+    "reason": "Current play artwork expands around skeleton x=0. The legacy DQi x=145 is not the local bar center. Keep original pixels, size, y and duration; only adapt the local horizontal anchor.",
+    "verification": "online-progress-entry-browser.cjs: actual bright pixels and skeleton origin at five zoom/unit/parent-scale combinations"
+  }
+}

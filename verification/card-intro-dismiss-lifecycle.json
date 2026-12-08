@@ -1,0 +1,57 @@
+{
+  "results": [],
+  "errors": [],
+  "lingering": 0,
+  "isolation": [
+    {
+      "style": "othersOff",
+      "untouched": true
+    },
+    {
+      "style": "on",
+      "untouched": true
+    },
+    {
+      "style": "touchscreen",
+      "untouched": true
+    }
+  ],
+  "lifecycle": [
+    {
+      "action": "enter-popup",
+      "cleaned": true,
+      "layers": 0,
+      "paused": false
+    },
+    {
+      "action": "outside-click",
+      "cleaned": true,
+      "layers": 0,
+      "paused": false
+    },
+    {
+      "action": "remove-source",
+      "cleaned": true,
+      "layers": 0,
+      "paused": false
+    },
+    {
+      "action": "remove-popup",
+      "cleaned": true,
+      "layers": 0,
+      "paused": false
+    },
+    {
+      "action": "touchpopping",
+      "cleaned": true,
+      "layers": 0,
+      "paused": false
+    },
+    {
+      "action": "blur",
+      "cleaned": true,
+      "layers": 0,
+      "paused": false
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-import { lib, ui, game, _status } from "noname";
+import { lib, ui, game, get, _status } from "noname";
 import { wrapAround as wrapAround, wrapAfter as wrapAfter } from "../utils/safeOverride.js";
 import { addOptimizedPrompt, addOptimizedPromptText, prepareOptimizedPrompt, closeOptimizedPrompt, refreshOptimizedPrompt, clearOptimizedPrompts } from "../ui/optimizedPrompt.js";
 import { prepareDialogOlOpen as prepareDialogOlOpen, syncDialogOlLayoutMarker } from "../ui/dialog-ol-layout.js";
@@ -26,6 +26,19 @@ function getDialogSkillTitle(event) {
 		} catch {
 			event = event.parent;
 		}
+	}
+	return "";
+}
+function getDialogTitle(event) {
+	const skillTitle = getDialogSkillTitle(event);
+	if (skillTitle || ui.arena?.dataset.loadingStyle !== "dialog_欢杀") return skillTitle;
+	const seen = new Set();
+	for (let depth = 0; event && depth < 32 && !seen.has(event); depth++) {
+		seen.add(event);
+		if (/^chooseCharacter/.test(event.name) || event.name === "game" || event.name === "phase" ||
+			/^phase(?:Zhunbei|Judge|Draw|Use|Discard|Jieshu)(?:Before|Begin|End|After)?$/.test(event.name)) break;
+		if (event.card?.name && lib.card?.[event.card.name]) return get.translation(event.card.name);
+		try { event = event.getParent?.() || event.parent; } catch { event = event.parent; }
 	}
 	return "";
 }
@@ -58,7 +71,7 @@ function s() {
 		xinshaDialogCardAnimations.attach(this, { event: _status.event });
 		// 调用方声明内容类型，外框、确认栏和提示的几何统一由通用 OL dialog 管理。
 		this.classList.toggle("dialog-ol-card-move", this.dataset.olLayout === "card-move");
-		const dialogOl = prepareDialogOlOpen(this, ui.arena, getDialogSkillTitle, _status.event);
+		const dialogOl = prepareDialogOlOpen(this, ui.arena, getDialogTitle, _status.event);
 		prepareOptimizedPrompt(this);
 		for (let i = 0; i < ui.dialogs.length; i++) {
 			if (ui.dialogs[i] === this) {

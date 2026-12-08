@@ -1,0 +1,324 @@
+{
+  "sample": {
+    "frames": 3113,
+    "max": 355.5,
+    "over33": 11,
+    "tasks": [
+      {
+        "t": 582592.3999999985,
+        "d": 146
+      },
+      {
+        "t": 583185.5,
+        "d": 331
+      },
+      {
+        "t": 584178.6000000015,
+        "d": 71
+      },
+      {
+        "t": 584748.5,
+        "d": 185
+      },
+      {
+        "t": 585433.8999999985,
+        "d": 105
+      },
+      {
+        "t": 586023.200000003,
+        "d": 136
+      },
+      {
+        "t": 587111.700000003,
+        "d": 134
+      }
+    ],
+    "added": [
+      {
+        "at": 582738.6000000015,
+        "name": "sha"
+      },
+      {
+        "at": 583486,
+        "name": "tao"
+      },
+      {
+        "at": 585538.799999997,
+        "name": "sha"
+      },
+      {
+        "at": 585538.799999997,
+        "name": "shan"
+      },
+      {
+        "at": 585538.799999997,
+        "name": "shunshou"
+      }
+    ]
+  },
+  "top": [
+    {
+      "fn": "(idle)",
+      "url": "",
+      "line": -1,
+      "hits": 7210
+    },
+    {
+      "fn": "(program)",
+      "url": "",
+      "line": -1,
+      "hits": 3456
+    },
+    {
+      "fn": "pose",
+      "url": "http://localhost:8089/extension/十周年UI/src/diagnostics/card-movement.js",
+      "line": 74,
+      "hits": 105
+    },
+    {
+      "fn": "update",
+      "url": "http://localhost:8089/extension/十周年UI/src/animation/APNode.js",
+      "line": 54,
+      "hits": 71
+    },
+    {
+      "fn": "step",
+      "url": "http://localhost:8089/extension/十周年UI/src/overrides/player/card-movement-online.js",
+      "line": 1362,
+      "hits": 66
+    },
+    {
+      "fn": "get clientWidth",
+      "url": "",
+      "line": -1,
+      "hits": 55
+    },
+    {
+      "fn": "get offsetWidth",
+      "url": "",
+      "line": -1,
+      "hits": 48
+    },
+    {
+      "fn": "getBoundingClientRect",
+      "url": "",
+      "line": -1,
+      "hits": 39
+    },
+    {
+      "fn": "getBoundingClientRect",
+      "url": "",
+      "line": -1,
+      "hits": 37
+    },
+    {
+      "fn": "a",
+      "url": "http://localhost:8089/extension/十周年UI/src/overrides/player/ui.js",
+      "line": 110,
+      "hits": 34
+    },
+    {
+      "fn": "_updateCanvas5Position",
+      "url": "http://localhost:8089/extension/皮肤切换/js/modules/chukuang-worker-api.js",
+      "line": 737,
+      "hits": 31
+    },
+    {
+      "fn": "updateGeometry",
+      "url": "http://localhost:8089/extension/十周年UI/src/ui/progress-bar-online.js",
+      "line": 156,
+      "hits": 28
+    },
+    {
+      "fn": "watchDocumentZoom",
+      "url": "http://localhost:8089/extension/雷霆/src/PcRatioFrame.js",
+      "line": 89,
+      "hits": 27
+    },
+    {
+      "fn": "get offsetWidth",
+      "url": "",
+      "line": -1,
+      "hits": 25
+    },
+    {
+      "fn": "get offsetWidth",
+      "url": "",
+      "line": -1,
+      "hits": 25
+    },
+    {
+      "fn": "get clientWidth",
+      "url": "",
+      "line": -1,
+      "hits": 24
+    },
+    {
+      "fn": "getBoundingClientRect",
+      "url": "",
+      "line": -1,
+      "hits": 22
+    },
+    {
+      "fn": "requestAnimationFrame",
+      "url": "",
+      "line": -1,
+      "hits": 21
+    },
+    {
+      "fn": "a",
+      "url": "http://localhost:8089/extension/十周年UI/src/overrides/player/ui.js",
+      "line": 110,
+      "hits": 21
+    },
+    {
+      "fn": "getAppliedDocumentZoom",
+      "url": "http://localhost:8089/extension/雷霆/src/PcRatioFrame.js",
+      "line": 59,
+      "hits": 19
+    },
+    {
+      "fn": "isOfficialPlayerPopup",
+      "url": "http://localhost:8089/extension/十周年UI/src/ui/officialPlayerPopup.js",
+      "line": 8,
+      "hits": 17
+    },
+    {
+      "fn": "",
+      "url": "http://localhost:8089/noname/game/index.js",
+      "line": 8897,
+      "hits": 17
+    }
+  ],
+  "slow": [
+    {
+      "name": "RunTask",
+      "ms": 146.404,
+      "args": {},
+      "ts": 36784203861
+    },
+    {
+      "name": "TimerFire",
+      "ms": 146.377,
+      "args": {
+        "data": {
+          "frame": "C08853D51BCDD07A79E8D247EA13B51A",
+          "timerId": 9210
+        }
+      },
+      "ts": 36784203862
+    },
+    {
+      "name": "RunTask",
+      "ms": 331.841,
+      "args": {},
+      "ts": 36784797034
+    },
+    {
+      "name": "TimerFire",
+      "ms": 331.7,
+      "args": {
+        "data": {
+          "frame": "C08853D51BCDD07A79E8D247EA13B51A",
+          "timerId": 9242
+        }
+      },
+      "ts": 36784797036
+    },
+    {
+      "name": "RunTask",
+      "ms": 43.941,
+      "args": {},
+      "ts": 36785180378
+    },
+    {
+      "name": "RunTask",
+      "ms": 71.566,
+      "args": {},
+      "ts": 36785790061
+    },
+    {
+      "name": "EventDispatch",
+      "ms": 68.309,
+      "args": {
+        "data": {
+          "type": "transitionend"
+        }
+      },
+      "ts": 36785790707
+    },
+    {
+      "name": "RunTask",
+      "ms": 185.267,
+      "args": {},
+      "ts": 36786360013
+    },
+    {
+      "name": "TimerFire",
+      "ms": 185.222,
+      "args": {
+        "data": {
+          "frame": "C08853D51BCDD07A79E8D247EA13B51A",
+          "timerId": 9324
+        }
+      },
+      "ts": 36786360014
+    },
+    {
+      "name": "RunTask",
+      "ms": 105.208,
+      "args": {},
+      "ts": 36787045419
+    },
+    {
+      "name": "TimerFire",
+      "ms": 105.168,
+      "args": {
+        "data": {
+          "frame": "C08853D51BCDD07A79E8D247EA13B51A",
+          "timerId": 9389
+        }
+      },
+      "ts": 36787045423
+    },
+    {
+      "name": "RunTask",
+      "ms": 41.147,
+      "args": {},
+      "ts": 36787544081
+    },
+    {
+      "name": "RunTask",
+      "ms": 136.386,
+      "args": {},
+      "ts": 36787634756
+    },
+    {
+      "name": "EventDispatch",
+      "ms": 107.622,
+      "args": {
+        "data": {
+          "type": "transitionend"
+        }
+      },
+      "ts": 36787634973
+    },
+    {
+      "name": "RunTask",
+      "ms": 134.289,
+      "args": {},
+      "ts": 36788723244
+    },
+    {
+      "name": "TimerFire",
+      "ms": 134.26,
+      "args": {
+        "data": {
+          "frame": "C08853D51BCDD07A79E8D247EA13B51A",
+          "timerId": 9442
+        }
+      },
+      "ts": 36788723245
+    }
+  ]
+}

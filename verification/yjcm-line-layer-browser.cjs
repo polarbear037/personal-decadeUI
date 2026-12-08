@@ -50,8 +50,10 @@ const nativeLine = core.slice(start, core.indexOf('  jianqiLineAnim', start));
     const before = await page.evaluate(async () => {
       installLineBeautify();
       window.line = game.linexy([100, 300, 900, 300]);
-      for (const a of line.getAnimations({ subtree: true })) { a.pause(); a.currentTime = 450; }
       await Promise.all([...line.querySelectorAll('img')].map(i => i.decode()));
+      // 图片就绪后还需等模块的统一起播帧，再固定到可见的伸展阶段。
+      await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      for (const a of line.getAnimations({ subtree: true })) { a.pause(); a.currentTime = 450; }
       return { line: getComputedStyle(line).zIndex, discard: getComputedStyle(discard).zIndex };
     });
     assert.deepEqual(before, { line: '4', discard: '5' });

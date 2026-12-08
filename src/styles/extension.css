@@ -3,6 +3,12 @@
  * 注：不要重新定义本体已有的字体，避免覆盖
  */
 
+/* 各风格统一去掉牌面外的实线与矩形阴影；保留占位、装饰框和选中光效。 */
+.card:not(.mark) {
+	border-color: transparent !important;
+	box-shadow: none !important;
+}
+
 /* 未选将状态由角色创建、$init 和 $uninit 维护，所有风格共用。 */
 /* 手杀样式未单独配置座位底图，未选将时补用已有的“将”字背景。 */
 body[data-style="off"] .player.decade-uninitialized {
@@ -186,4 +192,11 @@ body[data-style="off"] .player.decade-uninitialized[data-mode="guozhan"] {
 	background-image: url("../../ui/assets/common/shousha_close.png");
 	background-size: 100% 100%;
 	z-index: 999;
+}
+/* 用户字号使用像素值，提示容器随文字增高；未设置时沿用各风格原布局。 */
+:root[data-hand-tip-font-size] #arena.decadeUI > .hand-tip,
+:root[data-hand-tip-font-size] #arena.decadeUI > .hand-tip-info {
+	height: auto;
+	min-height: 0;
+	line-height: 1.3 !important;
 }

@@ -1,0 +1,266 @@
+/* GameButtonBar：172×58，三类按钮分别使用原版三态图。 */
+body[data-style="babysha"] .lbtn-confirm {
+	--baby-button-scale: .75;
+	gap: calc(43px * var(--baby-button-scale));
+}
+
+body[data-style="babysha"] .lbtn-confirm> :is(.primary, .primary2) {
+	box-sizing: border-box;
+	width: calc(172px * var(--baby-button-scale)) !important;
+	min-width: calc(172px * var(--baby-button-scale)) !important;
+	height: calc(60px * var(--baby-button-scale)) !important;
+	max-height: none !important;
+	line-height: calc(58px * var(--baby-button-scale));
+	margin: 0 !important;
+	padding: 0 !important;
+	bottom: 0;
+	border: 0;
+	border-radius: 0;
+	box-shadow: none;
+	background: url("../../../image/ui/baby/SpellOptSelectorButton_normal.png") center / 100% 100% no-repeat;
+	color: #d48128;
+	font-size: 20px;
+	filter: none;
+	transition: none;
+}
+
+body[data-style="babysha"] .lbtn-confirm>[data-baby-action="ok"] {
+	--baby-normal: url("../../../image/ui/baby/selfSeatOkBtn1_normal.png");
+	--baby-down: url("../../../image/ui/baby/selfSeatOkBtn1_down.png");
+	--baby-disabled: url("../../../image/ui/baby/selfSeatOkBtn1_disabled.png");
+}
+
+body[data-style="babysha"] .lbtn-confirm>[data-baby-action="cancel"] {
+	--baby-normal: url("../../../image/ui/baby/selfSeatCancelBtn1_normal.png");
+	--baby-down: url("../../../image/ui/baby/selfSeatCancelBtn1_down.png");
+	--baby-disabled: url("../../../image/ui/baby/selfSeatCancelBtn1_disabled.png");
+}
+
+body[data-style="babysha"] .lbtn-confirm>[data-baby-action="end"] {
+	--baby-normal: url("../../../image/ui/baby/selfSeatEndBtn_normal.png");
+	--baby-down: url("../../../image/ui/baby/selfSeatEndBtn_down.png");
+	--baby-disabled: url("../../../image/ui/baby/selfSeatEndBtn_disabled.png");
+}
+
+body[data-style="babysha"] .lbtn-confirm>[data-baby-action] {
+	background-image: var(--baby-normal) !important;
+}
+
+/* 原生文字保留在 DOM，避免叠在已含字的官方贴图上。 */
+body[data-style="babysha"] .lbtn-confirm>[data-baby-action]:not([data-baby-action="ok"]),
+body[data-style="babysha"] .lbtn-confirm>[data-baby-action]:not([data-baby-action="ok"])>* {
+	color: transparent !important;
+	text-shadow: none !important;
+}
+
+body[data-style="babysha"] #arena #dui-controls .lbtn-confirm>[data-baby-action="ok"] {
+	position: relative;
+	background-image: none !important;
+	color: var(--baby-ok-label, #704316);
+}
+
+body[data-style="babysha"] #arena #dui-controls .lbtn-confirm>[data-baby-action="ok"]>span {
+	color: inherit;
+}
+
+body[data-style="babysha"] #arena #dui-controls .lbtn-confirm>[data-baby-action="ok"]::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+	background: var(--baby-ok-skin, var(--baby-normal)) center / 100% 100% no-repeat;
+	pointer-events: none;
+}
+
+body[data-style="babysha"] .lbtn-confirm>[data-baby-action="ok"].disabled {
+	--baby-ok-skin: var(--baby-disabled);
+	--baby-ok-label: #494949;
+}
+
+body[data-style="babysha"] .lbtn-confirm>[data-baby-action="ok"]:not(.disabled):active {
+	--baby-ok-skin: var(--baby-down);
+}
+
+body[data-style="babysha"] .lbtn-confirm>[data-baby-action]:not(.disabled):active {
+	background-image: var(--baby-down) !important;
+}
+
+body[data-style="babysha"] .lbtn-confirm>.disabled {
+	background-image: var(--baby-disabled, url("../../../image/ui/baby/SpellOptSelectorButton_disabled.png")) !important;
+	opacity: 1;
+	filter: none;
+}
+
+/* TableBottomLeftOptView: 100 × 56，按原版顺序从底部排列。 */
+body[data-style="babysha"] #arena>.baby-table-tools {
+	position: absolute;
+	display: grid;
+	left: 50px;
+	bottom: 2px;
+	z-index: 5;
+}
+
+body[data-style="babysha"] #arena[data-right-layout="off"]>.baby-table-tools {
+	left: auto;
+	right: 8px;
+}
+
+body[data-style="babysha"] .baby-table-tools>div {
+	position: relative;
+	display: grid;
+	place-items: center;
+	width: 78px;
+	height: 42px;
+	background: url("../../../image/ui/baby/selfSeatOptBtn.png") center / 100% 100% no-repeat;
+	color: #faf7e9;
+	font-size: 18px;
+	cursor: pointer;
+}
+
+body[data-style="babysha"] .baby-table-tools>[hidden] {
+	display: none;
+}
+
+body[data-style="babysha"] .baby-table-tools>.selected {
+	background-image: url("../../../image/ui/baby/selfSeatOptBtn_selected.png");
+	color: #d48128;
+}
+
+body[data-style="babysha"] .baby-table-tools> :is(.jiluButton_new, .meiguiButton_new)::after {
+	content: "";
+	width: 25.5px;
+	height: 25.5px;
+	background: var(--baby-tool-label) center / contain no-repeat;
+}
+
+body[data-style="babysha"] .jiluButton_new {
+	--baby-tool-label: url("../../../image/ui/baby/game_chat_label.png");
+}
+
+body[data-style="babysha"] .meiguiButton_new {
+	--baby-tool-label: url("../../../image/ui/baby/game_interact_label.png");
+}
+
+body[data-style="babysha"] .baby-game-menu-button {
+	position: absolute;
+	left: 69px;
+	top: 2px;
+	width: 43.5px;
+	height: 46.5px;
+	z-index: 5;
+	cursor: pointer;
+}
+
+body[data-style="babysha"] .baby-menu-tools {
+	position: absolute;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	justify-items: center;
+	gap: 2.25px;
+	top: 4px;
+	left: 40px;
+	width: 42px;
+	padding: 15px 0 0;
+	border: 10px solid transparent;
+	border-width: 30px 7px 15px;
+	box-sizing: border-box;
+	border-image: url("../../../image/ui/baby/menubg.png") 40 10 20 10 fill / 30px 7px 15px;
+	z-index: 6;
+}
+
+body[data-style="babysha"] .baby-menu-tools>div {
+	position: relative;
+	width: 36px;
+	height: 45px;
+	background: var(--baby-menu-icon) center / contain no-repeat;
+	cursor: pointer;
+}
+
+body[data-style="babysha"] .baby-menu-tools>.SZ {
+	--baby-menu-icon: url("../../../image/ui/baby/setting_btn.png");
+}
+
+body[data-style="babysha"] .baby-menu-tools>.tuoguanButton {
+	--baby-menu-icon: url("../../../image/ui/baby/autoBtn.png");
+}
+
+body[data-style="babysha"] .baby-menu-tools>.TX {
+	--baby-menu-icon: url("../../../image/ui/baby/giveupBtn.png");
+}
+
+body[data-style="babysha"] .baby-menu-tools>.BJ {
+	--baby-menu-icon: url("../../../image/ui/baby/bugReportBtn.png");
+}
+
+body[data-style="babysha"] .baby-menu-tools>.LK {
+	--baby-menu-icon: url("../../../image/ui/baby/leavegameBtn.png");
+}
+
+/* TableGameInfoUI: 112 × 56，牌数和「记录」是独立布局。 */
+body[data-style="babysha"] #window>.cardRoundNumber {
+	top: 5px;
+	left: 119px;
+	width: 84px;
+	height: 42px;
+	border-image: url("../../../image/ui/baby/tableGameInfoBg_1.png") 10 fill / 7.5px;
+	font-size: 13.5px;
+	color: #faf7e9;
+	text-shadow: none;
+	cursor: pointer;
+}
+
+body[data-style="babysha"] .cardRoundNumber>div {
+	position: absolute;
+	line-height: 15px;
+	top: 5px;
+}
+
+body[data-style="babysha"] .cardRoundNumber>.roundNumber {
+	left: 7.5px;
+}
+
+body[data-style="babysha"] .cardRoundNumber>.time {
+	right: 7.5px;
+}
+
+body[data-style="babysha"] .cardRoundNumber>.cardPileNumber {
+	left: 22.5px;
+	top: 22.5px;
+}
+
+body[data-style="babysha"] .cardRoundNumber>.cardPileNumber::before {
+	content: "";
+	position: absolute;
+	width: 13.5px;
+	height: 12.75px;
+	left: -15px;
+	top: 1px;
+	background: url("../../../image/ui/baby/card_num_icon.png") center / contain no-repeat;
+}
+
+body[data-style="babysha"] .cardRoundNumber>.baby-record-label {
+	left: 51.75px;
+	top: 22.5px;
+	color: #74d71d;
+	text-decoration: underline;
+}
+
+body[data-style="babysha"] #arena.decadeUI>#autonode {
+	background: url("../../../image/ui/baby/trusteeshipBg.png") center bottom / 100% 100% no-repeat;
+	z-index: 9;
+}
+
+body[data-style="babysha"] #arena.decadeUI>#autonode>div:last-child {
+	position: absolute;
+	bottom: 40px;
+	width: min(432px, 90%);
+	height: 45px;
+	background: url("../../../image/ui/baby/cancel_trusteeship.png") center / contain no-repeat;
+	color: transparent;
+	text-shadow: none;
+}
+
+/* 本体快捷入口从欢杀菜单与记录栏右侧开始。 */
+body[data-style="babysha"] #window:has(> .baby-game-menu-button)>#system>#system1 {
+	margin-left: 172px;
+}

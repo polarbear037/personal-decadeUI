@@ -1,0 +1,78 @@
+.decade-baby-progress[data-yjcm-progress="6"] {
+	box-sizing: border-box;
+	--baby-timer-inset: 2.25px;
+	isolation: isolate;
+	pointer-events: none;
+}
+
+.decade-baby-progress::before,
+.decade-baby-progress-clip::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	border: 0 solid transparent;
+	border-image-repeat: stretch;
+}
+
+.decade-baby-progress::before {
+	z-index: -1;
+	border-image-source: url("../../image/ui/baby/selfSeatCountdownBg.png");
+	border-image-slice: 6 10 fill;
+	border-image-width: 4.5px 7.5px;
+}
+
+.decade-baby-progress-fill {
+	position: absolute;
+	top: 0;
+	left: var(--baby-timer-inset);
+	height: 100%;
+}
+
+.decade-baby-progress-clip {
+	position: absolute;
+	inset: 0;
+	overflow: hidden;
+}
+
+.decade-baby-progress-fill,
+.decade-baby-progress-clip {
+	margin: 0;
+	padding: 0;
+	transition: none;
+}
+
+.decade-baby-progress-clip::before {
+	right: auto;
+	width: max(0px, calc(var(--dui-progress-width, 381px) - 4.5px));
+	border-image-source: url("../../image/ui/baby/selfSeatCountdownBar.png");
+	border-image-slice: 6 fill;
+	border-image-width: 4.5px;
+}
+
+.decade-baby-progress-warning .decade-baby-progress-fill::after {
+	content: "";
+	position: absolute;
+	/* 原版骨骼位于填充右端、槽顶下 2 单位。 */
+	left: 100%;
+	top: 1.5px;
+	transform: translate(-50%, -50%);
+	width: 120px;
+	height: 126px;
+	background: url("../../image/ui/baby/selfseatcounteffect_dynamic.png") center / 100% 100% no-repeat;
+}
+
+.decade-baby-phase-tip {
+	position: absolute;
+	left: 75px;
+	bottom: calc(var(--dui-baby-progress-bottom, 27.5%) + 34px);
+	z-index: 3;
+	pointer-events: none;
+	width: 97.5px;
+	height: 28.5px;
+}
+
+.decade-baby-phase-tip img {
+	display: block;
+	width: 100%;
+	height: 100%;
+}

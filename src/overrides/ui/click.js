@@ -1,6 +1,7 @@
 import { _status, game, lib, get, ui } from "noname";
 import { getBaseUiClickIntro as getBaseUiClickIntro } from "./base.js";
 import { isHandCardAvailable } from "../../ui/handcard-selection.js";
+import { bindOfficialCardIntroDismiss } from "../../ui/officialTooltip.js";
 function switchSelectedHandCard(card) {
 	const event = _status.event;
 	if (!event.isMine() || !event.filterCard || ui.selected.cards.length !== 1 || get.select(event.selectCard)[1] !== 1 || card.classList.contains("selected") || !event.player.getCards("h").includes(card) || !event.player.getCards(event.position).includes(card)) return false;
@@ -68,7 +69,11 @@ function t(e) {
 }
 function i() {
 	if (!((this && !this.extraEquip && this.classList && this.classList.contains("emptyequip")) || (this && this.parentNode && this.parentNode.classList && this.parentNode.classList.contains("emptyequip")) || (this && this.dataset && "string" == typeof this.dataset.name && this.dataset.name.startsWith("empty_equip")) || this.classList.contains("infohidden"))) {
-		if (!(this.classList.contains("card") && this.parentNode && this.parentNode.classList.contains("equips") && get.is.phoneLayout()) || get.is.mobileMe(this.parentNode.parentNode)) return getBaseUiClickIntro()?.apply(this, arguments);
+		if (!(this.classList.contains("card") && this.parentNode && this.parentNode.classList.contains("equips") && get.is.phoneLayout()) || get.is.mobileMe(this.parentNode.parentNode)) {
+			const dialog = getBaseUiClickIntro()?.apply(this, arguments);
+			bindOfficialCardIntroDismiss(dialog, this);
+			return dialog;
+		}
 		n.call(this, arguments[0]);
 	}
 }

@@ -23,6 +23,7 @@ const base = '/extension/十周年UI/';
    await page.addStyleTag({url:origin+'/extension/雷的一将/css/card-beautify.css'});
    await page.addStyleTag({content:'#samples,#preview{display:none}#arena{position:absolute;inset:0}#name-hand{position:absolute;left:30px;top:270px;width:1250px;height:220px}.hand-cards{position:relative;width:100%;height:100%}.handcards{position:relative;height:100%}.handcards>.card{left:0;top:0;width:108px;height:150px;margin:0;animation:none;transition:transform .266666667s}.handcards>.card>.background{display:none}'});
    await page.addScriptTag({content:script('extension/十周年UI/src/ui/cardAlternateName-xinsha.js','window.updateXinshaCardName=updateXinshaCardName;window.clearXinshaCardName=clearXinshaCardName;')});
+   await page.addScriptTag({content:script('extension/十周年UI/src/ui/cardAlternateName-online.js','window.updateOnlineCardNames=updateOnlineCardNames;')});
    await page.addScriptTag({content:script('extension/十周年UI/src/ui/cardAlternateName.js','window.initCardAlternateNameVisible=initCardAlternateNameVisible;')});
    await page.addScriptTag({content:script('extension/十周年UI/src/ui/handcard-motion-xinsha.js','Object.assign(window,{withXinshaHandLayout,updateXinshaHandMotion,finishXinshaHandMotion,clearXinshaHandMotion,restoreXinshaHandMotionCopy});')});
    await page.addScriptTag({content:script('extension/十周年UI/src/utils/hand-card-position.js','window.preserveConfirmedHandCard=preserveConfirmedHandCard;')});
@@ -32,6 +33,7 @@ const base = '/extension/十周年UI/';
    await page.addScriptTag({content:script('extension/十周年UI/src/config/handlers/card-handlers.js','window.toggleNames=U;')});
    await page.evaluate(({style})=>{
     lib.config.extension_十周年UI_cardAlternateName=true;
+    get.nature=value=>Array.isArray(value)?value.join('|'):value.nature;
     lib.config.fold_card=false;lib.config.spread_card=false;lib.config.touchscreen=false;
     game.saveConfig=(key,value)=>lib.config[key]=value;
     ui.selected={cards:[]};ui.window=ui.arena;
@@ -63,7 +65,7 @@ const base = '/extension/十周年UI/';
    for(const count of [0,7,14,15,30,80]){
     await page.evaluate(n=>buildNames(n),count);
     const state=await page.evaluate(()=>nameState());
-    assert.equal(state.visible,count>=15?'on':'off');
+    assert.equal(state.visible,(style==='onlineUI' ? count>=27 : count>=15)?'on':'off');
     assert.equal(state.tags,style==='othersOff'&&count>=15?count:0);
     row.thresholds.push({count,...state});
    }
@@ -96,6 +98,8 @@ const base = '/extension/十周年UI/';
     // 观察者随视角重绑，旧手牌不再保留标签或触发更新。
     const rebind=await page.evaluate(()=>{buildNames(15);const old=ui.handcards1;const next=document.createElement('div');next.className='handcards';ui.handcards1Container.append(next);game.me={node:{handcards1:next}};ui.handcards1=next;nameLayout.updateHand();return {oldTags:old.querySelectorAll('.dui-xinsha-card-name').length,oldMarker:old.dataset.cardAlternateNameStyle||null,newVisible:next.dataset.cardAlternateNameVisible};});assert.deepEqual(rebind,{oldTags:0,oldMarker:null,newVisible:'off'});
     row.normal=normal;row.selected=selected;row.stableWrites=stable;row.copyOutside=copy;row.rebind=rebind;
+   } else if (style==='onlineUI') {
+    assert.equal(await page.locator('.dui-online-card-name').count(),0);
    } else {
     const fallback=await page.evaluate(()=>{const c=ui.handcards1.firstChild;return {display:getComputedStyle(c.node.name).display,background:getComputedStyle(c.node.name).backgroundColor};});assert.equal(fallback.display,'block');
     row.fallback=fallback;

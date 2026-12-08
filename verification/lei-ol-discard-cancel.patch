@@ -1,0 +1,30 @@
+--- a/extension.js
++++ b/extension.js
+@@ -6006,6 +6006,7 @@
+                         if (event.dialog.buttons.length == 0) {
+                             //销毁提示文字
+                             if (document.querySelector('.discardPlayerCardfooterxg')) document.querySelector('.discardPlayerCardfooterxg').remove();
++                            event.result = { bool: false };
+                             event.dialog.close();
+                             event.finish();
+                             return;
+@@ -6087,6 +6088,8 @@
+                         } else if (result && result.bool == false) {
+                             //销毁提示文字
+                             if (document.querySelector('.discardPlayerCardfooterxg')) document.querySelector('.discardPlayerCardfooterxg').remove();
++                            event.result = result;
++                            event.dialog.close();
+                             event.finish();
+                             return;
+                         }
+@@ -6101,6 +6104,10 @@
+                         }
+                         "step 3"
+                         event.resume();
++                        if (game.online || !event.result.bool) {
++                            event.finish();
++                            return;
++                        }
+                         if (event.result.bool && event.result.links && !game.online) {
+                             if (event.logSkill) {
+                                 if (typeof event.logSkill == 'string') {

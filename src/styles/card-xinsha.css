@@ -36,7 +36,8 @@ body[data-style="othersOff"] .card.lei-yijiang-card:not(.mark)::after {
 	content: "";
 	display: block;
 	position: absolute;
-	inset: -1px;
+	/* 与 inset:0 的独立牌面贴合，不把根节点外围边框计入装饰框。 */
+	inset: 0;
 	width: auto;
 	height: auto;
 	box-sizing: border-box;

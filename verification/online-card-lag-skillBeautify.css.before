@@ -1,0 +1,353 @@
+@import url("./cardDialog.css");
+
+#window .control.lei-ol-kuanggu-disabled,
+#window .control.lei-ol-kuanggu-disabled > div {
+    background: none !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+    cursor: default !important;
+    opacity: 1 !important;
+    transition-property: none !important;
+}
+
+#window .control.lei-ol-kuanggu-disabled > div {
+    /* 十周年控制栏的按钮默认是 static，灰色底图须以按钮自身为定位基准。 */
+    position: relative !important;
+    isolation: isolate;
+    color: #faf2da !important;
+    text-shadow: 0 0 1px #9e4a1b !important;
+}
+
+#window .control.lei-ol-kuanggu-disabled > div::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    border-image: url("../../image/skillBeautify/seatui_btns_confirm_1_gray.png") 18 40 fill / 8px 18px;
+}
+
+/* 保留本体/十周年 dialog 外框、标题和公用确认按钮；内部使用原版两行/双槽结构。 */
+.dialog.lei-ol-skill-dialog {
+    --skill-card-width: var(--dialog-ol-card-width, 108px);
+    --skill-card-height: var(--dialog-ol-card-height, 150px);
+    width: max-content !important;
+    min-width: 640px;
+    max-width: 94%;
+    height: auto !important;
+    min-height: 390px;
+    overflow: visible !important;
+}
+.dialog.lei-ol-skill-dialog .content-container {
+    position: relative !important;
+    width: 100% !important;
+    max-width: 100%;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+}
+.dialog.lei-ol-skill-dialog .content {
+    position: relative !important;
+    display: block !important;
+    height: auto !important;
+    padding: 0 !important;
+}
+.dialog.lei-ol-skill-dialog .lei-ol-skill-instruction {
+    position: relative;
+    display: block;
+    padding: 8px 20px 14px;
+    color: #e2c9a5;
+    font-size: 18px;
+    text-align: center;
+}
+.lei-ol-skill-board {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    /* 原版两行Y为70/250，牌高174；按本体150px牌高换算行间距。 */
+    gap: calc(var(--skill-card-height) * 6 / 174);
+    padding: 8px 20px 24px;
+    box-sizing: border-box;
+    transition: none !important;
+    touch-action: none;
+}
+.lei-ol-skill-row {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-width: 0;
+    max-width: 100%;
+    transition: none !important;
+}
+.lei-ol-skill-row-title {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 calc(var(--skill-card-width) / 3);
+    height: calc(var(--skill-card-height) * .8);
+    background: url('../../image/skillBeautify/skill2025_title_vertical.png') center / 100% 100% no-repeat;
+    color: #a28168;
+    writing-mode: vertical-rl;
+    font-size: calc(var(--skill-card-height) * 20 / 150);
+    letter-spacing: calc(var(--skill-card-height) * 3 / 150);
+    text-shadow: none;
+}
+.lei-ol-skill-cells {
+    position: relative;
+    display: flex;
+    gap: 12px;
+    min-width: 0;
+    transition: none !important;
+}
+.lei-ol-skill-slot {
+    position: relative;
+    display: block;
+    flex: 0 0 var(--skill-card-width);
+    width: var(--skill-card-width);
+    height: var(--skill-card-height);
+    background: url('../../image/skillBeautify/skill2025_bg_card.png') center / 100% 100% no-repeat;
+    transition: none !important;
+}
+.lei-ol-skill-slot-label {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #a28168;
+    font-size: calc(var(--skill-card-height) * 23 / 150);
+    line-height: 1.45;
+    white-space: pre-line;
+    text-align: center;
+    pointer-events: none;
+}
+.lei-ol-skill-slot.is-filled>.lei-ol-skill-slot-label { display: none; }
+.dialog.lei-ol-skill-dialog>.lei-ol-skill-motion-layer {
+    position: absolute;
+    inset: 0;
+    margin: 0 !important;
+    padding: 0 !important;
+    z-index: 1000 !important;
+    overflow: visible !important;
+    pointer-events: none;
+}
+.dialog.lei-ol-skill-dialog>.lei-ol-skill-motion-layer>.button.card {
+    z-index: var(--skill-move-order, 1) !important;
+    pointer-events: none !important;
+}
+.dialog.lei-ol-skill-dialog[data-lei-ol-move-layout="rows"]>.lei-ol-skill-motion-layer>.button.card.lei-ol-skill-floating {
+    pointer-events: auto !important;
+}
+.lei-ol-skill-drag-carrier {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: var(--skill-card-width);
+    height: var(--skill-card-height);
+    transform-origin: 0 0;
+    pointer-events: none;
+    z-index: var(--skill-move-order, 1);
+    transition: none !important;
+}
+.lei-ol-skill-drag-carrier:not(:empty) { will-change: transform; }
+.dialog.lei-ol-skill-dialog .button.card {
+    position: absolute !important;
+    left: 0;
+    top: 0;
+    width: var(--skill-card-width) !important;
+    height: var(--skill-card-height) !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    transform: none;
+    transition: none !important;
+    touch-action: none;
+    user-select: none;
+}
+.dialog.lei-ol-skill-dialog .button.card.lei-ol-skill-disabled { opacity: .45; filter: grayscale(.45); }
+.dialog.lei-ol-skill-dialog .button.card.lei-ol-skill-drag { opacity: .6; pointer-events: none; }
+.dialog[data-lei-ol-skill-move="gongxin"] .button.card.lei-ol-skill-drag { opacity: 1; }
+.dialog[data-lei-ol-skill-move="gongxin"] .lei-ol-skill-board { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: calc(var(--skill-card-height) * 9 / 174); touch-action: pan-x; }
+.dialog[data-lei-ol-skill-move="gongxin"] .lei-ol-skill-row[data-row="0"] .lei-ol-skill-disabled { touch-action: pan-x; }
+.dialog[data-lei-ol-skill-move="gongxin"] .lei-ol-skill-row[data-row="0"] { grid-column: 1 / -1; }
+.dialog[data-lei-ol-skill-move="gongxin"] .lei-ol-skill-row[data-row="0"] .lei-ol-skill-row-title { display: none; }
+.dialog[data-lei-ol-skill-move="gongxin"] .lei-ol-skill-row[data-row="0"] .lei-ol-skill-cells { overflow-x: auto; padding: 3px; }
+.dialog[data-lei-ol-skill-move="gongxin"] .lei-ol-skill-row:not([data-row="0"]) .lei-ol-skill-row-title { display: none; }
+.dialog[data-lei-ol-skill-move="gongxin"] .lei-ol-skill-row[data-row="1"] { justify-content: flex-end; }
+.dialog[data-lei-ol-skill-move="gongxin"] .lei-ol-skill-row[data-row="2"] { justify-content: flex-start; }
+
+@font-face {
+    font-family: lei-ol-move-font;
+    src: url("../../font/FZLBGBK-paiyipai.ttf") format("truetype");
+}
+
+/* 原版移牌窗使用 750 高的设计坐标和同一套镜像底图。 */
+#arena:has(>.dialog[data-lei-ol-move-frame]) { --lei-ol-move-unit: calc(100cqh / 750); }
+#arena>.dialog.lei-ol-skill-dialog[data-lei-ol-move-frame],
+#arena.decadeUI[data-loading-style="dialog_ol"]>.dialog.dialog-ol-layout.dialog-ol-card-move[data-lei-ol-move-frame]:not(.dclieqiong):not(.online-faction-dialog):not(.bosscharacter) {
+    --lei-ol-move-card-unit: min(var(--lei-ol-move-unit), calc(100cqw / (120 + 139 * var(--lei-ol-move-count, 1))));
+    --skill-card-width: calc(126 * var(--lei-ol-move-card-unit));
+    --skill-card-height: calc(174 * var(--lei-ol-move-card-unit));
+    --dialog-ol-caption-top: calc(33 * var(--lei-ol-move-unit));
+    --dialog-ol-width: 100cqw;
+    top: max(0px, var(--dialog-ol-top-limit, 0px)) !important;
+    left: 50% !important;
+    bottom: auto !important;
+    width: 100% !important;
+    min-width: 0;
+    max-width: none;
+    min-height: 0;
+    height: calc(545 * var(--lei-ol-move-unit)) !important;
+    transform: translateX(-50%) !important;
+    scale: 1 !important;
+    background: none !important;
+    box-shadow: none !important;
+    border: none !important;
+}
+#arena>.dialog.lei-ol-skill-dialog[data-lei-ol-move-frame]::before {
+    content: "" !important;
+    position: absolute;
+    inset: 0 auto auto 50% !important;
+    width: calc(1746 * var(--lei-ol-move-unit)) !important;
+    height: calc(495 * var(--lei-ol-move-unit)) !important;
+    border: 0 !important;
+    clip-path: none !important;
+    opacity: 1 !important;
+    pointer-events: none;
+    background: url("../../image/skillBeautify/skill2025_bg_big_full.png") center / 100% 100% no-repeat !important;
+    transform: translateX(-50%) !important;
+    z-index: 0 !important;
+}
+#arena>.dialog.lei-ol-skill-dialog[data-lei-ol-move-frame]::after { content: none !important; }
+#arena>.dialog[data-lei-ol-move-frame] .content-container,
+#arena>.dialog[data-lei-ol-move-frame] .content {
+    height: 100% !important;
+}
+#arena>.dialog[data-lei-ol-move-frame] .caption {
+    position: relative;
+    display: grid !important;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    padding: 0 !important;
+    margin-inline: 0 !important;
+    margin-top: var(--dialog-ol-caption-top) !important;
+    color: #c99d69;
+    text-shadow: none;
+}
+#arena>.dialog[data-lei-ol-move-frame] .lei-ol-move-caption-text {
+    grid-column: 2;
+    color: transparent;
+    background: linear-gradient(#f2d6af, #c99d69) text;
+}
+#arena>.dialog[data-lei-ol-move-frame] .dialog-ol-collapse {
+    justify-self: start;
+    width: calc(44 * var(--lei-ol-move-unit));
+    height: calc(41 * var(--lei-ol-move-unit));
+    margin-left: calc(24 * var(--lei-ol-move-unit));
+    background-image: url("../../image/shen_dianwei/skill_window_close.png");
+}
+#arena>.dialog.lei-ol-skill-dialog[data-lei-ol-move-frame] .lei-ol-skill-board {
+    position: absolute;
+    top: calc(70 * var(--lei-ol-move-unit)) !important;
+    left: 0;
+    width: 100%;
+    padding: 0;
+    grid-auto-rows: var(--skill-card-height);
+    gap: calc(180 * var(--lei-ol-move-unit) - var(--skill-card-height));
+}
+#arena>.dialog.lei-ol-skill-dialog[data-lei-ol-move-layout="actions"] .lei-ol-skill-board {
+    padding: 0 20px;
+    row-gap: calc(183 * var(--lei-ol-move-unit) - var(--skill-card-height));
+    column-gap: calc(12 * var(--lei-ol-move-unit));
+}
+.dialog[data-lei-ol-move-layout="rows"] .lei-ol-skill-row { gap: 0; }
+.dialog[data-lei-ol-move-layout="rows"] .lei-ol-skill-row-title {
+    position: absolute;
+    right: calc(50% + (var(--lei-ol-move-count) * 139 / 2 - 7 + 16) * var(--lei-ol-move-card-unit));
+    top: calc(3 * var(--lei-ol-move-unit));
+    width: calc(44 * var(--lei-ol-move-card-unit));
+    height: calc(160 * var(--lei-ol-move-card-unit));
+    box-sizing: border-box;
+    background: none;
+    border-image: url("../../image/skillBeautify/skill2025_title_vertical.png") 60 18 fill /
+        calc(60 * var(--lei-ol-move-card-unit)) calc(18 * var(--lei-ol-move-card-unit));
+    color: #d9ad7e;
+    writing-mode: vertical-rl;
+    font: calc(24 * var(--lei-ol-move-card-unit)) / 1 lei-ol-move-font, serif;
+    letter-spacing: normal;
+}
+.dialog[data-lei-ol-move-layout="rows"] .lei-ol-skill-cells { gap: calc(13 * var(--lei-ol-move-card-unit)); }
+.dialog[data-lei-ol-move-frame] .lei-ol-skill-slot {
+    background-size: calc(122 * var(--lei-ol-move-card-unit)) calc(169 * var(--lei-ol-move-card-unit));
+    background-position: calc(1 * var(--lei-ol-move-card-unit)) top;
+}
+#arena>.dialog.lei-ol-skill-dialog[data-lei-ol-move-frame] .dialog-ol-tip {
+    position: absolute;
+    top: calc(516 * var(--lei-ol-move-unit)) !important;
+    left: 0;
+    width: 100%;
+    padding: 0;
+    color: #f9ecce;
+    font: calc(30 * var(--lei-ol-move-unit)) / 1 lei-ol-move-font, serif;
+    -webkit-text-stroke: calc(4 * var(--lei-ol-move-unit)) #582b0c;
+    paint-order: stroke fill;
+}
+.dialog[data-lei-ol-move-frame] .lei-ol-pile-select-all {
+    position: absolute;
+    right: 2%;
+    top: 0;
+    z-index: 1;
+    border: 0;
+    border-radius: 3px;
+    background: rgba(0, 0, 0, .6);
+    color: #e2c9a5;
+    cursor: pointer;
+}
+@media (hover: hover) {
+    .dialog[data-lei-ol-move-frame] .lei-ol-skill-row:not(:hover):not(:focus-within) .lei-ol-pile-select-all[aria-pressed="false"] {
+        opacity: 0;
+    }
+}
+.dialog[data-lei-ol-move-frame] .button.card.glow2 { outline: 2px solid #e8c675; }
+
+#arena.decadeUI[data-loading-style]:has(>.dialog.lei-ol-skill-dialog[data-lei-ol-move-frame]:not(.hidden):not(.removing))>#dui-controls {
+    top: calc(var(--dialog-ol-top-limit, 0px) + 442 * var(--lei-ol-move-unit)) !important;
+    bottom: auto !important;
+    height: calc(72 * var(--lei-ol-move-unit));
+}
+#arena:has(>.dialog[data-lei-ol-move-frame]:not(.hidden):not(.removing))>#dui-controls>.lbtn-confirm {
+    margin: 0 !important;
+    height: 100%;
+}
+#arena:has(>.dialog[data-lei-ol-move-frame]:not(.hidden):not(.removing))>#dui-controls>.lbtn-confirm>div:is(.primary, .primary2) {
+    box-sizing: border-box;
+    width: calc(207 * var(--lei-ol-move-unit)) !important;
+    height: calc(72 * var(--lei-ol-move-unit)) !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: url("../../image/shen_dianwei/seatui_btns_confirm.png") center / 100% 100% no-repeat !important;
+    color: #faf2da !important;
+    font: calc(42 * var(--lei-ol-move-unit)) / 1 lei-ol-move-font, serif !important;
+    -webkit-text-stroke: calc(4 * var(--lei-ol-move-unit)) #9e4a1b;
+    paint-order: stroke fill;
+    text-shadow: none;
+}
+#arena:has(>.dialog[data-lei-ol-move-frame]:not(.hidden):not(.removing))>#dui-controls>.lbtn-confirm>div.primary2 {
+    width: calc(177 * var(--lei-ol-move-unit)) !important;
+    height: calc(63 * var(--lei-ol-move-unit)) !important;
+    background-image: url("../../image/skillBeautify/seatui_btns_cancel.png") !important;
+    font-size: calc(30 * var(--lei-ol-move-unit)) !important;
+    -webkit-text-stroke-color: #4b3a10;
+}
+#arena:has(>.dialog[data-lei-ol-move-frame]:not(.hidden):not(.removing))>#dui-controls>.lbtn-confirm>div.primary.disabled {
+    background-image: url("../../image/shen_dianwei/seatui_btns_gray.png") !important;
+    filter: none;
+}
+#arena:has(>.dialog[data-lei-ol-move-frame][data-ol-confirm="cancel"]:not(.hidden):not(.removing))>#dui-controls>.lbtn-confirm>.primary,
+#arena:has(>.dialog[data-lei-ol-move-frame][data-ol-confirm="single"]:not(.hidden):not(.removing))>#dui-controls>.lbtn-confirm>.primary2 {
+    display: none !important;
+}
+

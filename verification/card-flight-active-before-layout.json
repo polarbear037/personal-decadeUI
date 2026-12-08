@@ -1,0 +1,444 @@
+{
+  "tasks": [
+    {
+      "duration": 331.841,
+      "stacks": [
+        [
+          "callHook http://localhost:8089/noname/game/index.js:673\ncheck 雷的ol/utils/handCardRuler.js:258\nrefresh 雷的ol/utils/handCardRuler.js:155\nscenes 雷的ol/utils/handCardRuler.js:71\nreadRectScale 雷的ol/utils/handCardRuler.js:22\ngetOlsblucunViewportMetrics 雷的ol/extension.js:2393",
+          29
+        ],
+        [
+          " http://localhost:8089/noname/library/element/GameEvent/compilers/ArrayCompiler.js:12\n http://localhost:8089/noname/library/element/content.js:4641\nuncheck http://localhost:8089/noname/game/index.js:7013",
+          24
+        ],
+        [
+          "callHook http://localhost:8089/noname/game/index.js:672\ncallHook http://localhost:8089/noname/game/index.js:673\n 十周年UI/src/ui/optimizedPrompt.js:318\nrefreshOptimizedPrompt 十周年UI/src/ui/optimizedPrompt.js:217\nsyncOfficialPlayerPopups 十周年UI/src/ui/officialPlayerPopup.js:21\nisOfficialPlayerPopup 十周年UI/src/ui/officialPlayerPopup.js:9",
+          15
+        ],
+        [
+          "MutationObserver.observe.childList 十周年UI/src/ui/player-init.js:56\nn 十周年UI/src/overrides/player/ui.js:74\npositionHandDisplays 十周年UI/src/ui/hand-displays.js:4\ngetBoundingClientRect 皮肤切换/js/utils/chrome-fix.js:48",
+          14
+        ],
+        [
+          " http://localhost:8089/noname/library/element/GameEvent/compilers/ArrayCompiler.js:12\nContent.useCard.cards.cards http://localhost:8089/noname/library/element/content.js:9269\nt 十周年UI/src/overrides/game.js:54\nrefresh http://localhost:8089/noname/ui/index.js:218",
+          13
+        ],
+        [
+          " http://localhost:8089/noname/library/element/content.js:4641\ncheckWrapper 雷的一将/utils/autoSelectPro.js:89\ngame.check 雷的将池/pool-runtime.js:168\ncheck http://localhost:8089/noname/game/index.js:6905\n http://localhost:8089/noname/game/index.js:6931\nuncheck http://localhost:8089/noname/game/index.js:7013",
+          12
+        ],
+        [
+          "playEffect 皮肤切换/js/modules/chukuang-worker-api.js:453\nwrapped 雷霆/src/SpineViewportCompat.js:162\npatchWorker 雷霆/src/SpineViewportCompat.js:111\nsendWorkerViewportUpdate 雷霆/src/SpineViewportCompat.js:98\ngetCanvasMetrics 雷霆/src/SpineViewportCompat.js:29\ngetElementLogicalSize 雷霆/src/SpineViewportCompat.js:23",
+          12
+        ]
+      ],
+      "style": [
+        {
+          "ms": 18.509,
+          "nodes": 1175
+        },
+        {
+          "ms": 0.024,
+          "nodes": 1
+        },
+        {
+          "ms": 0.114,
+          "nodes": 1
+        },
+        {
+          "ms": 10.063,
+          "nodes": 511
+        },
+        {
+          "ms": 10.757,
+          "nodes": 511
+        },
+        {
+          "ms": 0.04,
+          "nodes": 1
+        },
+        {
+          "ms": 0.08,
+          "nodes": 1
+        },
+        {
+          "ms": 0.013,
+          "nodes": 1
+        },
+        {
+          "ms": 0.128,
+          "nodes": 1
+        },
+        {
+          "ms": 9.899,
+          "nodes": 511
+        },
+        {
+          "ms": 11.257,
+          "nodes": 511
+        },
+        {
+          "ms": 0.024,
+          "nodes": 1
+        },
+        {
+          "ms": 0.063,
+          "nodes": 1
+        },
+        {
+          "ms": 0.013,
+          "nodes": 1
+        },
+        {
+          "ms": 0.077,
+          "nodes": 1
+        },
+        {
+          "ms": 10.67,
+          "nodes": 511
+        },
+        {
+          "ms": 11.443,
+          "nodes": 511
+        },
+        {
+          "ms": 0.041,
+          "nodes": 1
+        },
+        {
+          "ms": 0.101,
+          "nodes": 1
+        },
+        {
+          "ms": 0.017,
+          "nodes": 1
+        },
+        {
+          "ms": 0.06,
+          "nodes": 1
+        },
+        {
+          "ms": 8.988,
+          "nodes": 511
+        },
+        {
+          "ms": 8.915,
+          "nodes": 511
+        },
+        {
+          "ms": 0.024,
+          "nodes": 1
+        },
+        {
+          "ms": 0.096,
+          "nodes": 1
+        },
+        {
+          "ms": 0.081,
+          "nodes": 1
+        },
+        {
+          "ms": 0.065,
+          "nodes": 1
+        },
+        {
+          "ms": 9.772,
+          "nodes": 511
+        },
+        {
+          "ms": 10.367,
+          "nodes": 511
+        },
+        {
+          "ms": 0.027,
+          "nodes": 1
+        },
+        {
+          "ms": 19.077,
+          "nodes": 1175
+        },
+        {
+          "ms": 17.486,
+          "nodes": 1176
+        },
+        {
+          "ms": 19.366,
+          "nodes": 1208
+        },
+        {
+          "ms": 19.24,
+          "nodes": 1208
+        },
+        {
+          "ms": 20.246,
+          "nodes": 1234
+        }
+      ]
+    },
+    {
+      "duration": 185.267,
+      "stacks": [
+        [
+          "callHook http://localhost:8089/noname/game/index.js:673\ncheck 雷的ol/utils/handCardRuler.js:258\nrefresh 雷的ol/utils/handCardRuler.js:155\nscenes 雷的ol/utils/handCardRuler.js:71\nreadRectScale 雷的ol/utils/handCardRuler.js:22\ngetOlsblucunViewportMetrics 雷的ol/extension.js:2393",
+          26
+        ],
+        [
+          " http://localhost:8089/noname/library/element/GameEvent/compilers/ArrayCompiler.js:12\n http://localhost:8089/noname/library/element/content.js:4641\nuncheck http://localhost:8089/noname/game/index.js:7013",
+          24
+        ],
+        [
+          "callHook http://localhost:8089/noname/game/index.js:672\ncallHook http://localhost:8089/noname/game/index.js:673\n 十周年UI/src/ui/optimizedPrompt.js:318\nrefreshOptimizedPrompt 十周年UI/src/ui/optimizedPrompt.js:217\nsyncOfficialPlayerPopups 十周年UI/src/ui/officialPlayerPopup.js:21\nisOfficialPlayerPopup 十周年UI/src/ui/officialPlayerPopup.js:9",
+          16
+        ],
+        [
+          " http://localhost:8089/noname/library/element/content.js:4641\ncheckWrapper 雷的一将/utils/autoSelectPro.js:89\ngame.check 雷的将池/pool-runtime.js:168\ncheck http://localhost:8089/noname/game/index.js:6905\n http://localhost:8089/noname/game/index.js:6931\nuncheck http://localhost:8089/noname/game/index.js:7013",
+          15
+        ],
+        [
+          "checkMod http://localhost:8089/noname/game/index.js:8486\nsource.<computed> http://localhost:8089/noname/library/cache/cacheContext.js:96\ngetModableSkills http://localhost:8089/noname/library/element/player.js:5432\nexpandSkills http://localhost:8089/noname/game/index.js:9626\n http://localhost:8089/noname/game/index.js:9628\ninfo http://localhost:8089/noname/get/index.js:3628",
+          2
+        ],
+        [
+          " 雷的ol/utils/optimizedPromptText.js:80\ncollect 雷的ol/utils/optimizedPromptText.js:82",
+          2
+        ],
+        [
+          "trigger http://localhost:8089/noname/library/element/gameEvent.js:213\nlib.element.GameEvent.trigger 十周年UI/src/audio/audioHooks.js:124\ntrigger http://localhost:8089/noname/library/element/gameEvent.js:421\n http://localhost:8089/noname/library/element/gameEvent.js:576\naddList http://localhost:8089/noname/library/element/gameEvent.js:484\n http://localhost:8089/noname/library/element/gameEvent.js:489",
+          1
+        ]
+      ],
+      "style": [
+        {
+          "ms": 19.691,
+          "nodes": 1049
+        },
+        {
+          "ms": 0.058,
+          "nodes": 1
+        },
+        {
+          "ms": 0.087,
+          "nodes": 1
+        },
+        {
+          "ms": 10.795,
+          "nodes": 513
+        },
+        {
+          "ms": 11.184,
+          "nodes": 513
+        },
+        {
+          "ms": 0.062,
+          "nodes": 1
+        },
+        {
+          "ms": 0.104,
+          "nodes": 1
+        },
+        {
+          "ms": 0.088,
+          "nodes": 1
+        },
+        {
+          "ms": 0.133,
+          "nodes": 1
+        },
+        {
+          "ms": 10.16,
+          "nodes": 513
+        },
+        {
+          "ms": 9.745,
+          "nodes": 513
+        },
+        {
+          "ms": 0.038,
+          "nodes": 1
+        },
+        {
+          "ms": 0.122,
+          "nodes": 1
+        },
+        {
+          "ms": 0.016,
+          "nodes": 1
+        },
+        {
+          "ms": 0.066,
+          "nodes": 1
+        },
+        {
+          "ms": 10.217,
+          "nodes": 513
+        },
+        {
+          "ms": 9.682,
+          "nodes": 513
+        },
+        {
+          "ms": 0.051,
+          "nodes": 1
+        },
+        {
+          "ms": 0.105,
+          "nodes": 1
+        },
+        {
+          "ms": 0.022,
+          "nodes": 1
+        },
+        {
+          "ms": 0.076,
+          "nodes": 1
+        },
+        {
+          "ms": 9.959,
+          "nodes": 513
+        },
+        {
+          "ms": 9.474,
+          "nodes": 513
+        },
+        {
+          "ms": 0.047,
+          "nodes": 1
+        },
+        {
+          "ms": 0.081,
+          "nodes": 1
+        },
+        {
+          "ms": 0.013,
+          "nodes": 1
+        },
+        {
+          "ms": 0.093,
+          "nodes": 1
+        },
+        {
+          "ms": 0.048,
+          "nodes": 1
+        }
+      ]
+    },
+    {
+      "duration": 146.404,
+      "stacks": [
+        [
+          "wrapped 雷的ol/utils/lineOriginCorrection.js:14\no 十周年UI/src/overrides/player/animations.js:79\nzsJinlongLineXy http://localhost:8089/noname/game/index.js:5485\nzsPlayLineAnimationByName http://localhost:8089/noname/game/index.js:5436\nzsPlayLineAnimation http://localhost:8089/noname/game/index.js:5138\nfinish http://localhost:8089/noname/game/index.js:5161",
+          21
+        ],
+        [
+          "callHook http://localhost:8089/noname/game/index.js:673\ncheck 雷的ol/utils/handCardRuler.js:258\nrefresh 雷的ol/utils/handCardRuler.js:155\nscenes 雷的ol/utils/handCardRuler.js:71\nreadRectScale 雷的ol/utils/handCardRuler.js:22\ngetOlsblucunViewportMetrics 雷的ol/extension.js:2393",
+          16
+        ],
+        [
+          "miniFormLogSkill 雷霆/pages/base/MiniChange.js:994\nlib.element.player.logSkill 雷的ol/extension.js:4361\nminiFormLogSkill 雷霆/pages/base/MiniChange.js:994\nlogSkill http://localhost:8089/noname/library/element/player.js:9714\nt 十周年UI/src/overrides/game.js:54\nrefresh http://localhost:8089/noname/ui/index.js:218",
+          12
+        ],
+        [
+          "wrapper 十周年UI/src/diagnostics/card-movement.js:108\nplayerGain2 十周年UI/src/overrides/player/card-route.js:91\nplayerGain2 十周年UI/src/overrides/player/card-movement-online.js:1579\ngetArenaRelativeTransform 十周年UI/src/overrides/player/card-movement-online.js:554\ngetArenaRelativeRect 十周年UI/src/overrides/player/card-movement-online.js:541\ngetBoundingClientRect 皮肤切换/js/utils/chrome-fix.js:48",
+          11
+        ],
+        [
+          " 十周年UI/src/overrides/content.js:49\nupdate http://localhost:8089/noname/library/element/player.js:4453\nh 十周年UI/src/overrides/player/state.js:60\nn 十周年UI/src/overrides/player/ui.js:74\npositionHandDisplays 十周年UI/src/ui/hand-displays.js:4\ngetBoundingClientRect 皮肤切换/js/utils/chrome-fix.js:48",
+          10
+        ],
+        [
+          " http://localhost:8089/noname/library/element/GameEvent/compilers/ArrayCompiler.js:12\n http://localhost:8089/noname/library/element/content.js:7269\nok http://localhost:8089/noname/ui/click/index.js:2975\nuncheck http://localhost:8089/noname/game/index.js:7013",
+          6
+        ],
+        [
+          "popup http://localhost:8089/noname/library/element/player.js:9911\ndamagepop 标记补充/skillPopupSync.js:68\nplay 标记补充/skillPopupSync.js:36\nplay 标记补充/olSkillEffects.js:96\nplayBelowDrawCards 标记补充/olSkillEffects.js:24\ngetBoundingClientRect 皮肤切换/js/utils/chrome-fix.js:48",
+          2
+        ]
+      ],
+      "style": [
+        {
+          "ms": 16.458,
+          "nodes": 1111
+        },
+        {
+          "ms": 17.378,
+          "nodes": 1112
+        },
+        {
+          "ms": 9.423,
+          "nodes": 513
+        },
+        {
+          "ms": 9.363,
+          "nodes": 513
+        },
+        {
+          "ms": 0.027,
+          "nodes": 1
+        },
+        {
+          "ms": 3.224,
+          "nodes": 127
+        },
+        {
+          "ms": 16.97,
+          "nodes": 1116
+        },
+        {
+          "ms": 17.865,
+          "nodes": 1117
+        },
+        {
+          "ms": 17.394,
+          "nodes": 1121
+        },
+        {
+          "ms": 18.527,
+          "nodes": 1150
+        }
+      ]
+    },
+    {
+      "duration": 136.386,
+      "stacks": [
+        [
+          " http://localhost:8089/noname/library/element/GameEvent/compilers/StepCompiler.js:94\nstopEffect 皮肤切换/js/modules/chukuang-worker-api.js:620\npatch.wrappedPostMessage 雷霆/src/SpineViewportCompat.js:125\nadaptWorkerMessage 雷霆/src/SpineViewportCompat.js:69\ngetCanvasMetrics 雷霆/src/SpineViewportCompat.js:29\ngetElementLogicalSize 雷霆/src/SpineViewportCompat.js:23",
+          24
+        ],
+        [
+          "run 雷的ol/extension.js:952\nsyncLayout 雷的ol/extension.js:859\nrefreshPlayerBounds 雷的ol/extension.js:753\na 十周年UI/src/overrides/player/ui.js:111",
+          19
+        ],
+        [
+          " http://localhost:8089/noname/library/element/gameEvent.js:275\nstart http://localhost:8089/noname/library/element/gameEvent.js:196\n http://localhost:8089/noname/library/element/gameEvent.js:200\nsetStatusEvent http://localhost:8089/noname/library/element/GameEvent/GameEventManager.js:20\npublish http://localhost:8089/noname/library/announce/index.js:36",
+          5
+        ],
+        [
+          " http://localhost:8089/noname/library/element/content.js:3504\nguardedFilterTrigger 雷的ol/utils/playerTouxiang.js:72\nfilterTrigger http://localhost:8089/noname/library/index.js:10780\nexpandSkills http://localhost:8089/noname/game/index.js:9626\nvalue http://localhost:8089/noname/init/polyfill.js:369\nvalue http://localhost:8089/noname/init/polyfill.js:351",
+          5
+        ],
+        [
+          "",
+          5
+        ],
+        [
+          " http://localhost:8089/noname/library/element/gameEvent.js:206\npopStatusEvent http://localhost:8089/noname/library/element/GameEvent/GameEventManager.js:41\npublish http://localhost:8089/noname/library/announce/index.js:36",
+          3
+        ],
+        [
+          "start http://localhost:8089/noname/library/element/gameEvent.js:196\n http://localhost:8089/noname/library/element/gameEvent.js:200\nsetStatusEvent http://localhost:8089/noname/library/element/GameEvent/GameEventManager.js:20\npublish http://localhost:8089/noname/library/announce/index.js:36\nAnnounceSubscriber.#content http://localhost:8089/noname/library/announce/index.js:109\nsyncOnlineControlVisibility 十周年UI/src/ui/online-action-buttons.js:3",
+          2
+        ]
+      ],
+      "style": [
+        {
+          "ms": 37.251,
+          "nodes": 1117
+        },
+        {
+          "ms": 23.765,
+          "nodes": 1120
+        }
+      ]
+    }
+  ]
+}

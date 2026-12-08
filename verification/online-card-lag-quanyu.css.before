@@ -1,0 +1,131 @@
+@font-face {
+    font-family: lei-ol-quanyu;
+    src: url("../../font/FZLBGBK-paiyipai.ttf") format("truetype");
+}
+
+#arena:has(> .lei-ol-quanyu-dialog) {
+    container-type: size;
+    --lei-quanyu-unit: min(100cqh / 750, 100cqw / 944);
+}
+
+/* The shared frame starts at OL's background Y=56 and measures the content normally. */
+#window #arena > .dialog.lei-ol-quanyu-dialog.dialog-ol-layout {
+    --dialog-ol-anchor-bottom: calc(694 * var(--lei-quanyu-unit) - var(--dialog-ol-content-height, 24cqh)
+        - var(--dialog-ol-frame-padding) - var(--dialog-ol-footer-space, 0px));
+}
+
+#window #arena > .dialog.lei-ol-quanyu-dialog:not(.dialog-ol-layout) {
+    inset: calc(100% - 694 * var(--lei-quanyu-unit)) 0 auto !important;
+    width: 100% !important;
+    height: auto !important;
+}
+
+#arena > .dialog.lei-ol-quanyu-dialog:not(.dialog-ol-layout) > .content-container {
+    display: block;
+    position: relative;
+    height: auto;
+    margin-top: 0;
+}
+
+#window #arena > .dialog.lei-ol-quanyu-dialog > .content-container > .content {
+    display: grid;
+    position: relative;
+    grid-template-rows: calc(var(--lei-quanyu-option-y, 112) * var(--lei-quanyu-unit)) auto auto;
+    align-content: start;
+    padding-bottom: calc(8 * var(--lei-quanyu-unit));
+}
+
+#arena > .dialog.lei-ol-quanyu-dialog .content:has(> .lei-ol-quanyu-single-row) {
+    --lei-quanyu-option-y: 166;
+}
+
+#arena > .dialog.lei-ol-quanyu-dialog .content > .caption:nth-child(2) {
+    grid-row: 3;
+}
+
+#arena > .dialog.lei-ol-quanyu-dialog .buttons.lei-ol-quanyu-options {
+    grid-row: 2;
+    display: grid;
+    grid-template-columns: repeat(var(--lei-quanyu-columns), calc(308 * var(--lei-quanyu-unit)));
+    justify-content: center;
+    gap: calc(7 * var(--lei-quanyu-unit)) calc(10 * var(--lei-quanyu-unit));
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    pointer-events: none;
+}
+
+#arena > .dialog.lei-ol-quanyu-dialog .lei-ol-quanyu-options > .tdnodes {
+    --lei-quanyu-skin: url("../../image/skillBeautify/skill2025_option_normal.png");
+    display: grid;
+    place-items: center;
+    position: relative;
+    box-sizing: border-box;
+    inset: auto;
+    width: 100% !important;
+    height: calc(101 * var(--lei-quanyu-unit));
+    min-width: 0;
+    min-height: 0;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 solid transparent;
+    border-radius: 0 !important;
+    border-image: var(--lei-quanyu-skin) 10 fill / calc(10 * var(--lei-quanyu-unit));
+    background: none !important;
+    box-shadow: none;
+    opacity: 1 !important;
+    filter: none;
+    color: #f5cda1 !important;
+    font: calc(38 * var(--lei-quanyu-unit)) / 1 lei-ol-quanyu, serif !important;
+    text-shadow: none;
+    transform: none;
+    transition: none;
+    pointer-events: auto;
+}
+
+#arena > .dialog.lei-ol-quanyu-dialog .lei-ol-quanyu-options > .tdnodes.selected {
+    --lei-quanyu-skin: url("../../image/skillBeautify/skill2025_option_select.png");
+}
+
+#arena > .dialog.lei-ol-quanyu-dialog .lei-ol-quanyu-options > .tdnodes.unselectable {
+    --lei-quanyu-skin: url("../../image/skillBeautify/skill2025_option_disable.png");
+}
+
+#arena > .dialog.lei-ol-quanyu-dialog .lei-ol-quanyu-options > .lei-ol-quanyu-used {
+    display: none !important;
+}
+
+#arena > .dialog.lei-ol-quanyu-dialog.hidden .lei-ol-quanyu-options {
+    display: none !important;
+}
+
+#arena.decadeUI:has(> .dialog.lei-ol-quanyu-dialog:not(.hidden):not(.removing)) > #dui-controls {
+    inset: calc(100% - 308 * var(--lei-quanyu-unit)) 0 auto !important;
+    height: calc(72 * var(--lei-quanyu-unit));
+}
+
+#arena.decadeUI:has(> .dialog.lei-ol-quanyu-dialog:not(.hidden):not(.removing)) > #dui-controls > .lbtn-confirm {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-sizing: border-box;
+    height: 100%;
+    margin: 0 !important;
+    padding: 0;
+    border: 0;
+    transition-property: opacity !important;
+}
+
+#arena.decadeUI:has(> .dialog.lei-ol-quanyu-dialog:not(.hidden):not(.removing)) > #dui-controls > .lbtn-confirm > .primary {
+    box-sizing: border-box;
+    width: calc(207 * var(--lei-quanyu-unit)) !important;
+    height: calc(72 * var(--lei-quanyu-unit)) !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    line-height: calc(72 * var(--lei-quanyu-unit));
+    white-space: nowrap;
+}
+
+#arena.decadeUI:has(> .dialog.lei-ol-quanyu-dialog:not(.hidden):not(.removing)) > #dui-controls > .lbtn-confirm > .primary2 {
+    display: none !important;
+}

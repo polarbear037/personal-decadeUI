@@ -48,6 +48,12 @@ const changed = (a, b, r) => {
 			game.me = {}; _status.event.player = game.me;
 			await installYijiangCards();
 			window.sampleCard = makeSample('sha', 'spade', 8);
+			// 使用对话框按钮的真实选择器，与手牌区分别检查。
+			const dialog = document.createElement('div'); dialog.className = 'dialog';
+			dialog.style.cssText = 'position:static;display:block;width:auto;height:auto;transform:none;margin:0;padding:0';
+			const buttons = sampleCard.parentNode; buttons.classList.add('buttons');
+			buttons.before(dialog); dialog.append(buttons);
+			sampleCard.classList.add('button');
 			const hand = document.createElement('div'); hand.className = 'hand-cards';
 			const cards = document.createElement('div'); cards.className = 'handcards';
 			hand.append(cards); ui.arena.append(hand);
@@ -79,6 +85,8 @@ const changed = (a, b, r) => {
 				const s = getComputedStyle(c), frame = getComputedStyle(c, '::after');
 				const r = c.getBoundingClientRect();
 				return { source: s.borderImageSource, frame: frame.borderImageSource, width: frame.borderImageWidth, rootWidth: s.borderImageWidth,
+					frameBox: { left: frame.left, top: frame.top, width: frame.width, height: frame.height },
+					faceBox: (() => { const f = getComputedStyle(c.querySelector('.lei-yijiang-card-face')); return { left: f.left, top: f.top, width: f.width, height: f.height }; })(),
 					z: +frame.zIndex, faceZ: +getComputedStyle(c.querySelector('.lei-yijiang-card-face')).zIndex,
 					pointer: frame.pointerEvents, hit: document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2) === c,
 					rect: r.toJSON() };
@@ -88,6 +96,7 @@ const changed = (a, b, r) => {
 				assert.equal(layers[i].source, layers[i].frame);
 				assert.equal(layers[i].rootWidth, '0');
 				assert.equal(layers[i].width, i ? '20px' : '16px');
+				assert.deepEqual(layers[i].frameBox, layers[i].faceBox, 'decorative frame follows the card face, excluding the outer border');
 				assert.ok(layers[i].z > layers[i].faceZ);
 				assert.equal(layers[i].pointer, 'none'); assert.equal(layers[i].hit, true);
 				const r = bounds[i];
@@ -98,6 +107,33 @@ const changed = (a, b, r) => {
 			}
 			results.push({ border, layers });
 		}
+		// 复现旧 -1px 外扩，再用相同卡牌/缩放测量修复后的四边。
+		const fit = [];
+		for (const border of ['kuang1', 'kuang2', 'kuang3']) for (const zoom of [1, 1.5]) for (const scale of [.75, 1, 1.5]) {
+			const row = await page.evaluate(({ border, zoom, scale }) => {
+				document.body.style.zoom = zoom;
+				lib.config.extension_十周年UI_cardkmh = border;
+				updateBorderStyles(); applyCardBorder(sampleCard, game.me, true);
+				for (const c of [sampleCard, handCard]) c.style.transform = `scale(${scale})`;
+				const measure = () => [sampleCard, handCard].map(c => {
+					const a = getComputedStyle(c, '::after'), f = getComputedStyle(c.querySelector('.lei-yijiang-card-face'));
+					return { rect: c.getBoundingClientRect().toJSON(),
+						frame: [a.left, a.top, a.width, a.height], face: [f.left, f.top, f.width, f.height] };
+				});
+				const old = document.createElement('style');
+				old.textContent = 'body[data-style="othersOff"] .card.lei-yijiang-card:not(.mark)::after{inset:-1px}';
+				document.head.append(old);
+				const before = measure(); old.remove();
+				return { border, zoom, scale, before, after: measure() };
+			}, { border, zoom, scale });
+			for (let i = 0; i < 2; i++) {
+				assert.notDeepEqual(row.before[i].frame, row.before[i].face, 'old frame exceeds face');
+				assert.deepEqual(row.after[i].frame, row.after[i].face, 'all four edges fit at every zoom/scale');
+				assert.deepEqual(row.after[i].rect, row.before[i].rect, 'only decoration changes');
+			}
+			fit.push(row);
+		}
+		await page.evaluate(() => { document.body.style.zoom = ''; });
 		await page.evaluate(() => { sampleCard.classList.add('selected'); handCard.classList.add('selected'); });
 		const selected = await page.evaluate(() => [sampleCard, handCard].map(c => ({ before: getComputedStyle(c, '::before').opacity, after: getComputedStyle(c, '::after').opacity, shadow: getComputedStyle(c, '::after').boxShadow })));
 		assert.ok(selected.every(s => s.before === '1' && s.after === '1' && s.shadow === 'none'));
@@ -109,7 +145,7 @@ const changed = (a, b, r) => {
 			assert.deepEqual(await page.screenshot(), before, `${style}: no visual change`);
 		}
 		assert.deepEqual(errors, []);
-		fs.writeFileSync(path.join(__dirname, 'yjcm-card-border-layer-results.json'), JSON.stringify({ results, selected, isolated: ['onlineUI', 'on', 'off', 'babysha', 'codename'], errors }, null, 2) + '\n');
-		console.log('PASS: real card service; off/3 frames; 16px/20px; opaque-face pixels; geometry; input; selection; 5 other styles');
+		fs.writeFileSync(path.join(__dirname, 'yjcm-card-border-layer-results.json'), JSON.stringify({ results, fit, selected, isolated: ['onlineUI', 'on', 'off', 'babysha', 'codename'], errors }, null, 2) + '\n');
+		console.log('PASS: real card service; dialog button/hand; off/3 frames; old oversize reproduced; 36 zoom/scale fits; pixels; geometry; input; selection; 5 other styles');
 	} finally { await browser.close(); server.close(); }
 })().catch(e => { console.error(e); process.exitCode = 1; });

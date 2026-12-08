@@ -79,6 +79,7 @@ function baselineSource(filename) {
    async function sample(kind, cards, before, after, extra = {}) {
     const moving = cards.map((card, i) => ({ card, from: before[i], to: after[i] })).filter(row => Math.abs(row.to - row.from) > 3);
     const animations = moving.map(({card}) => card.getAnimations().find(animation => animation.id === 'xinsha-discard-motion' || animation.id === 'xinsha-hand-motion'));
+    const remaining = animations.map(a => a ? Math.max(0, a.effect.getTiming().duration - (a.currentTime || 0)) : 0);
     const samples = [];
     let starts;
     const until = performance.now() + 450;
@@ -90,13 +91,15 @@ function baselineSource(filename) {
      }; requestAnimationFrame(tick);
     });
     const interior = samples.filter(values => Math.min(...values) > .03 && Math.max(...values) < .97);
-    rows.push({ kind, count: moving.length, duration: animations.map(a => a?.effect.getTiming().duration ?? null), starts, maxProgressSpread: Math.max(0, ...interior.map(values => Math.max(...values) - Math.min(...values))), intermediateFrames: interior.length, finalError: Math.max(...moving.map(({card,to}) => Math.abs(read(card) - to))), ...extra });
+    rows.push({ kind, count: moving.length, duration: animations.map(a => a?.effect.getTiming().duration ?? null), remaining, starts, maxProgressSpread: Math.max(0, ...interior.map(values => Math.max(...values) - Math.min(...values))), intermediateFrames: interior.length, finalError: Math.max(...moving.map(({card,to}) => Math.abs(read(card) - to))), ...extra });
    }
    for (const mode of ['settled', 'selected', 'in-flight']) {
     ui.selected.cards = []; ui._handcardHover = null;
     game.me.getCards('h').forEach(card => card.remove());
     const cards = Array.from({length: 10}, (_, i) => game.createCard('sha', 'heart', i + 1));
     game.me.directgain(cards); decadeUI.layout.updateHand(); await wait(600);
+    // directgain首轮可能与建桌的原始手牌布局同帧，稳定后统一初始化本批布局记录。
+    decadeUI.layout.updateHand(); await wait(350);
     if (mode !== 'settled') {
      cards[4].classList.add('selected'); ui.selected.cards = [cards[4]]; cards[4].updateTransform(true);
      await wait(mode === 'selected' ? 400 : 85);
@@ -135,10 +138,15 @@ function baselineSource(filename) {
   if (baseline) assert(cases.some(row => row.maxProgressSpread > .12), '旧代码必须复现不同步');
   else for (const row of cases) {
    assert(row.count >= 3, row.kind + ': 至少三张牌移动');
-   if (row.duration.some(duration => duration > 1)) assert(row.intermediateFrames >= 1, row.kind + ': 真实途中帧');
+   if (row.remaining.some(duration => duration > 1)) assert(row.intermediateFrames >= 1, row.kind + ': 真实途中帧');
    assert(row.maxProgressSpread < .04, row.kind + ': 同帧移动进度一致');
    assert(row.finalError < .02, row.kind + ': 到位');
-   if (row.starts.every(start => start !== null)) assert.equal(new Set(row.starts).size, 1, row.kind + ': 共用起播时间');
+   if (row.starts.every(start => start !== null)) {
+    if (row.kind.startsWith('discard')) {
+     const ends=row.starts.map((start,i)=>start+row.duration[i]);
+     assert(Math.max(...ends)-Math.min(...ends)<4,row.kind+': 复用旧时钟并共用截止时间');
+    } else assert.equal(new Set(row.starts).size, 1, row.kind + ': 共用起播时间');
+   }
    if (row.kind.startsWith('discard')) assert.equal(row.early, 0, '途中重排不得提前通知结算');
   }
   console.log(baseline ? 'CARD_REFLOW_DESYNC_REPRODUCED' : 'CARD_REFLOW_SYNC_OK');

@@ -9,9 +9,9 @@ import { syncXinshaActionButtons } from "../../ui/xinsha-action-buttons.js";
 import { clearDialogOlLayout as clearDialogOlLayout, isDialogOlLayout as isDialogOlLayout, syncDialogOlLayoutMarker as syncDialogOlLayoutMarker, updateDialogOlLayout as updateDialogOlLayout } from "../../ui/dialog-ol-layout.js";
 function e() {
 	const controls = ui.control.childNodes;
-	// 一将确认栏由固定锚点布局；隐藏的结束回合控件不参与 stayleft 避让。
+	// 一将和 Online 确认栏由固定锚点布局；隐藏的结束回合控件不参与 stayleft 避让。
 	// 没有待避让控件时不要读取 offsetLeft，避免每次 check/确认都同步排版。
-	if (lib.config.extension_十周年UI_newDecadeStyle === "othersOff" &&
+	if (["othersOff", "onlineUI"].includes(lib.config.extension_十周年UI_newDecadeStyle) &&
 		!Array.from(controls).some(control => control.stayleft && !control.classList.contains("yjcm-end-turn"))) return;
 	let stayleft, offsetLeft;
 	for (let i = 0; i < controls.length && (!stayleft && controls[i].stayleft ? (stayleft = controls[i]) : offsetLeft || (offsetLeft = controls[i].offsetLeft), !stayleft || !offsetLeft); i++);

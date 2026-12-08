@@ -7,10 +7,9 @@ const tabs = [
 	["skin", "静态皮肤"],
 	["live", "动态皮肤"],
 ];
-const entries = onlineBackgrounds.map(([category, id, name, thumb, image, animation, backgroundSlot]) => ({
+const onlineEntries = onlineBackgrounds.map(([category, id, name, thumb, image, animation, backgroundSlot]) => ({
 	category, key: `${category}:${id}:${thumb}`, name, thumb, image, animation, backgroundSlot,
 }));
-const entriesByKey = new Map(entries.map(entry => [entry.key, entry]));
 
 function append(parent, tag, className, text) {
 	const node = document.createElement(tag);
@@ -22,18 +21,31 @@ function append(parent, tag, className, text) {
 }
 
 export function createOnlineBackgroundSelector(lib, game, ui, get, _status) {
+	return createBackgroundSelector(lib, game, ui, get, _status, {
+		style: "onlineUI", assetPath, configKey, entries: onlineEntries, tabs,
+	});
+}
+
+export function createBackgroundSelector(lib, game, ui, get, _status, {
+	style, assetPath, configKey, entries, tabs = [], titleText = "", panelSize = [1450, 750],
+}) {
 	let overlay;
 	let animationController;
-	const enabled = () => lib.config.extension_十周年UI_newDecadeStyle === "onlineUI";
+	const entriesByKey = new Map(entries.map(entry => [entry.key, entry]));
+	const enabled = () => lib.config.extension_十周年UI_newDecadeStyle === style;
 	const settings = () => lib.config[configKey] || {};
 	const mode = () => get.mode() || lib.config.mode;
 	const selectedKey = () => settings().modes?.[mode()] || settings().global;
 
-	function apply(entry) {
-		if (!enabled() || !entry || !ui.background || ui.background.dataset.onlineWallpaper === entry.key) return;
+	function apply(entry, selecting = false) {
+		if (!enabled() || !entry || !ui.background) return;
+		const marker = style === "babysha" ? "babyWallpaper" : "onlineWallpaper";
+		if (ui.background.dataset[marker] === entry.key && !(selecting && entry.random)) return;
+		const wallpaper = entry.random ? entries.filter(candidate => candidate.image) : null;
+		const image = wallpaper ? wallpaper[Math.floor(Math.random() * wallpaper.length)].image : entry.image;
 		animationController?.abort();
 		const temporary = _status.tempBackground;
-		if (entry.image) _status.tempBackground = `ext:${assetPath.slice("extension/".length)}${entry.image}`;
+		if (image) _status.tempBackground = `ext:${assetPath.slice("extension/".length)}${image}`;
 		try {
 			game.updateBackground();
 		} finally {
@@ -41,7 +53,7 @@ export function createOnlineBackgroundSelector(lib, game, ui, get, _status) {
 			else _status.tempBackground = temporary;
 		}
 		const background = ui.background;
-		background.dataset.onlineWallpaper = entry.key;
+		background.dataset[marker] = entry.key;
 		if (!entry.animation) return;
 
 		const controller = animationController = new AbortController();
@@ -64,7 +76,7 @@ export function createOnlineBackgroundSelector(lib, game, ui, get, _status) {
 			.catch(error => {
 				canvas.remove();
 				if (!controller.signal.aborted) {
-					delete background.dataset.onlineWallpaper;
+					delete background.dataset[marker];
 					console.error("[十周年UI] 动态背景加载失败", error);
 				}
 			});
@@ -76,10 +88,10 @@ export function createOnlineBackgroundSelector(lib, game, ui, get, _status) {
 			? { allModes, global: entry.key, modes: {} }
 			: { ...current, allModes, modes: { ...current.modes, [mode()]: entry.key } };
 		game.saveConfig(configKey, selection);
-		apply(entry);
+		apply(entry, true);
 	}
 
-	function open() {
+	function open(trigger) {
 		if (!enabled() || !ui.window || overlay?.isConnected) return;
 		const host = append(ui.window, "div", "online-wallpaper-overlay");
 		overlay = host;
@@ -89,12 +101,12 @@ export function createOnlineBackgroundSelector(lib, game, ui, get, _status) {
 		const panel = append(host, "div", "online-wallpaper-panel");
 		panel.setAttribute("role", "dialog");
 		panel.setAttribute("aria-modal", "true");
-		panel.setAttribute("aria-label", "切换背景");
-		const title = append(panel, "div", "online-wallpaper-title");
+		panel.setAttribute("aria-label", titleText || "切换背景");
+		const title = append(panel, "div", "online-wallpaper-title", titleText);
 		title.setAttribute("aria-hidden", "true");
 		const close = append(panel, "button", "online-wallpaper-close");
 		close.setAttribute("aria-label", "关闭背景选择");
-		const navigation = append(panel, "div", "online-wallpaper-tabs");
+		const navigation = tabs.length ? append(panel, "div", "online-wallpaper-tabs") : null;
 		const list = append(panel, "div", "online-wallpaper-list");
 		const grid = append(list, "div", "online-wallpaper-grid");
 		const arrow = append(panel, "button", "online-wallpaper-arrow");
@@ -106,7 +118,7 @@ export function createOnlineBackgroundSelector(lib, game, ui, get, _status) {
 		append(footer, "span", "", "应用到所有模式");
 
 		const resize = new ResizeObserver(() => {
-			const scale = Math.min(host.clientWidth / 1450, host.clientHeight / 750);
+			const scale = Math.min(host.clientWidth / panelSize[0], host.clientHeight / panelSize[1]);
 			panel.style.setProperty("--wallpaper-scale", scale);
 		});
 		resize.observe(host);
@@ -116,7 +128,7 @@ export function createOnlineBackgroundSelector(lib, game, ui, get, _status) {
 			host.remove();
 			overlay = null;
 			if (pausedHere) game.resume2();
-			ui.caidanbutton?.focus();
+			(trigger || ui.caidanbutton)?.focus();
 		}
 		close.onclick = dismiss;
 		host.onclick = event => {
@@ -154,7 +166,7 @@ export function createOnlineBackgroundSelector(lib, game, ui, get, _status) {
 		function render() {
 			for (const [key, button] of tabButtons) button.setAttribute("aria-pressed", String(key === activeTab));
 			grid.replaceChildren();
-			const visible = entries.filter(entry => entry.category === activeTab);
+			const visible = entries.filter(entry => !tabs.length || entry.category === activeTab);
 			const selected = entriesByKey.get(selectedKey());
 			if (activeTab === "theme" && selected?.category === activeTab) {
 				visible.splice(visible.indexOf(selected), 1);

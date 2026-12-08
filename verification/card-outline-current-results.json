@@ -1,0 +1,227 @@
+{
+  "style": "onlineUI",
+  "changed": [
+    "http://localhost:8089/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/src/styles/extension.css?v=1.3.1&t=1795877480382"
+  ],
+  "before": [
+    {
+      "name": "sha",
+      "shadow": "rgb(0, 0, 0) 0px 1px 4px 0px",
+      "border": "0px none rgba(0, 0, 0, 0)",
+      "background": "rgba(0, 0, 0, 0) none no-repeat scroll 0% 0% / 100% 100% padding-box border-box",
+      "transform": "translate(-5px, -7px) scale(0.90585)",
+      "width": 108,
+      "height": 150,
+      "face": "<span class=\"lei-ol-card-face-base\" style=\"background-image: url(&quot;http://localhost:8089/extension/%E9%9B%B7%E7%9A%84ol/image/cards/cardFace_5.png&quot;);\"></span><span class=\"lei-ol-card-face-picture\" style=\"background-image: url(&quot;http://localhost:8089/extension/%E9%9B%B7%E7%9A%84ol/image/cards/face_Sha.png&quot;);\"></span><span class=\"lei-ol-card-face-name\" style=\"background-image: url(&quot;http://localhost:8089/extension/%E9%9B%B7%E7%9A%84ol/image/cards/name_Sha.png&quot;); aspect-ratio: 71 / 70; height: 40.2299%;\"></span><span class=\"lei-ol-card-face-suit\" style=\"background-image: url(&quot;http://localhost:8089/extension/%E9%9B%B7%E7%9A%84ol/image/cards/diamond.png&quot;);\"></span><span class=\"lei-ol-card-face-number\" style=\"background-image: url(&quot;http://localhost:8089/extension/%E9%9B%B7%E7%9A%84ol/image/cards/red_10.png&quot;);\"></span>",
+      "highlight": [
+        "rgba(0, 0, 0, 0.2) 0px 0px 0px 1px, rgba(255, 0, 0, 0.4) 0px 0px 5px 0px, rgba(255, 0, 0, 0.4) 0px 0px 12px 0px, rgba(255, 0, 0, 0.8) 0px 0px 15px 0px",
+        "none",
+        "0",
+        "url(\"http://localhost:8089/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/card/card_select.png\")",
+        "0"
+      ]
+    },
+    {
+      "name": "wuzhong",
+      "shadow": "rgb(0, 0, 0) 0px 1px 4px 0px",
+      "border": "0px none rgba(0, 0, 0, 0)",
+      "background": "rgba(0, 0, 0, 0) none no-repeat scroll 0% 0% / 100% 100% padding-box border-box",
+      "transform": "translate(95px, -7px) scale(0.90585)",
+      "width": 108,
+      "height": 150,
+      "face": "<span class=\"lei-ol-card-face-base\" style=\"background-image: url(&quot;http://localhost:8089/extension/%E9%9B%B7%E7%9A%84ol/image/cards/cardFace_5.png&quot;);\"></span><span class=\"lei-ol-card-face-picture\" style=\"background-image: url(&quot;http://localhost:8089/extension/%E9%9B%B7%E7%9A%84ol/image/cards/face_WuZhongShengYou.png&quot;);\"></span><span class=\"lei-ol-card-face-name\" style=\"background-image: url(&quot;http://localhost:8089/extension/%E9%9B%B7%E7%9A%84ol/image/cards/name_WuZhongShengYou.png&quot;); aspect-ratio: 82 / 57; height: 32.7586%;\"></span><span class=\"lei-ol-card-face-suit\" style=\"background-image: url(&quot;http://localhost:8089/extension/%E9%9B%B7%E7%9A%84ol/image/cards/heart.png&quot;);\"></span><span class=\"lei-ol-card-face-number\" style=\"background-image: url(&quot;http://localhost:8089/extension/%E9%9B%B7%E7%9A%84ol/image/cards/red_J.png&quot;);\"></span>",
+      "highlight": [
+        "rgba(0, 0, 0, 0.2) 0px 0px 0px 1px, rgba(255, 0, 0, 0.4) 0px 0px 5px 0px, rgba(255, 0, 0, 0.4) 0px 0px 12px 0px, rgba(255, 0, 0, 0.8) 0px 0px 15px 0px",
+        "none",
+        "0",
+        "url(\"http://localhost:8089/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/card/card_select.png\")",
+        "0"
+      ]
+    },
+    {
+      "name": "chitu",
+      "shadow": "rgb(0, 0, 0) 0px 1px 4px 0px",
+      "border": "0px none rgba(0, 0, 0, 0)",
+      "background": "rgba(0, 0, 0, 0) none no-repeat scroll 0% 0% / 100% 100% padding-box border-box",
+      "transform": "translate(195px, -7px) scale(0.90585)",
+      "width": 108,
+      "height": 150,
+      "face": "<span class=\"lei-ol-card-face-base\" style=\"background-image: url(&quot;http://localhost:8089/extension/%E9%9B%B7%E7%9A%84ol/image/cards/cardFace_5.png&quot;);\"></span><span class=\"lei-ol-card-face-picture\" style=\"background-image: url(&quot;http://localhost:8089/extension/%E9%9B%B7%E7%9A%84ol/image/cards/face_ChiTu.png&quot;);\"></span><span class=\"lei-ol-card-face-name\" style=\"background-image: url(&quot;http://localhost:8089/extension/%E9%9B%B7%E7%9A%84ol/image/cards/name_ChiTu.png&quot;); aspect-ratio: 80 / 31; height: 17.8161%;\"></span><span class=\"lei-ol-card-face-suit\" style=\"background-image: url(&quot;http://localhost:8089/extension/%E9%9B%B7%E7%9A%84ol/image/cards/heart.png&quot;);\"></span><span class=\"lei-ol-card-face-number\" style=\"background-image: url(&quot;http://localhost:8089/extension/%E9%9B%B7%E7%9A%84ol/image/cards/red_5.png&quot;);\"></span>",
+      "highlight": [
+        "rgba(0, 0, 0, 0.2) 0px 0px 0px 1px, rgba(255, 0, 0, 0.4) 0px 0px 5px 0px, rgba(255, 0, 0, 0.4) 0px 0px 12px 0px, rgba(255, 0, 0, 0.8) 0px 0px 15px 0px",
+        "none",
+        "0",
+        "url(\"http://localhost:8089/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/card/card_select.png\")",
+        "0"
+      ]
+    },
+    {
+      "name": "zhangba",
+      "shadow": "rgb(0, 0, 0) 0px 1px 4px 0px",
+      "border": "0px none rgba(0, 0, 0, 0)",
+      "background": "rgba(0, 0, 0, 0) none no-repeat scroll 0% 0% / 100% 100% padding-box border-box",
+      "transform": "translate(294px, -7px) scale(0.90585)",
+      "width": 108,
+      "height": 150,
+      "face": "<span class=\"lei-ol-card-face-base\" style=\"background-image: url(&quot;http://localhost:8089/extension/%E9%9B%B7%E7%9A%84ol/image/cards/cardFace_5.png&quot;);\"></span><span class=\"lei-ol-card-face-picture\" style=\"background-image: url(&quot;http://localhost:8089/extension/%E9%9B%B7%E7%9A%84ol/image/cards/face_ZhangBaSheMao.png&quot;);\"></span><span class=\"lei-ol-card-face-name\" style=\"background-image: url(&quot;http://localhost:8089/extension/%E9%9B%B7%E7%9A%84ol/image/cards/name_ZhangBaSheMao.png&quot;); aspect-ratio: 82 / 57; height: 32.7586%;\"></span><span class=\"lei-ol-card-face-suit\" style=\"background-image: url(&quot;http://localhost:8089/extension/%E9%9B%B7%E7%9A%84ol/image/cards/spade.png&quot;);\"></span><span class=\"lei-ol-card-face-number\" style=\"background-image: url(&quot;http://localhost:8089/extension/%E9%9B%B7%E7%9A%84ol/image/cards/black_Q.png&quot;);\"></span>",
+      "highlight": [
+        "rgba(0, 0, 0, 0.2) 0px 0px 0px 1px, rgba(255, 0, 0, 0.4) 0px 0px 5px 0px, rgba(255, 0, 0, 0.4) 0px 0px 12px 0px, rgba(255, 0, 0, 0.8) 0px 0px 15px 0px",
+        "none",
+        "0",
+        "url(\"http://localhost:8089/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/card/card_select.png\")",
+        "0"
+      ]
+    },
+    {
+      "name": "shan",
+      "shadow": "rgb(0, 0, 0) 0px 1px 4px 0px",
+      "border": "0px none rgba(0, 0, 0, 0)",
+      "background": "rgba(0, 0, 0, 0) none no-repeat scroll 0% 0% / 100% 100% padding-box border-box",
+      "transform": "translate(394px, -7px) scale(0.90585)",
+      "width": 108,
+      "height": 150,
+      "face": "<span class=\"lei-ol-card-face-base\" style=\"background-image: url(&quot;http://localhost:8089/extension/%E9%9B%B7%E7%9A%84ol/image/cards/cardFace_5.png&quot;);\"></span><span class=\"lei-ol-card-face-picture\" style=\"background-image: url(&quot;http://localhost:8089/extension/%E9%9B%B7%E7%9A%84ol/image/cards/face_Shan.png&quot;);\"></span><span class=\"lei-ol-card-face-name\" style=\"background-image: url(&quot;http://localhost:8089/extension/%E9%9B%B7%E7%9A%84ol/image/cards/name_Shan.png&quot;); aspect-ratio: 87 / 63; height: 36.2069%;\"></span><span class=\"lei-ol-card-face-suit\" style=\"background-image: url(&quot;http://localhost:8089/extension/%E9%9B%B7%E7%9A%84ol/image/cards/diamond.png&quot;);\"></span><span class=\"lei-ol-card-face-number\" style=\"background-image: url(&quot;http://localhost:8089/extension/%E9%9B%B7%E7%9A%84ol/image/cards/red_5.png&quot;);\"></span>",
+      "highlight": [
+        "rgba(0, 0, 0, 0.2) 0px 0px 0px 1px, rgba(255, 0, 0, 0.4) 0px 0px 5px 0px, rgba(255, 0, 0, 0.4) 0px 0px 12px 0px, rgba(255, 0, 0, 0.8) 0px 0px 15px 0px",
+        "none",
+        "0",
+        "url(\"http://localhost:8089/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/card/card_select.png\")",
+        "0"
+      ]
+    },
+    {
+      "name": "jiedao",
+      "shadow": "rgb(0, 0, 0) 0px 1px 4px 0px",
+      "border": "0px none rgba(0, 0, 0, 0)",
+      "background": "rgba(0, 0, 0, 0) none no-repeat scroll 0% 0% / 100% 100% padding-box border-box",
+      "transform": "translate(494px, -7px) scale(0.90585)",
+      "width": 108,
+      "height": 150,
+      "face": "<span class=\"lei-ol-card-face-base\" style=\"background-image: url(&quot;http://localhost:8089/extension/%E9%9B%B7%E7%9A%84ol/image/cards/cardFace_5.png&quot;);\"></span><span class=\"lei-ol-card-face-picture\" style=\"background-image: url(&quot;http://localhost:8089/extension/%E9%9B%B7%E7%9A%84ol/image/cards/face_JieDaoShaRen.png&quot;);\"></span><span class=\"lei-ol-card-face-name\" style=\"background-image: url(&quot;http://localhost:8089/extension/%E9%9B%B7%E7%9A%84ol/image/cards/name_JieDaoShaRen.png&quot;); aspect-ratio: 80 / 31; height: 17.8161%;\"></span><span class=\"lei-ol-card-face-suit\" style=\"background-image: url(&quot;http://localhost:8089/extension/%E9%9B%B7%E7%9A%84ol/image/cards/club.png&quot;);\"></span><span class=\"lei-ol-card-face-number\" style=\"background-image: url(&quot;http://localhost:8089/extension/%E9%9B%B7%E7%9A%84ol/image/cards/black_Q.png&quot;);\"></span>",
+      "highlight": [
+        "rgba(0, 0, 0, 0.2) 0px 0px 0px 1px, rgba(255, 0, 0, 0.4) 0px 0px 5px 0px, rgba(255, 0, 0, 0.4) 0px 0px 12px 0px, rgba(255, 0, 0, 0.8) 0px 0px 15px 0px",
+        "none",
+        "0",
+        "url(\"http://localhost:8089/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/card/card_select.png\")",
+        "0"
+      ]
+    }
+  ],
+  "after": [
+    {
+      "name": "sha",
+      "shadow": "none",
+      "border": "0px none rgba(0, 0, 0, 0)",
+      "background": "rgba(0, 0, 0, 0) none no-repeat scroll 0% 0% / 100% 100% padding-box border-box",
+      "transform": "translate(-5px, -7px) scale(0.90585)",
+      "width": 108,
+      "height": 150,
+      "face": "<span class=\"lei-ol-card-face-base\" style=\"background-image: url(&quot;http://localhost:8089/extension/%E9%9B%B7%E7%9A%84ol/image/cards/cardFace_5.png&quot;);\"></span><span class=\"lei-ol-card-face-picture\" style=\"background-image: url(&quot;http://localhost:8089/extension/%E9%9B%B7%E7%9A%84ol/image/cards/face_Sha.png&quot;);\"></span><span class=\"lei-ol-card-face-name\" style=\"background-image: url(&quot;http://localhost:8089/extension/%E9%9B%B7%E7%9A%84ol/image/cards/name_Sha.png&quot;); aspect-ratio: 71 / 70; height: 40.2299%;\"></span><span class=\"lei-ol-card-face-suit\" style=\"background-image: url(&quot;http://localhost:8089/extension/%E9%9B%B7%E7%9A%84ol/image/cards/diamond.png&quot;);\"></span><span class=\"lei-ol-card-face-number\" style=\"background-image: url(&quot;http://localhost:8089/extension/%E9%9B%B7%E7%9A%84ol/image/cards/red_10.png&quot;);\"></span>",
+      "highlight": [
+        "rgba(0, 0, 0, 0.2) 0px 0px 0px 1px, rgba(255, 0, 0, 0.4) 0px 0px 5px 0px, rgba(255, 0, 0, 0.4) 0px 0px 12px 0px, rgba(255, 0, 0, 0.8) 0px 0px 15px 0px",
+        "none",
+        "0",
+        "url(\"http://localhost:8089/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/card/card_select.png\")",
+        "0"
+      ]
+    },
+    {
+      "name": "wuzhong",
+      "shadow": "none",
+      "border": "0px none rgba(0, 0, 0, 0)",
+      "background": "rgba(0, 0, 0, 0) none no-repeat scroll 0% 0% / 100% 100% padding-box border-box",
+      "transform": "translate(95px, -7px) scale(0.90585)",
+      "width": 108,
+      "height": 150,
+      "face": "<span class=\"lei-ol-card-face-base\" style=\"background-image: url(&quot;http://localhost:8089/extension/%E9%9B%B7%E7%9A%84ol/image/cards/cardFace_5.png&quot;);\"></span><span class=\"lei-ol-card-face-picture\" style=\"background-image: url(&quot;http://localhost:8089/extension/%E9%9B%B7%E7%9A%84ol/image/cards/face_WuZhongShengYou.png&quot;);\"></span><span class=\"lei-ol-card-face-name\" style=\"background-image: url(&quot;http://localhost:8089/extension/%E9%9B%B7%E7%9A%84ol/image/cards/name_WuZhongShengYou.png&quot;); aspect-ratio: 82 / 57; height: 32.7586%;\"></span><span class=\"lei-ol-card-face-suit\" style=\"background-image: url(&quot;http://localhost:8089/extension/%E9%9B%B7%E7%9A%84ol/image/cards/heart.png&quot;);\"></span><span class=\"lei-ol-card-face-number\" style=\"background-image: url(&quot;http://localhost:8089/extension/%E9%9B%B7%E7%9A%84ol/image/cards/red_J.png&quot;);\"></span>",
+      "highlight": [
+        "rgba(0, 0, 0, 0.2) 0px 0px 0px 1px, rgba(255, 0, 0, 0.4) 0px 0px 5px 0px, rgba(255, 0, 0, 0.4) 0px 0px 12px 0px, rgba(255, 0, 0, 0.8) 0px 0px 15px 0px",
+        "none",
+        "0",
+        "url(\"http://localhost:8089/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/card/card_select.png\")",
+        "0"
+      ]
+    },
+    {
+      "name": "chitu",
+      "shadow": "none",
+      "border": "0px none rgba(0, 0, 0, 0)",
+      "background": "rgba(0, 0, 0, 0) none no-repeat scroll 0% 0% / 100% 100% padding-box border-box",
+      "transform": "translate(195px, -7px) scale(0.90585)",
+      "width": 108,
+      "height": 150,
+      "face": "<span class=\"lei-ol-card-face-base\" style=\"background-image: url(&quot;http://localhost:8089/extension/%E9%9B%B7%E7%9A%84ol/image/cards/cardFace_5.png&quot;);\"></span><span class=\"lei-ol-card-face-picture\" style=\"background-image: url(&quot;http://localhost:8089/extension/%E9%9B%B7%E7%9A%84ol/image/cards/face_ChiTu.png&quot;);\"></span><span class=\"lei-ol-card-face-name\" style=\"background-image: url(&quot;http://localhost:8089/extension/%E9%9B%B7%E7%9A%84ol/image/cards/name_ChiTu.png&quot;); aspect-ratio: 80 / 31; height: 17.8161%;\"></span><span class=\"lei-ol-card-face-suit\" style=\"background-image: url(&quot;http://localhost:8089/extension/%E9%9B%B7%E7%9A%84ol/image/cards/heart.png&quot;);\"></span><span class=\"lei-ol-card-face-number\" style=\"background-image: url(&quot;http://localhost:8089/extension/%E9%9B%B7%E7%9A%84ol/image/cards/red_5.png&quot;);\"></span>",
+      "highlight": [
+        "rgba(0, 0, 0, 0.2) 0px 0px 0px 1px, rgba(255, 0, 0, 0.4) 0px 0px 5px 0px, rgba(255, 0, 0, 0.4) 0px 0px 12px 0px, rgba(255, 0, 0, 0.8) 0px 0px 15px 0px",
+        "none",
+        "0",
+        "url(\"http://localhost:8089/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/card/card_select.png\")",
+        "0"
+      ]
+    },
+    {
+      "name": "zhangba",
+      "shadow": "none",
+      "border": "0px none rgba(0, 0, 0, 0)",
+      "background": "rgba(0, 0, 0, 0) none no-repeat scroll 0% 0% / 100% 100% padding-box border-box",
+      "transform": "translate(294px, -7px) scale(0.90585)",
+      "width": 108,
+      "height": 150,
+      "face": "<span class=\"lei-ol-card-face-base\" style=\"background-image: url(&quot;http://localhost:8089/extension/%E9%9B%B7%E7%9A%84ol/image/cards/cardFace_5.png&quot;);\"></span><span class=\"lei-ol-card-face-picture\" style=\"background-image: url(&quot;http://localhost:8089/extension/%E9%9B%B7%E7%9A%84ol/image/cards/face_ZhangBaSheMao.png&quot;);\"></span><span class=\"lei-ol-card-face-name\" style=\"background-image: url(&quot;http://localhost:8089/extension/%E9%9B%B7%E7%9A%84ol/image/cards/name_ZhangBaSheMao.png&quot;); aspect-ratio: 82 / 57; height: 32.7586%;\"></span><span class=\"lei-ol-card-face-suit\" style=\"background-image: url(&quot;http://localhost:8089/extension/%E9%9B%B7%E7%9A%84ol/image/cards/spade.png&quot;);\"></span><span class=\"lei-ol-card-face-number\" style=\"background-image: url(&quot;http://localhost:8089/extension/%E9%9B%B7%E7%9A%84ol/image/cards/black_Q.png&quot;);\"></span>",
+      "highlight": [
+        "rgba(0, 0, 0, 0.2) 0px 0px 0px 1px, rgba(255, 0, 0, 0.4) 0px 0px 5px 0px, rgba(255, 0, 0, 0.4) 0px 0px 12px 0px, rgba(255, 0, 0, 0.8) 0px 0px 15px 0px",
+        "none",
+        "0",
+        "url(\"http://localhost:8089/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/card/card_select.png\")",
+        "0"
+      ]
+    },
+    {
+      "name": "shan",
+      "shadow": "none",
+      "border": "0px none rgba(0, 0, 0, 0)",
+      "background": "rgba(0, 0, 0, 0) none no-repeat scroll 0% 0% / 100% 100% padding-box border-box",
+      "transform": "translate(394px, -7px) scale(0.90585)",
+      "width": 108,
+      "height": 150,
+      "face": "<span class=\"lei-ol-card-face-base\" style=\"background-image: url(&quot;http://localhost:8089/extension/%E9%9B%B7%E7%9A%84ol/image/cards/cardFace_5.png&quot;);\"></span><span class=\"lei-ol-card-face-picture\" style=\"background-image: url(&quot;http://localhost:8089/extension/%E9%9B%B7%E7%9A%84ol/image/cards/face_Shan.png&quot;);\"></span><span class=\"lei-ol-card-face-name\" style=\"background-image: url(&quot;http://localhost:8089/extension/%E9%9B%B7%E7%9A%84ol/image/cards/name_Shan.png&quot;); aspect-ratio: 87 / 63; height: 36.2069%;\"></span><span class=\"lei-ol-card-face-suit\" style=\"background-image: url(&quot;http://localhost:8089/extension/%E9%9B%B7%E7%9A%84ol/image/cards/diamond.png&quot;);\"></span><span class=\"lei-ol-card-face-number\" style=\"background-image: url(&quot;http://localhost:8089/extension/%E9%9B%B7%E7%9A%84ol/image/cards/red_5.png&quot;);\"></span>",
+      "highlight": [
+        "rgba(0, 0, 0, 0.2) 0px 0px 0px 1px, rgba(255, 0, 0, 0.4) 0px 0px 5px 0px, rgba(255, 0, 0, 0.4) 0px 0px 12px 0px, rgba(255, 0, 0, 0.8) 0px 0px 15px 0px",
+        "none",
+        "0",
+        "url(\"http://localhost:8089/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/card/card_select.png\")",
+        "0"
+      ]
+    },
+    {
+      "name": "jiedao",
+      "shadow": "none",
+      "border": "0px none rgba(0, 0, 0, 0)",
+      "background": "rgba(0, 0, 0, 0) none no-repeat scroll 0% 0% / 100% 100% padding-box border-box",
+      "transform": "translate(494px, -7px) scale(0.90585)",
+      "width": 108,
+      "height": 150,
+      "face": "<span class=\"lei-ol-card-face-base\" style=\"background-image: url(&quot;http://localhost:8089/extension/%E9%9B%B7%E7%9A%84ol/image/cards/cardFace_5.png&quot;);\"></span><span class=\"lei-ol-card-face-picture\" style=\"background-image: url(&quot;http://localhost:8089/extension/%E9%9B%B7%E7%9A%84ol/image/cards/face_JieDaoShaRen.png&quot;);\"></span><span class=\"lei-ol-card-face-name\" style=\"background-image: url(&quot;http://localhost:8089/extension/%E9%9B%B7%E7%9A%84ol/image/cards/name_JieDaoShaRen.png&quot;); aspect-ratio: 80 / 31; height: 17.8161%;\"></span><span class=\"lei-ol-card-face-suit\" style=\"background-image: url(&quot;http://localhost:8089/extension/%E9%9B%B7%E7%9A%84ol/image/cards/club.png&quot;);\"></span><span class=\"lei-ol-card-face-number\" style=\"background-image: url(&quot;http://localhost:8089/extension/%E9%9B%B7%E7%9A%84ol/image/cards/black_Q.png&quot;);\"></span>",
+      "highlight": [
+        "rgba(0, 0, 0, 0.2) 0px 0px 0px 1px, rgba(255, 0, 0, 0.4) 0px 0px 5px 0px, rgba(255, 0, 0, 0.4) 0px 0px 12px 0px, rgba(255, 0, 0, 0.8) 0px 0px 15px 0px",
+        "none",
+        "0",
+        "url(\"http://localhost:8089/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/card/card_select.png\")",
+        "0"
+      ]
+    }
+  ],
+  "eventUnchanged": true,
+  "selectedUnchanged": true,
+  "handUnchanged": true,
+  "screenshotComparison": {
+    "changedPixels": 19133,
+    "outsideCardChangedPixels": 14085,
+    "clip": {
+      "x": 222,
+      "y": 689,
+      "width": 930,
+      "height": 225
+    }
+  }
+}

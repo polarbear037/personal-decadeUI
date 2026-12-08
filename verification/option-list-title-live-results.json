@@ -1,0 +1,10 @@
+{
+  "before": "请选择一项",
+  "after": "讽言",
+  "accessibleTitle": "讽言",
+  "event": "chooseControl",
+  "source": "olfengyan",
+  "stateUnchanged": true,
+  "titleVisible": true,
+  "errors": []
+}

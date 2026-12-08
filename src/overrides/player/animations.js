@@ -106,10 +106,7 @@ function d() {
 	}),
 		(player._trueMe || player) !== game.me && player !== game.me && "off" === style ? (player.node.dieidentity.innerHTML = `\n\t\t\t<div style="width:21px; height:81px; left:22.5px; top:-12px; position:absolute;\n\t\t\t\tbackground-image: url(${lib.assetURL}extension/十周年UI/image/ui/misc/likai.png);\n\t\t\t\tbackground-size: 100% 100%;">\n\t\t\t</div>\n\t\t`) : (player.node.dieidentity.innerHTML = ""),
 		(player.node.dieidentity.style.backgroundImage = `url("${url}")`),
-		(image.src = url),
-		setTimeout(() => {
-			decadeUI.animation?.playSpine("effect_zhenwang", { parent: player, scale: 0.8 });
-		}, 250));
+		(image.src = url));
 }
 function r(name, type, color, avatar) {
 	("string" != typeof type && (type = "legend"),

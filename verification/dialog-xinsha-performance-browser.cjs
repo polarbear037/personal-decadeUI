@@ -40,6 +40,7 @@ const { bootstrap, server, chromium, assert, script } = require('../../雷的ol/
     });
     for (const [file, expose] of [
       ['noname/library/element/dialog.js', 'window.EngineDialog=Dialog;lib.element.Dialog=Dialog;'],
+      ['extension/十周年UI/src/ui/printed-skill-prompt.js', 'Object.assign(window,{getPrintedSkillDescription,getPrintedSkillPromptHeight});'],
       ['extension/十周年UI/src/ui/dialog-ol-layout.js', 'Object.assign(window,{prepareDialogOlOpen,updateDialogOlLayout,syncDialogOlLayoutMarker,releaseDialogOlLayout});'],
       ['extension/十周年UI/src/ui/dialog-ol-controls.js', 'window.syncDialogOlControls=syncDialogOlControls;'],
     ]) await page.addScriptTag({ content: script(file, expose) });

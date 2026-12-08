@@ -1,0 +1,123 @@
+{
+  "apply": true,
+  "reloaded": {
+    "loaded": [
+      "http://localhost:8089/extension/雷的ol/css/ol/quanyu.css?card-lag-fix=1795844771403",
+      "http://localhost:8089/extension/雷的ol/css/ol/skillBeautify.css"
+    ],
+    "eventUnchanged": true,
+    "selectionUnchanged": true,
+    "handsUnchanged": true
+  },
+  "sample": {
+    "frames": 1407,
+    "meanGap": 5.681947405828003,
+    "over33ms": 0,
+    "maxGap": 22.399999999906868,
+    "tasks": [],
+    "flights": 0,
+    "event": "chooseButton",
+    "over": false,
+    "players": 8,
+    "visibility": "visible"
+  },
+  "recalc": [
+    {
+      "ms": 6.078,
+      "nodes": 97
+    },
+    {
+      "ms": 6.661,
+      "nodes": 94
+    },
+    {
+      "ms": 7.248,
+      "nodes": 101
+    },
+    {
+      "ms": 7.473,
+      "nodes": 97
+    },
+    {
+      "ms": 6.71,
+      "nodes": 94
+    },
+    {
+      "ms": 7.978,
+      "nodes": 101
+    },
+    {
+      "ms": 7.089,
+      "nodes": 97
+    },
+    {
+      "ms": 6.385,
+      "nodes": 94
+    },
+    {
+      "ms": 7.787,
+      "nodes": 101
+    },
+    {
+      "ms": 6.804,
+      "nodes": 97
+    },
+    {
+      "ms": 6.942,
+      "nodes": 94
+    },
+    {
+      "ms": 8.153,
+      "nodes": 101
+    },
+    {
+      "ms": 7.01,
+      "nodes": 97
+    },
+    {
+      "ms": 7.045,
+      "nodes": 94
+    },
+    {
+      "ms": 8.376,
+      "nodes": 101
+    },
+    {
+      "ms": 7.23,
+      "nodes": 97
+    },
+    {
+      "ms": 6.994,
+      "nodes": 94
+    },
+    {
+      "ms": 8.654,
+      "nodes": 101
+    },
+    {
+      "ms": 7.061,
+      "nodes": 97
+    },
+    {
+      "ms": 6.235,
+      "nodes": 94
+    },
+    {
+      "ms": 8.264,
+      "nodes": 101
+    },
+    {
+      "ms": 5.893,
+      "nodes": 97
+    },
+    {
+      "ms": 7.466,
+      "nodes": 94
+    },
+    {
+      "ms": 18.507,
+      "nodes": 101
+    }
+  ],
+  "errors": []
+}

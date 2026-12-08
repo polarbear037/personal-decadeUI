@@ -1,0 +1,73 @@
+{
+  "controlled": true,
+  "menupaused": false,
+  "rows": [
+    {
+      "name": "zhuangshu_basic",
+      "bound": true,
+      "closed": true,
+      "cleaned": true,
+      "paused2": true,
+      "nativePaused2": true,
+      "closeCount": 1,
+      "point": [
+        900,
+        350
+      ],
+      "popup": {
+        "left": 966.0359497070312,
+        "top": 198.9171905517578,
+        "right": 1373.073486328125,
+        "bottom": 501.2547149658203
+      }
+    },
+    {
+      "name": "zhuangshu_trick",
+      "bound": true,
+      "closed": true,
+      "cleaned": true,
+      "paused2": true,
+      "nativePaused2": true,
+      "closeCount": 1,
+      "point": [
+        900,
+        350
+      ],
+      "popup": {
+        "left": 966.0359497070312,
+        "top": 198.9171905517578,
+        "right": 1373.073486328125,
+        "bottom": 501.2547149658203
+      }
+    },
+    {
+      "name": "zhuangshu_equip",
+      "bound": true,
+      "closed": true,
+      "cleaned": true,
+      "paused2": true,
+      "nativePaused2": true,
+      "closeCount": 1,
+      "point": [
+        900,
+        350
+      ],
+      "popup": {
+        "left": 966.0359497070312,
+        "top": 198.9171905517578,
+        "right": 1373.073486328125,
+        "bottom": 501.2547149658203
+      }
+    }
+  ],
+  "unchanged": {
+    "event": true,
+    "dialog": true,
+    "text": true,
+    "hand": true,
+    "selected": true,
+    "cards": true
+  },
+  "listenerEvidence": "ev_56c105fcb7c233b336c111b876b92c448e8a0df897f585dc40d438ae81880c9b",
+  "pausedAfterTask": false
+}

@@ -129,7 +129,8 @@ function a(card, player, event, a) {
 								((tagText = success ? "判定生效" : "判定失效"), apcard?._ap?.stopSpineAll?.(), playJudgeResultEffect(resultCard, success, decadeUI, apcard), (evt.apcard = void 0), (judgeValue.innerHTML = (get.translation(evt.judgestr) || "") + tagText));
 								if (lib.config.extension_十周年UI_newDecadeStyle === "othersOff") setXinshaCardText(judgeValue, xinshaCardText(resultCard, player, evt));
 							}),
-							decadeUI.animation?.cap?.playSpineTo?.(card, { name: "effect_panding", action: "play", loop: !0 }),
+							// OL保留专用panding结果特效，避免再叠加通用判定循环。
+							lib.config.extension_十周年UI_newDecadeStyle !== "onlineUI" && decadeUI.animation?.cap?.playSpineTo?.(card, { name: "effect_panding", action: "play", loop: !0 }),
 							(event.apcard = card),
 							initialText
 						);
@@ -185,6 +186,8 @@ function playJudgeResultEffect(card, success, decadeUI, apcard) {
 	if (effect.name === "panding") {
 		const cap = uiRuntime?.animation?.cap;
 		if (!card.isConnected || typeof cap?.playSpineTo !== "function") return false;
+		// 结果动画接管展示状态；复制牌带出的旧状态图片也必须一起退出。
+		for (const status of card.querySelectorAll(".lei-ol-trick-judge-status")) status.remove();
 		// 画布直接附在卡牌内，使用未变换的逻辑卡宽，缩放由卡牌自身继承。
 		// 官方 tns/aCs：126×174 牌面，Spine 原点 (63,87)，自身 scale=1。
 		const scale = (card.clientWidth || 108) / 126;

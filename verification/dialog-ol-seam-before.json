@@ -1,0 +1,821 @@
+{
+  "results": [
+    {
+      "width": 1280,
+      "zoom": 1,
+      "height": 60,
+      "deviceScaleFactor": 1,
+      "geometry": {
+        "center": 640,
+        "join": 119.7188,
+        "titleWidth": 297.016
+      },
+      "maxDelta": 1,
+      "outsideDelta": 0,
+      "worst": {
+        "x": 566,
+        "y": 118
+      }
+    },
+    {
+      "width": 1280,
+      "zoom": 1,
+      "height": 160,
+      "deviceScaleFactor": 1,
+      "geometry": {
+        "center": 640,
+        "join": 152.921925,
+        "titleWidth": 297.016
+      },
+      "maxDelta": 1,
+      "outsideDelta": 0,
+      "worst": {
+        "x": 624,
+        "y": 151
+      }
+    },
+    {
+      "width": 1280,
+      "zoom": 1,
+      "height": 300,
+      "deviceScaleFactor": 1,
+      "geometry": {
+        "center": 640,
+        "join": 174.62505,
+        "titleWidth": 297.016
+      },
+      "maxDelta": 1,
+      "outsideDelta": 0,
+      "worst": {
+        "x": 624,
+        "y": 173
+      }
+    },
+    {
+      "width": 1280,
+      "zoom": 1.25,
+      "height": 60,
+      "deviceScaleFactor": 1,
+      "geometry": {
+        "center": 640,
+        "join": 149.65625,
+        "titleWidth": 297.01625
+      },
+      "maxDelta": 1,
+      "outsideDelta": 0,
+      "worst": {
+        "x": 573,
+        "y": 148
+      }
+    },
+    {
+      "width": 1280,
+      "zoom": 1.25,
+      "height": 160,
+      "deviceScaleFactor": 1,
+      "geometry": {
+        "center": 640,
+        "join": 191.15625,
+        "titleWidth": 297.01625
+      },
+      "maxDelta": 35,
+      "outsideDelta": 0,
+      "worst": {
+        "x": 566,
+        "y": 191
+      }
+    },
+    {
+      "width": 1280,
+      "zoom": 1.25,
+      "height": 300,
+      "deviceScaleFactor": 1,
+      "geometry": {
+        "center": 640,
+        "join": 199.796875,
+        "titleWidth": 297.01625
+      },
+      "maxDelta": 1,
+      "outsideDelta": 0,
+      "worst": {
+        "x": 624,
+        "y": 198
+      }
+    },
+    {
+      "width": 1280,
+      "zoom": 1.5,
+      "height": 60,
+      "deviceScaleFactor": 1,
+      "geometry": {
+        "center": 640,
+        "join": 179.58975849941385,
+        "titleWidth": 297.1310668229777
+      },
+      "maxDelta": 1,
+      "outsideDelta": 0,
+      "worst": {
+        "x": 600,
+        "y": 178
+      }
+    },
+    {
+      "width": 1280,
+      "zoom": 1.5,
+      "height": 160,
+      "deviceScaleFactor": 1,
+      "geometry": {
+        "center": 640,
+        "join": 224.49765533411488,
+        "titleWidth": 297.1310668229777
+      },
+      "maxDelta": 71,
+      "outsideDelta": 0,
+      "worst": {
+        "x": 566,
+        "y": 224
+      }
+    },
+    {
+      "width": 1280,
+      "zoom": 1.5,
+      "height": 300,
+      "deviceScaleFactor": 1,
+      "geometry": {
+        "center": 640,
+        "join": 224.99765533411488,
+        "titleWidth": 297.1310668229777
+      },
+      "maxDelta": 1,
+      "outsideDelta": 0,
+      "worst": {
+        "x": 624,
+        "y": 223
+      }
+    },
+    {
+      "width": 1280,
+      "zoom": 1.65,
+      "height": 60,
+      "deviceScaleFactor": 1,
+      "geometry": {
+        "center": 640,
+        "join": 197.53674226804122,
+        "titleWidth": 296.92206185567005
+      },
+      "maxDelta": 2,
+      "outsideDelta": 0,
+      "worst": {
+        "x": 628,
+        "y": 197
+      }
+    },
+    {
+      "width": 1280,
+      "zoom": 1.65,
+      "height": 160,
+      "deviceScaleFactor": 1,
+      "geometry": {
+        "center": 640,
+        "join": 239.49244201030928,
+        "titleWidth": 296.92206185567005
+      },
+      "maxDelta": 2,
+      "outsideDelta": 0,
+      "worst": {
+        "x": 628,
+        "y": 239
+      }
+    },
+    {
+      "width": 1280,
+      "zoom": 1.65,
+      "height": 300,
+      "deviceScaleFactor": 1,
+      "geometry": {
+        "center": 640,
+        "join": 240.03931701030928,
+        "titleWidth": 296.92206185567005
+      },
+      "maxDelta": 2,
+      "outsideDelta": 0,
+      "worst": {
+        "x": 628,
+        "y": 239
+      }
+    },
+    {
+      "width": 1920,
+      "zoom": 1,
+      "height": 60,
+      "deviceScaleFactor": 1,
+      "geometry": {
+        "center": 960,
+        "join": 119.7188,
+        "titleWidth": 445.531
+      },
+      "maxDelta": 1,
+      "outsideDelta": 0,
+      "worst": {
+        "x": 849,
+        "y": 118
+      }
+    },
+    {
+      "width": 1920,
+      "zoom": 1,
+      "height": 160,
+      "deviceScaleFactor": 1,
+      "geometry": {
+        "center": 960,
+        "join": 152.921925,
+        "titleWidth": 445.531
+      },
+      "maxDelta": 1,
+      "outsideDelta": 0,
+      "worst": {
+        "x": 936,
+        "y": 151
+      }
+    },
+    {
+      "width": 1920,
+      "zoom": 1,
+      "height": 300,
+      "deviceScaleFactor": 1,
+      "geometry": {
+        "center": 960,
+        "join": 174.62505,
+        "titleWidth": 445.531
+      },
+      "maxDelta": 1,
+      "outsideDelta": 0,
+      "worst": {
+        "x": 936,
+        "y": 173
+      }
+    },
+    {
+      "width": 1920,
+      "zoom": 1.25,
+      "height": 60,
+      "deviceScaleFactor": 1,
+      "geometry": {
+        "center": 960,
+        "join": 149.65625,
+        "titleWidth": 445.53125
+      },
+      "maxDelta": 1,
+      "outsideDelta": 0,
+      "worst": {
+        "x": 860,
+        "y": 148
+      }
+    },
+    {
+      "width": 1920,
+      "zoom": 1.25,
+      "height": 160,
+      "deviceScaleFactor": 1,
+      "geometry": {
+        "center": 960,
+        "join": 191.15625,
+        "titleWidth": 445.53125
+      },
+      "maxDelta": 35,
+      "outsideDelta": 0,
+      "worst": {
+        "x": 849,
+        "y": 191
+      }
+    },
+    {
+      "width": 1920,
+      "zoom": 1.25,
+      "height": 300,
+      "deviceScaleFactor": 1,
+      "geometry": {
+        "center": 960,
+        "join": 199.796875,
+        "titleWidth": 445.53125
+      },
+      "maxDelta": 1,
+      "outsideDelta": 0,
+      "worst": {
+        "x": 936,
+        "y": 198
+      }
+    },
+    {
+      "width": 1920,
+      "zoom": 1.5,
+      "height": 60,
+      "deviceScaleFactor": 1,
+      "geometry": {
+        "center": 960,
+        "join": 179.5782,
+        "titleWidth": 445.53150000000005
+      },
+      "maxDelta": 1,
+      "outsideDelta": 0,
+      "worst": {
+        "x": 889,
+        "y": 178
+      }
+    },
+    {
+      "width": 1920,
+      "zoom": 1.5,
+      "height": 160,
+      "deviceScaleFactor": 1,
+      "geometry": {
+        "center": 960,
+        "join": 224.46875,
+        "titleWidth": 445.53150000000005
+      },
+      "maxDelta": 71,
+      "outsideDelta": 0,
+      "worst": {
+        "x": 849,
+        "y": 224
+      }
+    },
+    {
+      "width": 1920,
+      "zoom": 1.5,
+      "height": 300,
+      "deviceScaleFactor": 1,
+      "geometry": {
+        "center": 960,
+        "join": 224.96875,
+        "titleWidth": 445.53150000000005
+      },
+      "maxDelta": 1,
+      "outsideDelta": 0,
+      "worst": {
+        "x": 936,
+        "y": 223
+      }
+    },
+    {
+      "width": 1920,
+      "zoom": 1.65,
+      "height": 60,
+      "deviceScaleFactor": 1,
+      "geometry": {
+        "center": 960,
+        "join": 197.53674226804122,
+        "titleWidth": 445.39216494845357
+      },
+      "maxDelta": 2,
+      "outsideDelta": 0,
+      "worst": {
+        "x": 943,
+        "y": 197
+      }
+    },
+    {
+      "width": 1920,
+      "zoom": 1.65,
+      "height": 160,
+      "deviceScaleFactor": 1,
+      "geometry": {
+        "center": 960,
+        "join": 239.49244201030928,
+        "titleWidth": 445.39216494845357
+      },
+      "maxDelta": 2,
+      "outsideDelta": 0,
+      "worst": {
+        "x": 942,
+        "y": 239
+      }
+    },
+    {
+      "width": 1920,
+      "zoom": 1.65,
+      "height": 300,
+      "deviceScaleFactor": 1,
+      "geometry": {
+        "center": 960,
+        "join": 240.03931701030928,
+        "titleWidth": 445.39216494845357
+      },
+      "maxDelta": 2,
+      "outsideDelta": 0,
+      "worst": {
+        "x": 942,
+        "y": 239
+      }
+    },
+    {
+      "width": 1280,
+      "zoom": 1,
+      "height": 60,
+      "deviceScaleFactor": 2,
+      "geometry": {
+        "center": 640,
+        "join": 119.7188,
+        "titleWidth": 297.016
+      },
+      "maxDelta": 2,
+      "outsideDelta": 1,
+      "worst": {
+        "x": 1256,
+        "y": 239
+      }
+    },
+    {
+      "width": 1280,
+      "zoom": 1,
+      "height": 160,
+      "deviceScaleFactor": 2,
+      "geometry": {
+        "center": 640,
+        "join": 152.921925,
+        "titleWidth": 297.016
+      },
+      "maxDelta": 2,
+      "outsideDelta": 0,
+      "worst": {
+        "x": 1256,
+        "y": 305
+      }
+    },
+    {
+      "width": 1280,
+      "zoom": 1,
+      "height": 300,
+      "deviceScaleFactor": 2,
+      "geometry": {
+        "center": 640,
+        "join": 174.62505,
+        "titleWidth": 297.016
+      },
+      "maxDelta": 1,
+      "outsideDelta": 1,
+      "worst": {
+        "x": 1252,
+        "y": 347
+      }
+    },
+    {
+      "width": 1280,
+      "zoom": 1.25,
+      "height": 60,
+      "deviceScaleFactor": 2,
+      "geometry": {
+        "center": 640,
+        "join": 149.65625,
+        "titleWidth": 297.01625
+      },
+      "maxDelta": 2,
+      "outsideDelta": 1,
+      "worst": {
+        "x": 1256,
+        "y": 299
+      }
+    },
+    {
+      "width": 1280,
+      "zoom": 1.25,
+      "height": 160,
+      "deviceScaleFactor": 2,
+      "geometry": {
+        "center": 640,
+        "join": 191.15625,
+        "titleWidth": 297.01625
+      },
+      "maxDelta": 35,
+      "outsideDelta": 1,
+      "worst": {
+        "x": 1132,
+        "y": 382
+      }
+    },
+    {
+      "width": 1280,
+      "zoom": 1.25,
+      "height": 300,
+      "deviceScaleFactor": 2,
+      "geometry": {
+        "center": 640,
+        "join": 199.796875,
+        "titleWidth": 297.01625
+      },
+      "maxDelta": 1,
+      "outsideDelta": 1,
+      "worst": {
+        "x": 1252,
+        "y": 397
+      }
+    },
+    {
+      "width": 1280,
+      "zoom": 1.5,
+      "height": 60,
+      "deviceScaleFactor": 2,
+      "geometry": {
+        "center": 640,
+        "join": 179.58975849941385,
+        "titleWidth": 297.1310668229777
+      },
+      "maxDelta": 2,
+      "outsideDelta": 0,
+      "worst": {
+        "x": 1256,
+        "y": 359
+      }
+    },
+    {
+      "width": 1280,
+      "zoom": 1.5,
+      "height": 160,
+      "deviceScaleFactor": 2,
+      "geometry": {
+        "center": 640,
+        "join": 224.49765533411488,
+        "titleWidth": 297.1310668229777
+      },
+      "maxDelta": 142,
+      "outsideDelta": 1,
+      "worst": {
+        "x": 1132,
+        "y": 448
+      }
+    },
+    {
+      "width": 1280,
+      "zoom": 1.5,
+      "height": 300,
+      "deviceScaleFactor": 2,
+      "geometry": {
+        "center": 640,
+        "join": 224.99765533411488,
+        "titleWidth": 297.1310668229777
+      },
+      "maxDelta": 1,
+      "outsideDelta": 1,
+      "worst": {
+        "x": 1252,
+        "y": 447
+      }
+    },
+    {
+      "width": 1280,
+      "zoom": 1.65,
+      "height": 60,
+      "deviceScaleFactor": 2,
+      "geometry": {
+        "center": 640,
+        "join": 197.53674226804122,
+        "titleWidth": 296.92206185567005
+      },
+      "maxDelta": 1,
+      "outsideDelta": 0,
+      "worst": {
+        "x": 1245,
+        "y": 393
+      }
+    },
+    {
+      "width": 1280,
+      "zoom": 1.65,
+      "height": 160,
+      "deviceScaleFactor": 2,
+      "geometry": {
+        "center": 640,
+        "join": 239.49244201030928,
+        "titleWidth": 296.92206185567005
+      },
+      "maxDelta": 2,
+      "outsideDelta": 0,
+      "worst": {
+        "x": 1256,
+        "y": 478
+      }
+    },
+    {
+      "width": 1280,
+      "zoom": 1.65,
+      "height": 300,
+      "deviceScaleFactor": 2,
+      "geometry": {
+        "center": 640,
+        "join": 240.03931701030928,
+        "titleWidth": 296.92206185567005
+      },
+      "maxDelta": 35,
+      "outsideDelta": 0,
+      "worst": {
+        "x": 1132,
+        "y": 480
+      }
+    },
+    {
+      "width": 1920,
+      "zoom": 1,
+      "height": 60,
+      "deviceScaleFactor": 2,
+      "geometry": {
+        "center": 960,
+        "join": 119.7188,
+        "titleWidth": 445.531
+      },
+      "maxDelta": 2,
+      "outsideDelta": 0,
+      "worst": {
+        "x": 1884,
+        "y": 239
+      }
+    },
+    {
+      "width": 1920,
+      "zoom": 1,
+      "height": 160,
+      "deviceScaleFactor": 2,
+      "geometry": {
+        "center": 960,
+        "join": 152.921925,
+        "titleWidth": 445.531
+      },
+      "maxDelta": 2,
+      "outsideDelta": 1,
+      "worst": {
+        "x": 1884,
+        "y": 305
+      }
+    },
+    {
+      "width": 1920,
+      "zoom": 1,
+      "height": 300,
+      "deviceScaleFactor": 2,
+      "geometry": {
+        "center": 960,
+        "join": 174.62505,
+        "titleWidth": 445.531
+      },
+      "maxDelta": 1,
+      "outsideDelta": 0,
+      "worst": {
+        "x": 1878,
+        "y": 347
+      }
+    },
+    {
+      "width": 1920,
+      "zoom": 1.25,
+      "height": 60,
+      "deviceScaleFactor": 2,
+      "geometry": {
+        "center": 960,
+        "join": 149.65625,
+        "titleWidth": 445.53125
+      },
+      "maxDelta": 2,
+      "outsideDelta": 1,
+      "worst": {
+        "x": 1884,
+        "y": 299
+      }
+    },
+    {
+      "width": 1920,
+      "zoom": 1.25,
+      "height": 160,
+      "deviceScaleFactor": 2,
+      "geometry": {
+        "center": 960,
+        "join": 191.15625,
+        "titleWidth": 445.53125
+      },
+      "maxDelta": 35,
+      "outsideDelta": 1,
+      "worst": {
+        "x": 1698,
+        "y": 382
+      }
+    },
+    {
+      "width": 1920,
+      "zoom": 1.25,
+      "height": 300,
+      "deviceScaleFactor": 2,
+      "geometry": {
+        "center": 960,
+        "join": 199.796875,
+        "titleWidth": 445.53125
+      },
+      "maxDelta": 1,
+      "outsideDelta": 0,
+      "worst": {
+        "x": 1878,
+        "y": 397
+      }
+    },
+    {
+      "width": 1920,
+      "zoom": 1.5,
+      "height": 60,
+      "deviceScaleFactor": 2,
+      "geometry": {
+        "center": 960,
+        "join": 179.5782,
+        "titleWidth": 445.53150000000005
+      },
+      "maxDelta": 2,
+      "outsideDelta": 0,
+      "worst": {
+        "x": 1884,
+        "y": 359
+      }
+    },
+    {
+      "width": 1920,
+      "zoom": 1.5,
+      "height": 160,
+      "deviceScaleFactor": 2,
+      "geometry": {
+        "center": 960,
+        "join": 224.46875,
+        "titleWidth": 445.53150000000005
+      },
+      "maxDelta": 142,
+      "outsideDelta": 0,
+      "worst": {
+        "x": 1698,
+        "y": 448
+      }
+    },
+    {
+      "width": 1920,
+      "zoom": 1.5,
+      "height": 300,
+      "deviceScaleFactor": 2,
+      "geometry": {
+        "center": 960,
+        "join": 224.96875,
+        "titleWidth": 445.53150000000005
+      },
+      "maxDelta": 1,
+      "outsideDelta": 0,
+      "worst": {
+        "x": 1878,
+        "y": 447
+      }
+    },
+    {
+      "width": 1920,
+      "zoom": 1.65,
+      "height": 60,
+      "deviceScaleFactor": 2,
+      "geometry": {
+        "center": 960,
+        "join": 197.53674226804122,
+        "titleWidth": 445.39216494845357
+      },
+      "maxDelta": 1,
+      "outsideDelta": 1,
+      "worst": {
+        "x": 1868,
+        "y": 393
+      }
+    },
+    {
+      "width": 1920,
+      "zoom": 1.65,
+      "height": 160,
+      "deviceScaleFactor": 2,
+      "geometry": {
+        "center": 960,
+        "join": 239.49244201030928,
+        "titleWidth": 445.39216494845357
+      },
+      "maxDelta": 2,
+      "outsideDelta": 1,
+      "worst": {
+        "x": 1884,
+        "y": 478
+      }
+    },
+    {
+      "width": 1920,
+      "zoom": 1.65,
+      "height": 300,
+      "deviceScaleFactor": 2,
+      "geometry": {
+        "center": 960,
+        "join": 240.03931701030928,
+        "titleWidth": 445.39216494845357
+      },
+      "maxDelta": 35,
+      "outsideDelta": 1,
+      "worst": {
+        "x": 1698,
+        "y": 480
+      }
+    }
+  ],
+  "errors": []
+}

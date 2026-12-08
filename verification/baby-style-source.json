@@ -1,0 +1,1432 @@
+{
+  "apk": {
+    "name": "hlsgs_310007.apk",
+    "sha256": "3a5e54b487e3a00113488f1125eb5357f11093a0c08f2e2fd78180130268dc01",
+    "package": "com.yk.happysha",
+    "versionName": "2.4.0",
+    "versionCode": 62
+  },
+  "evidence": [
+    "ev_1e1909e189257196eafb8c34b949bf8d8c746d3e4e33da375accc736f7d5355b",
+    "ev_4eb6e2925fec1f552f32baefc88215954eece263de2718aa4bebe838aabb5488",
+    "ev_085aa28f8d98cf583806c3076644f94a36215fa916661ebf824a7269d36f1edc",
+    "ev_7cbd5fb702ed7fb4de408a1d42a3c0cb9dd74d8850ea0a52cac886e0d4831a9b"
+  ],
+  "seatHpAndSelection": {
+    "hp": {
+      "source": "SeatHpbarContainer.showBlood/layout/hpBgRes and TableSeatUI.setSeatPos",
+      "seat": [
+        263,
+        343
+      ],
+      "hpContainer": [
+        207,
+        154
+      ],
+      "firstPip": [
+        227,
+        306
+      ],
+      "pipSize": [
+        27,
+        29
+      ],
+      "upwardPitch": 27,
+      "normalBackgroundWidth": 50,
+      "backgroundBottomY": 338,
+      "defaultBackgroundHeightsFor1To5AndText": [
+        90,
+        90,
+        120,
+        150,
+        180,
+        151
+      ],
+      "pipImages": "RGBA identical to the four existing seat.atlas crops"
+    },
+    "mask": {
+      "source": "SeatOtherTopContainer.InitUI/LightOn/LightOff",
+      "atlas": "res/assets/game/seat.atlas",
+      "frame": "general_mask.png",
+      "frameXYWH": [
+        537,
+        760,
+        92,
+        120
+      ],
+      "seatXYWH": [
+        0,
+        0,
+        263,
+        343
+      ],
+      "centerAlpha": 102,
+      "output": "image/ui/baby/general_mask.png",
+      "sha256": "4d04045a63cf7ba4ded8d4112e39aec3d645d1b4df5713adf59e0c25e83b37c0"
+    },
+    "stateAnimations": {
+      "source": "TableSeatUI.Activated/Seat_SelectedChanged and SeatBottomContainer.SetSeatStatus/stateAnimationName/layoutStateSkeleton",
+      "officialBase": "res/assets/animate/battle/",
+      "runtime": [
+        "libs2/laya.core.min.js",
+        "libs2/laya.ani.min.js"
+      ],
+      "seatAnchor": [
+        136,
+        171
+      ],
+      "officialSeatScale": 0.67,
+      "sourceFps": 30,
+      "exportedCanvas": [
+        256,
+        308
+      ],
+      "originInExport": [
+        128,
+        154
+      ],
+      "apngLoop": 0,
+      "assets": {
+        "activeRound": {
+          "name": "seatstategreen",
+          "skeletonSha256": "fe46198dff34a152eac0ceb40c09f23c855c63cfa9b74d170b6807a5a7fb255e",
+          "textureSha256": "bfb040dd2a06820700ab96b11455c79de63fcb60ccc0645987d98b9d74297969",
+          "output": "image/ui/baby/seatstategreen_dynamic.png",
+          "frames": 10,
+          "durationMs": 1333,
+          "sha256": "60257614a80197d2da1d9586959392effeb84e37c9111128e2af03d40aaef593"
+        },
+        "selectable": {
+          "name": "seatstateyellow",
+          "skeletonSha256": "24bc0f32558df4a3394e6bd7e7da1e9eb3ef6444a977b7e819052dd938fc5bd9",
+          "textureSha256": "b78e943d619aede3d15a310bcfe876c62a89cd417279c61ac931760b7166a62e",
+          "output": "image/ui/baby/seatstateyellow_dynamic.png",
+          "frames": 10,
+          "durationMs": 1333,
+          "sha256": "4d721e8eb7cf242b5c0e692ff798de6ba7883992d72dd655e2b028ce434be2be"
+        },
+        "selectedOrCurrentTarget": {
+          "name": "h5_kapaixuanzhong",
+          "skeletonSha256": "b80f56f9db1265f82c4b581dba2aa10f702049257a8d39c54d137d8d2f7a410b",
+          "textureSha256": "390649d5af399402df16bf4b1fd834d31ba1005868743b1e228c10c8a515d33b",
+          "output": "image/ui/baby/h5_kapaixuanzhong_dynamic.png",
+          "frames": 28,
+          "durationMs": 2000,
+          "sha256": "288abe4b479bc07187884da8064dabec7bc0a23782a84ee418f3b31f95775d19"
+        }
+      }
+    }
+  },
+  "countdownEffect": {
+    "source": "TableSelfCountdownTimer.SetActualSize/layout/onUpdate/showAnimation",
+    "skeleton": "res/assets/animate/battle/selfseatcounteffect.sk",
+    "skeletonSha256": "9c2fc26b5f7db3b0277f2d81369cd3fe3254fd85ee6847909f4fce8dc35ec8b6",
+    "textureSha256": "7a93c95e6a9928a21fb238e544c69b6c3d746aa91eccd46b6107c1e7ee00db2d",
+    "animation": "paly",
+    "originInExport": [
+      80,
+      84
+    ],
+    "fillInsetXY": [
+      3,
+      0
+    ],
+    "animationAnchor": [
+      "fillRight",
+      2
+    ],
+    "warningThreshold": "remaining <= 1/3",
+    "sourceFps": 30,
+    "durationMs": 900,
+    "frameCount": 9,
+    "outputSize": [
+      160,
+      168
+    ],
+    "output": "image/ui/baby/selfseatcounteffect_dynamic.png",
+    "sha256": "a40660b9a2ca14e93b031fad546e4f5ca6a9cdb828b269c634d5264fedf2286a"
+  },
+  "origin": "https://hlsgs.sanguosha.com/app/",
+  "observation_date": "2026-12-08",
+  "boundary": "APK confirms Android loader identity; game source and assets are current server responses, not APK-embedded resources or an Android runtime capture.",
+  "downloads": [
+    {
+      "name": "sgsGame2.sgs",
+      "bytes": 3247886,
+      "sha256": "101794c1f0981153e0e70f215b2c920ee4dd060759c7ab26ec250ea29f6ea69e"
+    },
+    {
+      "name": "sgsGame2.js",
+      "bytes": 18421944,
+      "sha256": "d3ec25e7d1c89b753783b268fda5b61bac6bca27f1359f36c35e9a15fbe4f69e"
+    },
+    {
+      "name": "default.res.json",
+      "bytes": 225129,
+      "sha256": "ae4ae9c3383653786ff6d238bff9f7f23b1d3039f7ae7f3b0f8cd9727352a854"
+    },
+    {
+      "name": "selfseat.atlas",
+      "bytes": 46384,
+      "sha256": "55c781c56cd51f66e8c2b24150f05456a51f64444ba302bd36d69b262a9a9e74"
+    },
+    {
+      "name": "selfseat.png",
+      "bytes": 763700,
+      "sha256": "a92357701dbcfd23c1a8019f3530061345bae79a551f0ffde5bfbc6770f4bde5"
+    }
+  ],
+  "implementation": {
+    "GameButtonBar": {
+      "buttons": [
+        "selfSeatOkBtn1",
+        "selfSeatCancelBtn1",
+        "selfSeatEndBtn"
+      ],
+      "buttonSize": [
+        172,
+        58
+      ],
+      "gap": 76,
+      "prompt": {
+        "fontSize": 22,
+        "color": "#FFFFFF",
+        "stroke": 3,
+        "strokeColor": "#BB7430",
+        "y": 63
+      }
+    },
+    "SkillItem": {
+      "size": [
+        100,
+        56
+      ],
+      "fontSize": 22,
+      "activeColor": "#D48128",
+      "disabledColor": "#797979",
+      "passiveColor": "#FAF7E9",
+      "passiveSizeGrid": "0,21,0,21"
+    },
+    "adaptation": "Controls use the existing DOM scale at 0.75 of design size; arbitrary native labels retain text over the blank official button. Card movement retains shared noname semantics; no unverified official flight curves introduced.",
+    "font": "Laya.Text.defaultFont=FontName.FZZY; FontName.FZZY=\"FZZhunYuan-M02S\"",
+    "dialog": {
+      "FguiSkillNormalStyle": {
+        "bgSprite": {
+          "x": -200,
+          "y": -2
+        },
+        "skillTitle": {
+          "x": 434,
+          "y": -44
+        },
+        "confirmBtn": {
+          "visible": false,
+          "x": 462,
+          "y": 204
+        },
+        "cancelBtn": {
+          "visible": false,
+          "x": 645,
+          "y": 204
+        },
+        "otherBtn": {
+          "visible": false,
+          "x": 277,
+          "y": 204
+        }
+      },
+      "FguiSkilWindowBg": {
+        "skillwindowbg": {
+          "source": "skillwindow_bg",
+          "sizeGrid": "16,16,16,16",
+          "x": 0,
+          "y": 0,
+          "width": 1680,
+          "height": 184,
+          "customData": {
+            "sgsClass": "SgsImage"
+          }
+        },
+        "generalImage": {
+          "x": 1119,
+          "y": -249,
+          "width": 430,
+          "height": 430,
+          "customData": {
+            "sgsClass": "SgsImage"
+          }
+        }
+      },
+      "FguiSkillTitle": {
+        "bg": {
+          "sizeGrid": "0,80,0,80",
+          "x": 0,
+          "y": 0,
+          "width": 411,
+          "height": 44
+        },
+        "titleName": {
+          "color": "#edc681",
+          "fontSize": 28,
+          "wordWrap": true,
+          "align": "center",
+          "x": 52,
+          "y": 8,
+          "width": 305,
+          "height": 39
+        },
+        "skillbtn_switch": {
+          "x": 310,
+          "y": 15
+        }
+      },
+      "collapse": {
+        "class": "SkillNormalStyleWindow",
+        "function": "skillBtnClick",
+        "collapsedTitleY": "this.height - this.skillTitle.height",
+        "collapsedVisibility": {
+          "bgSprite": false,
+          "contentSprite": false,
+          "gameModalBg": false
+        },
+        "transition": "immediate property update; no tween"
+      },
+      "modalMask": {
+        "class": "PopUpWindow",
+        "functions": ["showHandler", "changeModeSize"],
+        "resource": "window_mask",
+        "alpha": 0.7,
+        "designSize": [1, 433],
+        "width": "SystemContext.stageWidth",
+        "x": "(WindowLayer.width - gameModalBg.width) >> 1",
+        "y": 0,
+        "collapseVisibility": false
+      }
+    },
+    "countdown": "TableSelfSeatUI: SetActualSize(508,16); TableSelfCountdownTimer: bg sizeGrid 6,10,6,10; fill sizeGrid 6,6,6,6 at x=3. Below 1/3 it starts a Laya countdown effect.",
+    "phase": {
+      "START": 1,
+      "JUDGE": 2,
+      "DESKTOP_DEAL": 3,
+      "DEAL": 4,
+      "DISCARD": 5,
+      "OVER": 6
+    },
+    "gameStartSound": "loadVipTextureHandle passes res/assets/runtime/voice/autochess/gamestart.mp3 to the h5_eff_kaizhan.sk PlayEffect call."
+  },
+  "assets": [
+    {
+      "path": "image/ui/baby/selfSeatOkBtn1_normal.png",
+      "frame": {
+        "frame": {
+          "h": 58,
+          "idx": 0,
+          "w": 172,
+          "x": 807,
+          "y": 59
+        },
+        "sourceSize": {
+          "h": 58,
+          "w": 172
+        },
+        "spriteSourceSize": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      "sha256": "c2c8ff9f12f50c415dafec268a8f764c0037cffcb9aea5e4c7214f9c74d4ea6e"
+    },
+    {
+      "path": "image/ui/baby/selfSeatOkBtn1_down.png",
+      "frame": {
+        "frame": {
+          "h": 58,
+          "idx": 0,
+          "w": 172,
+          "x": 634,
+          "y": 59
+        },
+        "sourceSize": {
+          "h": 58,
+          "w": 172
+        },
+        "spriteSourceSize": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      "sha256": "8dd05871eeae7dce7cc0f35cb3bcc1fe788a37c5d2a69fb0dbff65e591d75ed4"
+    },
+    {
+      "path": "image/ui/baby/selfSeatOkBtn1_disabled.png",
+      "frame": {
+        "frame": {
+          "h": 58,
+          "idx": 0,
+          "w": 172,
+          "x": 807,
+          "y": 0
+        },
+        "sourceSize": {
+          "h": 58,
+          "w": 172
+        },
+        "spriteSourceSize": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      "sha256": "12762e00fc9d5cc1715bda8265984650deb4a6f4a1382fc1f8382a4382b96c3e"
+    },
+    {
+      "path": "image/ui/baby/selfSeatCancelBtn1_normal.png",
+      "frame": {
+        "frame": {
+          "h": 58,
+          "idx": 0,
+          "w": 172,
+          "x": 0,
+          "y": 874
+        },
+        "sourceSize": {
+          "h": 58,
+          "w": 172
+        },
+        "spriteSourceSize": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      "sha256": "a20ad42e3696e42ffcecf87946ca79d0b1db3648a92997dee63fd6d2d08c2958"
+    },
+    {
+      "path": "image/ui/baby/selfSeatCancelBtn1_down.png",
+      "frame": {
+        "frame": {
+          "h": 58,
+          "idx": 0,
+          "w": 172,
+          "x": 859,
+          "y": 295
+        },
+        "sourceSize": {
+          "h": 58,
+          "w": 172
+        },
+        "spriteSourceSize": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      "sha256": "a48e168188de3117cfde6d59df69f19ed003b98a919df5165b223ac2e7b03e0a"
+    },
+    {
+      "path": "image/ui/baby/selfSeatCancelBtn1_disabled.png",
+      "frame": {
+        "frame": {
+          "h": 58,
+          "idx": 0,
+          "w": 172,
+          "x": 810,
+          "y": 420
+        },
+        "sourceSize": {
+          "h": 58,
+          "w": 172
+        },
+        "spriteSourceSize": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      "sha256": "29f7c125cfa75cf42d0594d900f64c1d7baaf121764aa43ae4a49ccb5f50d58a"
+    },
+    {
+      "path": "image/ui/baby/selfSeatEndBtn_normal.png",
+      "frame": {
+        "frame": {
+          "h": 58,
+          "idx": 0,
+          "w": 172,
+          "x": 634,
+          "y": 0
+        },
+        "sourceSize": {
+          "h": 58,
+          "w": 172
+        },
+        "spriteSourceSize": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      "sha256": "37fd1d022d9190e40e809f60864e101b8474f46b8a58080e06855ecd38f5be6e"
+    },
+    {
+      "path": "image/ui/baby/selfSeatEndBtn_down.png",
+      "frame": {
+        "frame": {
+          "h": 58,
+          "idx": 0,
+          "w": 172,
+          "x": 173,
+          "y": 874
+        },
+        "sourceSize": {
+          "h": 58,
+          "w": 172
+        },
+        "spriteSourceSize": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      "sha256": "0ef7ea05f558ac28269cbce37aedb9490f10a538376c2f21dcd13ffada17684a"
+    },
+    {
+      "path": "image/ui/baby/selfSeatEndBtn_disabled.png",
+      "frame": {
+        "frame": {
+          "h": 58,
+          "idx": 0,
+          "w": 172,
+          "x": 401,
+          "y": 846
+        },
+        "sourceSize": {
+          "h": 58,
+          "w": 172
+        },
+        "spriteSourceSize": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      "sha256": "041f4b6650eb3110a33ba5f0c4c99960dbd705c1c27c00d1eea0ff4653ad7364"
+    },
+    {
+      "path": "image/ui/baby/skillZDBtn_normal.png",
+      "frame": {
+        "frame": {
+          "h": 56,
+          "idx": 0,
+          "w": 100,
+          "x": 983,
+          "y": 412
+        },
+        "sourceSize": {
+          "h": 56,
+          "w": 100
+        },
+        "spriteSourceSize": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      "sha256": "4eb5a9dfbcb3afc819f46f0809abe4674c92db4ff8cabd1f6aaa47942cb30dd7"
+    },
+    {
+      "path": "image/ui/baby/skillZDBtn_disabled.png",
+      "frame": {
+        "frame": {
+          "h": 56,
+          "idx": 0,
+          "w": 100,
+          "x": 979,
+          "y": 538
+        },
+        "sourceSize": {
+          "h": 56,
+          "w": 100
+        },
+        "spriteSourceSize": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      "sha256": "2a53ff7bc5bcdd4fb77b8fc32dc62e8d563b6c470fe2e1d640833546b4e8cb8c"
+    },
+    {
+      "path": "image/ui/baby/skillBDBtnBg.png",
+      "frame": {
+        "frame": {
+          "h": 56,
+          "idx": 0,
+          "w": 100,
+          "x": 460,
+          "y": 905
+        },
+        "sourceSize": {
+          "h": 56,
+          "w": 100
+        },
+        "spriteSourceSize": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      "sha256": "b0f9c461e265195de791584e18146ba93b4e6f54d40ecb223ade91306460c38d"
+    },
+    {
+      "path": "image/ui/baby/selfSeatOptBtn_selected.png",
+      "frame": {
+        "frame": {
+          "h": 56,
+          "idx": 0,
+          "w": 100,
+          "x": 979,
+          "y": 595
+        },
+        "sourceSize": {
+          "h": 56,
+          "w": 100
+        },
+        "spriteSourceSize": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      "sha256": "eebab0669961f7e3510898b7061d9861d7de18bbe51d366c78e0bbf59b68eee2"
+    },
+    {
+      "path": "image/ui/baby/SpellOptSelectorButton_normal.png",
+      "frame": {
+        "frame": {
+          "h": 58,
+          "idx": 0,
+          "w": 172,
+          "x": 807,
+          "y": 236
+        },
+        "sourceSize": {
+          "h": 58,
+          "w": 172
+        },
+        "spriteSourceSize": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      "sha256": "d5aaf3f905b8e2314e385e9c7b6d79069a17d83d4c61c603d0ed82e03d9c5bf8"
+    },
+    {
+      "path": "image/ui/baby/SpellOptSelectorButton_disabled.png",
+      "frame": {
+        "frame": {
+          "h": 58,
+          "idx": 0,
+          "w": 172,
+          "x": 634,
+          "y": 236
+        },
+        "sourceSize": {
+          "h": 58,
+          "w": 172
+        },
+        "spriteSourceSize": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      "sha256": "d3fc1118b3199fbc89e42ee095c2b6398fb6f10f54d165b8d394a6178c95fe14"
+    }
+  ],
+  "code_observations": [
+    {
+      "class": "GameButtonBar",
+      "source": "class GameButtonBar extends SgsSprite{constructor(){super(),this.buttonEnabledFunc=null,this.showDiscardTime=0,this.Desc=\"\",this.mouseThrough=!0,this.addClick(),this.addMouseMoveEvent(),this.btnOk=new SgsFlatFilterButton,this.btnOk.InitSkin(\"selfSeatOkBtn1_normal\",\"selfSeatOkBtn1_normal\",\"selfSeatOkBtn1_down\",\"selfSeatOkBtn1_disabled\"),this.btnOk.name=ButtonName.BUTTON_OK,this.btnCancel=new SgsFlatFilterButton,this.btnCancel.InitSkin(\"selfSeatCancelBtn1_normal\",\"selfSeatCancelBtn1_normal\",\"selfSeatCancelBtn1_down\",\"selfSeatCancelBtn1_disabled\"),this.btnCancel.name=ButtonName.BUTTON_CANCEL,this.btnDiscard=new SgsFlatFilterButton,this.btnDiscard.InitSkin(\"selfSeatEndBtn_normal\",\"selfSeatEndBtn_normal\",\"selfSeatEndBtn_down\",\"selfSeatEndBtn_disabled\"),this.btnDiscard.name=ButtonName.BUTTON_DISACARD,this.btnIgnoreWuxie=new SgsFlatFilterButton,AdapterManager.GetInstance().IsVertical?this.btnIgnoreWuxie.InitSkin(\"selfSeatIgnoreBtn_normal_v\",\"selfSeatIgnoreBtn_normal_v\",\"selfSeatIgnoreBtn_down_v\"):this.btnIgnoreWuxie.InitSkin(\"selfSeatIgnoreBtn_normal\",\"selfSeatIgnoreBtn_normal\",\"selfSeatIgnoreBtn_down\"),this.btnIgnoreWuxie.name=ButtonName.BUTTON_IGNORE_WUXIE,this.btnMingPai=new SgsFlatFilterButton,this.btnMingPai.InitSkin(\"selfSeatBtn_y\"),this.btnMingPai.labelSkins=[\"btnmingpai4\"],this.btnMingPai.name=ButtonName.BUTTON_MING_PAI,this.btnOk.on(Laya.Event.CLICK,this,this.Button_Click),this.btnCancel.on(Laya.Event.CLICK,this,this.Button_Click),this.btnDiscard.on(Laya.Event.CLICK,this,this.Button_Click),this.btnIgnoreWuxie.on(Laya.Event.CLICK,this,this.Button_Click),this.btnMingPai.on(Laya.Event.CLICK,this,this.Button_Click),this.btns=[this.btnOk,this.btnCancel,this.btnDiscard,this.btnIgnoreWuxie,this.btnMingPai],this.txtOptMsg=new SgsHTMLDivElement,this.txtOptMsg.y=63,this.txtOptMsg.style.fontSize=22,this.txtOptMsg.style.color=\"#FFFFFF\",this.txtOptMsg.style.stroke=3,this.txtOptMsg.style.strokeColor=\"#BB7430\",this.txtOptMsg.style.wordWrap=!1,this.txtOptMsg.height=30,this.txtOptMsg.mouseEnabled=this.txtOptMsg.mouseThrough=!1,this.addDrawChild(this.btnOk),this.addDrawChild(this.btnCancel),this.addDrawChild(this.btnIgnoreWuxie),this.addDrawChild(this.btnMingPai),this.addDrawChild(this.btnDiscard),this.addChild(this.txtOptMsg),GameContext.ModeType==ModeIDType.MITXinShouHuanLeJingJi1?(GuideManager.GetInstance().bindGuildeID(800008,this"
+    },
+    {
+      "class": "SkillItem",
+      "source": "lfShow=e.CanHalfShow&&!this.isOnSeat&&!GameContext.IsViewer,this.isActiveSkill)(GameContext.IsMastersTournament||GameContext.IsGroupHeroChaseDeer)&&this.isExtraSkill?(this.skillButton.InitSkin(\"gfskillZDBtn_normal\",\"\",\"\",\"gfskillZDBtn_disabled\"),this.skillButton.labelColors=\"#4b2b73,#4b2b73,#797979,#797979\"):(this.skillButton.InitSkin(\"skillZDBtn_normal\",\"\",\"\",\"skillZDBtn_disabled\"),this.skillButton.labelColors=\"#D48128,#D48128,#D48128,#797979,#797979\"),this.skillButton.labelSize=22,this.skillButton.labelPadding=\"0,0,0,0\",this.SetActualSize(100,56);else{let t=\"skillBDBtnBg\";(GameContext.IsMastersTournament||GameContext.IsGroupHeroChaseDeer)&&this.isExtraSkill?t=\"gfskillBDBtnBg\":e.IsHomeLandSkill&&(t=\"skillSpriteBtnBg\"),this.skillButton.InitSkin(t,t,t,t),this.skillButton.sizeGrid=\"0,21,0,21\",this.skillButton.labelColors=\"#FAF7E9,#FAF7E9,#FAF7E9,#FAF7E9,#797979\",this.skillButton.labelSize=22,this.skillButton.labelPadding=\"0,0,0,0\",this.skillButton.width=100,this.skillButton.height=56,this.SetActualSize(100,56)}this.skillButton.label=e.ShortName?e.ShortName:e.Name,(this.skill.OfflineType==SkillOfflineType.XIANDING||this.skill.OfflineType==SkillOfflineType.JUEXING)&&(this.skill&&this.skillTypeIcon&&(this.checkTrigger(this.skill)?this.skillTypeIcon.texture=RES.GetRes(this.skill.OfflineType==SkillOfflineType.XIANDING?\"SeatSate_XianDing_Grey\":\"SeatSate_JueXing_Grey\"):this.skillTypeIcon.texture=RES.GetRes(this.skill.OfflineType==SkillOfflineType.XIANDING?\"SeatSate_XianDing\":\"SeatSate_JueXing\")),this.skillTypeIcon.scaleX=this.skillTypeIcon.scaleY=.7,this.skillTypeIcon.x=2,this.skill"
+    },
+    {
+      "class": "SkillNormalStyleWindow",
+      "source": "layout() sets skillTitle.x to the centered title within bgSprite; skillBtnClick() toggles switch, sets skillTitle.y=this.height-skillTitle.height when collapsed, and hides bgSprite, contentSprite and gameModalBg. resetCollapseState() restores title y=-44 and all three visible states."
+    },
+    {
+      "class": "PopUpWindow",
+      "source": "showHandler() creates SgsImage from RES.GetRes('window_mask'), sets alpha=0.7 and adds it to WindowLayer; changeModeSize() sets gameModalBg.width=SystemContext.stageWidth, centers x and leaves y at 0."
+    }
+  ],
+  "additionalAssets": {
+    "ui/assets/fonts/FZZhunYuan-M02S.ttf": {
+      "source": "res/assets/font/FZZhunYuan-M02S.ttf",
+      "bytes": 9910468,
+      "sha256": "fd32235c14e9c5f41af2c2c9f2051d98d14e4d6dae48113fb8d37fcb63f532db"
+    },
+    "audio/game_start_baby.mp3": {
+      "source": "res/assets/runtime/voice/autochess/gamestart.mp3",
+      "bytes": 37306,
+      "sha256": "303da63c91e77646012d0fff970e2d1056ded7b9ee3118a7a5518c6ae649a0cf"
+    },
+    "image/ui/dialog/dialog_欢杀.png": {
+      "atlas": "skillwindow.atlas",
+      "frameName": "skillwindow_bg.png",
+      "frame": {
+        "h": 64,
+        "idx": 0,
+        "w": 64,
+        "x": 962,
+        "y": 835
+      },
+      "bytes": 201,
+      "sha256": "aa3df0143fb64835aa5bc370abfd9a48912d6169b1c3b227dd84fb5a78bd580e"
+    },
+    "image/ui/baby/skillwindow_title_bg.png": {
+      "atlas": "skillwindow.atlas",
+      "frameName": "skillwindow_title_bg.png",
+      "frame": {
+        "h": 44,
+        "idx": 0,
+        "w": 171,
+        "x": 180,
+        "y": 937
+      },
+      "bytes": 2092,
+      "sha256": "ec391085836c7f5e97a893b8f82843a01d79f88cf40b0ad82ee9b7365fc6e0c3"
+    },
+    "image/ui/baby/skillwindow_arrow_close.png": {
+      "atlas": "skillwindow.atlas",
+      "frameName": "skillwindow_arrow_close.png",
+      "frame": {
+        "h": 18,
+        "idx": 0,
+        "w": 23,
+        "x": 317,
+        "y": 295
+      },
+      "bytes": 361,
+      "sha256": "cba16f66e71d966c2a8447b1d7cb850d827c0dafb0f81b48658a8d75a0329e60"
+    },
+    "image/ui/baby/skillwindow_arrow_open.png": {
+      "atlas": "skillwindow.atlas",
+      "frameName": "skillwindow_arrow_open.png",
+      "frame": {
+        "h": 18,
+        "idx": 0,
+        "w": 23,
+        "x": 328,
+        "y": 836
+      },
+      "bytes": 459,
+      "sha256": "cb8195719385e1f05bc735893ae313d0bd1017792dd068c6a1ba865c83609375"
+    },
+    "image/ui/baby/window_mask.png": {
+      "source": "res/assets/game/skill_window.png",
+      "atlas": "skill_window.atlas",
+      "frameName": "window_mask.png",
+      "frame": {
+        "x": 1017,
+        "y": 252,
+        "w": 1,
+        "h": 433
+      },
+      "bytes": 172,
+      "sha256": "a295298b7f7fec9fa1b7d6447c7a095242fefc41351bc787a437cf788c45b814",
+      "atlas_url": "https://hlsgs.sanguosha.com/app/res/assets/game/skill_window.png",
+      "atlas_sha256": "8c2d13ffa6234aca9e3bbaae7cc0534f284608b8e02bbc05eb0c9e9494b3dc6f"
+    },
+    "image/ui/baby/SeatRoundState_1.png": {
+      "atlas": "selfseat.atlas",
+      "frameName": "SeatRoundState_1.png",
+      "frame": {
+        "h": 38,
+        "idx": 0,
+        "w": 126,
+        "x": 718,
+        "y": 927
+      },
+      "bytes": 2757,
+      "sha256": "c45a1593c9b00e85130b345b2a2d3607f5010aa35b43dd62dd8afba8768b45f9"
+    },
+    "image/ui/baby/SeatRoundState_2.png": {
+      "atlas": "selfseat.atlas",
+      "frameName": "SeatRoundState_2.png",
+      "frame": {
+        "h": 38,
+        "idx": 0,
+        "w": 126,
+        "x": 845,
+        "y": 888
+      },
+      "bytes": 3297,
+      "sha256": "bfb5d7f091fdd6988475409e12fe1c994050aee6f7d4b3bbf50357df96d1eef9"
+    },
+    "image/ui/baby/SeatRoundState_3.png": {
+      "atlas": "selfseat.atlas",
+      "frameName": "SeatRoundState_3.png",
+      "frame": {
+        "h": 38,
+        "idx": 0,
+        "w": 126,
+        "x": 718,
+        "y": 888
+      },
+      "bytes": 3421,
+      "sha256": "ad4e4c391cc02b0de9c11d8902ba1d31c03b60acef4b9bdb0d6d0a31678b9183"
+    },
+    "image/ui/baby/SeatRoundState_4.png": {
+      "atlas": "selfseat.atlas",
+      "frameName": "SeatRoundState_4.png",
+      "frame": {
+        "h": 38,
+        "idx": 0,
+        "w": 126,
+        "x": 0,
+        "y": 736
+      },
+      "bytes": 3044,
+      "sha256": "42f33f600d5082e534c3c098cb19bea8568533d0e7db48f0b0a9af3ec33bc67b"
+    },
+    "image/ui/baby/SeatRoundState_5.png": {
+      "atlas": "selfseat.atlas",
+      "frameName": "SeatRoundState_5.png",
+      "frame": {
+        "h": 38,
+        "idx": 0,
+        "w": 126,
+        "x": 634,
+        "y": 295
+      },
+      "bytes": 3313,
+      "sha256": "38f1046df62672bdbb72a6fdba341155e7e08cd9a45e0cd5fd68bee1d71f0273"
+    },
+    "image/ui/baby/SeatRoundState_6.png": {
+      "atlas": "selfseat.atlas",
+      "frameName": "SeatRoundState_6.png",
+      "frame": {
+        "h": 38,
+        "idx": 0,
+        "w": 126,
+        "x": 243,
+        "y": 957
+      },
+      "bytes": 2790,
+      "sha256": "15515bb0005e6f04453b759fa29b0a9bbd812d213f3dd3b5241a5d78c887b447"
+    },
+    "image/ui/baby/selfSeatCountdownBg.png": {
+      "atlas": "selfseat.atlas",
+      "frameName": "selfSeatCountdownBg.png",
+      "frame": {
+        "h": 16,
+        "idx": 0,
+        "w": 32,
+        "x": 0,
+        "y": 1006
+      },
+      "bytes": 258,
+      "sha256": "41858a502a9503075a67a2eb5735889613e6592e3827980a780bbfdc5f86a151"
+    },
+    "image/ui/baby/selfSeatCountdownBar.png": {
+      "atlas": "selfseat.atlas",
+      "frameName": "selfSeatCountdownBar.png",
+      "frame": {
+        "h": 16,
+        "idx": 0,
+        "w": 264,
+        "x": 73,
+        "y": 996
+      },
+      "bytes": 1888,
+      "sha256": "6ffb6be27264f1b5ee1e6bde1a3dd02eae83eb621bd37b9f91b21246205ce24d"
+    },
+    "image/ui/baby/selfSeatCountdownLight.png": {
+      "atlas": "selfseat.atlas",
+      "frameName": "selfSeatCountdownLight.png",
+      "frame": {
+        "h": 22,
+        "idx": 0,
+        "w": 18,
+        "x": 1059,
+        "y": 785
+      },
+      "bytes": 809,
+      "sha256": "56b74fdf456f04cea9b8bfba3625cb5146515adab2103b45b83ef89880cbf0cf"
+    }
+  },
+  "wallpaper": {
+    "evidence": "ev_8f77453a2f795003d4c03fed44000b3d4f2ff867fc716a1d4bd728e739b4ddb9",
+    "config": "res/config/gamebgconfig.json",
+    "config_sha256": "e68bcdce6c2981aafd00cd569ce99b8c7f857418304734fa800fb21c84909a56",
+    "atlas": "res/assets/fairygui/gamebg25/gamebg25.atlas",
+    "atlas_image_sha256": "71920f10fb0da3c9b33c64eb423150122a48ff3b51d33ba3933279fb1d0448e5",
+    "rule": "GameBg25Item.setBg uses res/assets/bg/${Res}.jpg on horizontal scenes; updateRenderer uses Res from the atlas. All local artwork is selectable without the official account unlock system.",
+    "assets": {
+      "ui/assets/lbtn/baby/background/thumb/tablegamebg_-1.png": {
+        "frame": {
+          "h": 174,
+          "idx": 0,
+          "w": 344,
+          "x": 345,
+          "y": 700
+        },
+        "sha256": "80cf2ac4bf59d2aaefe3b966b6ba8778976ef8e8e94103641e7cab2ad15143e6"
+      },
+      "ui/assets/lbtn/baby/background/thumb/tablegamebg_default.png": {
+        "frame": {
+          "h": 174,
+          "idx": 0,
+          "w": 344,
+          "x": 690,
+          "y": 0
+        },
+        "sha256": "2e481b871b3d654397a10b2c3a5322cbc8f0c8f10b6f954331a41ccfa15c6c23"
+      },
+      "ui/assets/lbtn/baby/background/tablegamebg_default.jpg": {
+        "url": "res/assets/bg/tablegamebg_default.jpg",
+        "sha256": "aa8bd4791f7c680e46ce367aa2d6550d03297b2bb6d0a0f48c4282227d9790cd"
+      },
+      "ui/assets/lbtn/baby/background/thumb/tablegamebg.png": {
+        "frame": {
+          "h": 174,
+          "idx": 0,
+          "w": 344,
+          "x": 0,
+          "y": 350
+        },
+        "sha256": "a1423427366308685a9bbdaea589b68cf6cd77d65286b3e03fff9f8ca34b881a"
+      },
+      "ui/assets/lbtn/baby/background/tablegamebg.jpg": {
+        "url": "res/assets/bg/tablegamebg.jpg",
+        "sha256": "a355df70509f77af1d0e76d45455ddcd82d67fbf919e1562d47a1c78c8e53488"
+      },
+      "ui/assets/lbtn/baby/background/thumb/tablegamebg_athletics.png": {
+        "frame": {
+          "h": 174,
+          "idx": 0,
+          "w": 344,
+          "x": 0,
+          "y": 175
+        },
+        "sha256": "6d459e2de990dd3c61c2ff1a521d49bf3a59755801a1198ca75e952fbb091b12"
+      },
+      "ui/assets/lbtn/baby/background/tablegamebg_athletics.jpg": {
+        "url": "res/assets/bg/tablegamebg_athletics.jpg",
+        "sha256": "e336251e2afe066739553ac3926bccc05b49381139d5053955c8fdceb225a283"
+      },
+      "ui/assets/lbtn/baby/background/thumb/tablegamecompetebg.png": {
+        "frame": {
+          "h": 174,
+          "idx": 0,
+          "w": 344,
+          "x": 345,
+          "y": 0
+        },
+        "sha256": "3d77e8ecf3cf15b996f6b02e590d7034abdb888f87eee4d8ac9acbb49fa8e50b"
+      },
+      "ui/assets/lbtn/baby/background/tablegamecompetebg.jpg": {
+        "url": "res/assets/bg/tablegamecompetebg.jpg",
+        "sha256": "a10335720ae4e0194d2a5ae1a8befaf87426644ab1971f1edf2ddf72294e2d63"
+      },
+      "ui/assets/lbtn/baby/background/thumb/tablegamebg_0.png": {
+        "frame": {
+          "h": 174,
+          "idx": 0,
+          "w": 344,
+          "x": 690,
+          "y": 525
+        },
+        "sha256": "04b113901c48816fb64d4660be665052add6bd9a6a7490203338fcf4bcb159fe"
+      },
+      "ui/assets/lbtn/baby/background/tablegamebg_0.jpg": {
+        "url": "res/assets/bg/tablegamebg_0.jpg",
+        "sha256": "1006ea098e3d6152650322b1d1cd768375e6ca20982bed57a7b4587a409578f3"
+      },
+      "ui/assets/lbtn/baby/background/thumb/tablegamebg_1.png": {
+        "frame": {
+          "h": 174,
+          "idx": 0,
+          "w": 344,
+          "x": 345,
+          "y": 525
+        },
+        "sha256": "7490a810aac8aa24800d2052b8e57871eca84c095cbedd5bb41ce69e0a4aa47b"
+      },
+      "ui/assets/lbtn/baby/background/tablegamebg_1.jpg": {
+        "url": "res/assets/bg/tablegamebg_1.jpg",
+        "sha256": "d2c5ee65b04780fcc120f00e9c646b673b788a78cfee8cf77f8fcc0821678232"
+      },
+      "ui/assets/lbtn/baby/background/thumb/tablegamebg_2.png": {
+        "frame": {
+          "h": 174,
+          "idx": 0,
+          "w": 344,
+          "x": 0,
+          "y": 700
+        },
+        "sha256": "d543edb99cca1c7110ddce4e97c10a69edaee11264359b0469db8c9f93f14562"
+      },
+      "ui/assets/lbtn/baby/background/tablegamebg_2.jpg": {
+        "url": "res/assets/bg/tablegamebg_2.jpg",
+        "sha256": "da9a5e2ef18fe57f38959cbf3a6b7886b0b12e86230fc228e26029f098e84c48"
+      },
+      "ui/assets/lbtn/baby/background/thumb/tablegamebg_3.png": {
+        "frame": {
+          "h": 174,
+          "idx": 0,
+          "w": 344,
+          "x": 0,
+          "y": 525
+        },
+        "sha256": "cb8b1a691e9e404d0e81a5f23c098668c76bf924c1960428e94224d13fa5af66"
+      },
+      "ui/assets/lbtn/baby/background/tablegamebg_3.jpg": {
+        "url": "res/assets/bg/tablegamebg_3.jpg",
+        "sha256": "a4fcbe879a48d5f670a90db138b987901428897f9818e1293c0d9a1c8b1cb8e2"
+      },
+      "ui/assets/lbtn/baby/background/thumb/tablegamebg_4.png": {
+        "frame": {
+          "h": 174,
+          "idx": 0,
+          "w": 344,
+          "x": 690,
+          "y": 350
+        },
+        "sha256": "3dc7a4fca820a2560c3a9b75c74d21abf21d4c37e9a1c0115210db26dad21f3f"
+      },
+      "ui/assets/lbtn/baby/background/tablegamebg_4.jpg": {
+        "url": "res/assets/bg/tablegamebg_4.jpg",
+        "sha256": "b5d4ea76a21bdc8d0a7514aacbad11c2d63fdedd64b63e7068a9b04db0978993"
+      },
+      "ui/assets/lbtn/baby/background/thumb/tablegamebg_5.png": {
+        "frame": {
+          "h": 154,
+          "idx": 0,
+          "w": 254,
+          "x": 690,
+          "y": 700
+        },
+        "sha256": "12f556566c5e84b1eb1e4a367417044c88307574db856629412aa10975184731"
+      },
+      "ui/assets/lbtn/baby/background/tablegamebg_5.jpg": {
+        "url": "res/assets/bg/tablegamebg_5.jpg",
+        "sha256": "11b209f3d1039248d5a0a3090d1b061a8e61350d8d5dd64cd9f00f88a0486972"
+      },
+      "ui/assets/lbtn/baby/background/thumb/tablegamebg_6.png": {
+        "frame": {
+          "h": 174,
+          "idx": 0,
+          "w": 344,
+          "x": 345,
+          "y": 350
+        },
+        "sha256": "9d39849903d5e3ffbbb35a54ca724b900ee482fbb9fa2757852b020a1c0dcd5f"
+      },
+      "ui/assets/lbtn/baby/background/tablegamebg_6.jpg": {
+        "url": "res/assets/bg/tablegamebg_6.jpg",
+        "sha256": "453ea24a01e756194dfc568e2e568e4ea2de5e7f793530c1d78c459948ab9b93"
+      },
+      "ui/assets/lbtn/baby/background/thumb/tablegamebg_7.png": {
+        "frame": {
+          "h": 174,
+          "idx": 0,
+          "w": 344,
+          "x": 0,
+          "y": 0
+        },
+        "sha256": "96e6a4ea8bb3593e8b03e5f4f1d01d806792f918e8c965063694b6d81d4ba94e"
+      },
+      "ui/assets/lbtn/baby/background/tablegamebg_7.jpg": {
+        "url": "res/assets/bg/tablegamebg_7.jpg",
+        "sha256": "b4927e7e661042930d7816d066929445263c7d2b4fb9e7b3709ca185504d3cb4"
+      },
+      "ui/assets/lbtn/baby/background/thumb/tablegamebg_8.png": {
+        "frame": {
+          "h": 174,
+          "idx": 0,
+          "w": 344,
+          "x": 690,
+          "y": 175
+        },
+        "sha256": "6779fcc7cfd3bba614bf9d42c44bc7198341e82ccf15fdd6f2265559144002c9"
+      },
+      "ui/assets/lbtn/baby/background/tablegamebg_8.jpg": {
+        "url": "res/assets/bg/tablegamebg_8.jpg",
+        "sha256": "1035f18c5a6fd384ec16cca3949570de365f4534ac1fa21b7da16e67a0d4ae64"
+      },
+      "ui/assets/lbtn/baby/background/thumb/tablegamebg_9.png": {
+        "frame": {
+          "h": 174,
+          "idx": 0,
+          "w": 344,
+          "x": 345,
+          "y": 175
+        },
+        "sha256": "a232fdd8e1b05b997f91f9ce8a41a4a57c4bd03810b6d5bababce5177b0438c8"
+      },
+      "ui/assets/lbtn/baby/background/tablegamebg_9.jpg": {
+        "url": "res/assets/bg/tablegamebg_9.jpg",
+        "sha256": "e113bcbe6ce339bef0b81cde994facab01cfb7149558e891be90450e53861a4a"
+      },
+      "ui/assets/lbtn/baby/background/thumb/tablegamebg_selected.png": {
+        "frame": {
+          "h": 32,
+          "idx": 0,
+          "w": 40,
+          "x": 945,
+          "y": 700
+        },
+        "sha256": "bfeda7e0da7b8f109e20c4d21d676b9671b77f79faab3a876730484f90fda1d3"
+      },
+      "ui/assets/lbtn/baby/background/thumb/tablegamebg_name_bg.png": {
+        "frame": {
+          "h": 30,
+          "idx": 0,
+          "w": 250,
+          "x": 690,
+          "y": 855
+        },
+        "sha256": "65dc4474deee557055ab09d81da76285d7a089f2cb4d02db3620c34b2d4d6907"
+      }
+    }
+  },
+  "battleHUD": {
+    "evidenceId": "ev_2a9c85d2b37e0ad5f72b4b26c494a9a91cb426af0ae100675def4868bd9212e2",
+    "source": "res/assets/game/{seat,selfseat}.{atlas,png} and sgsGame2.js",
+    "classes": [
+      "TableGameInfoUI",
+      "TableBottomLeftOptView",
+      "PlayerToolBar",
+      "GameButtonBar",
+      "TableSeatUI",
+      "SeatTopContainer",
+      "SeatOtherTopContainer",
+      "SeatHpbarContainer",
+      "GeneralAvatarSprite",
+      "SkillItem",
+      "TableSelfSeatUI"
+    ],
+    "seatDesign": [
+      263,
+      343
+    ],
+    "portraitDesign": [
+      18,
+      9,
+      242,
+      330
+    ],
+    "factionDesign": [
+      9,
+      13,
+      48,
+      43
+    ],
+    "generalNameDesign": [
+      18,
+      70,
+      32,
+      165
+    ],
+    "toolbarButtonDesign": [
+      100,
+      56
+    ],
+    "toolbarMenuStep": 63,
+    "seatAtlasSha256": "7873124421eb3441ee6f08cf90a1a8575f9c3f83b6df860e27bff76ddd25f849",
+    "seatTextureSha256": "39c993f5ef5235885ba03f09385160104da0d3b4d0d808be566be9d700c9f591",
+    "assets": {
+      "image/ui/baby/autoBtn.png": {
+        "frame": "autoBtn.png",
+        "atlas": "res/assets/game/selfseat.atlas",
+        "sha256": "5cd1e6237ea291d3ecf110ae55daa4638b53e58ca62931d598d01c10a0cbcae1"
+      },
+      "image/ui/baby/bugReportBtn.png": {
+        "frame": "bugReportBtn.png",
+        "atlas": "res/assets/game/selfseat.atlas",
+        "sha256": "1925b2b6b0b3e934b38a7d5c10d102825672ed7d574eeec7f72f1afa57889545"
+      },
+      "image/ui/baby/cancel_trusteeship.png": {
+        "frame": "cancel_trusteeship.png",
+        "atlas": "res/assets/game/selfseat.atlas",
+        "sha256": "161b9614d536d1b7c7673506e0f1c087c0335f7445412ceebe777155d8789a1b"
+      },
+      "image/ui/baby/card_num_icon.png": {
+        "frame": "card_num_icon.png",
+        "atlas": "res/assets/game/selfseat.atlas",
+        "sha256": "eb354b9f23f84b17eb1a43410f2d447bdc47b1d6e05ca8a513aa0277abc40bc8"
+      },
+      "image/ui/baby/game_chat_label.png": {
+        "frame": "game_chat_label.png",
+        "atlas": "res/assets/game/selfseat.atlas",
+        "sha256": "a3740d0293304aab8bc687d9de6ee49cbd27e78d2b2c7e32e58e9914fd43c689"
+      },
+      "image/ui/baby/game_interact_label.png": {
+        "frame": "game_interact_label.png",
+        "atlas": "res/assets/game/selfseat.atlas",
+        "sha256": "b679a69086f8127cc673f95dfb659862b74e7e329d61c509c4599c896402b18f"
+      },
+      "image/ui/baby/genearlBaseBg.png": {
+        "frame": "genearlBaseBg.png",
+        "atlas": "res/assets/game/selfseat.atlas",
+        "sha256": "255c58fef752b83f315339de1e0c5cc469e10d51bedb0ff8d6548de4cebf6b7f"
+      },
+      "image/ui/baby/giveupBtn.png": {
+        "frame": "giveupBtn.png",
+        "atlas": "res/assets/game/selfseat.atlas",
+        "sha256": "8790af2917a696161c3bdbd57e09af560d7fa3a313e1165718599a9a6ca20803"
+      },
+      "image/ui/baby/leavegameBtn.png": {
+        "frame": "leavegameBtn.png",
+        "atlas": "res/assets/game/selfseat.atlas",
+        "sha256": "243459c357a9b6a1e6e481891d66fec765640e5eda4e5ddf1c065ad00503cbb4"
+      },
+      "image/ui/baby/menuBtn.png": {
+        "frame": "menuBtn.png",
+        "atlas": "res/assets/game/selfseat.atlas",
+        "sha256": "f7da5d5119e21da753fa8306ca7dc48fd73a0dcc9ed04219eccc59dea8f6564f"
+      },
+      "image/ui/baby/menubg.png": {
+        "frame": "menubg.png",
+        "atlas": "res/assets/game/selfseat.atlas",
+        "sha256": "15800b6b8c1a53d02deb54c922a2880a2c76d55480f8627d6ba87de17bbe7058"
+      },
+      "image/ui/baby/selfSeatOptBtn.png": {
+        "frame": "selfSeatOptBtn.png",
+        "atlas": "res/assets/game/selfseat.atlas",
+        "sha256": "777d6aef888f0e6baebd2f5f6ddda31fcd234e3a1545da026dfda7404370403b"
+      },
+      "image/ui/baby/setting_btn.png": {
+        "frame": "setting_btn.png",
+        "atlas": "res/assets/game/selfseat.atlas",
+        "sha256": "5d32b743078f753e800da9d71fdff5e32c2bd2a93c0c48cafc2be4febcf6b992"
+      },
+      "image/ui/baby/tableGameInfoBg_1.png": {
+        "frame": "tableGameInfoBg_1.png",
+        "atlas": "res/assets/game/selfseat.atlas",
+        "sha256": "99026962417ecdbcd20cf99959437588ef642d236572719f62b4da78a90e0d7d"
+      },
+      "image/ui/baby/trusteeshipBg.png": {
+        "frame": "trusteeshipBg.png",
+        "atlas": "res/assets/game/selfseat.atlas",
+        "sha256": "3b2c117937facfb934f29578298636e3eec2b31f31b04143256631b1f1e477e3"
+      },
+      "image/ui/baby/Figure_DiZhu.png": {
+        "frame": "Figure_DiZhu.png",
+        "atlas": "res/assets/game/seat.atlas",
+        "sha256": "293b4c7588988894d383956efdc83b28e6db8aa3de8b614d20890fdbcdea6c80"
+      },
+      "image/ui/baby/Figure_Enemy.png": {
+        "frame": "Figure_Enemy.png",
+        "atlas": "res/assets/game/seat.atlas",
+        "sha256": "b776c6714d7fc217d2f6fb8c358b9865a776aeff831ffe3babc3a44089001143"
+      },
+      "image/ui/baby/Figure_FanZei_Face.png": {
+        "frame": "Figure_FanZei_Face.png",
+        "atlas": "res/assets/game/seat.atlas",
+        "sha256": "f6b5bc6a4450f50caac5ee294d7f9921b0946b85cc83cffbe20d20850141549a"
+      },
+      "image/ui/baby/Figure_NeiJian_Face.png": {
+        "frame": "Figure_NeiJian_Face.png",
+        "atlas": "res/assets/game/seat.atlas",
+        "sha256": "3dc47c337a653d5c1880e649baa4ac236bb487eb4832c15fc517885fb9c00ffc"
+      },
+      "image/ui/baby/Figure_NongMing.png": {
+        "frame": "Figure_NongMing.png",
+        "atlas": "res/assets/game/seat.atlas",
+        "sha256": "fabfc7dbc3a0848e2112e00d593b784d9cbd21b8ba3b83359b422d3d3c5db154"
+      },
+      "image/ui/baby/Figure_Teamer.png": {
+        "frame": "Figure_Teamer.png",
+        "atlas": "res/assets/game/seat.atlas",
+        "sha256": "12c5d60061052fbc058378b1620610ab97d1388c75c2ae7159aed6ac0cf879a2"
+      },
+      "image/ui/baby/Figure_YeXingJia.png": {
+        "frame": "Figure_YeXingJia.png",
+        "atlas": "res/assets/game/seat.atlas",
+        "sha256": "293b4c7588988894d383956efdc83b28e6db8aa3de8b614d20890fdbcdea6c80"
+      },
+      "image/ui/baby/Figure_ZhongChen_Face.png": {
+        "frame": "Figure_ZhongChen_Face.png",
+        "atlas": "res/assets/game/seat.atlas",
+        "sha256": "d94ab02eb1a10dda9930395aea1ca617264679ff26ca0d2492265802859d4049"
+      },
+      "image/ui/baby/Figure_ZhuGong_Face.png": {
+        "frame": "Figure_ZhuGong_Face.png",
+        "atlas": "res/assets/game/seat.atlas",
+        "sha256": "293b4c7588988894d383956efdc83b28e6db8aa3de8b614d20890fdbcdea6c80"
+      },
+      "image/ui/baby/SeatSate_JueXing.png": {
+        "frame": "SeatSate_JueXing.png",
+        "atlas": "res/assets/game/seat.atlas",
+        "sha256": "584b8f55d9bf7bfb1e3a443d2e6499003ae29e32bb3e0ab6d5b8841f446e8abe"
+      },
+      "image/ui/baby/SeatSate_JueXing_Grey.png": {
+        "frame": "SeatSate_JueXing_Grey.png",
+        "atlas": "res/assets/game/seat.atlas",
+        "sha256": "9dd5ef5b89b7e50af426fe35d53fdf14106e0db43770158c994a110256616156"
+      },
+      "image/ui/baby/SeatSate_XianDing.png": {
+        "frame": "SeatSate_XianDing.png",
+        "atlas": "res/assets/game/seat.atlas",
+        "sha256": "7d6271dfffd61b95cc5037cf936da6445bc307f17a51bdfbddfbf9375d830b15"
+      },
+      "image/ui/baby/SeatSate_XianDing_Grey.png": {
+        "frame": "SeatSate_XianDing_Grey.png",
+        "atlas": "res/assets/game/seat.atlas",
+        "sha256": "060803053771d2085b592b6e7c778eb57e0ab0d2dcc32ae5da03cf6b0c6b0417"
+      },
+      "image/ui/baby/SeatSate_Yang.png": {
+        "frame": "SeatSate_Yang.png",
+        "atlas": "res/assets/game/seat.atlas",
+        "sha256": "890a5f1d1d502d314dd82a1b3e898b29f7499e910c78dac78592ef87f3251065"
+      },
+      "image/ui/baby/SeatSate_Yin.png": {
+        "frame": "SeatSate_Yin.png",
+        "atlas": "res/assets/game/seat.atlas",
+        "sha256": "641390f0221a82ad96453210d383060f6aeadd70bbbb2a73f7efd3b3f311d852"
+      },
+      "image/ui/baby/TableSeatIndexBg.png": {
+        "frame": "TableSeatIndexBg.png",
+        "atlas": "res/assets/game/seat.atlas",
+        "sha256": "68188f9cc7b84e2a1776b285e8d2507a422473fa37cba3860f49f5ab03285c86"
+      },
+      "image/ui/baby/cardNumBg_0.png": {
+        "frame": "cardNumBg_0.png",
+        "atlas": "res/assets/game/seat.atlas",
+        "sha256": "610e3161c4d172c8e9ff326488107170121d5cdc01bd4641f9e9cc2889c9ea85"
+      },
+      "image/ui/baby/dead_seat_border_country_name_qun.png": {
+        "frame": "dead_seat_border_country_name_qun.png",
+        "atlas": "res/assets/game/seat.atlas",
+        "sha256": "bfd27c61c706586da618ca470a6e14b7d03191cbc2a1104a0e9af830a894aa37"
+      },
+      "image/ui/baby/dead_seat_border_country_name_shen.png": {
+        "frame": "dead_seat_border_country_name_shen.png",
+        "atlas": "res/assets/game/seat.atlas",
+        "sha256": "33db672aeaed4a7b447e0737a6925629c38c37d43fb0b16a35af397aee07e2e0"
+      },
+      "image/ui/baby/dead_seat_border_country_name_shu.png": {
+        "frame": "dead_seat_border_country_name_shu.png",
+        "atlas": "res/assets/game/seat.atlas",
+        "sha256": "abada27bb6bc7a7290914fcf6bf62c076df6159625e875b7cb29a588baf58d1d"
+      },
+      "image/ui/baby/dead_seat_border_country_name_wei.png": {
+        "frame": "dead_seat_border_country_name_wei.png",
+        "atlas": "res/assets/game/seat.atlas",
+        "sha256": "4cb7bf0ddf6ef1cb6ab02567c113d84957972e4ff82d811f788ecef63146d265"
+      },
+      "image/ui/baby/dead_seat_border_country_name_wu.png": {
+        "frame": "dead_seat_border_country_name_wu.png",
+        "atlas": "res/assets/game/seat.atlas",
+        "sha256": "44cf21cbd328d63107f72fa258c7c1fd3cb0bcecbd92eef29c3cd067147c0fa2"
+      },
+      "image/ui/baby/dead_seat_hp_bg.png": {
+        "frame": "dead_seat_hp_bg.png",
+        "atlas": "res/assets/game/seat.atlas",
+        "sha256": "c9f9a03e752085b6cbb620ce8dea7ffaf68c368f38af1280c25f62e7f4a21379"
+      },
+      "image/ui/baby/dead_seatminiStar.png": {
+        "frame": "dead_seatminiStar.png",
+        "atlas": "res/assets/game/seat.atlas",
+        "sha256": "2cbdf1e2f73125b05187cb792e1c9c9df304fc2a2de7753a4a6aa8ad6e44e0f4"
+      },
+      "image/ui/baby/empBlood.png": {
+        "frame": "empBlood.png",
+        "atlas": "res/assets/game/seat.atlas",
+        "sha256": "757084204bdd5aff106505f5668ce626e851aa9b3fb00b65ab86ec63a66427f9"
+      },
+      "image/ui/baby/greenBlood.png": {
+        "frame": "greenBlood.png",
+        "atlas": "res/assets/game/seat.atlas",
+        "sha256": "77f3c959e56235c0bd23efca0be8cd791eec799039a3a066282d69328e94d18b"
+      },
+      "image/ui/baby/redBlood.png": {
+        "frame": "redBlood.png",
+        "atlas": "res/assets/game/seat.atlas",
+        "sha256": "6aa32ccde14f106da47003dca5addadbe09ef9674c4186c5976fe627af48e499"
+      },
+      "image/ui/baby/seat_border_country_name_qun.png": {
+        "frame": "seat_border_country_name_qun.png",
+        "atlas": "res/assets/game/seat.atlas",
+        "sha256": "da917c5da610957547aa5a8d24cbac936c24706349f7a2c7b0a6b29830d469f9"
+      },
+      "image/ui/baby/seat_border_country_name_shen.png": {
+        "frame": "seat_border_country_name_shen.png",
+        "atlas": "res/assets/game/seat.atlas",
+        "sha256": "23db1743aac4dd80f1e0cb89c4a6ff0bc22d82ee5c9745f54cb2c73606d2b767"
+      },
+      "image/ui/baby/seat_border_country_name_shu.png": {
+        "frame": "seat_border_country_name_shu.png",
+        "atlas": "res/assets/game/seat.atlas",
+        "sha256": "2557e48385db2a4ade69d39f255eda7ba5c5e5c5f1ef0956ba05f1c822eaba88"
+      },
+      "image/ui/baby/seat_border_country_name_wei.png": {
+        "frame": "seat_border_country_name_wei.png",
+        "atlas": "res/assets/game/seat.atlas",
+        "sha256": "7c9b13d1ecb5c5e874b5e0b4a9b68b2f97f3ce11f5d41c263df338c9e003f437"
+      },
+      "image/ui/baby/seat_border_country_name_wu.png": {
+        "frame": "seat_border_country_name_wu.png",
+        "atlas": "res/assets/game/seat.atlas",
+        "sha256": "825cf1277686a600196c21b8d69cda62f40b267b1d49f609a7603800726d8167"
+      },
+      "image/ui/baby/seat_border_dead.png": {
+        "frame": "seat_border_dead.png",
+        "atlas": "res/assets/game/seat.atlas",
+        "sha256": "c586d5963049e55e7d9faa0fed428c5c1ef3a30e742a2f2d2324e13cea92e5b8"
+      },
+      "image/ui/baby/seat_border_qun.png": {
+        "frame": "seat_border_qun.png",
+        "atlas": "res/assets/game/seat.atlas",
+        "sha256": "3ceb6722c62240a15a6249592482391f681ce2f4a084168e2681f4f6e54cdef9"
+      },
+      "image/ui/baby/seat_border_shen.png": {
+        "frame": "seat_border_shen.png",
+        "atlas": "res/assets/game/seat.atlas",
+        "sha256": "77487908bdec5a553a73aaac58f0ceb49cdc4e573e93d6a160a3488659702a2c"
+      },
+      "image/ui/baby/seat_border_shu.png": {
+        "frame": "seat_border_shu.png",
+        "atlas": "res/assets/game/seat.atlas",
+        "sha256": "d6ec475ca6bd1bbbdde35503d318ce896dff083551cd1a057578c078e43df60d"
+      },
+      "image/ui/baby/seat_border_wei.png": {
+        "frame": "seat_border_wei.png",
+        "atlas": "res/assets/game/seat.atlas",
+        "sha256": "b885cc1707a18c3044b5689402cdc97aa0982c5254cf5bd9d38fe52fe16cc30d"
+      },
+      "image/ui/baby/seat_border_wu.png": {
+        "frame": "seat_border_wu.png",
+        "atlas": "res/assets/game/seat.atlas",
+        "sha256": "b29fa72e9c4b4b1e29ee5be2c141a7dc31f8427cae7863a2b0658ac395c474e5"
+      },
+      "image/ui/baby/seat_hp_bg_qun.png": {
+        "frame": "seat_hp_bg_qun.png",
+        "atlas": "res/assets/game/seat.atlas",
+        "sha256": "64ffcdb06591013d8a8688f55f2ad504ba5b8e9dee358c07cc92a790162f3d65"
+      },
+      "image/ui/baby/seat_hp_bg_shen.png": {
+        "frame": "seat_hp_bg_shen.png",
+        "atlas": "res/assets/game/seat.atlas",
+        "sha256": "5ebdb035aad931340eb832b600dadef8fd74321b14b2d9c1e5e4d9c2f3ce5a87"
+      },
+      "image/ui/baby/seat_hp_bg_shu.png": {
+        "frame": "seat_hp_bg_shu.png",
+        "atlas": "res/assets/game/seat.atlas",
+        "sha256": "a03777c64d57b2ca564d9453710c05530e952a53366a3d40e1a8ae7496027774"
+      },
+      "image/ui/baby/seat_hp_bg_wei.png": {
+        "frame": "seat_hp_bg_wei.png",
+        "atlas": "res/assets/game/seat.atlas",
+        "sha256": "e8f0d670a3fa2b637fb10c3cc7bcdd719a3ad4b79b6f20fa49d93dc90d2e665f"
+      },
+      "image/ui/baby/seat_hp_bg_wu.png": {
+        "frame": "seat_hp_bg_wu.png",
+        "atlas": "res/assets/game/seat.atlas",
+        "sha256": "14e8e645f2cde09e8f8eaed35d796144cb98ece31da3b5d6b85e0ce6169b0e96"
+      },
+      "image/ui/baby/seatminiStar.png": {
+        "frame": "seatminiStar.png",
+        "atlas": "res/assets/game/seat.atlas",
+        "sha256": "90da0341425934fffb8597331da5de9ec57ab72be97c59fae21e1bdf9c16b7ae"
+      },
+      "image/ui/baby/yellowBlood.png": {
+        "frame": "yellowBlood.png",
+        "atlas": "res/assets/game/seat.atlas",
+        "sha256": "2109c5722d3584b3b7f21a62b40ceb23c5a6b019f73e8e9e5a50edbd10cea57c"
+      }
+    }
+  }
+}

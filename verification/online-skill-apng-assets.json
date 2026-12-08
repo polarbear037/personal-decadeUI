@@ -1,0 +1,49 @@
+{
+  "scope": "本地原有APNG复用与雷的ol弃用Spine清单；非本次官方APK对比",
+  "files": [
+    {
+      "removed": "animation/skill-button/fx_UI_AnNIu_ZhuDong.skel",
+      "sha256": "a046962c1c64919ea1c5063bc5d57d43308cfef16ce0f990d0eac7561c5a3831",
+      "bytes": 2384
+    },
+    {
+      "removed": "animation/skill-button/fx_UI_AnNIu_ZhuDong.atlas",
+      "sha256": "5eb99229e35b25832e827ef7e33498a44813720efb23fb7f60d1ecaad9f707d3",
+      "bytes": 2402
+    },
+    {
+      "removed": "animation/skill-button/fx_UI_AnNIu_ZhuDong.png",
+      "sha256": "49dd9afbeddb271c993f9dd3936327f7e4dccfc52181bb18654b402c813d3854",
+      "bytes": 118244
+    },
+    {
+      "removed": "animation/skill-button/fx_UI_AnNIu_BeiDong_new.skel",
+      "sha256": "98bc9808a9dc1cd43667d232c486a9a125ed45383ae8be2cf529942e482f9e51",
+      "bytes": 3023
+    },
+    {
+      "removed": "animation/skill-button/fx_UI_AnNIu_BeiDong_new.atlas",
+      "sha256": "ffc68f918f0b65aa45ba0f69f6053b5ac0c942728b232e056bfcac5276e8957f",
+      "bytes": 3023
+    },
+    {
+      "removed": "animation/skill-button/fx_UI_AnNIu_BeiDong_new.png",
+      "sha256": "16357379f269429ee8f519738333c7ba0b02d6f98aed5dbe29f55ee8ff895a03",
+      "bytes": 119576
+    },
+    {
+      "retained": "ui/assets/skill/online/fx_UI_AnNIu_ZhuDong_play_dynamic.png",
+      "sha256": "f85ddf050a5260cb7352d91174b5529eacafc6a273ad1ee1c100b24c33be3173",
+      "bytes": 152269,
+      "frames": 30,
+      "cycleSeconds": 1.0
+    },
+    {
+      "retained": "ui/assets/skill/online/fx_UI_AnNIu_BeiDong_new_play_dynamic.png",
+      "sha256": "16d1fdc0e81bd1dc8a0f1853f7c4e4e498756d97a4cc2a66fdfb4055a642d260",
+      "bytes": 420007,
+      "frames": 51,
+      "cycleSeconds": 1.7
+    }
+  ]
+}

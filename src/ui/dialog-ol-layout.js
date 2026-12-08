@@ -1,5 +1,6 @@
 import { getXinshaPlayerCardPrompt } from "./xinshaPlayerCardPrompt.js";
 import { getPrintedSkillDescription, getPrintedSkillPromptHeight } from "./printed-skill-prompt.js";
+import { lib, get } from "noname";
 
 let activeLayoutObserver;
 const DIALOG_OL_LAYOUT_CLASS = "dialog-ol-layout";
@@ -187,13 +188,16 @@ function syncSkillPrompt(dialog, arena, enabled) {
 	}
 	const simplified = simplifySkillTitle(title);
 	const skillTitle = dialogSkillTitles.get(dialog);
-	if (!simplified && skillTitle && title.textContent.trim() !== skillTitle) {
+	const babyTitleOnly = arena.dataset.loadingStyle === "dialog_欢杀";
+	const knownTitle = babyTitleOnly && [...Object.keys(lib.card || {}), ...Object.keys(lib.skill || {})].some(name =>
+		get.translation(name) === title.textContent.trim().replace(/^[【〖]|[】〗]$/g, ""));
+	if (!simplified && (skillTitle || babyTitleOnly && !knownTitle) && title.textContent.trim() !== skillTitle) {
 		// 自动生成的“获得某人一张牌”等标题没有技能名，从打开窗口的事件链取名。
 		// 原标题含操作要求时完整保留，避免把冒号前的操作文字丢掉。
 		footer ||= document.createElement("div");
 		footer.className = "dialog-ol-footer";
 		footer.innerHTML = original;
-		title.textContent = skillTitle;
+		title.textContent = skillTitle || "";
 	}
 	if (!footer && !simplified && !skillTitle) return;
 	writeCaptionMarkup(caption, title.innerHTML);
@@ -218,9 +222,9 @@ function isDialogOlCandidate(dialog, arena) {
 	return !!(
 		dialog &&
 		arena?.classList.contains("decadeUI") &&
-		(arena.getAttribute("data-loading-style") === "dialog_ol" || usesXinshaDialogLayout(arena)) &&
+		(["dialog_ol", "dialog_欢杀"].includes(arena.dataset.loadingStyle) || usesXinshaDialogLayout(arena)) &&
 		// 自由选将自带筛选、搜索及列表布局；新杀基板不能接管 noupdate 窗口。
-		!(usesXinshaDialogLayout(arena) &&
+		!((usesXinshaDialogLayout(arena) || arena.dataset.loadingStyle === "dialog_欢杀") &&
 			(dialog.classList.contains("noupdate") || typeof dialog.getCurrentCapt === "function")) &&
 		dialog.classList.contains("dialog") &&
 		!dialog.classList.contains("dclieqiong") &&
@@ -409,8 +413,8 @@ export function updateDialogOlLayout(dialog, arena) {
 
 export function prepareDialogOlOpen(dialog, arena, skillTitle, sourceEvent) {
 	if (typeof skillTitle === "function") {
-		// 一将收起恢复不能拿无关的当前事件覆盖来源；新选择事件接手同一窗口时重新绑定。
-		if (usesXinshaDialogLayout(arena) && dialog.classList.contains("hidden") && sourceEvent?.dialog !== dialog) {
+		// 收起恢复不能拿无关的当前事件覆盖来源；新选择事件接手同一窗口时重新绑定。
+		if ((usesXinshaDialogLayout(arena) || arena?.dataset.loadingStyle === "dialog_欢杀") && dialog.classList.contains("hidden") && sourceEvent?.dialog !== dialog) {
 			sourceEvent = dialogSourceEvents.get(dialog) || sourceEvent;
 		}
 		skillTitle = skillTitle(sourceEvent);

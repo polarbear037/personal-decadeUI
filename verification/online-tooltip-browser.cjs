@@ -43,7 +43,8 @@ seed.mode_config = { identity: { player_number: '2' } };
         return { kind:host.dataset.decadeTooltip, text:host.textContent, name:name.textContent,
           width:parseFloat(css.width), hostWidth:parseFloat(getComputedStyle(host).width), rect:host.getBoundingClientRect().toJSON(), panel:panel.getBoundingClientRect().toJSON(),
           nameColor:title.color, nameSize:title.fontSize, bodySize:body.fontSize, bodyLine:body.lineHeight,
-          border:getComputedStyle(panel,'::before').borderImageSlice, background:getComputedStyle(panel,'::before').borderImageSource,
+          border:getComputedStyle(panel,'::before').borderWidth, background:getComputedStyle(panel,'::before').borderImageSource,
+          composed:getComputedStyle(panel,'::before').backgroundImage.startsWith('url("data:image/png;'),
           font:css.fontFamily, caption:host.querySelector('.decade-tooltip-name').innerHTML };
       };
     });
@@ -54,10 +55,10 @@ seed.mode_config = { identity: { player_number: '2' } };
     console.log('CARD', JSON.stringify(card));
     assert.equal(card.kind, 'card'); assert.equal(card.width, 416);
     assert.equal(card.nameColor, 'rgb(48, 220, 35)'); assert.equal(card.bodySize,'26px');
-    assert.equal(card.bodyLine,'31.2px'); assert.equal(card.border,'28 fill');
+    assert.equal(card.bodyLine,'31.2px'); assert.equal(card.border,'0px'); assert.equal(card.composed,true);
     assert(Math.abs(card.hostWidth - 332.8) < 1);
     assert.equal(card.name,'杀');
-    assert.match(card.background,/tool_tips_bg.png/);
+    assert.equal(card.background,'none');
     assert.match(card.text,/造成1点伤害/);
     await page.screenshot({ path:path.join(__dirname,'online-tooltip-card.png') });
 
@@ -106,7 +107,7 @@ seed.mode_config = { identity: { player_number: '2' } };
     console.log('SKILL',JSON.stringify(skill));
     assert.equal(skill.kind,'skill'); assert.equal(skill.width,491);
     assert.equal(skill.nameColor,'rgb(255, 216, 0)'); assert.equal(skill.nameSize,'33px');
-    assert.equal(skill.bodySize,'28px'); assert.equal(skill.bodyLine,'34px'); assert.equal(skill.border,'29 29 29 31 fill');
+    assert.equal(skill.bodySize,'28px'); assert.equal(skill.bodyLine,'34px'); assert.equal(skill.border,'0px'); assert.equal(skill.composed,true);
     assert(skill.rect.top >= 0 && skill.rect.bottom <= 900);
     await page.screenshot({ path:path.join(__dirname,'online-tooltip-skill.png') });
     await page.mouse.move(10,10); await page.waitForTimeout(300);

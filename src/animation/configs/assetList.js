@@ -46,7 +46,6 @@ const e = [
 	{ name: "effect_yinfengjia" },
 	{ name: "effect_zheji" },
 	{ name: "effect_jisha1" },
-	{ name: "effect_zhenwang" },
 	{ name: "effect_lebusishu" },
 	{ name: "effect_bingliangcunduan" },
 	{ name: "effect_nanmanruqin" },

@@ -1,0 +1,36 @@
+{
+  "apk": "yoka.game_g_android_4.0.3.7.apk",
+  "apk_sha256": "14e6a8e34c3afa255315bd0db9f1a7951eaf0fb2d99c6666fffbc1b0002ef976",
+  "rea_evidence": [
+    "ev_b41f553e89d74366c99610447671a8efec6a80280c49ea4b6854cca43999ce4d"
+  ],
+  "resource": "/res/assets/BigBg/skill2025_bg_big.png",
+  "member": "assets/cache/https.__web.sanguosha.com_220_sgsolApp/7db8ac06",
+  "resource_sha256": "ac3b9bae7c81f3ad00d23ebba504c82a29fefe0a016fcecb948825d9b30acdb4",
+  "source_size": [
+    873,
+    495
+  ],
+  "local": "image/ui/dialog/dialog_ol.png",
+  "local_sha256": "09ca2b54bca8a6ad4c7631d3ac0296ccd28b3da7c4a0769ae21052259b4a7606",
+  "local_size": [
+    1746,
+    495
+  ],
+  "pixel_match": "left half equals official RGBA; right half equals horizontally mirrored official RGBA",
+  "main_member": "assets/cache/https.__web.sanguosha.com_220_sgsolApp/217defbb!main.sgs",
+  "main_sha256": "96d15864277953305d37aa7098762ba849ee4e1aa3c518544f1e61d1825142ee",
+  "class": "Nhi",
+  "class_offset_codepoints": 12296866,
+  "excerpts": {
+    "initStyle(){": "initStyle(){let t=arguments.length>0&&void 0!==arguments[0]?arguments[0]:1,i=arguments.length>1&&void 0!==arguments[1]?arguments[1]:0,s=arguments.length>2&&void 0!==arguments[2]?arguments[2]:0,e=this.winBgRes;1==t?(i=Math.max(G4.APP_MAX_WIDTH,G4.gameWidth),s=s||570):2==t&&(i=Math.max(G4.APP_MAX_WIDTH,G4.gameWidth),s=s||496),i&&s?(this.initBg(i,s,e,\"89,598,368,117,1\",!1),this.addContentSprite(i,s),this.moveCenter()):console.error(\"宽高设置错误:\".concat(this.name))}",
+    "initBg(t,i,s,e){": "initBg(t,i,s,e){let h=!(arguments.length>4&&void 0!==arguments[4])||arguments[4];this.bgSprite||(this.bgSprite=new BZt,this.addChild(this.bgSprite)),this.showSprite||(this.showSprite=new BZt,this.showSprite.mouseEnabled=!0,this.addChild(this.showSprite)),this.bgSprite.mouseThrough=!0,this.bgSprite.size(t,i),this.bgSprite.visible=!this.isHideBgSprite,this.showSprite.size(t,i-110),this.width=t,this.height=i;let r=\"res/assets/BigBg/\".concat(s,\".png\");this.leftBgTex||(this.leftBgTex=new Yji,this.bgSprite.addDrawChild(this.leftBgTex),this.leftBgTex.on(Laya.Event.COMPLETE,this,this.onBgLoaded)),this.leftBgTex.skin=r,h||(this.leftBgTex.sizeGrid=e,this.leftBgTex.SizeGridLimit=!0,this.leftBgTex.size(t>>1,i)),this.rightBgTex||(this.rightBgTex=new Yji,this.rightBgTex.Flip=!0,this.bgSprite.addDrawChild(this.rightBgTex),this.rightBgTex.on(Laya.Event.COMPLETE,this,this.onBgLoaded)),this.rightBgTex.skin=r,h||(this.rightBgTex.sizeGrid=e,this.rightBgTex.SizeGridLimit=!0,this.rightBgTex.size(t>>1,i)),this.layoutBg()}",
+    "layoutBg(){": "layoutBg(){if(!this.leftBgTex||!this.rightBgTex)return;let t=this.width-this.leftBgTex.width-this.rightBgTex.width>>1;this.leftBgTex&&(this.leftBgTex.x=t),this.rightBgTex&&(this.rightBgTex.x=this.leftBgTex.x+this.leftBgTex.width)}"
+  },
+  "observed": "Official Nhi uses adjacent left/right Yji textures, with the right texture flipped. No independent title/content clipping. Local CSS clips the original title and redraws a narrower title. At fractional zoom the two independently antialiased boundaries expose the page background.",
+  "adaptation": "Keep a 1 CSS px backing strip only beneath the narrowed title bottom; keep original clipping outside this area. Source image unchanged.",
+  "limitations": [
+    "No official Android runtime observation.",
+    "Browser pixel regression is separate from a full Electron game and real network game."
+  ]
+}

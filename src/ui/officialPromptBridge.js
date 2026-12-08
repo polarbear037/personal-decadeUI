@@ -84,7 +84,7 @@ function chooseTemplateBranch(entry, field, event, cards, targets) {
 	return /[;|]/.test(template) ? "" : template;
 }
 
-function getOfficialScenePrompt(event, { skill, name, card, cardName, cards, targets, generic }) {
+function getOfficialScenePrompt(event, { skill, name, main, card, cardName, cards, targets, generic }) {
 	const result = (entry, field, values = {}, text) => {
 		const template = text ?? chooseTemplateBranch(entry, field, event, cards, targets);
 		const richMain = formatOfficialTemplate(template, values);
@@ -94,6 +94,13 @@ function getOfficialScenePrompt(event, { skill, name, card, cardName, cards, tar
 	const source = event.respondTo?.[0] || event.source || trigger?.player;
 	const target = event.target || event.targets?.[0] || ui.selected?.targets?.[0] || trigger?.target;
 	const values = { Source: source ? promptPlayerName(source) : null, Target: target ? promptPlayerName(target) : null };
+	if (event.name === "chooseToUse" && !event.skill && event.logSkill === "qinglong_skill" &&
+		(generic || main === promptPlain(get.prompt("qinglong_skill", event.sourcex, event.player)))) {
+		// OL EquipSkill.ActiveTip：已装备时读 EquipActiveTip，而非装备入手的 ActiveTip，
+		// 也不是被追杀者用闪响应的 DefensiveTip。
+		const entry = findOfficialPromptEntry("qinglong", promptPlain(get.translation("qinglong")), event.player, true);
+		if (entry?.id === 26) return result(entry, "EquipActiveTip");
+	}
 	if (event.type === "wuxie") {
 		const info = event.info_map || event.getParent?.()?._info_map;
 		const original = info?._source || info;

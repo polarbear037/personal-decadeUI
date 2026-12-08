@@ -1,0 +1,189 @@
+/* FguiSkillNormalStyle: 1680×184 九宫格底板和 411×44 标题。 */
+#arena.decadeUI[data-loading-style="dialog_欢杀"]:has(> .dialog.dialog-ol-layout:not(.prompt, .no-background, .hidden, .removing, .dialog-baby-collapsed))::after {
+	content: "";
+	position: absolute;
+	top: -2%;
+	left: -2%;
+	z-index: 100;
+	width: 105%;
+	height: 324.75px;
+	background: url("../../image/ui/baby/window_mask.png") center top / 100% 100% no-repeat;
+	opacity: 0.7;
+	pointer-events: auto;
+}
+
+#arena.decadeUI[data-loading-style="dialog_欢杀"]>.dialog.dialog-ol-layout:not(.prompt, .no-background) {
+	--dialog-ol-edge-bottom: 8px;
+	--dialog-baby-title-height: 33px;
+	--dialog-baby-bottom: calc(25% + 45px);
+	position: absolute !important;
+	inset: auto auto var(--dialog-baby-bottom) var(--dialog-ol-center-x, 50%) !important;
+	width: min(var(--dialog-ol-width, 100%), 1260px) !important;
+	min-width: min(308.25px, 100%) !important;
+	min-height: 138px !important;
+	height: calc(var(--dialog-ol-content-height, 138px) + var(--dialog-ol-frame-padding, 8px) + var(--dialog-ol-footer-space, 0px)) !important;
+	max-height: calc(100% - var(--dialog-baby-bottom) - var(--dialog-ol-top-limit, 0px)) !important;
+	transform: translateX(-50%) !important;
+	z-index: 101 !important;
+	box-sizing: border-box;
+	isolation: isolate;
+	background: none !important;
+	border: 0;
+	box-shadow: none !important;
+	white-space: normal;
+	transition-property: opacity !important;
+}
+
+#arena.decadeUI.choose-character[data-loading-style="dialog_欢杀"]>.dialog.dialog-ol-layout {
+	--dialog-baby-bottom: 70px;
+}
+
+body:has(> #jindutiaopl.decade-baby-progress) #arena.decadeUI:not(.choose-character)[data-loading-style="dialog_欢杀"]>.dialog.dialog-ol-layout {
+	/* 进度条固定在视口，百分比不能按较矮的 arena 高度计算。 */
+	--dialog-baby-bottom: max(calc(25% + 45px), calc(var(--dui-baby-progress-height, 27.5vh) + 20px));
+}
+
+#arena.decadeUI[data-loading-style="dialog_欢杀"]>.dialog.dialog-ol-layout:not(.prompt, .no-background)::before {
+	content: "";
+	position: absolute;
+	inset: var(--dialog-baby-title-height) 0 0;
+	z-index: -1;
+	pointer-events: none;
+	border: 12px solid transparent;
+	border-image: url("../../image/ui/dialog/dialog_欢杀.png") 16 fill / 12px stretch;
+	background: none;
+}
+
+#arena.decadeUI[data-loading-style="dialog_欢杀"]>.dialog.dialog-ol-layout>.content-container {
+	position: absolute;
+	inset: 0 0 calc(var(--dialog-ol-frame-padding, 8px) + var(--dialog-ol-footer-space, 0px));
+	width: auto;
+	height: auto;
+	margin: 0;
+	overflow: auto;
+}
+
+#arena.decadeUI[data-loading-style="dialog_欢杀"]>.dialog.dialog-ol-layout>.content-container>.content {
+	display: flow-root;
+	min-height: 0;
+	color: #faf7e9;
+	transition-property: opacity;
+}
+
+#arena.decadeUI[data-loading-style="dialog_欢杀"]>.dialog.dialog-ol-layout .dialog-ol-caption {
+	position: relative;
+	isolation: isolate;
+	box-sizing: border-box;
+	display: block;
+	width: min(308.25px, 100%);
+	height: var(--dialog-baby-title-height);
+	min-height: var(--dialog-baby-title-height);
+	margin: 0 auto 6px;
+	padding: 6px 39px 0;
+	color: #edc681;
+	font-size: 21px;
+	line-height: 29.25px;
+	text-align: center;
+	overflow-wrap: anywhere;
+	border: 0;
+	background: none;
+	transform: translateY(0);
+	transition: none !important;
+}
+
+#arena.decadeUI[data-loading-style="dialog_欢杀"]>.dialog.dialog-ol-layout .dialog-ol-caption::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	border: 0 solid transparent;
+	border-width: 0 60px;
+	border-image-source: url("../../image/ui/baby/skillwindow_title_bg.png");
+	border-image-slice: 0 80 fill;
+	border-image-width: 0 60px;
+	border-image-repeat: stretch;
+	pointer-events: none;
+}
+
+#arena.decadeUI[data-loading-style="dialog_欢杀"]>.dialog.dialog-baby-collapsed>.content-container>.content>.dialog-ol-caption {
+	transform: translateY(calc(var(--dialog-ol-content-height, 138px) + var(--dialog-ol-frame-padding, 8px) + var(--dialog-ol-footer-space, 0px) - var(--dialog-baby-title-height)));
+}
+
+#arena.decadeUI[data-loading-style="dialog_欢杀"]>.dialog.dialog-ol-layout.dialog-ol-skill-prompt {
+	--dialog-ol-footer-space: calc(var(--dialog-ol-footer-height, 26px) + 12px);
+}
+
+#arena.decadeUI[data-loading-style="dialog_欢杀"]>.dialog.dialog-ol-skill-prompt>.dialog-ol-footer {
+	position: absolute;
+	left: 20px;
+	right: 20px;
+	bottom: var(--dialog-ol-frame-padding, 8px);
+	width: auto;
+	height: auto;
+	margin: 0;
+	padding: 0;
+	color: #faf7e9;
+	font-size: 18px;
+	line-height: 1.4;
+	text-align: center;
+	white-space: normal;
+	overflow-wrap: anywhere;
+	pointer-events: none;
+}
+
+#arena.decadeUI[data-loading-style="dialog_欢杀"]>.dialog.dialog-baby-collapsed {
+	pointer-events: none !important;
+}
+
+#arena.decadeUI[data-loading-style="dialog_欢杀"]>.dialog.dialog-baby-collapsed::before,
+#arena.decadeUI[data-loading-style="dialog_欢杀"]>.dialog.dialog-baby-collapsed>.dialog-ol-footer,
+#arena.decadeUI[data-loading-style="dialog_欢杀"]>.dialog.dialog-baby-collapsed>.content-container>.content> :not(.dialog-ol-caption) {
+	visibility: hidden;
+}
+
+#arena.decadeUI[data-loading-style="dialog_欢杀"]>.dialog.dialog-baby-collapsed>.content-container {
+	overflow: hidden;
+}
+
+#arena.decadeUI[data-loading-style="dialog_欢杀"] .dialog-baby-collapsed .dialog-ol-collapse {
+	background-image: url("../../image/ui/baby/skillwindow_arrow_open.png");
+}
+
+#arena.decadeUI[data-loading-style="dialog_欢杀"] .dialog-ol-collapse,
+:is(#window, #arena)>.dialog-baby-restore {
+	position: absolute;
+	z-index: 102;
+	width: 36px;
+	height: 30px;
+	padding: 0;
+	border: 0;
+	box-shadow: none;
+	background: url("../../image/ui/baby/skillwindow_arrow_close.png") center / 17.25px 13.5px no-repeat;
+	cursor: pointer;
+}
+
+#arena.decadeUI[data-loading-style="dialog_欢杀"] .dialog-ol-collapse {
+	left: 232.5px;
+	right: auto;
+	top: 6.75px;
+	width: 27px;
+	height: 22.5px;
+	transform: none;
+	background-position: left center;
+	background-size: 17.25px 13.5px;
+	pointer-events: auto !important;
+}
+
+:is(#window, #arena)>.dialog-baby-restore {
+	left: 50%;
+	bottom: calc(25% + 45px);
+	top: auto;
+	transform: translateX(-50%);
+	font-size: 0;
+	background-image: url("../../image/ui/baby/skillwindow_arrow_open.png");
+}
+
+#arena.decadeUI[data-loading-style="dialog_欢杀"] .dialog-ol-collapse[hidden],
+:is(#window, #arena)>.dialog-baby-restore[hidden] {
+	display: none;
+}

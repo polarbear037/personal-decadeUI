@@ -1,0 +1,63 @@
+{
+  "apk": "yoka.game_g_android_4.0.4.apk",
+  "sha256": "10adaccf13d098d40e16c3852df344a6445c6b9d6dcd0994e26a8c6753b53de7",
+  "reaEvidence": "ev_54beae1cd139f4340f2393e8e2628333241d5efc7a0c07e25f0bd4fac3d0c399",
+  "main": "assets/cache/https.__web.sanguosha.com_220_sgsolApp/217defbb!main.sgs",
+  "mainSha256": "96d15864277953305d37aa7098762ba849ee4e1aa3c518544f1e61d1825142ee",
+  "hand": "mQi.invalidateLayoutHandCard → computeHandCard → showCrowdedTxt(gap), gap ≤ -0.6 × cardWidth；末牌及展开牌隐藏。",
+  "label": "fNs.createChildren / UpdateCardFace / Clear：crowdedTxt 初始隐藏，文本取 CardName；$zt.Create 黑字、字号24、描边1 #FCF7DC，28×125，中心(15,115)，顶部居中自动换行。",
+  "font": {
+    "resource": "res/assets/fontApp/FZLBGBK.ttf",
+    "member": "assets/cache/https.__web.sanguosha.com_220_sgsolApp/d54ce33c",
+    "apkSha256": "82f67f519ec4c38762ddd715e4d4b4476e20e02b16fb29b94142156f6a2754f1",
+    "local": "ui/assets/fonts/FZLBGBK.ttf",
+    "localSha256": "19e6426eee18e655f4d247976a73fd51cefc03e599667e224497c73d598762b8",
+    "matchingOutlinesAndMetrics": "杀闪桃酒过河拆桥火雷无中生有八卦阵"
+  },
+  "atlas": "assets/cache/https.__web.sanguosha.com_220_sgsolApp/48fbc971",
+  "texture": "assets/cache/https.__web.sanguosha.com_220_sgsolApp/e4d3aa43",
+  "frames": {
+    "cardUIContainer_process.png": {
+      "source": {
+        "frame": {
+          "h": 4,
+          "idx": 0,
+          "w": 44,
+          "x": 852,
+          "y": 667
+        },
+        "sourceSize": {
+          "h": 4,
+          "w": 44
+        },
+        "spriteSourceSize": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      "sha256": "cc492e70587c42d0f278cfc0fbbb60d58553d862352e20d743878e2c09aa9202",
+      "local": "image/ui/hand/cardUIContainer_process.png"
+    },
+    "cardUIContainer_process_btn.png": {
+      "source": {
+        "frame": {
+          "h": 26,
+          "idx": 0,
+          "w": 48,
+          "x": 727,
+          "y": 564
+        },
+        "sourceSize": {
+          "h": 26,
+          "w": 48
+        },
+        "spriteSourceSize": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      "sha256": "5fdee0775b092b7dc34aa3a39686affe21be115c7d75a7eb4f5c5f356fb218eb",
+      "local": "image/ui/hand/cardUIContainer_process_btn.png"
+    }
+  }
+}

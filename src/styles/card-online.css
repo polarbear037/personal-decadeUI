@@ -291,32 +291,49 @@
 }
 
 
-/* 卡名辅助显示开启时 - 所有卡牌名称统一对齐 */
-[data-card-alternate-name-visible="on"] .card>.name,
-[data-card-alternate-name-visible="on"] .card>.name.long,
-[data-card-alternate-name-visible="on"] .dialog .buttons>.card>.name.long {
+body[data-style="onlineUI"] #arena > .dui-online-hand-ruler { position: absolute; pointer-events: none; z-index: 30; transition: none; }
+body[data-style="onlineUI"] .dui-online-hand-ruler-track {
+    position: absolute;
+    left: var(--ruler-track-left); right: var(--ruler-track-right);
+    top: calc(23 * var(--ruler-y-unit)); height: calc(4 * var(--ruler-y-unit));
+    border: solid transparent;
+    border-width: var(--ruler-y-unit) var(--ruler-x-unit);
+    border-image: url('../../image/ui/hand/cardUIContainer_process.png') 1 fill stretch;
+    box-sizing: border-box;
+    transition: none;
+}
+body[data-style="onlineUI"] .dui-online-hand-ruler-thumb {
+    position: absolute;
+    top: 50%; width: calc(70 * var(--ruler-x-unit)); height: calc(36 * var(--ruler-y-unit));
+    transform: translate(-50%, -50%);
+    border: 0; padding: 0; margin: 0; box-shadow: none; border-radius: 0;
+    background: url('../../image/ui/hand/cardUIContainer_process_btn.png') center / calc(48 * var(--ruler-x-unit)) calc(26 * var(--ruler-y-unit)) no-repeat;
+    pointer-events: auto; touch-action: none; cursor: ew-resize;
+    transition: none;
+}
+body[data-style="onlineUI"] .dui-online-ruler-dragging > .card { transition: none !important; }
+body[data-style="onlineUI"] .dui-online-hand-ruler[hidden] { display: none !important; }
+
+/* OL 4.0.4 fNs.crowdedTxt */
+body[data-style="onlineUI"] [data-card-alternate-name-style="online"][data-card-alternate-name-visible="on"] > .card:not(.removing, .infohidden, .infoflip, .drawinghidden, .blank) > .dui-online-card-name {
 	display: block;
-	left: 1px;
-	top: 28%;
-	/* 统一用基本牌的位置 */
-	bottom: auto;
-	padding: 2px 4px;
-	font-size: 18px;
-	font-family: "Microsoft";
-	font-weight: normal;
-	color: rgb(0, 0, 0);
-	background-color: transparent;
-	border: none;
-	border-radius: 0;
-	z-index: 3;
-	letter-spacing: 0px;
-	/* 文字间距 */
-	vertical-align: top;
-	/* 文字顶部对齐 */
-	text-align: left;
-	/* 文字左对齐 */
-	line-height: 1.2;
-	/* 控制文字行高，避免高低不一 */
+	position: absolute;
+	left: calc(100% / 126);
+	top: calc(52.5 * 100% / 174);
+	width: calc(28 * 100% / 126);
+	height: calc(125 * 100% / 174);
+	font: normal calc(24 * 108px / 126) / 1 "dui-mate-hand", sans-serif;
+	letter-spacing: calc(108px / 126);
+	color: black;
+	-webkit-text-stroke: calc(108px / 126) #fcf7dc;
+	paint-order: stroke fill;
+	text-shadow: none;
+	text-align: center;
+	white-space: normal;
+	word-break: break-all;
+	pointer-events: none;
+	z-index: 12;
+	transition: none;
 }
 
 

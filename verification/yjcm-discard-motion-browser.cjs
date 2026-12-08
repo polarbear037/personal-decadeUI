@@ -16,6 +16,9 @@ const { dependencies } = require('./xinsha-prompt-engine.cjs');
       page.on('pageerror', error => errors.push(error.message));
       page.on('dialog', dialog => dialog.accept());
       await dependencies(page);
+      for (const file of ['core-js-bundle@3.48.0/node_modules/core-js-bundle/index.js', 'stackframe@1.3.4/node_modules/stackframe/stackframe.js', 'error-stack-parser@2.1.4/node_modules/error-stack-parser/error-stack-parser.js', 'stacktrace-gps@3.1.2/node_modules/stacktrace-gps/stacktrace-gps.js']) {
+        if (/as __require/.test(fs.readFileSync(path.resolve(__dirname, '../../../node_modules/.pnpm', file), 'utf8'))) await page.unroute('**/node_modules/.pnpm/' + file);
+      }
       await page.goto(`http://127.0.0.1:${server.address().port}/player-tips-probe`);
       await page.locator('#arena > .player').nth(1).waitFor({ state: 'attached', timeout: 45000 });
       const result = await page.evaluate(async () => {

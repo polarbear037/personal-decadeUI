@@ -6294,6 +6294,104 @@ export const dynamicSkinConfig = {
 			},
 		},
 	},
+	mb_caochun: {
+		// 手杀前三款沿用同套骨骼的本地卡面标定。神锋靖世以 350 宽裁图折算到 130 宽卡面，按人物头骨位置分别取景。
+		"长坂败备": {
+			name: "手杀曹纯/长坂败备/XingXiang",
+			version: "3.6",
+			action: "DaiJi",
+			ss_jinchang: "ChuChang",
+			x: [0, 1], y: [0, 0], scale: 0.5,
+			beijing: {
+				name: "手杀曹纯/长坂败备/BeiJing", version: "3.6", action: "BeiJing",
+				x: [0, 0.4], y: [0, 0.5], scale: 0.3,
+			},
+			gongji: {
+				name: "手杀曹纯/长坂败备/XingXiang", version: "3.6", action: "GongJi",
+				scale: 0.5, showTime: 1.666667,
+			},
+			teshu: {
+				name: "手杀曹纯/长坂败备/XingXiang", version: "3.6", action: "TeShu",
+				scale: 0.5, showTime: 2,
+			},
+		},
+		"虎年春节": {
+			name: "手杀曹纯/虎年春节/XingXiang",
+			version: "3.6",
+			action: "DaiJi",
+			ss_jinchang: "ChuChang",
+			x: [0, 0.5], y: [0, 0.3], scale: 0.4,
+			beijing: {
+				name: "手杀曹纯/虎年春节/BeiJing", version: "3.6", action: "DaiJi",
+				ss_jinchang: "ChuChang",
+				x: [0, 0.4], y: [0, 0.5], scale: 0.3,
+			},
+			teshu: {
+				name: "手杀曹纯/虎年春节/XingXiang", version: "3.6", action: "TeShu",
+				scale: 0.4, showTime: 3.066667,
+			},
+		},
+		"追亡逐北": {
+			name: "手杀曹纯/追亡逐北/XingXiang",
+			version: "3.6",
+			action: "DaiJi",
+			ss_jinchang: "ChuChang",
+			x: [0, 0.7], y: [0, 0.25], scale: 0.5,
+			beijing: {
+				name: "手杀曹纯/追亡逐北/BeiJing", version: "3.6", action: "BeiJing",
+				ss_jinchang: "ChuChang",
+				x: [0, 0.4], y: [0, 0.5], scale: 0.3,
+			},
+			gongji: {
+				name: "手杀曹纯/追亡逐北/XingXiang", version: "3.6", action: "GongJi",
+				scale: 0.5, showTime: 2.4,
+			},
+			teshu: {
+				name: "手杀曹纯/追亡逐北/XingXiang", version: "3.6", action: "TeShu",
+				scale: 0.5, showTime: 3.333333,
+			},
+		},
+		"神锋靖世": {
+			name: "手杀曹纯/神锋靖世/XingXiang",
+			version: "3.6",
+			action: "DaiJi",
+			ss_jinchang: "ChuChang",
+			x: [0, 0.58], y: [0, 0.48], scale: 0.297143,
+			beijing: {
+				name: "手杀曹纯/神锋靖世/BeiJing", version: "3.6", action: "BeiJing",
+				ss_jinchang: "ChuChang",
+				x: [0, 0.58], y: [0, 0.48], scale: 0.297143,
+			},
+			gongji: {
+				name: "手杀曹纯/神锋靖世/XingXiang", version: "3.6", action: "GongJi",
+				scale: 0.297143, showTime: 1.666667,
+			},
+			teshu: {
+				name: "手杀曹纯/神锋靖世/XingXiang", version: "3.6", action: "TeShu",
+				scale: 0.297143, showTime: 4.5,
+			},
+		},
+		"神锋靖世·形态1": {
+			name: "手杀曹纯/神锋靖世/形态1/XingXiang",
+			version: "3.6",
+			action: "DaiJi",
+			ss_jinchang: "ChuChang",
+			x: [0, 0.58], y: [0, 0.34], scale: 0.297143,
+			beijing: {
+				name: "手杀曹纯/神锋靖世/形态1/BeiJing", version: "3.6", action: "BeiJing",
+				ss_jinchang: "ChuChang",
+				x: [0, 0.58], y: [0, 0.34], scale: 0.297143,
+			},
+			gongji: {
+				name: "手杀曹纯/神锋靖世/形态1/XingXiang", version: "3.6", action: "GongJi",
+				scale: 0.297143, showTime: 1.5,
+			},
+			teshu: {
+				name: "手杀曹纯/神锋靖世/形态1/XingXiang", version: "3.6", action: "TeShu",
+				scale: 0.297143, showTime: 3.333333,
+			},
+		},
+	},
 	caochun: {
 		//曹纯
 		闻风逐青: {
@@ -14416,8 +14514,8 @@ export const dynamicSkinConfig = {
 		},
 		落花醺微: {
 			name: "樊玉凤/落花醺微/daiji2",
-			x: [0, 0.506],
-			y: [0, 0.413],
+			x: [0, 0.524],
+			y: [0, 0.44],
 			scale: 0.94,
 			//speed: 1,
 			shizhounian: true,
@@ -14433,9 +14531,10 @@ export const dynamicSkinConfig = {
 			},
 			beijing: {
 				name: "樊玉凤/落花醺微/beijing",
-				x: [0, 1.34],
-				y: [0, 0.45],
-				scale: 0.4,
+				x: [0, 1.208],
+				y: [0, 0.366],
+				scale: 0.42,
+				angle: 0,
 			},
 			angle: 0,
 		},
@@ -30562,9 +30661,9 @@ export const dynamicSkinConfig = {
 			ss_jinchang: "ChuChang",
 			action: "DaiJi",
 			json: true,
-			x: [0, 0.6],
-			y: [0, 0.3],
-			scale: 0.88,
+			x: [0, 0.503],
+			y: [0, 0.275],
+			scale: 1.018,
 			angle: 0,
 			shizhounian: true,
 			//speed: 1,
@@ -30584,9 +30683,10 @@ export const dynamicSkinConfig = {
 				ss_jinchang: "ChuChang",
 				action: "DaiJi",
 				json: true,
-				scale: 0.6,
-				x: [0, 0.5],
-				y: [0, 0.5],
+				scale: 0.698,
+				x: [0, 0.41],
+				y: [0, 0.422],
+				angle: 0,
 			},
 			gongji: {
 				name: "蒲元/百战神机/xingxiang",
@@ -33852,6 +33952,209 @@ export const dynamicSkinConfig = {
 				y: [0, 0.5],
 				alpha: false,
 			},
+		},
+	},
+	uw_zhaoyun: {
+		经典形象: {
+			name: "冥赵云/经典形象/zhujiemian_mingzhaoyun1",
+			version: "3.6",
+			action: "play",
+			x: [0, 0.422],
+			y: [0, 0.486],
+			scale: 0.47,
+			beijing: {
+				name: "冥赵云/经典形象/zhujiemian_mingzhaoyun2",
+				version: "3.6",
+				action: "play",
+				x: [-8, 0.5],
+				y: [0, 0.45],
+				scale: 0.48,
+			},
+			angle: 0,
+		},
+		// 一将成名原生手机包；坐标和缩放为待游戏内校准的预览起点。
+		// 四种炫彩独立，时序由各自动画事件计算；冰形态破损出框不接入。
+		"镇狱冥王": {
+			"name": "冥赵云/镇狱冥王/daiji2",
+			"version": "3.6",
+			"action": "play",
+			"x": [0, 0.5],
+			"y": [0, 0.5],
+			"scale": 0.7,
+			"shizhounian": true,
+			"daijiteshu": "play2",
+			"daijishan": "play3",
+			"ss_jinchang": "play4",
+			"beijing": {
+				"name": "冥赵云/镇狱冥王/beijing",
+				"version": "3.6",
+				"action": "play",
+				"x": [0, 0.5],
+				"y": [0, 0.5],
+				"scale": 0.7,
+				"ss_jinchang": "play3"
+			},
+			"gongji": {
+				"name": "冥赵云/镇狱冥王/chuchang2",
+				"version": "3.6",
+				"action": "gongji",
+				"scale": 0.7,
+				"speed": 1,
+				"showTime": 1.3333333730697632
+			},
+			"teshu": {
+				"name": "冥赵云/镇狱冥王/chuchang2",
+				"version": "3.6",
+				"action": "jineng",
+				"scale": 0.7,
+				"speed": 1,
+				"showTime": 3
+			},
+			"zhishixian": {
+				"name": "冥赵云/镇狱冥王/shouji2",
+				"version": "3.6",
+				"action": "play",
+				"scale": 0.7,
+				"speed": 1,
+				"delay": 0.32499999329447765,
+				"factor": 0.1000000022351741,
+				"effect": {
+					"name": "冥赵云/镇狱冥王/shouji",
+					"version": "3.6",
+					"action": "play",
+					"scale": 0.7,
+					"speed": 1,
+					"delay": 0.1000000022351741
+				}
+			}
+		},
+		"镇狱冥王_冰": {
+			"name": "冥赵云/镇狱冥王_冰/daiji2",
+			"version": "3.6",
+			"action": "play",
+			"x": [0, 0.5],
+			"y": [0, 0.5],
+			"scale": 0.7,
+			"shizhounian": true,
+			"daijiteshu": "play2",
+			"daijishan": "play3",
+			"beijing": {
+				"name": "冥赵云/镇狱冥王_冰/beijing",
+				"version": "3.6",
+				"action": "play",
+				"x": [0, 0.5],
+				"y": [0, 0.5],
+				"scale": 0.7,
+				"ss_jinchang": "play3"
+			}
+		},
+		"镇狱冥王_火": {
+			"name": "冥赵云/镇狱冥王_火/daiji2",
+			"version": "3.6",
+			"action": "play",
+			"x": [0, 0.5],
+			"y": [0, 0.5],
+			"scale": 0.7,
+			"shizhounian": true,
+			"daijiteshu": "play2",
+			"daijishan": "play3",
+			"ss_jinchang": "play4",
+			"beijing": {
+				"name": "冥赵云/镇狱冥王_火/beijing",
+				"version": "3.6",
+				"action": "play",
+				"x": [0, 0.5],
+				"y": [0, 0.5],
+				"scale": 0.7,
+				"ss_jinchang": "play3"
+			},
+			"gongji": {
+				"name": "冥赵云/镇狱冥王_火/chuchang2",
+				"version": "3.6",
+				"action": "gongji",
+				"scale": 0.7,
+				"speed": 1,
+				"showTime": 1.5
+			},
+			"teshu": {
+				"name": "冥赵云/镇狱冥王_火/chuchang2",
+				"version": "3.6",
+				"action": "jineng",
+				"scale": 0.7,
+				"speed": 1,
+				"showTime": 3.0333333015441895
+			},
+			"zhishixian": {
+				"name": "冥赵云/镇狱冥王_火/shouji2",
+				"version": "3.6",
+				"action": "play",
+				"scale": 0.7,
+				"speed": 1,
+				"delay": 0.2888888915379842,
+				"factor": 0.1000000022351741,
+				"effect": {
+					"name": "冥赵云/镇狱冥王_火/shouji",
+					"version": "3.6",
+					"action": "play",
+					"scale": 0.7,
+					"speed": 1,
+					"delay": 0.1000000022351741
+				}
+			}
+		},
+		"镇狱冥王_雷": {
+			"name": "冥赵云/镇狱冥王_雷/daiji2",
+			"version": "3.6",
+			"action": "play",
+			"x": [0, 0.5],
+			"y": [0, 0.5],
+			"scale": 0.7,
+			"shizhounian": true,
+			"daijiteshu": "play2",
+			"daijishan": "play3",
+			"ss_jinchang": "play4",
+			"beijing": {
+				"name": "冥赵云/镇狱冥王_雷/beijing",
+				"version": "3.6",
+				"action": "play",
+				"x": [0, 0.5],
+				"y": [0, 0.5],
+				"scale": 0.7,
+				"ss_jinchang": "play3"
+			},
+			"gongji": {
+				"name": "冥赵云/镇狱冥王_雷/chuchang2",
+				"version": "3.6",
+				"action": "gongji",
+				"scale": 0.7,
+				"speed": 1,
+				"showTime": 1.5
+			},
+			"teshu": {
+				"name": "冥赵云/镇狱冥王_雷/chuchang2",
+				"version": "3.6",
+				"action": "jineng",
+				"scale": 0.7,
+				"speed": 1,
+				"showTime": 3
+			},
+			"zhishixian": {
+				"name": "冥赵云/镇狱冥王_雷/shouji2",
+				"version": "3.6",
+				"action": "play",
+				"scale": 0.7,
+				"speed": 1,
+				"delay": 0.31111111243565875,
+				"factor": 0.1000000022351741,
+				"effect": {
+					"name": "冥赵云/镇狱冥王_雷/shouji",
+					"version": "3.6",
+					"action": "play",
+					"scale": 0.7,
+					"speed": 1,
+					"delay": 0.1000000022351741
+				}
+			}
 		},
 	},
 	shen_zhaoyun: {
@@ -44380,12 +44683,13 @@ export const dynamicSkinConfig = {
 		//夏侯玄
 		经典形象: {
 			name: "夏侯玄/经典形象/SF_qifu_eff_xiahouxuan",
-			x: [0, 0.52],
-			y: [0, 0.52],
-			scale: 0.5,
+			x: [0, 0.484],
+			y: [0, 0.49],
+			scale: 0.59,
 			angle: 0,
 			//speed: 1,
 			//action: 'DaiJi',
+			clipSlots: ["YD-BJ"],
 		},
 	},
 	xiahouxuan: {
@@ -47047,48 +47351,157 @@ export const dynamicSkinConfig = {
 			},
 		},
 		评世雕龙: {
-			name: "许劭/评世雕龙/daiji2",
-			daijiteshu: "play2",
-			daijishan: "play3",
-			x: [0, 0.5],
-			y: [0, 0.5],
-			scale: 0.8,
-			angle: 0,
-			//speed: 1,
-			shizhounian: true,
-			chuchang: {
-				name: "许劭/评世雕龙/chuchang",
-				action: "play",
-				scale: 0.6,
+			// OL 75701新版4.0.56，局内Small；Big原件在同目录big/。
+			// zoom=50、place=0,-50；普通模式预览按130/146换算，online由官方profile按实际座位换算。
+			// ifOutChuChang=1：不配独立chuchang；框内主层/背景仍可ChuChang→DaiJi。
+			"name": "许劭/评世雕龙/small/daiji/daiji",
+			"version": "4.0",
+			"json": false,
+			"action": "DaiJi",
+			"ss_jinchang": "ChuChang",
+			"x": [
+				0,
+				0.5
+			],
+			"y": [
+				22.2602739726,
+				0.5
+			],
+			"scale": 0.4452054794520548,
+			"speed": 1,
+			"shizhounian": true,
+			"onlineSkinId": "75701",
+			"beijing": {
+				"name": "许劭/评世雕龙/small/beijing/beijing",
+				"version": "4.0",
+				"json": false,
+				"action": "DaiJi",
+				"ss_jinchang": "ChuChang",
+				"x": [
+					0,
+					0.5
+				],
+				"y": [
+					22.2602739726,
+					0.5
+				],
+				"scale": 0.4452054794520548
 			},
-			gongji: {
-				name: "许劭/评世雕龙/chuchang2",
-				action: "gongji",
-				scale: 0.8,
+			"gongji": {
+				"name": "许劭/评世雕龙/small/xingxiang/xingxiang",
+				"version": "4.0",
+				"json": false,
+				"action": "GongJi",
+				"scale": 0.4452054794520548,
+				"showTime": 2.3333334922790527,
+				"onlineSkinId": "75701",
+				"effectAudio": "许劭/评世雕龙/small/xingxiang/audio_gongji.mp3"
 			},
-			teshu: {
-				name: "许劭/评世雕龙/chuchang2",
-				action: "jineng",
-				scale: 0.8,
+			"hudong": {
+				"name": "许劭/评世雕龙/small/xingxiang/xingxiang",
+				"version": "4.0",
+				"json": false,
+				"action": "HuDong",
+				"scale": 0.4452054794520548,
+				"showTime": 2.6666667461395264,
+				"onlineSkinId": "75701",
+				"effectAudio": "许劭/评世雕龙/small/xingxiang/audio_hudong.mp3"
 			},
-			beijing: {
-				name: "许劭/评世雕龙/beijing",
-				x: [0, 0.5],
-				y: [0, 0.5],
-				scale: 0.4,
+			"teshu": {
+				"name": "许劭/评世雕龙/small/xingxiang/xingxiang",
+				"version": "4.0",
+				"json": false,
+				"action": "JiNeng",
+				"scale": 0.4452054794520548,
+				"showTime": 1.3333333730697632,
+				"onlineSkinId": "75701",
+				"effectAudio": "许劭/评世雕龙/small/xingxiang/audio_jineng.mp3"
 			},
-			zhishixian: {
-				name: "许劭/评世雕龙/shouji2",
-				scale: 0.5,
-				speed: 0.7,
-				delay: 0.2,
-				effect: {
-					name: "许劭/评世雕龙/shouji",
-					scale: 0.4,
-					speed: 0.8,
-					delay: 0.3,
+			"jineng": {
+				"name": "许劭/评世雕龙/small/xingxiang/xingxiang",
+				"version": "4.0",
+				"json": false,
+				"action": "JiNeng",
+				"scale": 0.4452054794520548,
+				"showTime": 1.3333333730697632,
+				"onlineSkinId": "75701",
+				"effectAudio": "许劭/评世雕龙/small/xingxiang/audio_jineng.mp3"
+			},
+			"detail": {
+				"name": "许劭/评世雕龙/big/daiji/daiji",
+				"version": "4.0",
+				"json": false,
+				"action": "DaiJi",
+				"ss_jinchang": "ChuChang",
+				"x": [
+					0,
+					0.5
+				],
+				"y": [
+					22.2602739726,
+					0.5
+				],
+				"scale": 0.4452054794520548,
+				"speed": 1,
+				"shizhounian": true,
+				"onlineSkinId": "75701",
+				"beijing": {
+					"name": "许劭/评世雕龙/big/beijing/beijing",
+					"version": "4.0",
+					"json": false,
+					"action": "DaiJi",
+					"ss_jinchang": "ChuChang",
+					"x": [
+						0,
+						0.5
+					],
+					"y": [
+						22.2602739726,
+						0.5
+					],
+					"scale": 0.4452054794520548
 				},
-			},
+				"gongji": {
+					"name": "许劭/评世雕龙/big/xingxiang/xingxiang",
+					"version": "4.0",
+					"json": false,
+					"action": "GongJi",
+					"scale": 0.4452054794520548,
+					"showTime": 2.3333334922790527,
+					"onlineSkinId": "75701",
+					"effectAudio": "许劭/评世雕龙/big/xingxiang/audio_gongji.mp3"
+				},
+				"hudong": {
+					"name": "许劭/评世雕龙/big/xingxiang/xingxiang",
+					"version": "4.0",
+					"json": false,
+					"action": "HuDong",
+					"scale": 0.4452054794520548,
+					"showTime": 2.6666667461395264,
+					"onlineSkinId": "75701",
+					"effectAudio": "许劭/评世雕龙/big/xingxiang/audio_hudong.mp3"
+				},
+				"teshu": {
+					"name": "许劭/评世雕龙/big/xingxiang/xingxiang",
+					"version": "4.0",
+					"json": false,
+					"action": "JiNeng",
+					"scale": 0.4452054794520548,
+					"showTime": 1.3333333730697632,
+					"onlineSkinId": "75701",
+					"effectAudio": "许劭/评世雕龙/big/xingxiang/audio_jineng.mp3"
+				},
+				"jineng": {
+					"name": "许劭/评世雕龙/big/xingxiang/xingxiang",
+					"version": "4.0",
+					"json": false,
+					"action": "JiNeng",
+					"scale": 0.4452054794520548,
+					"showTime": 1.3333333730697632,
+					"onlineSkinId": "75701",
+					"effectAudio": "许劭/评世雕龙/big/xingxiang/audio_jineng.mp3"
+				}
+			}
 		},
 		战场荣耀: {
 			//十周年特殊骨骼（带技能和攻击动作，受击和指示线）
@@ -52744,6 +53157,7 @@ export const dynamicSkinConfig = {
 					delay: 0.5,
 				},
 			},
+			clipSlots: ["chibang2","caihong01_1","chibang1"],
 		},
 		潋滟晴方: {
 			name: "张琪瑛/潋滟晴方/daiji2",
@@ -77864,6 +78278,7 @@ export function setupDynamicSkin() {
 		jsrg_zhangxuan: decadeUI.dynamicSkin.zhangxuan,
 
 		//许劭
+		ol_xushao: decadeUI.dynamicSkin.xushao,
 		jsrg_xushao: decadeUI.dynamicSkin.xushao,
 
 		//樊玉凤

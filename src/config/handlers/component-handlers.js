@@ -10,11 +10,15 @@ function n() {
 	(isNaN(value) && (value = 22), (value = Math.max(0, Math.min(100, value))), isInput ? (this.value = String(value)) : (this.innerHTML = String(value)), game.saveConfig("extension_十周年UI_jindutiaoSet", value));
 	const progressBar = document.getElementById("jindutiaopl");
 	progressBar && (progressBar.style.bottom = `${value}%`);
+	document.documentElement.style.setProperty("--dui-baby-progress-bottom", `${value}%`);
+	document.documentElement.style.setProperty("--dui-baby-progress-height", `${value}vh`);
 }
 function t() {
 	const height = lib.config.extension_十周年UI_jindutiaoSet ?? "22",
 		progressBar = document.getElementById("jindutiaopl");
 	progressBar && (progressBar.style.bottom = `${height}%`);
+	document.documentElement.style.setProperty("--dui-baby-progress-bottom", `${height}%`);
+	document.documentElement.style.setProperty("--dui-baby-progress-height", `${height}vh`);
 	const menu = lib.extensionMenu?.extension_十周年UI?.jindutiaoSet;
 	if (menu) {
 		"INPUT" === menu.tagName ? (menu.value = String(height)) : (menu.innerHTML = String(height));
@@ -45,7 +49,9 @@ function o() {
 		}));
 }
 function r() {
-	window.decadeUI && (ui.arena.dataset.loadingStyle = lib.config.extension_十周年UI_loadingStyle);
+	if (!window.decadeUI || !ui.arena) return;
+	ui.arena.dataset.loadingStyle = lib.config.extension_十周年UI_loadingStyle;
+	ui.update?.();
 }
 function s() {
 	window.decadeUI && (ui.arena.dataset.gainSkillsVisible = lib.config.extension_十周年UI_gainSkillsVisible);

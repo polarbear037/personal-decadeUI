@@ -4,25 +4,51 @@
 
 /** 手牌显示区 */
 
-.handdisplays {
-	width: 35px;
-	height: 90px;
-	left: -45px;
+/* GameSeatCcb 190×252，映射到本地可见框 (21,8,164,236)，见一将装备区的同源换算。 */
+body[data-style="othersOff"] .player > .handdisplays {
+	--handdisplays-top: auto;
+	--handdisplays-gap: 15.853659%;
+	--handdisplays-right-gap: 9.146341%;
+	position: absolute;
+	width: 24.390244%;
+	height: auto;
+	aspect-ratio: 40 / 136;
 	bottom: 0;
-	overflow: scroll;
-	background-color: rgba(3, 3, 3, 0.3);
-	opacity: 1;
+	box-sizing: border-box;
+	container-type: inline-size;
+	overflow: hidden;
+	border: 0 solid transparent;
+	border-image: url("../../image/ui/hand/landlord_handcards_seat.png") 46 14 fill stretch;
+	border-image-width: 33.82353% 35%;
+	z-index: 80;
+	cursor: pointer;
 }
 
-.handdisplays .handcard {
+body[data-style="othersOff"] .handdisplays > .handcard {
+	display: block;
 	position: relative;
 	width: 100%;
-	margin-top: 5px;
-	font-size: 14px;
-	font-family: "yuanli";
-	font-weight: 700;
-	color: rgb(224, 215, 174);
+	height: 62.5cqw;
+	margin: 0;
+	font: min(45cqw, calc(100cqw / var(--name-length, 2))) / 62.5cqw "dui-yjcm-label", serif;
+	color: #fff0d5;
 	text-align: center;
+	white-space: nowrap;
+	writing-mode: horizontal-tb;
+}
+
+body[data-style="othersOff"] .handdisplays > .handcard:first-child {
+	margin-top: 2.5cqw;
+}
+
+body[data-style="othersOff"] .handdisplays > .handcard-more {
+	position: absolute;
+	left: 50%;
+	bottom: 2.57353%;
+	width: 62.5%;
+	aspect-ratio: 25 / 7;
+	transform: translateX(-50%);
+	background: url("../../image/ui/hand/landlord_handcards_seat_dot.png") center / contain no-repeat;
 }
 
 /** 技能框 */
@@ -200,7 +226,7 @@
 #arena>.hand-tip,
 #arena>.hand-tip-info,
 #arena>.hand-tip span {
-	font-size: 22px !important;
+	font-size: var(--hand-tip-font-size, 22px) !important;
 	font-family: "yuanli" !important;
 	bottom: var(--hand-tip-bottom, calc(20% + 10px)) !important;
 }

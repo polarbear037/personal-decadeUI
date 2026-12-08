@@ -11,6 +11,20 @@ class t {
 		return (this._cache || (this._cache = Array.from(this.dom.childNodes)), this._cache);
 	}
 }
+const BABY_FIGURES = {
+	friend: "Teamer", enemy: "Enemy", dizhu: "DiZhu", nongmin: "NongMing",
+	zhu: "ZhuGong_Face", zhong: "ZhongChen_Face", nei: "NeiJian_Face", fan: "FanZei_Face", ye: "YeXingJia",
+};
+
+function syncBabySeat(player) {
+	if (lib.config.extension_十周年UI_newDecadeStyle !== "babysha") return;
+	player.node.seat ||= element.create("seat", player);
+	const seat = player.getSeatNum?.() || player.seat;
+	const position = player.dataset.position;
+	const number = seat > 0 ? seat : position !== undefined && /^\d+$/.test(position) ? Number(position) + 1 : 0;
+	player.node.seat.textContent = number > 0 ? get.cnNumber(number, true) : "";
+}
+
 function i(i, n) {
 	const player = ui.create.div(".player.decade-uninitialized", i),
 		a = {
@@ -51,6 +65,10 @@ function i(i, n) {
 	const r = { $cardCount: a.node.count, $dynamicWrap: element.create("dynamic-wrap") };
 	((a.node.handcards1._childNodesWatcher = new t(a.node.handcards1)), (a.node.handcards2._childNodesWatcher = new t(a.node.handcards2)), decadeUI.get.extend(player, r), decadeUI.get.extend(player, a), Object.setPrototypeOf(player, lib.element.Player.prototype), (player.node.action = ui.create.div(".action", player.node.avatar)));
 	installDynamicOutcrop(player);
+	if (lib.config.extension_十周年UI_newDecadeStyle === "babysha") {
+		syncBabySeat(player);
+		new MutationObserver(() => syncBabySeat(player)).observe(player, { attributes: true, attributeFilter: ["data-position"] });
+	}
 	if (lib.config.extension_十周年UI_newDecadeStyle === "onlineUI") {
 		const mark = element.create("mark online-seat-trusteeship", player.node.marks);
 		element.create("mark-text", mark).textContent = "托管";
@@ -99,8 +117,10 @@ function i(i, n) {
 						if (!handlerMap) return ((this.innerText = value), (this.style.visibility = ""), void (this.parentNode.style.backgroundImage = ""));
 						let filename = handlerMap();
 						(["cai_blue", "nongmin", "dizhu", "zhong_blue", "xizuo", "xizuo_blue", "zhushuai_blue", "qianfeng_blue", "qianfeng"].includes(filename) || "b" !== this.parentNode.dataset.color?.[0] || ((filename += "_blue"), player.classList.add("opposite-camp")), (this.innerText = value), (this.style.visibility = "hidden"));
-						const style = lib.config.extension_十周年UI_newDecadeStyle,
-							s = decadeUIPath + ({ onlineUI: "image/styles/online/identity2_", babysha: "image/styles/baby/identity3_", on: "image/styles/decade/identity_", othersOff: "image/styles/decade/identity_", codename: "image/styles/codename/identity5_" }[style] || "image/styles/shousha/identity2_") + filename + ".png",
+						const style = lib.config.extension_十周年UI_newDecadeStyle;
+						const babyFigure = style === "babysha" && BABY_FIGURES[filename];
+						const s = decadeUIPath + (babyFigure ? `image/ui/baby/Figure_${babyFigure}.png` :
+							({ onlineUI: "image/styles/online/identity2_", babysha: "image/styles/baby/identity3_", on: "image/styles/decade/identity_", othersOff: "image/styles/decade/identity_", codename: "image/styles/codename/identity5_" }[style] || "image/styles/shousha/identity2_") + filename + ".png"),
 							image = new Image();
 						((image.node = this),
 							(image.onerror = function () {
@@ -116,10 +136,27 @@ function i(i, n) {
 			innerHTML: {
 				configurable: !0,
 				get() {
-					return this.textContent;
+					return this.dataset.babyDigits === "on" ? this.dataset.text : this.textContent;
 				},
 				set(value) {
-					this.textContent !== value && ((this.textContent = value), (this.dataset.text = value));
+					const text = value == null ? "" : String(value);
+					const useDigits = lib.config.extension_十周年UI_newDecadeStyle === "babysha" && /^\d+(?:\/\d+)?$/.test(text);
+					if (useDigits && this.dataset.text === text && this.dataset.babyDigits === "on" && this.childElementCount === text.length) return;
+					this.dataset.text = text;
+					if (!useDigits) {
+						delete this.dataset.babyDigits;
+						this.removeAttribute("aria-label");
+						if (this.textContent !== text) this.textContent = text;
+						return;
+					}
+					this.dataset.babyDigits = "on";
+					this.setAttribute("aria-label", text);
+					this.replaceChildren(...Array.from(text, digit => {
+						const image = document.createElement("img");
+						image.alt = "";
+						image.src = `${lib.assetURL}extension/十周年UI/image/ui/baby/cardNum_${digit === "/" ? "slash" : digit}.png`;
+						return image;
+					}));
 				},
 			},
 		}));
@@ -140,6 +177,15 @@ function i(i, n) {
 	(player.insertBefore(d, player.node.name), player.insertBefore(l, player.node.hp), (player.node.campWrap = d), (player.node.hpWrap = l), l.appendChild(player.node.hp));
 	const c = { node: { back: element.create("camp-back", d), border: element.create("camp-border", d), campName: element.create("camp-name", d), avatarName: player.node.name, avatarDefaultName: element.create("avatar-name-default", d) } };
 	(decadeUI.get.extend(d, c), d.appendChild(player.node.name), (d.node.avatarName.className = "avatar-name"), (d.node.avatarDefaultName.innerHTML = "guozhan" === get.mode() ? "主将" : "隐匿"));
+	if (lib.config.extension_十周年UI_newDecadeStyle === "babysha") {
+		const updateNameSize = name => {
+			name.classList.toggle("baby-long-name", Array.from(name.textContent.trim()).length >= 6);
+		};
+		for (const name of [player.node.name, player.node.name2]) {
+			updateNameSize(name);
+			new MutationObserver(() => updateNameSize(name)).observe(name, { childList: true, characterData: true, subtree: true });
+		}
+	}
 	const u = { mask: player.insertBefore(element.create("mask"), player.node.identity), gainSkill: element.create("gain-skill", player) };
 	return (
 		(u.gainSkill.player = player),
@@ -173,4 +219,4 @@ function i(i, n) {
 		player
 	);
 }
-export { i as createPlayerElement };
+export { i as createPlayerElement, syncBabySeat };

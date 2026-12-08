@@ -4,6 +4,18 @@
 
 @import "dialog-xinsha-frame.css";
 
+/* 选项窗口复用完整镜像底图，避免两个半透明伪元素在小数缩放处露缝。 */
+body[data-style="onlineUI"] #window > .lei-ol-option-layer > .lei-ol-option-panel::before {
+	left: calc(50% - 873px);
+	right: auto;
+	width: 1746px;
+	background-image: url("../../image/ui/dialog/dialog_ol.png");
+}
+
+body[data-style="onlineUI"] #window > .lei-ol-option-layer > .lei-ol-option-panel::after {
+	content: none;
+}
+
 /** 基本对话框 */
 
 #arena.decadeUI>.dialog {
@@ -230,10 +242,15 @@
 	border-image-width: var(--dialog-ol-title-edge-y) var(--dialog-ol-edge-x) var(--dialog-ol-edge-bottom);
 	border-image-repeat: stretch;
 	/* 原图 1746×495：中央装饰位于 x=654..1092、y=0..60。
-	 * 只挖去这块顶缘，其余 border-image 的切片、宽度及像素均不变。 */
+	 * 标题下缘保留 1px 衔接：两层小数边界各自抗锯齿会透出底色。
+	 * 仅在缩窄标题的近不透明底边下衔接，外侧仍裁满，避免露出原标题描边。 */
 	clip-path: polygon(-2px -2px,
 			calc(50% - var(--dialog-ol-title-original-width) / 2) -2px,
 			calc(50% - var(--dialog-ol-title-original-width) / 2) var(--dialog-ol-title-height),
+			calc(50% - var(--dialog-ol-title-width) / 2) var(--dialog-ol-title-height),
+			calc(50% - var(--dialog-ol-title-width) / 2) calc(var(--dialog-ol-title-height) - 1px),
+			calc(50% + var(--dialog-ol-title-width) / 2) calc(var(--dialog-ol-title-height) - 1px),
+			calc(50% + var(--dialog-ol-title-width) / 2) var(--dialog-ol-title-height),
 			calc(50% + var(--dialog-ol-title-original-width) / 2) var(--dialog-ol-title-height),
 			calc(50% + var(--dialog-ol-title-original-width) / 2) -2px,
 			calc(100% + 2px) -2px, calc(100% + 2px) calc(100% + 2px), -2px calc(100% + 2px));
@@ -388,6 +405,15 @@
 	text-align: center;
 	display: flex;
 	justify-content: center;
+}
+
+/* OL 的 Nhi.Title 使用 38 号字，按 750 高的设计舞台换算。 */
+body[data-style="onlineUI"] #arena[data-loading-style="dialog_ol"] > :where(.dialog-ol-layout:not(.dclieqiong, .online-faction-dialog, .bosscharacter)) .dialog-ol-caption {
+	font-size: calc(100cqh * 38 / 750);
+}
+
+body[data-style="onlineUI"] #arena[data-loading-style="dialog_ol"] > :where(.dialog-ol-layout:not(.dclieqiong, .online-faction-dialog, .bosscharacter)) .dialog-ol-caption > .text {
+	font-size: inherit;
 }
 
 .dialog .dialog-ol-collapse {
@@ -1037,7 +1063,8 @@ body[data-style="onlineUI"] .dialog-ol-restore {
 }
 
 #arena.decadeUI>.hand-tip.decade-optimized-hand-tip {
-	--hand-tip-bottom: calc(24% + 12px);
+	/* 继承“出牌信息提示高度”，不能在提示节点覆盖根节点的设置值。 */
+	--hand-tip-bottom: inherit;
 	left: 24px;
 	right: 24px;
 	bottom: var(--hand-tip-bottom, calc(24% + 12px)) !important;
@@ -1045,7 +1072,7 @@ body[data-style="onlineUI"] .dialog-ol-restore {
 	min-height: 26px;
 	line-height: 26px;
 	font-family: "dui-official-prompt", sans-serif !important;
-	font-size: 20px !important;
+	font-size: var(--hand-tip-font-size, 20px) !important;
 	font-weight: normal !important;
 	font-style: normal;
 	letter-spacing: 0.666667px;

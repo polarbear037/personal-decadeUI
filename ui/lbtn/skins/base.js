@@ -4,6 +4,18 @@
  */
 import { lib, game, ui, get, ai, _status } from "noname";
 
+function setCounterText(container, value) {
+	const text = String(value);
+	const span = container.firstChild;
+	if (span?.tagName === "SPAN" && !span.nextSibling && span.childNodes.length === 1 && span.firstChild.nodeType === Node.TEXT_NODE) {
+		if (span.firstChild.data !== text) span.firstChild.data = text;
+	} else {
+		const label = document.createElement("span");
+		label.textContent = text;
+		container.replaceChildren(label);
+	}
+}
+
 /**
  * 创建基础lbtn插件
  */
@@ -392,7 +404,7 @@ export function createBaseLbtnPlugin(lib, game, ui, get, ai, _status, app) {
 				updateCardRoundTime: opts => {
 					if (!ui.cardRoundTime) return;
 					const round = Math.max(1, game.roundNumber || 1);
-					ui.cardRoundTime.node.roundNumber.innerHTML = `<span>第${round}轮</span>`;
+					setCounterText(ui.cardRoundTime.node.roundNumber, `第${round}轮`);
 					ui.cardRoundTime.setNumberAnimation(opts.cardNumber);
 				},
 				updateCardnumber: () => {},
@@ -608,7 +620,7 @@ export function createBaseLbtnPlugin(lib, game, ui, get, ai, _status, app) {
 				node.updateRoundCard = function () {
 					const cardNum = ui.cardPile.childNodes.length || 0;
 					const round = Math.max(1, game.roundNumber || 1);
-					this.node.roundNumber.innerHTML = `<span>第${round}轮</span>`;
+					setCounterText(this.node.roundNumber, `第${round}轮`);
 					this.setNumberAnimation(cardNum);
 					this.show();
 					game.addVideo("updateCardRoundTime", null, { cardNumber: cardNum, roundNumber: round });
@@ -619,12 +631,12 @@ export function createBaseLbtnPlugin(lib, game, ui, get, ai, _status, app) {
 					clearTimeout(item.interval);
 
 					if (!item._num) {
-						item.innerHTML = `<span>${num}</span>`;
+						setCounterText(item, num);
 						item._num = num;
 					} else if (item._num !== num) {
 						if (!step) step = 500 / Math.abs(item._num - num);
 						item._num += item._num > num ? -1 : 1;
-						item.innerHTML = `<span>${item._num}</span>`;
+						setCounterText(item, item._num);
 						if (item._num !== num) {
 							item.interval = setTimeout(() => this.setNumberAnimation(num, step), step);
 						}
@@ -641,11 +653,11 @@ export function createBaseLbtnPlugin(lib, game, ui, get, ai, _status, app) {
 						const h = Math.floor(num / 3600);
 						const m = Math.floor((num - h * 3600) / 60);
 						const s = num - h * 3600 - m * 60;
-						ui.time4.innerHTML = `<span>${pad(h)}:${pad(m)}:${pad(s)}</span>`;
+						setCounterText(ui.time4, `${pad(h)}:${pad(m)}:${pad(s)}`);
 					} else {
 						const m = Math.floor(num / 60);
 						const s = num - m * 60;
-						ui.time4.innerHTML = `<span>${pad(m)}:${pad(s)}</span>`;
+						setCounterText(ui.time4, `${pad(m)}:${pad(s)}`);
 					}
 				}, 1000);
 

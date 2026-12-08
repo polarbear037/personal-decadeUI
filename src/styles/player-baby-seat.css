@@ -1,0 +1,439 @@
+/* SeatTopContainer、GeneralAvatarSprite 和 SeatOtherTopContainer 的 263 × 343 座位坐标。 */
+body[data-style="babysha"] .player>.camp-wrap[data-camp="wei"] {
+	--baby-seat-frame: url("../../image/ui/baby/seat_border_wei.png");
+	--baby-camp-text: transparent;
+	--baby-camp-sign: url("../../image/ui/baby/seat_border_country_name_wei.png");
+	--baby-camp-sign-dead: url("../../image/ui/baby/dead_seat_border_country_name_wei.png");
+	--baby-name-color: #384c6e;
+}
+
+body[data-style="babysha"] .player:has(> .camp-wrap[data-camp="wei"]) {
+	--baby-hp-background: url("../../image/ui/baby/seat_hp_bg_wei.png");
+}
+
+body[data-style="babysha"] .player>.camp-wrap[data-camp="shu"] {
+	--baby-seat-frame: url("../../image/ui/baby/seat_border_shu.png");
+	--baby-camp-text: transparent;
+	--baby-camp-sign: url("../../image/ui/baby/seat_border_country_name_shu.png");
+	--baby-camp-sign-dead: url("../../image/ui/baby/dead_seat_border_country_name_shu.png");
+	--baby-name-color: #89261b;
+}
+
+body[data-style="babysha"] .player:has(> .camp-wrap[data-camp="shu"]) {
+	--baby-hp-background: url("../../image/ui/baby/seat_hp_bg_shu.png");
+}
+
+body[data-style="babysha"] .player>.camp-wrap[data-camp="wu"] {
+	--baby-seat-frame: url("../../image/ui/baby/seat_border_wu.png");
+	--baby-camp-text: transparent;
+	--baby-camp-sign: url("../../image/ui/baby/seat_border_country_name_wu.png");
+	--baby-camp-sign-dead: url("../../image/ui/baby/dead_seat_border_country_name_wu.png");
+	--baby-name-color: #3c7857;
+}
+
+body[data-style="babysha"] .player:has(> .camp-wrap[data-camp="wu"]) {
+	--baby-hp-background: url("../../image/ui/baby/seat_hp_bg_wu.png");
+}
+
+body[data-style="babysha"] .player>.camp-wrap[data-camp="qun"] {
+	--baby-seat-frame: url("../../image/ui/baby/seat_border_qun.png");
+	--baby-camp-text: transparent;
+	--baby-camp-sign: url("../../image/ui/baby/seat_border_country_name_qun.png");
+	--baby-camp-sign-dead: url("../../image/ui/baby/dead_seat_border_country_name_qun.png");
+	--baby-name-color: #655d6a;
+}
+
+body[data-style="babysha"] .player:has(> .camp-wrap[data-camp="qun"]) {
+	--baby-hp-background: url("../../image/ui/baby/seat_hp_bg_qun.png");
+}
+
+body[data-style="babysha"] .player>.camp-wrap:is([data-camp="shen"], [data-camp="shen2"], [data-camp="key"]) {
+	--baby-seat-frame: url("../../image/ui/baby/seat_border_shen.png");
+	--baby-camp-text: transparent;
+	--baby-camp-sign: url("../../image/ui/baby/seat_border_country_name_shen.png");
+	--baby-camp-sign-dead: url("../../image/ui/baby/dead_seat_border_country_name_shen.png");
+	--baby-name-color: #b16632;
+}
+
+body[data-style="babysha"] .player:has(> .camp-wrap:is([data-camp="shen"], [data-camp="shen2"], [data-camp="key"])) {
+	--baby-hp-background: url("../../image/ui/baby/seat_hp_bg_shen.png");
+}
+
+body[data-style="babysha"] :is(#arena[data-border-level="one"] .player:not([data-border-level]), .player[data-border-level="one"])>.camp-wrap>.camp-border {
+	background-image: var(--baby-star);
+	background-position: 14px 36px;
+}
+
+body[data-style="babysha"] :is(#arena[data-border-level="two"] .player:not([data-border-level]), .player[data-border-level="two"])>.camp-wrap>.camp-border {
+	background-image: var(--baby-star), var(--baby-star);
+	background-position: 9px 36px, 19px 36px;
+}
+
+body[data-style="babysha"] :is(#arena[data-border-level="three"] .player:not([data-border-level]), .player[data-border-level="three"])>.camp-wrap>.camp-border {
+	background-image: var(--baby-star), var(--baby-star), var(--baby-star);
+	background-position: 14px 36px, 4px 34px, 24px 34px;
+}
+
+body[data-style="babysha"] :is(#arena[data-border-level="four"] .player:not([data-border-level]), .player[data-border-level="four"])>.camp-wrap>.camp-border {
+	background-image: var(--baby-star), var(--baby-star), var(--baby-star), var(--baby-star);
+	background-position: 9px 36px, 19px 36px, 0px 30px, 28px 30px;
+}
+
+body[data-style="babysha"] :is(#arena[data-border-level="five"] .player:not([data-border-level]), .player[data-border-level="five"])>.camp-wrap>.camp-border {
+	background-image: var(--baby-star), var(--baby-star), var(--baby-star), var(--baby-star), var(--baby-star);
+	background-position: 14px 36px, 4px 34px, 24px 34px, -4px 27px, 32px 27px;
+}
+
+body[data-style="babysha"] .player {
+	--baby-portrait-top: 2.62%;
+	--baby-portrait-right: 1.14%;
+	--baby-portrait-bottom: 1.17%;
+	--baby-portrait-left: 6.84%;
+	--baby-portrait-radius: 6px;
+	background: transparent !important;
+	box-shadow: none;
+	border-radius: var(--baby-portrait-radius);
+}
+
+body[data-style="babysha"] #arena:not(.chess, .boss)>.player:not(.minskin)[data-position="0"] {
+	top: auto;
+	right: auto;
+	bottom: calc(1 * var(--baby-seat-height) / (343 * .67));
+	left: calc(8 * var(--baby-seat-height) / (343 * .67));
+}
+
+body[data-style="babysha"] #arena:not(.chess, .boss)[data-right-layout="on"]>.player:not(.minskin)[data-position="0"] {
+	left: auto;
+	right: calc(55 * var(--baby-seat-height) / (343 * .67));
+}
+
+body[data-style="babysha"] .player>.camp-wrap {
+	display: block;
+	position: absolute;
+	inset: 0;
+	z-index: 88;
+	pointer-events: none;
+}
+
+body[data-style="babysha"] .player:not(.decade-uninitialized)>.camp-wrap>.camp-back {
+	inset: 0;
+	background: var(--baby-seat-frame, url("../../image/ui/baby/seat_border_qun.png")) center / 100% 100% no-repeat;
+}
+
+body[data-style="babysha"] .player.dead>.camp-wrap>.camp-back {
+	background-image: url("../../image/ui/baby/seat_border_dead.png");
+}
+
+body[data-style="babysha"] .player>.camp-wrap>.camp-name {
+	left: 3.42%;
+	top: 3.79%;
+	width: 18.25%;
+	height: 12.54%;
+	background: var(--baby-camp-sign, none) center / contain no-repeat;
+	color: var(--baby-camp-text, #faf7e9);
+	text-shadow: none;
+}
+
+body[data-style="babysha"] .player.dead>.camp-wrap>.camp-name {
+	background-image: var(--baby-camp-sign-dead);
+}
+
+body[data-style="babysha"] .player:is(.unseen, .decade-uninitialized)>.camp-wrap> :is(.camp-name, .camp-border) {
+	visibility: hidden;
+}
+
+body[data-style="babysha"] .player>.camp-wrap>.camp-border {
+	--baby-star: url("../../image/ui/baby/seatminiStar.png");
+	/* 五阶最左星位于 -4px；扩展绘制范围，内容原点仍与武将牌对齐。 */
+	inset: 0 0 0 -4px;
+	padding-left: 4px;
+	background-origin: content-box;
+	background-repeat: no-repeat;
+	background-size: 8px 8px;
+	transition-property: none;
+}
+
+body[data-style="babysha"] .player.dead>.camp-wrap>.camp-border {
+	--baby-star: url("../../image/ui/baby/dead_seatminiStar.png");
+}
+
+body[data-style="babysha"] .player>.camp-wrap> :is(.avatar-name, .avatar-name-default),
+body[data-style="babysha"] #arena>.player>.name.name2 {
+	display: block;
+	align-content: center;
+	left: 6.84%;
+	top: 20.41%;
+	width: 12.17%;
+	height: 48.1%;
+	font-size: var(--baby-name-size, 16px);
+	font-weight: bold;
+	line-height: 1;
+	letter-spacing: 1px;
+	writing-mode: vertical-rl;
+	text-align: center;
+	text-orientation: upright;
+	white-space: nowrap;
+	color: var(--baby-name-color, #655d6a);
+	text-shadow: none;
+	transition-property: opacity;
+}
+
+body[data-style="babysha"] .player :is(.avatar-name, .name2)>span {
+	display: contents;
+	color: inherit !important;
+	font: inherit !important;
+}
+
+body[data-style="babysha"] .player :is(.avatar-name, .name2).baby-long-name {
+	--baby-name-size: 11.2px;
+}
+
+body[data-style="babysha"] .player :is(.avatar-name, .name2) br {
+	display: none;
+}
+
+body[data-style="babysha"] #arena>.player>.name.name2 {
+	left: 52.09% !important;
+	top: 20.41% !important;
+	width: 12px;
+	height: 35.86%;
+	transform: translateX(-50%);
+	background: linear-gradient(transparent, #5c3a27 25% 75%, transparent);
+	z-index: 89;
+}
+
+body[data-style="babysha"] #arena>.player>.name.name2:empty,
+body[data-style="babysha"] #arena>.player.unseen2>.name.name2 {
+	display: none;
+}
+
+body[data-style="babysha"] .player.dead>.camp-wrap> :is(.avatar-name, .avatar-name-default) {
+	color: #525252;
+}
+
+body[data-style="babysha"] .player> :is(.primary-avatar, .deputy-avatar) {
+	top: var(--baby-portrait-top);
+	bottom: var(--baby-portrait-bottom);
+	height: auto;
+	border-radius: var(--baby-portrait-radius);
+	background-position: center;
+}
+
+body[data-style="babysha"] .player>.primary-avatar {
+	left: var(--baby-portrait-left);
+	width: calc(100% - var(--baby-portrait-left) - var(--baby-portrait-right));
+}
+
+body[data-style="babysha"] .player.fullskin2>.primary-avatar {
+	width: calc(50% - var(--baby-portrait-left));
+	border-radius: var(--baby-portrait-radius) 0 0 var(--baby-portrait-radius);
+}
+
+body[data-style="babysha"] .player>.deputy-avatar {
+	width: calc(50% - var(--baby-portrait-right));
+	border-radius: 0 var(--baby-portrait-radius) var(--baby-portrait-radius) 0;
+}
+
+body[data-style="babysha"] #arena[data-outcrop-skin]>.player> :is(.primary-avatar, .deputy-avatar).has-outcrop {
+	height: auto;
+	clip-path: none;
+}
+
+body[data-style="babysha"] .player>.dynamic-wrap {
+	clip-path: inset(var(--baby-portrait-top) var(--baby-portrait-right) var(--baby-portrait-bottom) var(--baby-portrait-left) round var(--baby-portrait-radius));
+}
+
+body[data-style="babysha"] .player>.dynamic-wrap::before {
+	inset: var(--baby-portrait-top) var(--baby-portrait-right) var(--baby-portrait-bottom) var(--baby-portrait-left);
+}
+
+body[data-style="babysha"] .player.decade-uninitialized {
+	background: url("../../image/ui/baby/genearlBaseBg.png") right center / 92% 97% no-repeat !important;
+	border-color: transparent;
+	box-shadow: none;
+}
+
+body[data-style="babysha"] #arena>.player:not(.minskin)>.identity:not(.guozhan-mode) {
+	top: 2.33%;
+	right: 0.38%;
+	width: 17.49%;
+	height: 18.08%;
+}
+
+body[data-style="babysha"] .player>.seat {
+	left: 28.9%;
+	bottom: -11%;
+	width: 43.35%;
+	height: 11.95%;
+	line-height: normal;
+	display: grid;
+	place-items: center;
+	color: #fbf7e9;
+	text-shadow: none;
+	transform: none;
+	box-sizing: border-box;
+	padding-top: 3px;
+}
+
+/* 选将前已建立座位，编号随座位底图显示，不等待武将初始化。 */
+body[data-style="babysha"] #arena>.player.decade-uninitialized>.seat {
+	display: grid !important;
+}
+
+body[data-style="babysha"] .player[data-position="0"]>.seat {
+	top: -10.5%;
+	bottom: auto;
+}
+
+body[data-style="babysha"] .player>.card-count {
+	left: 4.94%;
+	bottom: 0;
+	width: 17.49%;
+	height: 12.54%;
+	line-height: 1;
+	display: grid;
+	place-items: center;
+	font-size: 14px;
+	color: #fff;
+	text-shadow: none;
+	-webkit-text-stroke: 1.5px #804e2d;
+	paint-order: stroke fill;
+}
+
+body[data-style="babysha"] .player>.card-count::before {
+	content: none;
+}
+
+body[data-style="babysha"] .player>.card-count[data-baby-digits="on"] {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+body[data-style="babysha"] .card-count[data-baby-digits="on"]>img {
+	position: static;
+	height: 13.64px;
+	width: auto;
+	flex: 0 0 auto;
+	pointer-events: none;
+}
+
+/* SeatHpbarContainer: (207,154), 底图宽 50，底边为 y=154+184。 */
+body[data-style="babysha"] #arena .player>.hp-wrap {
+	left: calc(207 * var(--baby-seat-art-unit));
+	right: auto;
+	bottom: calc(5 * var(--baby-seat-art-unit));
+	width: calc(50 * var(--baby-seat-art-unit));
+	height: calc(var(--baby-hp-back-height, 90) * var(--baby-seat-art-unit));
+	box-sizing: border-box;
+	border: 0;
+	background: none;
+}
+
+body[data-style="babysha"] .player[data-max-hp="3"]>.hp-wrap {
+	--baby-hp-back-height: 120;
+}
+
+body[data-style="babysha"] .player[data-max-hp="4"]>.hp-wrap {
+	--baby-hp-back-height: 150;
+}
+
+body[data-style="babysha"] .player[data-max-hp="5"]>.hp-wrap {
+	--baby-hp-back-height: 180;
+}
+
+body[data-style="babysha"] .player>.hp-wrap:has(> .hp.textstyle) {
+	--baby-hp-back-height: 151;
+}
+
+body[data-style="babysha"] .player>.hp-wrap:has(> .hp:not(:empty))::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	border-style: solid;
+	border-width: calc(55 * var(--baby-seat-art-unit)) calc(24 * var(--baby-seat-art-unit)) calc(30 * var(--baby-seat-art-unit));
+	border-image: var(--baby-hp-background, url("../../image/ui/baby/seat_hp_bg_qun.png")) 55 24 30 24 fill stretch;
+}
+
+body[data-style="babysha"] .player.dead>.hp-wrap {
+	--baby-hp-background: url("../../image/ui/baby/dead_seat_hp_bg.png");
+}
+
+/* 血滴从局部 (20,152) 向上排列，步长 27，原图为 27 × 29。 */
+body[data-style="babysha"] #arena .player>.hp-wrap>.hp {
+	left: calc(20 * var(--baby-seat-art-unit));
+	right: auto;
+	bottom: calc(3 * var(--baby-seat-art-unit));
+	width: calc(27 * var(--baby-seat-art-unit));
+	height: auto;
+}
+
+body[data-style="babysha"] #arena .player>.hp-wrap>.hp>div:not(.shield, .baby-hp-number) {
+	width: 100%;
+	height: calc(29 * var(--baby-seat-art-unit));
+	margin: 0;
+	background: var(--baby-blood-image, none) center / 100% 100% no-repeat !important;
+	transform: none !important;
+	filter: none !important;
+	box-shadow: none !important;
+	border: 0;
+	border-radius: 0;
+}
+
+body[data-style="babysha"] .player>.hp-wrap>.hp[data-condition="high"]>div:not(.lost, .shield, .baby-hp-number) {
+	--baby-blood-image: url("../../image/ui/baby/greenBlood.png");
+}
+
+body[data-style="babysha"] .player>.hp-wrap>.hp[data-condition="mid"]>div:not(.lost, .shield, .baby-hp-number) {
+	--baby-blood-image: url("../../image/ui/baby/yellowBlood.png");
+}
+
+body[data-style="babysha"] .player>.hp-wrap>.hp[data-condition="low"]>div:not(.lost, .shield, .baby-hp-number) {
+	--baby-blood-image: url("../../image/ui/baby/redBlood.png");
+}
+
+body[data-style="babysha"] .player>.hp-wrap>.hp>.lost:not(.shield) {
+	--baby-blood-image: url("../../image/ui/baby/empBlood.png");
+}
+
+body[data-style="babysha"] #arena .player>.hp-wrap>.hp>div:not(:last-child, .shield, .baby-hp-number) {
+	margin-bottom: calc(-2 * var(--baby-seat-art-unit));
+}
+
+body[data-style="babysha"] #arena .player>.hp-wrap>.hp.textstyle>.baby-hp-number {
+	position: absolute;
+	left: 50%;
+	bottom: 39px;
+	width: max-content;
+	height: auto;
+	margin: 0;
+	background: none;
+	box-shadow: none;
+	transform: translate(-50%, 50%);
+	white-space: pre-line;
+	text-align: center;
+	font-size: 16px;
+	font-weight: bold;
+	line-height: 15px;
+	text-shadow: none;
+	-webkit-text-stroke: 1.5px #373737;
+	paint-order: stroke fill;
+}
+
+body[data-style="babysha"] .hp.textstyle[data-condition="high"]>.baby-hp-number {
+	color: #5fd553;
+}
+
+body[data-style="babysha"] .hp.textstyle[data-condition="mid"]>.baby-hp-number {
+	color: #ffbd3f;
+}
+
+body[data-style="babysha"] .hp.textstyle[data-condition="low"]>.baby-hp-number {
+	color: #d91818;
+}
+
+body[data-style="babysha"] .player>.hp-wrap>.hujia {
+	position: absolute;
+	left: 16%;
+	bottom: calc(100% - 2px);
+}

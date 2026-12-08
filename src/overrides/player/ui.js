@@ -1,6 +1,7 @@
 import { game, get, lib, ui, _status } from "noname";
 import { refreshEquipLayout } from "../../ui/equip-layout.js";
 import { updateOnlineHandCards } from "../../ui/online-hand-cards.js";
+import { xinshaCardShortName } from "../../ui/cardAlternateName-xinsha.js";
 import { positionHandDisplays } from "../../ui/hand-displays.js";
 let e = null;
 function t(str) {
@@ -82,31 +83,32 @@ function n() {
 	const cards = player.getCards("h", e => get.is.shownCard(e) || (void 0 !== game.me && player.isUnderControl(!0)) || (game.me && game.me.hasSkillTag("viewHandcard", null, player, !0)));
 	if (cards.length) positionHandDisplays(player);
 	if (updateOnlineHandCards(player, cards)) return;
-	if (cards.length) {
-		for (player.node.showCards.show(); player.node.showCards.hasChildNodes(); ) player.node.showCards.removeChild(player.node.showCards.firstChild);
-		for (let i = 0; i < 5; i++) createElement("div", { class: ["handcard"], innerHTML: i < cards.length ? (lib.translate[cards[i].name] || "").slice(0, 2) : "", parentNode: player.node.showCards });
-	} else player.node.showCards.hide();
-	function createElement(tag, opts = {}) {
-		const i = document.createElement(tag);
-		for (const s in opts) {
-			if (!Object.hasOwnProperty.call(opts, s)) continue;
-			const e = {
-				class: e => e.forEach(e => i.classList.add(e)),
-				id: e => (i.id = e),
-				parentNode: e => e.appendChild(i),
-				listen: e => {
-					for (const t in e) "function" == typeof e[t] && (i[t] = e[t]);
-				},
-				style: e => {
-					for (const t in e) i.style[t] = e[t];
-				},
-				children: e => e.forEach(e => i.appendChild(e)),
-				insertBefore: e => e[0].insertBefore(i, e[1]),
-			};
-			"innerHTML" == s || "innerText" == s ? (i[s] = opts[s]) : e[s] && e[s](opts[s]);
-		}
-		return i;
+	const panel = player.node.showCards;
+	panel.replaceChildren();
+	if (!cards.length) {
+		panel.hide();
+		return;
 	}
+	const xinsha = lib.config.extension_十周年UI_newDecadeStyle === "othersOff";
+	const rows = xinsha ? Math.min(5, cards.length) : 5;
+	for (let index = 0; index < rows; index++) {
+		const card = cards[index];
+		const label = document.createElement("div");
+		label.className = "handcard";
+		if (card) {
+			const name = xinsha ? xinshaCardShortName(card) : (lib.translate[card.name] || "").slice(0, 2);
+			label.textContent = name;
+			if (xinsha && name.length > 2) label.style.setProperty("--name-length", String(Array.from(name).length));
+		}
+		panel.appendChild(label);
+	}
+	if (xinsha && cards.length >= 5) {
+		const dots = document.createElement("div");
+		dots.className = "handcard-more";
+		dots.setAttribute("aria-label", "更多手牌");
+		panel.appendChild(dots);
+	}
+	panel.show();
 }
 function a() {
 	const refer = (e || (e = window.decadeUI), e).boundsCaches.arena;

@@ -1,178 +1,80 @@
-/**
- * 宝宝杀风格 - 技能按钮样式
- * 对应原 shoushaUI/skill/main5.css
- */
-
-/* 右手布局 */
-#arena[data-right-layout="on"] > .skill-control,
-#arena > .skill-control {
-	max-width: 200px;
-	bottom: 0px;
-	right: 160px;
-	z-index: 0;
+/* TableSelfSeatUI: 技能每列最多四项，主动技排在被动技前。 */
+body[data-style="babysha"] #arena> :is(.skill-control, .skill-controlzuoshou) {
+	position: absolute;
+	bottom: 3px;
+	right: 181px;
+	max-width: 310px;
+	z-index: 5;
 }
 
-/* 左手布局 */
-#arena[data-right-layout="off"] > .skill-control,
-#arena > .skill-controlzuoshou {
-	max-width: 200px;
-	bottom: 0px;
-	left: 190px;
-	z-index: 0;
+body[data-style="babysha"] #arena[data-right-layout="off"]> :is(.skill-control, .skill-controlzuoshou) {
+	right: auto;
+	left: 148px;
 }
 
-.skill-control div,
-.skill-controlzuoshou div {
+body[data-style="babysha"] :is(.skill-control, .skill-controlzuoshou)>.combined {
 	position: relative;
+	display: grid;
+	grid-auto-flow: column;
+	grid-template-rows: repeat(var(--baby-skill-rows, 1), 42px);
+	grid-auto-columns: 75px;
+	direction: rtl;
+	width: max-content;
+	max-width: 310px;
 }
 
-.skill-control .skillitem,
-.skill-controlzuoshou .skillitem {
-	float: right;
+body[data-style="babysha"] #arena[data-right-layout="off"] .combined {
+	direction: ltr;
+}
+
+body[data-style="babysha"] :is(.skill-control, .skill-controlzuoshou)>.combined.scroll-enabled {
+	max-width: 150px;
+	overflow-x: auto;
+	scrollbar-width: thin;
+}
+
+body[data-style="babysha"] :is(.combined > .enable-skill, .combined > .trigger-skill, .baby_skill_box) {
+	position: relative;
+	box-sizing: border-box;
+	display: grid;
+	place-items: center;
+	width: 75px;
+	height: 42px;
+	margin: 0;
+	padding: 0 5px;
+	border: 0;
+	background: url("../../../image/ui/baby/skillBDBtnBg.png") center / 100% 100% no-repeat;
+	box-shadow: none;
+	color: #faf7e9;
+	font-size: 16.5px;
+	line-height: 1;
+	text-shadow: none;
+	text-align: center;
+	direction: ltr;
 	white-space: nowrap;
-	color: #f5d78e;
-	font-size: 18px;
 }
 
-.skill-control > div,
-.skill-controlzuoshou > div {
-	display: flex;
-	flex-wrap: wrap-reverse;
-	flex-direction: row-reverse;
+body[data-style="babysha"] .combined>.enable-skill {
+	background-image: url("../../../image/ui/baby/skillZDBtn_disabled.png");
+	color: #797979;
 }
 
-.skill-control > div::after,
-.skill-controlzuoshou > div::after {
-	content: "";
-	display: block;
-	clear: both;
+body[data-style="babysha"] .combined>.enable-skill:is(.usable, .select) {
+	background-image: url("../../../image/ui/baby/skillZDBtn_normal.png");
+	color: #d48128;
 }
 
-/* 右手布局 */
-#arena[data-right-layout="on"] > .skill-control .combined,
-.skill-control .combined {
-	height: auto;
-	width: auto;
-	display: flex;
-	flex-direction: column;
-	align-items: flex-end;
-	margin-right: 5px;
-	flex-wrap: wrap-reverse;
-	max-height: 150px;
+body[data-style="babysha"] .combined>.enable-skill.select {
+	filter: brightness(1.1);
 }
 
-#arena[data-right-layout="on"] > .skill-control .combined.scroll-enabled,
-.skill-control .combined.scroll-enabled {
-	flex-direction: row;
-	flex-wrap: wrap;
-	justify-content: flex-end;
-	max-height: 140px;
-	overflow-y: auto;
-	overflow-x: hidden;
-}
-
-/* 左手布局 */
-#arena[data-right-layout="off"] > .skill-control .combined,
-.skill-controlzuoshou .combined {
-	height: auto;
-	width: auto;
-	display: flex;
-	flex-direction: column;
-	align-items: flex-start;
-	margin-left: 5px;
-	flex-wrap: wrap-reverse;
-	max-height: 150px;
-}
-
-#arena[data-right-layout="off"] > .skill-control .combined.scroll-enabled,
-.skill-controlzuoshou .combined.scroll-enabled {
-	flex-direction: row;
-	flex-wrap: wrap;
-	justify-content: flex-start;
-	max-height: 140px;
-	overflow-y: auto;
-	overflow-x: hidden;
-}
-
-/* 主动技样式 */
-.skill-control > .combined > .skillitem.enable-skill,
-.skill-controlzuoshou > .combined > .skillitem.enable-skill {
-	margin: 3px 4px;
-	width: 75px;
-	height: 30px;
-	line-height: 30px;
-	text-align: center;
-	font-size: 20px;
-	color: #f7f5e7;
-	font-family: "yuanli";
-	font-weight: 500;
-	background-image: url("../../assets/skill/baby/btnnhs1.png");
-	background-size: 100% 100%;
-	text-shadow:
-		0.3px 0px 1.8px #332c18,
-		0.3px 0px 1.8px #332c18,
-		0.3px 0px 1.8px #332c18;
-}
-
-.skill-control > .combined > .skillitem.enable-skill.select,
-.skill-controlzuoshou > .combined > .skillitem.enable-skill.select {
-	background-image: url("../../assets/skill/baby/btnnhs2.png");
-	filter: brightness(1.2);
-}
-
-.skill-control > .combined > .skillitem.enable-skill:not(.usable):not(.select),
-.skill-controlzuoshou > .combined > .skillitem.enable-skill:not(.usable):not(.select) {
-	filter: grayscale(100%);
-}
-
-/* 限定技样式 */
-.skill-control > .combined > .xiandingji.enable-skill,
-.skill-controlzuoshou > .combined > .xiandingji.enable-skill {
-	margin: 3px 4px;
-	width: 75px;
-	height: 30px;
-	line-height: 30px;
-	text-align: center;
-	color: #f7f5e7;
-	font-family: "yuanli";
-	font-weight: 500;
-	font-size: 20px;
-	background-image: url("../../assets/skill/baby/btnnhs1.png");
-	background-size: 100% 100%;
-	text-shadow:
-		0.3px 0px 1.8px #332c18,
-		0.3px 0px 1.8px #332c18,
-		0.3px 0px 1.8px #332c18;
-}
-
-.skill-control > .combined > .xiandingji.enable-skill.select,
-.skill-controlzuoshou > .combined > .xiandingji.enable-skill.select {
-	background-image: url("../../assets/skill/baby/btnnhs2.png");
-}
-
-.skill-control > .combined > .xiandingji.enable-skill:not(.usable):not(.select),
-.skill-controlzuoshou > .combined > .xiandingji.enable-skill:not(.usable):not(.select) {
-	filter: grayscale(100%);
-}
-
-/* 被动技样式 */
-.skill-control > .combined > .skillitem.trigger-skill,
-.skill-controlzuoshou > .combined > .skillitem.trigger-skill {
-	margin: 3px 4px;
-	width: 75px;
-	height: 30px;
-	line-height: 30px;
-	text-align: center;
-	font-size: 18px;
-	color: #f7f5e7;
-	font-family: "yuanli";
-	font-weight: 500;
-	background-image: url("../../assets/skill/baby/btnnhs3.png");
-	background-size: 100% 100%;
-	text-shadow:
-		0.3px 0px 1.8px #332c18,
-		0.3px 0px 1.8px #332c18,
-		0.3px 0px 1.8px #332c18;
+body[data-style="babysha"] .baby-skill-type-icon {
+	position: absolute;
+	top: 1.5px;
+	left: 1.5px;
+	width: 21px;
+	height: 21px;
+	pointer-events: none;
 }
 
 /* 技能标记区 */
@@ -186,7 +88,7 @@
 	align-items: center;
 }
 
-.skillMarks > .skillMarkItem {
+.skillMarks>.skillMarkItem {
 	--h: 19px;
 	width: 21px !important;
 	height: 21px !important;
@@ -214,7 +116,7 @@
 	color: #888;
 }
 
-.skillMarkItem + .skillMarkItem {
+.skillMarkItem+.skillMarkItem {
 	margin-top: 1px;
 }
 

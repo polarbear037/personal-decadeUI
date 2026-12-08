@@ -1,0 +1,137 @@
+{
+  "scope": "真实Online按钮状态函数、CSS、原APNG；事件为夹具输入；不代表完整Electron牌局或手机实机",
+  "results": [
+    {
+      "environment": {
+        "name": "desktop",
+        "width": 1100,
+        "height": 760,
+        "dpr": 1,
+        "zoom": 1,
+        "scale": 1
+      },
+      "geometry": [
+        {
+          "type": "active",
+          "width": 1.2191780821917808,
+          "height": 1.484375,
+          "pointerEvents": "none",
+          "image": "url(\"http://127.0.0.1:7877/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/ui/assets/skill/online/fx_UI_AnNIu_ZhuDong_play_dynamic.png\")",
+          "z": "1",
+          "labelZ": "2"
+        },
+        {
+          "type": "passive",
+          "width": 1.1153846153846154,
+          "height": 1.2678571428571428,
+          "pointerEvents": "none",
+          "image": "url(\"http://127.0.0.1:7877/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/ui/assets/skill/online/fx_UI_AnNIu_BeiDong_new_play_dynamic.png\")",
+          "z": "1",
+          "labelZ": "2"
+        }
+      ],
+      "visible": 16497,
+      "motion": 229,
+      "errors": []
+    },
+    {
+      "environment": {
+        "name": "zoom",
+        "width": 1100,
+        "height": 760,
+        "dpr": 1,
+        "zoom": 1.3,
+        "scale": 1
+      },
+      "geometry": [
+        {
+          "type": "active",
+          "width": 1.2191301369863012,
+          "height": 1.484,
+          "pointerEvents": "none",
+          "image": "url(\"http://127.0.0.1:7877/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/ui/assets/skill/online/fx_UI_AnNIu_ZhuDong_play_dynamic.png\")",
+          "z": "1",
+          "labelZ": "2"
+        },
+        {
+          "type": "passive",
+          "width": 1.1153846153846154,
+          "height": 1.2676,
+          "pointerEvents": "none",
+          "image": "url(\"http://127.0.0.1:7877/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/ui/assets/skill/online/fx_UI_AnNIu_BeiDong_new_play_dynamic.png\")",
+          "z": "1",
+          "labelZ": "2"
+        }
+      ],
+      "visible": 27951,
+      "motion": 397,
+      "errors": []
+    },
+    {
+      "environment": {
+        "name": "mobile",
+        "width": 844,
+        "height": 390,
+        "dpr": 3,
+        "zoom": 0.65,
+        "scale": 1
+      },
+      "geometry": [
+        {
+          "type": "active",
+          "width": 1.2190479452054794,
+          "height": 1.484,
+          "pointerEvents": "none",
+          "image": "url(\"http://127.0.0.1:7877/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/ui/assets/skill/online/fx_UI_AnNIu_ZhuDong_play_dynamic.png\")",
+          "z": "1",
+          "labelZ": "2"
+        },
+        {
+          "type": "passive",
+          "width": 1.1153846153846154,
+          "height": 1.2671696428571428,
+          "pointerEvents": "none",
+          "image": "url(\"http://127.0.0.1:7877/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/ui/assets/skill/online/fx_UI_AnNIu_BeiDong_new_play_dynamic.png\")",
+          "z": "1",
+          "labelZ": "2"
+        }
+      ],
+      "visible": 7004,
+      "motion": 97,
+      "errors": []
+    },
+    {
+      "environment": {
+        "name": "transform",
+        "width": 1100,
+        "height": 760,
+        "dpr": 1,
+        "zoom": 1,
+        "scale": 0.8
+      },
+      "geometry": [
+        {
+          "type": "active",
+          "width": 1.2191780821917808,
+          "height": 1.484375,
+          "pointerEvents": "none",
+          "image": "url(\"http://127.0.0.1:7877/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/ui/assets/skill/online/fx_UI_AnNIu_ZhuDong_play_dynamic.png\")",
+          "z": "1",
+          "labelZ": "2"
+        },
+        {
+          "type": "passive",
+          "width": 1.1153846153846154,
+          "height": 1.2678571428571428,
+          "pointerEvents": "none",
+          "image": "url(\"http://127.0.0.1:7877/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/ui/assets/skill/online/fx_UI_AnNIu_BeiDong_new_play_dynamic.png\")",
+          "z": "1",
+          "labelZ": "2"
+        }
+      ],
+      "visible": 10566,
+      "motion": 143,
+      "errors": []
+    }
+  ]
+}

@@ -16,6 +16,7 @@ function a(baseGain) {
 					for (let e = 0; e < card.vanishtag.length; e++) "_" != card.vanishtag[e][0] && card.vanishtag.splice(e--, 1);
 				} else cards.splice(d--, 1);
 			}
+			let gainAnimation;
 			const _dui = window.decadeUI,
 				gainTo = function (cards, nodelay) {
 					const famousWugu = lib.config.extension_十周年UI_newDecadeStyle === "othersOff" && window.leiYijiangTableUI?.hasWuguGain(cards, player);
@@ -45,7 +46,9 @@ function a(baseGain) {
 						),
 						!0 !== nodelay
 							? setTimeout(
-									function (player) {
+									async function (player) {
+										// game_speed缩短原生计时，不应让连续得牌越过尚未起播/飞完的上一批。
+										if (gainAnimation) await gainAnimation;
 										(player.update(), game.resume());
 									},
 									get.delayx(400, 400) + 66,
@@ -53,21 +56,23 @@ function a(baseGain) {
 								)
 							: player.update());
 				};
-			if ("draw" == event.animate) (game.pause(), gainTo(cards), player.$draw(cards.length));
+			if ("draw" == event.animate) (game.pause(), gainTo(cards), gainAnimation = player.$draw(cards.length));
 			else if ("gain" == event.animate) (game.pause(), gainTo(cards), player.$gain(cards, event.log));
-			else if ("gain2" == event.animate || "draw2" == event.animate) (game.pause(), gainTo(cards), player.$gain2(cards, event.log));
+			else if ("gain2" == event.animate || "draw2" == event.animate) (game.pause(), gainTo(cards), gainAnimation = player.$gain2(cards, event.log));
 			else if ("give" == event.animate || "giveAuto" == event.animate) {
 				(game.pause(), gainTo(cards));
 				const a = event.losing_map;
+				const flights = [];
 				if ("give" == event.animate)
 					for (const e in a) {
-						(_status.connectMode ? lib.playerOL : game.playerMap)[e].$give(a[e][0], player, event.log);
+						flights.push((_status.connectMode ? lib.playerOL : game.playerMap)[e].$give(a[e][0], player, event.log));
 					}
 				else
 					for (const e in a) {
 						const i = (_status.connectMode ? lib.playerOL : game.playerMap)[e];
-						(a[e][1].length && i.$giveAuto(a[e][1], player, event.log), a[e][2].length && i.$give(a[e][2], player, event.log));
+						(a[e][1].length && flights.push(i.$giveAuto(a[e][1], player, event.log)), a[e][2].length && flights.push(i.$give(a[e][2], player, event.log)));
 					}
+				if (flights.some(flight => flight?.then)) gainAnimation = Promise.all(flights);
 			} else if ("function" == typeof event.animate) {
 				const a = event.animate(event);
 				(game.pause(),

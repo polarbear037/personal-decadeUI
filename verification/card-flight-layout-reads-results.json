@@ -1,0 +1,41 @@
+{
+  "result": {
+    "controls": [
+      {
+        "style": "onlineUI",
+        "reads": 0
+      },
+      {
+        "style": "othersOff",
+        "reads": 0
+      },
+      {
+        "style": "on",
+        "reads": 12
+      },
+      {
+        "style": "off",
+        "reads": 12
+      }
+    ],
+    "stayleft": "static",
+    "lines": [
+      {
+        "style": "online",
+        "innerTextReads": 0,
+        "text": "请选择\n一张杀\n第二行"
+      },
+      {
+        "style": "xinsha",
+        "innerTextReads": 0,
+        "text": "请选择一张杀\n第二行"
+      },
+      {
+        "style": "off",
+        "innerTextReads": 12,
+        "text": "原生提示"
+      }
+    ]
+  },
+  "errors": []
+}

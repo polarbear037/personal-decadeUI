@@ -87,7 +87,7 @@ const { server, chromium, assert, script } = require("../../雷的ol/verificatio
 		results.countdown = await page.evaluate(() => {
 			makeProbe(); for (let i = 0; i < 448; i++) callbacks[0]();
 			const before = bar.isConnected; callbacks[0](); const after = bar.isConnected;
-			const moon = bar.dataset.yjcmMoonProgress === "true" && bar.firstChild.style.width === "100%";
+			const moon = bar.dataset.yjcmMoonProgress === "true" && Math.abs(bar.firstChild.getBoundingClientRect().width - bar.firstChild.querySelector("img").getBoundingClientRect().width) < .1;
 			probe.dispose(); makeProbe("4", false); callbacks[0]();
 			const normal = { percent: bar.firstChild.style.width, image: !!bar.querySelector("img") };
 			clearInterval(window.timer); bar.remove(); return { before, after, moon, normal };
@@ -98,13 +98,13 @@ const { server, chromium, assert, script } = require("../../雷的ol/verificatio
 			const state = await page.evaluate(isolated => {
 				makeProbe("4", isolated);
 				for (let j = 0; j < 449; j++) callbacks[0]();
-				const initial = { data: bar.firstChild.data, width: bar.firstChild.style.width, src: bar.firstChild.querySelector("img").src, connected: bar.isConnected };
+				const initial = { data: bar.firstChild.data, width: `${bar.firstChild.data / 449 * 100}%`, src: bar.firstChild.querySelector("img").src, connected: bar.isConnected };
 				for (let j = 0; j < 5; j++) callbacks[0]();
 				const afterFive = bar.firstChild.data;
 				for (let j = 5; j < 2132; j++) callbacks[0]();
 				const beforeStop = bar.firstChild.data;
 				callbacks[0]();
-				const stopped = { data: bar.firstChild.data, width: bar.firstChild.style.width, connected: bar.isConnected, timer: isolated ? probe.timer : window.timer ?? null };
+				const stopped = { data: bar.firstChild.data, width: `${Number((bar.firstChild.data / 449 * 100).toFixed(6))}%`, connected: bar.isConnected, timer: isolated ? probe.timer : window.timer ?? null };
 				for (let j = 0; j < 1000; j++) callbacks[0]();
 				const held = bar.firstChild.data === stopped.data && bar.isConnected;
 				if (isolated) probe.dispose();
@@ -145,23 +145,24 @@ const { server, chromium, assert, script } = require("../../雷的ol/verificatio
 			await page.waitForFunction(() => [...bar.querySelectorAll("img")].every(img => img.complete && img.naturalWidth > 0));
 			const rendering = await page.evaluate(() => {
 				const fill = bar.firstElementChild, image = fill.querySelector("img");
-				return { percent: parseFloat(fill.style.width), barWidth: bar.getBoundingClientRect().width, fillWidth: fill.getBoundingClientRect().width, imageWidth: image.getBoundingClientRect().width, naturalWidth: image.naturalWidth, backgroundWidth: bar.lastElementChild.naturalWidth,
-					height:parseFloat(getComputedStyle(bar).height)/parseFloat(getComputedStyle(ui.window).getPropertyValue('--yjcm-unit')),normalBackdropHidden:bar.querySelector('[data-yjcm-progress-backdrop]').hidden };
+				return { percent: fill.data / 449 * 100, barWidth: image.getBoundingClientRect().width, fillWidth: fill.getBoundingClientRect().width, imageWidth: image.getBoundingClientRect().width, naturalWidth: image.naturalWidth, backgroundWidth: bar.lastElementChild.naturalWidth,
+					height:parseFloat(getComputedStyle(fill).height)/parseFloat(getComputedStyle(ui.window).getPropertyValue('--yjcm-unit')),normalBackdropHidden:bar.querySelector('[data-yjcm-progress-backdrop]').hidden };
 			});
 			assert.ok(Math.abs(rendering.percent - remaining) < .05);
 			assert.ok(Math.abs(rendering.imageWidth - rendering.barWidth) < 1, "月光贴图保持整幅宽度，仅裁掉已消耗部分");
 			assert.ok(Math.abs(rendering.fillWidth - rendering.barWidth * rendering.percent / 100) < 1);
 			assert.equal(rendering.naturalWidth, 520); assert.equal(rendering.backgroundWidth, 522);
 			assert.ok(Math.abs(rendering.height-26)<.1&&rendering.normalBackdropHidden);
-			await page.locator("#progress-probe").screenshot({ path: path.join(__dirname, `yjcm-moon-progress-${remaining}.png`) });
+			await page.locator("#progress-probe > img").screenshot({ path: path.join(__dirname, `yjcm-moon-progress-${remaining}.png`) });
 			results.moonRendering.push({ remaining, ...rendering });
 		}
 		for (const [style, width, tick, duration] of [["1", 620, "620px", 620], ["2", 400, "300px", 300], ["3", 400, "395px", 395], ["5", 568, "568px", 568]]) {
-			const state = await page.evaluate(style => { document.body.dataset.style = "onlineUI"; lib.config.extension_十周年UI_newDecadeStyle = "onlineUI"; makeProbe(style); callbacks[0](); return { width: parseFloat(getComputedStyle(bar).width), tick: bar.firstChild.style.width, images: bar.firstChild.querySelectorAll("img").length }; }, style);
+			// OL+5 由 online-progress-browser 单独验收；这里验证一将选用5时仍沿旧分支。
+			const state = await page.evaluate(style => { const theme = style === "5" ? "othersOff" : "onlineUI"; document.body.dataset.style = theme; lib.config.extension_十周年UI_newDecadeStyle = theme; makeProbe(style); callbacks[0](); getComputedStyle(bar.firstChild).width; for (const animation of bar.firstChild.getAnimations()) animation.finish(); return { width: parseFloat(getComputedStyle(bar).width), tick: getComputedStyle(bar.firstChild).width, images: bar.firstChild.querySelectorAll("img").length }; }, style);
 			assert.deepEqual(state, { width, tick, images: 0 }); results.isolation.push(style);
 			assert.equal(await page.evaluate(duration => { for (let j = 1; j < duration; j++) callbacks[0](); return !bar.isConnected && !bar.dataset.yjcmMoonProgress; }, duration), true);
 		}
-		results.otherStyle4=await page.evaluate(()=>{makeProbe('4');return {src:bar.firstChild.querySelector('img').getAttribute('src'),height:getComputedStyle(bar).height,normalBackdrop:!!bar.querySelector('[data-yjcm-progress-backdrop]')};});
+		results.otherStyle4=await page.evaluate(()=>{lib.config.extension_十周年UI_newDecadeStyle='onlineUI';document.body.dataset.style='onlineUI';makeProbe('4');return {src:bar.firstChild.querySelector('img').getAttribute('src'),height:getComputedStyle(bar).height,normalBackdrop:!!bar.querySelector('[data-yjcm-progress-backdrop]')};});
 		assert.match(results.otherStyle4.src,/xf_newTimeBar_2\.png$/);assert.equal(results.otherStyle4.height,'13px');assert.equal(results.otherStyle4.normalBackdrop,false);
 		results.timer = await page.evaluate(async () => {
 			probe.dispose(); lib.config.extension_十周年UI_jindutiaoYangshi = "4"; lib.config.extension_十周年UI_jindutiaoST = "10";

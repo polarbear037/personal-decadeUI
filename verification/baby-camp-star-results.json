@@ -1,0 +1,206 @@
+{
+  "rows": [
+    {
+      "zoom": 1,
+      "level": "one",
+      "dead": false,
+      "left": 36,
+      "playerLeft": 40,
+      "padding": 4,
+      "origin": "content-box",
+      "positions": "14px 36px"
+    },
+    {
+      "zoom": 1,
+      "level": "two",
+      "dead": false,
+      "left": 136,
+      "playerLeft": 140,
+      "padding": 4,
+      "origin": "content-box, content-box",
+      "positions": "9px 36px, 19px 36px"
+    },
+    {
+      "zoom": 1,
+      "level": "three",
+      "dead": false,
+      "left": 236,
+      "playerLeft": 240,
+      "padding": 4,
+      "origin": "content-box, content-box, content-box",
+      "positions": "14px 36px, 4px 34px, 24px 34px"
+    },
+    {
+      "zoom": 1,
+      "level": "four",
+      "dead": false,
+      "left": 336,
+      "playerLeft": 340,
+      "padding": 4,
+      "origin": "content-box, content-box, content-box, content-box",
+      "positions": "9px 36px, 19px 36px, 0px 30px, 28px 30px"
+    },
+    {
+      "zoom": 1,
+      "level": "five",
+      "dead": false,
+      "left": 436,
+      "playerLeft": 440,
+      "padding": 4,
+      "origin": "content-box, content-box, content-box, content-box, content-box",
+      "positions": "14px 36px, 4px 34px, 24px 34px, -4px 27px, 32px 27px"
+    },
+    {
+      "zoom": 1,
+      "level": "one",
+      "dead": true,
+      "left": 39.91375732421875,
+      "playerLeft": 43.91375732421875,
+      "padding": 4,
+      "origin": "content-box",
+      "positions": "14px 36px"
+    },
+    {
+      "zoom": 1,
+      "level": "two",
+      "dead": true,
+      "left": 138.60960388183594,
+      "playerLeft": 142.60960388183594,
+      "padding": 4,
+      "origin": "content-box, content-box",
+      "positions": "9px 36px, 19px 36px"
+    },
+    {
+      "zoom": 1,
+      "level": "three",
+      "dead": true,
+      "left": 238.60960388183594,
+      "playerLeft": 242.60960388183594,
+      "padding": 4,
+      "origin": "content-box, content-box, content-box",
+      "positions": "14px 36px, 4px 34px, 24px 34px"
+    },
+    {
+      "zoom": 1,
+      "level": "four",
+      "dead": true,
+      "left": 338.609619140625,
+      "playerLeft": 342.609619140625,
+      "padding": 4,
+      "origin": "content-box, content-box, content-box, content-box",
+      "positions": "9px 36px, 19px 36px, 0px 30px, 28px 30px"
+    },
+    {
+      "zoom": 1,
+      "level": "five",
+      "dead": true,
+      "left": 435.3902587890625,
+      "playerLeft": 439.3902587890625,
+      "padding": 4,
+      "origin": "content-box, content-box, content-box, content-box, content-box",
+      "positions": "14px 36px, 4px 34px, 24px 34px, -4px 27px, 32px 27px"
+    },
+    {
+      "zoom": 1.5,
+      "level": "one",
+      "dead": false,
+      "left": 54,
+      "playerLeft": 60,
+      "padding": 4,
+      "origin": "content-box",
+      "positions": "14px 36px"
+    },
+    {
+      "zoom": 1.5,
+      "level": "two",
+      "dead": false,
+      "left": 204,
+      "playerLeft": 210,
+      "padding": 4,
+      "origin": "content-box, content-box",
+      "positions": "9px 36px, 19px 36px"
+    },
+    {
+      "zoom": 1.5,
+      "level": "three",
+      "dead": false,
+      "left": 354,
+      "playerLeft": 360,
+      "padding": 4,
+      "origin": "content-box, content-box, content-box",
+      "positions": "14px 36px, 4px 34px, 24px 34px"
+    },
+    {
+      "zoom": 1.5,
+      "level": "four",
+      "dead": false,
+      "left": 504,
+      "playerLeft": 510,
+      "padding": 4,
+      "origin": "content-box, content-box, content-box, content-box",
+      "positions": "9px 36px, 19px 36px, 0px 30px, 28px 30px"
+    },
+    {
+      "zoom": 1.5,
+      "level": "five",
+      "dead": false,
+      "left": 654,
+      "playerLeft": 660,
+      "padding": 4,
+      "origin": "content-box, content-box, content-box, content-box, content-box",
+      "positions": "14px 36px, 4px 34px, 24px 34px, -4px 27px, 32px 27px"
+    },
+    {
+      "zoom": 1.5,
+      "level": "one",
+      "dead": true,
+      "left": 49.37519836425781,
+      "playerLeft": 55.37519836425781,
+      "padding": 4,
+      "origin": "content-box",
+      "positions": "14px 36px"
+    },
+    {
+      "zoom": 1.5,
+      "level": "two",
+      "dead": true,
+      "left": 201.3751220703125,
+      "playerLeft": 207.3751220703125,
+      "padding": 4,
+      "origin": "content-box, content-box",
+      "positions": "9px 36px, 19px 36px"
+    },
+    {
+      "zoom": 1.5,
+      "level": "three",
+      "dead": true,
+      "left": 352.0391845703125,
+      "playerLeft": 358.0391845703125,
+      "padding": 4,
+      "origin": "content-box, content-box, content-box",
+      "positions": "14px 36px, 4px 34px, 24px 34px"
+    },
+    {
+      "zoom": 1.5,
+      "level": "four",
+      "dead": true,
+      "left": 502.0391845703125,
+      "playerLeft": 508.0391845703125,
+      "padding": 4,
+      "origin": "content-box, content-box, content-box, content-box",
+      "positions": "9px 36px, 19px 36px, 0px 30px, 28px 30px"
+    },
+    {
+      "zoom": 1.5,
+      "level": "five",
+      "dead": true,
+      "left": 652.0391845703125,
+      "playerLeft": 658.0391845703125,
+      "padding": 4,
+      "origin": "content-box, content-box, content-box, content-box, content-box",
+      "positions": "14px 36px, 4px 34px, 24px 34px, -4px 27px, 32px 27px"
+    }
+  ],
+  "errors": [],
+  "otherStyles": 5
+}

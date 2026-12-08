@@ -3,6 +3,7 @@ import { element as element } from "../utils/element.js";
 import { updatePlayerOutcropAvatar as updatePlayerOutcropAvatar } from "./outcropAvatar.js";
 import { getResourceUrl } from "../core/resourcePaths.js";
 import { openOnlineHandCards } from "./online-hand-cards.js";
+import { syncBabySeat } from "./player-element.js";
 function i(base) {
 	return function (character, character2) {
 		(base.lib.element.player.$init.apply(this, arguments), (this.doubleAvatar = void 0 !== (character2 && lib.character[character2])));
@@ -66,6 +67,7 @@ function i(base) {
 			requestAnimationFrame(() => player.decadeUI_updateShowCards());
 		}
 		(window.decadeModule?.prefixMark && (window.decadeModule.prefixMark.showPrefixMark(character, this), character2 && this.doubleAvatar && window.decadeModule.prefixMark.showPrefixMark(character2, this)), this.node.seat || (this.node.seat = element.create("seat", this)), this.decadeUI_updateShowCards());
+		syncBabySeat(this);
 		const outcropStyle = lib.config.extension_十周年UI_outcropSkin;
 		return (outcropStyle && "off" !== outcropStyle && updatePlayerOutcropAvatar(this, outcropStyle), this);
 	};

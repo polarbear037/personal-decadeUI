@@ -1,0 +1,23 @@
+{
+  "rows": [
+    {
+      "touch": false,
+      "synchronousReads": 12,
+      "frameReads": 13,
+      "callTime": 0.19999999552965164,
+      "readsAfterDispose": 0,
+      "eventUnchanged": true,
+      "selectionUnchanged": true
+    },
+    {
+      "touch": true,
+      "synchronousReads": 12,
+      "frameReads": 13,
+      "callTime": 0.4000000059604645,
+      "readsAfterDispose": 0,
+      "eventUnchanged": true,
+      "selectionUnchanged": true
+    }
+  ],
+  "errors": []
+}

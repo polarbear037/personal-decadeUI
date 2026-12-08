@@ -1,0 +1,347 @@
+[
+  {
+    "at": 86504.59999999963,
+    "added": [
+      {
+        "id": 5,
+        "name": "wuxie"
+      },
+      {
+        "id": 6,
+        "name": "sha"
+      },
+      {
+        "id": 7,
+        "name": "tao"
+      },
+      {
+        "id": 8,
+        "name": "sha"
+      }
+    ],
+    "styles": [
+      {
+        "id": 5,
+        "effects": [
+          {
+            "id": "",
+            "start": null,
+            "time": 0,
+            "type": "CSSTransition",
+            "duration": 400
+          }
+        ]
+      },
+      {
+        "id": 6,
+        "effects": [
+          {
+            "id": "",
+            "start": null,
+            "time": 0,
+            "type": "CSSTransition",
+            "duration": 400
+          }
+        ]
+      },
+      {
+        "id": 7,
+        "effects": [
+          {
+            "id": "",
+            "start": null,
+            "time": 0,
+            "type": "CSSTransition",
+            "duration": 400
+          }
+        ]
+      },
+      {
+        "id": 8,
+        "effects": [
+          {
+            "id": "",
+            "start": null,
+            "time": 0,
+            "type": "CSSTransition",
+            "duration": 400
+          }
+        ]
+      }
+    ],
+    "maxProgressSpread": 0
+  },
+  {
+    "at": 87155.29999999981,
+    "added": [
+      {
+        "id": 9,
+        "name": "shan"
+      },
+      {
+        "id": 10,
+        "name": "shan"
+      },
+      {
+        "id": 11,
+        "name": "baiyin"
+      },
+      {
+        "id": 12,
+        "name": "shunshou"
+      }
+    ],
+    "styles": [
+      {
+        "id": 9,
+        "effects": [
+          {
+            "id": "",
+            "start": null,
+            "time": 0,
+            "type": "CSSTransition",
+            "duration": 400
+          }
+        ]
+      },
+      {
+        "id": 10,
+        "effects": [
+          {
+            "id": "",
+            "start": null,
+            "time": 0,
+            "type": "CSSTransition",
+            "duration": 400
+          }
+        ]
+      },
+      {
+        "id": 11,
+        "effects": [
+          {
+            "id": "",
+            "start": null,
+            "time": 0,
+            "type": "CSSTransition",
+            "duration": 400
+          }
+        ]
+      },
+      {
+        "id": 12,
+        "effects": [
+          {
+            "id": "",
+            "start": null,
+            "time": 0,
+            "type": "CSSTransition",
+            "duration": 400
+          }
+        ]
+      }
+    ],
+    "maxProgressSpread": 0
+  },
+  {
+    "at": 87648.79999999981,
+    "added": [
+      {
+        "id": 3,
+        "name": "qilin"
+      },
+      {
+        "id": 13,
+        "name": "hualiu"
+      },
+      {
+        "id": 14,
+        "name": "lebu"
+      },
+      {
+        "id": 15,
+        "name": "tao"
+      }
+    ],
+    "styles": [
+      {
+        "id": 3,
+        "effects": [
+          {
+            "id": "xinsha-hand-motion",
+            "start": null,
+            "time": 0,
+            "type": "Animation",
+            "duration": 266.6666666666667
+          }
+        ]
+      },
+      {
+        "id": 13,
+        "effects": [
+          {
+            "id": "",
+            "start": null,
+            "time": 0,
+            "type": "CSSTransition",
+            "duration": 400
+          }
+        ]
+      },
+      {
+        "id": 14,
+        "effects": [
+          {
+            "id": "",
+            "start": null,
+            "time": 0,
+            "type": "CSSTransition",
+            "duration": 400
+          }
+        ]
+      },
+      {
+        "id": 15,
+        "effects": [
+          {
+            "id": "",
+            "start": null,
+            "time": 0,
+            "type": "CSSTransition",
+            "duration": 400
+          }
+        ]
+      }
+    ],
+    "maxProgressSpread": 0.2873298039215686,
+    "worst": {
+      "t": 192.09999999962747,
+      "cards": [
+        {
+          "id": 3,
+          "y": -18.1092,
+          "effects": [
+            {
+              "id": "xinsha-hand-motion",
+              "start": 278543.9000000004,
+              "time": 172.29999999966594,
+              "type": "Animation",
+              "duration": 266.6666666666667
+            }
+          ]
+        },
+        {
+          "id": 13,
+          "y": -91.3783,
+          "effects": [
+            {
+              "id": "",
+              "start": 278549.5419999997,
+              "time": 166.6580000002682,
+              "type": "CSSTransition",
+              "duration": 400
+            }
+          ]
+        },
+        {
+          "id": 14,
+          "y": -91.3783,
+          "effects": [
+            {
+              "id": "",
+              "start": 278549.5419999997,
+              "time": 166.6580000002682,
+              "type": "CSSTransition",
+              "duration": 400
+            }
+          ]
+        },
+        {
+          "id": 15,
+          "y": -91.3783,
+          "effects": [
+            {
+              "id": "",
+              "start": 278549.5419999997,
+              "time": 166.6580000002682,
+              "type": "CSSTransition",
+              "duration": 400
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "at": 88129.19999999925,
+    "added": [
+      {
+        "id": 16,
+        "name": "shan"
+      },
+      {
+        "id": 17,
+        "name": "wuxie"
+      },
+      {
+        "id": 18,
+        "name": "dawan"
+      },
+      {
+        "id": 19,
+        "name": "sha"
+      }
+    ],
+    "styles": [
+      {
+        "id": 16,
+        "effects": [
+          {
+            "id": "",
+            "start": null,
+            "time": 0,
+            "type": "CSSTransition",
+            "duration": 400
+          }
+        ]
+      },
+      {
+        "id": 17,
+        "effects": [
+          {
+            "id": "",
+            "start": null,
+            "time": 0,
+            "type": "CSSTransition",
+            "duration": 400
+          }
+        ]
+      },
+      {
+        "id": 18,
+        "effects": [
+          {
+            "id": "",
+            "start": null,
+            "time": 0,
+            "type": "CSSTransition",
+            "duration": 400
+          }
+        ]
+      },
+      {
+        "id": 19,
+        "effects": [
+          {
+            "id": "",
+            "start": null,
+            "time": 0,
+            "type": "CSSTransition",
+            "duration": 400
+          }
+        ]
+      }
+    ],
+    "maxProgressSpread": 0
+  }
+]

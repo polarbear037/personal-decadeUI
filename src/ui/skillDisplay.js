@@ -1,12 +1,11 @@
 import { lib, game, get } from "noname";
-import { isDoubleCharacterMode as isDoubleCharacterMode } from "./characterBackground.js";
 const ONLINE_CONVERSION_ICON_ROOT = "extension/十周年UI/ui/assets/skill/online";
 
 function getConversionDisplaySrc(state) {
 	if (lib.config.extension_十周年UI_newDecadeStyle === "onlineUI") {
 		return `${lib.assetURL}${ONLINE_CONVERSION_ICON_ROOT}/skillitem_yinyang_${state === "yang" ? "bg" : "bg_1"}.png`;
 	}
-	return `extension/十周年UI/ui/assets/skill/baby/${state === "yang" ? "mark_yanghs.png" : "mark_yinghs.png"}`;
+	return `${lib.assetURL}extension/十周年UI/image/ui/baby/SeatSate_${state === "yang" ? "Yang" : "Yin"}.png`;
 }
 
 function bindConversionIconUpdates() {
@@ -42,18 +41,21 @@ function t() {
 				o = r.filter(e => {
 					const t = getSkillName(e);
 					return !a.has(t) && (a.add(t), !0);
-				}),
-				s = i.getBoundingClientRect().left < window.innerWidth / 2,
-				c = isDoubleCharacterMode(),
-				d = c ? 135 : 75,
-				p = document.createDocumentFragment();
-			(o.forEach((e, t) => {
-				const n = document.createElement("div");
-				((n.className = "baby_skill"), Object.assign(n.style, { position: "absolute", bottom: 35 * t + 30 + "px", zIndex: "102", left: s ? `${i.offsetWidth + (c ? 65 : 10)}px` : "", right: s ? "" : `${i.offsetWidth + d}px` }));
+				});
+			if (!o.length) return;
+			const seat = player.getBoundingClientRect();
+			const arena = player.parentElement.getBoundingClientRect();
+			const leftHalf = seat.left + seat.width / 2 < arena.left + arena.width / 2;
+			const topRow = seat.top - arena.top < 10;
+			const panel = document.createElement("div");
+			panel.className = "baby_skill";
+			panel.dataset.side = leftHalf !== topRow ? "right" : "left";
+			// 原版其他座位只展示前四项，人物介绍仍可查看完整技能列表。
+			o.slice(0, 4).forEach(e => {
 				const r = document.createElement("div");
 				((r.className = "baby_skill_box"),
 					(r.dataset.skill = e),
-					(r.textContent = getSkillName(e).slice(0, 2)),
+					(r.textContent = lib.translate[e + "_ab"] || getSkillName(e)),
 					(r.style.cursor = "pointer"),
 					r.addEventListener("click", t => {
 						var n;
@@ -76,17 +78,16 @@ function t() {
 									popup.contains(e.target) || (popup.remove(), document.removeEventListener("click", closeHandler));
 								};
 								setTimeout(() => document.addEventListener("click", closeHandler), 100);
-							})(e, t.target));
-					}),
-					n.appendChild(r));
+							})(e, t.currentTarget));
+					}));
 				const a = ((skill, player) => {
 					const info = get.info(skill);
 					if (!info) return null;
-					if (info.limited) return "xiandingjihs.png";
-					if (info.juexingji) return "juexingjihs.png";
+					if (info.limited) return player.awakenedSkills.includes(skill) ? "SeatSate_XianDing_Grey.png" : "SeatSate_XianDing.png";
+					if (info.juexingji) return player.awakenedSkills.includes(skill) ? "SeatSate_JueXing_Grey.png" : "SeatSate_JueXing.png";
 					if (get.is.zhuanhuanji(skill, player)) {
 						const markNode = player?.node?.xSkillMarks?.querySelector(`.skillMarkItem.zhuanhuanji[data-id="${skill}"]`);
-						return markNode?.classList.contains("yin") ? "mark_yinghs.png" : "mark_yanghs.png";
+						return markNode?.classList.contains("yin") ? "SeatSate_Yin.png" : "SeatSate_Yang.png";
 					}
 					return null;
 				})(e, player);
@@ -96,13 +97,14 @@ function t() {
 						icon.className = "baby_skill_conversion_mark";
 						const markNode = player?.node?.xSkillMarks?.querySelector(`.skillMarkItem.zhuanhuanji[data-id="${e}"]`);
 						icon.src = getConversionDisplaySrc(markNode?.classList.contains("yin") ? "yin" : "yang");
-					} else icon.src = `extension/十周年UI/ui/assets/skill/baby/${a}`;
-					Object.assign(icon.style, { position: "absolute", top: "3px", right: "-15px", width: "16px", height: "16px", zIndex: "103" });
-					n.appendChild(icon);
+					} else icon.src = `${lib.assetURL}extension/十周年UI/image/ui/baby/${a}`;
+					icon.classList.add("baby-skill-type-icon");
+					icon.alt = "";
+					r.appendChild(icon);
 				}
-				p.appendChild(n);
-			}),
-				i.parentNode.appendChild(p), bindConversionIconUpdates());
+				panel.appendChild(r);
+			});
+			player.appendChild(panel);
 		},
 		updateSkillArray = (player, skill, add = !0) => {
 			if (getAllPlayersCount() > 5 || !i(skill, player)) return;
@@ -124,7 +126,9 @@ function t() {
 		const original = lib.element.player[event];
 		"function" == typeof original &&
 			(lib.element.player[event] = function (...args) {
-				(original.apply(this, args), refreshPlayerSkills(this));
+				const result = original.apply(this, args);
+				refreshPlayerSkills(this);
+				return result;
 			});
 	});
 	const origAdd = lib.element.player.addSkill,

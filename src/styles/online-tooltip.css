@@ -95,6 +95,13 @@ body[data-style="onlineUI"] .decade-official-skill-tooltip::before {
 	border-image: url("../../image/ui/tooltip/tip_bg.png") 29 29 29 31 fill stretch;
 }
 
+/* 合成完成后整体绘制，保留加载期间的原底图与全部原始透明度。 */
+body[data-style="onlineUI"] .decade-official-tooltip[style*="--scale9-background"]::before {
+	border: 0;
+	border-image: none;
+	background: var(--scale9-background) center / 100% 100% no-repeat;
+}
+
 body[data-style="onlineUI"] .decade-tooltip-scroll {
 	position: absolute;
 	left: 16px;

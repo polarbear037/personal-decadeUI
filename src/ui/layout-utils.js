@@ -1,4 +1,5 @@
-import "noname";
+import { lib } from "noname";
+import { clearXinshaHandMotion } from "./handcard-motion-xinsha.js";
 function getDrawStackStart(count, bounds) {
 	bounds.check();
 	const cardCount = Math.max(1, count),
@@ -8,6 +9,11 @@ function getDrawStackStart(count, bounds) {
 	return { spacing, x: startX, y: startY, scale: bounds.cardScale };
 }
 function t(cards, boundsCaches, options) {
+	// 同一实体牌再次抽回时是一次新入手，不能沿用上一次在手牌区的重排记录。
+	// 否则旧牌走266.67ms WAAPI、新牌走400ms CSS，同批手气卡会分成两种速度。
+	if ((window.decadeUI?.config?.newDecadeStyle ?? lib.config.extension_十周年UI_newDecadeStyle) === "othersOff") {
+		for (const card of cards) clearXinshaHandMotion(card);
+	}
 	const bounds = boundsCaches.hand;
 	bounds.check();
 	const pw = bounds.width,

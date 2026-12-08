@@ -200,7 +200,7 @@
 #arena > .hand-tip,
 #arena > .hand-tip-info,
 #arena > .hand-tip span {
-	font-size: 17px !important;
+	font-size: var(--hand-tip-font-size, 17px) !important;
 	font-family: "yuanli" !important;
 	bottom: var(--hand-tip-bottom, calc(20% + 10px)) !important;
 }

@@ -325,6 +325,37 @@
 	pointer-events: none;
 }
 
+body[data-style="onlineUI"] .skill-control .skill-xianding-effect {
+	position: absolute;
+	left: 50%;
+	top: 50%;
+	transform: translate(-50%, -50%);
+	width: calc(100% * 141 / 146);
+	height: calc(100% * 60 / 64);
+	pointer-events: none;
+	z-index: 1;
+}
+
+/* 已用按钮的底图、文字和角标变灰，限定技光效保留原色。 */
+body[data-style="onlineUI"] .skill-control .xiandingji.enable-skill:not(.usable, .select, .skill-actively-resolving):has(> .skill-xianding-effect) {
+	background-image: none;
+	filter: none;
+}
+
+body[data-style="onlineUI"] .skill-control .xiandingji.enable-skill:not(.usable, .select, .skill-actively-resolving):has(> .skill-xianding-effect)::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: url("../../assets/skill/online/btnnOL5.png") center / 100% 100% no-repeat;
+	filter: grayscale(1);
+	pointer-events: none;
+	z-index: -1;
+}
+
+body[data-style="onlineUI"] .skill-control .xiandingji.enable-skill:not(.usable, .select, .skill-actively-resolving):has(> .skill-xianding-effect) > :not(.skill-xianding-effect) {
+	filter: grayscale(1);
+}
+
 /* 转换技图片样式 */
 .skill-zhuanhuanji-img {
 	position: absolute;
@@ -340,6 +371,31 @@
 	position: relative;
 	z-index: 2;
 	pointer-events: none;
+}
+
+/* 主被动遮罩由技能栏状态统一控制，原始 APNG 自带循环。 */
+body[data-style="onlineUI"] .skill-control .has-skill-usability-fx[data-skill-button-effect]::before {
+	content: "";
+	position: absolute;
+	left: 50%;
+	top: 50%;
+	transform: translate(-50%, -50%);
+	background-size: 100% 100%;
+	background-repeat: no-repeat;
+	pointer-events: none;
+	z-index: 1;
+}
+
+body[data-style="onlineUI"] .skill-control .has-skill-usability-fx[data-skill-button-effect="active"]::before {
+	width: calc(100% * 178 / 146);
+	height: calc(100% * 95 / 64);
+	background-image: url("../../assets/skill/online/fx_UI_AnNIu_ZhuDong_play_dynamic.png");
+}
+
+body[data-style="onlineUI"] .skill-control .has-skill-usability-fx[data-skill-button-effect="passive"]::before {
+	width: calc(100% * 145 / 130);
+	height: calc(100% * 71 / 56);
+	background-image: url("../../assets/skill/online/fx_UI_AnNIu_BeiDong_new_play_dynamic.png");
 }
 
 .skill-control>.combined>.skillitem.enable-skill,

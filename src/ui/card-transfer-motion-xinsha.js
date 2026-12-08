@@ -1,4 +1,57 @@
-import { game, lib } from "noname";
+import { game, lib, _status } from "noname";
+
+const pendingBatches = new Set();
+let monitorFrame = 0;
+
+function monitorBatches() {
+	monitorFrame = 0;
+	for (const batch of pendingBatches) {
+		if (_status.over || document.hidden || lib.config.extension_十周年UI_newDecadeStyle !== "othersOff" ||
+			batch.player.isConnected === false || !batch.cards.some(card => card.isConnected)) batch.cancel();
+	}
+	if (pendingBatches.size) monitorFrame = requestAnimationFrame(monitorBatches);
+}
+
+// 在排入下一绘制帧时就返回完成通知；gain 的等待不能先于真正起播到期。
+export function queueXinshaCardsToSeat(cards, player, decadeUI, fromSelf = false) {
+	if (player === game.me || lib.config.extension_十周年UI_newDecadeStyle !== "othersOff") {
+		decadeUI.queueNextFrameTick(() => moveXinshaCardsToSeat(cards, player, decadeUI, fromSelf));
+		return;
+	}
+	let resolve;
+	const completion = new Promise(done => { resolve = done; });
+	const batch = { cards, player, done: false, motion: null };
+	const finish = () => {
+		if (batch.done) return;
+		batch.done = true;
+		pendingBatches.delete(batch);
+		clearTimeout(batch.timeout);
+		document.removeEventListener("visibilitychange", onVisibility);
+		if (!pendingBatches.size && monitorFrame) { cancelAnimationFrame(monitorFrame); monitorFrame = 0; }
+		resolve();
+	};
+	batch.cancel = () => {
+		if (batch.done) return;
+		batch.motion?.cancel();
+		for (const card of cards) if (card.isConnected) card.remove();
+		finish();
+	};
+	const onVisibility = () => { if (document.hidden) batch.cancel(); };
+	document.addEventListener("visibilitychange", onVisibility);
+	// 动画被第三方暂停或绘制队列失效时仍须释放本次得牌等待。
+	batch.timeout = setTimeout(batch.cancel, 10000);
+	pendingBatches.add(batch);
+	if (!monitorFrame) monitorFrame = requestAnimationFrame(monitorBatches);
+	decadeUI.queueNextFrameTick(() => {
+		if (batch.done) return;
+		const failed = error => { console.error("[十周年UI] 得牌飞行动画失败", error); batch.cancel(); };
+		try {
+			batch.motion = moveXinshaCardsToSeat(cards, player, decadeUI, fromSelf);
+			Promise.resolve(batch.motion).then(finish, failed);
+		} catch (error) { failed(error); }
+	});
+	return completion;
+}
 
 // MoveCardController.defaultAction：本人移出18/30秒，其他来源13/30秒，均为EaseSineIn。
 // 仅承载飞向其他座位的副本；本人入手、处理区和装备仍走各自路径。
@@ -29,24 +82,38 @@ export function moveXinshaCardsToSeat(cards, player, decadeUI, fromSelf = false)
 		const animation = card.animate(frames, { duration, easing: "linear", fill: "both" });
 		animation.id = "xinsha-seat-card-motion";
 		animation.pause(); animation.currentTime = 0;
+		let complete;
+		const completion = new Promise(resolve => { complete = resolve; });
 		// 由真实动画完成启动淡出；墙钟定时器可能早于WAAPI最后一帧，不能并行倒计时删牌。
 		animation.onfinish = () => {
-			animation.onfinish = null;
+			animation.onfinish = animation.oncancel = null;
 			animation.cancel();
-			if (card.isConnected) decadeUI.delayRemoveCards([card], 100, 220);
+			try { if (card.isConnected) decadeUI.delayRemoveCards([card], 100, 220); }
+			finally { complete(); }
 		};
-		return { card, animation };
+		animation.oncancel = () => { if (card.isConnected) card.remove(); complete(); };
+		return { card, animation, complete, completion };
 	});
 	// 保留首个可见帧，不让同步结算先消耗飞行时间；一批副本共用一个起播时钟。
 	requestAnimationFrame(() => {
 		const now = performance.now();
-		for (const { card, animation } of animations) {
+		for (const { card, animation, complete } of animations) {
 			if (!card.isConnected || lib.config.extension_十周年UI_newDecadeStyle !== "othersOff") {
-				animation.onfinish = null; animation.cancel();
+				animation.onfinish = animation.oncancel = null; animation.cancel(); complete();
 				if (card.isConnected) card.remove();
 				continue;
 			}
 			animation.play(); animation.startTime = now;
 		}
 	});
+	const completion = Promise.all(animations.map(state => state.completion));
+	completion.cancel = () => {
+		for (const { card, animation, complete } of animations) {
+			animation.onfinish = animation.oncancel = null;
+			animation.cancel();
+			if (card.isConnected) card.remove();
+			complete();
+		}
+	};
+	return completion;
 }

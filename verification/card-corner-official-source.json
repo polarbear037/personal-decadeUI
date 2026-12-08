@@ -1,0 +1,102 @@
+{
+  "date": "2026-11-28",
+  "apk": {
+    "name": "yoka.game_g_android_4.0.3.7.apk",
+    "sha256": "14e6a8e34c3afa255315bd0db9f1a7951eaf0fb2d99c6666fffbc1b0002ef976"
+  },
+  "main": {
+    "member": "assets/cache/https.__web.sanguosha.com_220_sgsolApp/217defbb",
+    "containerSha256": "e91aaac21db63c15512e6116d8ed6bf43cd2b63854e3c5cf25358c1d7bd23d06",
+    "nestedMember": "main.sgs",
+    "sha256": "96d15864277953305d37aa7098762ba849ee4e1aa3c518544f1e61d1825142ee"
+  },
+  "reaEvidenceIds": [
+    "ev_b41f553e89d74366c99610447671a8efec6a80280c49ea4b6854cca43999ce4d",
+    "ev_0253e410cd620c2282ebca4149805e7f75fcb3c0d21605bbec04da680d545dc8"
+  ],
+  "source": {
+    "class": "fNs extends Iji",
+    "rangeUnicodeCodePoints": [
+      22607301,
+      22640220
+    ],
+    "excerpts": {
+      "cardSize": "M_CARD_SIZE\",new Laya.Rectangle(0,0,126,174)",
+      "setCardFace": "SetCardFace(t){let i=!0;if(t||(i=!1),this.resetNewCardFace(),null==this.theCard)this.bmpFace.texture=CG.GetEmptyTextrue(this.emptyRes);else if(this.theCard.IsEmpty){let s=\"cardBack_0\";if(t&&i){let i=t.CardBackId;qz.I().GetCardFaceVOByIdAndType(i,ox.BACK)&&(s=\"cardBack_\"+i)}this.bmpFace.texture=Kkt.GetRes(s)}else{let s=null;this.isNewCardUI?s=this.getCardFaceBaseTexture(i?t:null):this.theCard.IsYiCard?s=Kkt.GetRes(\"WuTianWuJie_png\"):(s=Kkt.GetRes(this.theCard.ResName+\"_png\"),s||(s=Kkt.GetRes(\"card_mask_1\"))),s||(s=Kkt.GetRes(\"cardBack_0\"),s&&(s.width=hF.M_CARD_SIZE.width,s.height=hF.M_CARD_SIZE.height)),this.bmpFace.texture=s,this.updateNewCardFace()}}",
+      "getCardFaceBaseTexture": "getCardFaceBaseTexture(t){let i=null;if(t){let s=t.CardFaceId;qz.I().GetCardFaceVOByIdAndType(s,ox.FACE)&&s&&(i=Kkt.GetRes(\"cardFace_\"+s))}return i||(i=Kkt.GetRes(\"cardFace_0\")),i}",
+      "cardSetter": "set Card(t){this.size(hF.M_CARD_SIZE.width,hF.M_CARD_SIZE.height),Laya.superSetter(fNs,this,\"Card\",t),this.ClearAllTag(),this.bmpFace.size(hF.M_CARD_SIZE.width,hF.M_CARD_SIZE.height),this.changeToolTip(),this.isWindowCardUI&&(this.NeedToolTip=!0),this.UpdateCardEnhance(),this.RefreshCarriedMark(),ot.I().on(ot.CARRIED_CARD_MARK_CHANGED,this,this.RefreshCarriedMark)}",
+      "createChildren": "createChildren(){this.size(hF.M_CARD_SIZE.width,hF.M_CARD_SIZE.height),this.bmpFace=new xZt(CG.GetEmptyTextrue(this.emptyRes)),this.bmpFlower=new xZt(CG.GetEmptyTextrue(this.emptyRes)),this.bmpNumber=new xZt(CG.GetEmptyTextrue(this.emptyRes)),this.bmpFace.mouseEnabled=!0,this.bmpPokerFace=new xZt(CG.GetEmptyTextrue(this.emptyRes)),this.bmpPokerFace.name=\"bmpPokerFace\",this.bmpPokerFace.visible=!1,this.bmpFace2=new xZt(CG.GetEmptyTextrue(this.emptyRes)),this.bmpFace2.name=\"bmpFace2\",this.bmpFace2.Anchors(0,0),this.bmpFace2.visible=!1,this.bmpNormalName=new xZt(CG.GetEmptyTextrue(this.emptyRes)),this.bmpNormalName.name=\"bmpNormalName\",this.bmpNormalName.Anchors(0,0),this.bmpNormalName.visible=!1,this.bmpName=new xZt(CG.GetEmptyTextrue(this.emptyRes)),this.bmpName.name=\"bmpName\",this.bmpName.Anchors(0,0),this.bmpName.visible=!1,this.addDrawChild(this.bmpFace),this.addDrawChild(this.bmpFlower),this.addDrawChild(this.bmpNumber),this.addDrawChild(this.bmpPokerFace),this.addDrawChild(this.bmpFace2),this.addDrawChild(this.bmpNormalName),this.addDrawChild(this.bmpName),this.crowdedTxt=$zt.Create(this,\"\",24,\"#000000\",28,125,null,!1,1,\"#FCF7DC\"),this.crowdedTxt.wordWrap=!0,this.crowdedTxt.align=\"center\",this.crowdedTxt.valign=\"top\",this.crowdedTxt.Anchors(.5,.5),this.crowdedTxt.posInteger(15,115),this.crowdedTxt.visible=!1,this.addDrawChild(this.crowdedTxt)}",
+      "roundMaskDefaults": "class xZt extends AH{constructor(){super(arguments.length>0&&void 0!==arguments[0]?arguments[0]:null),Bkt(this,\"_cornerRadius\",0),Bkt(this,\"_cornerRadiusTL\",0),Bkt(this,\"_cornerRadiusTR\",0),Bkt(this,\"_cornerRadiusBL\",0),Bkt(this,\"_cornerRadiusBR\",0),Bkt(this,\"_maskDirty\",!1),Bkt(this,\"needRollShowTip\",!0),this.buttonMode=!1}",
+      "roundMaskGuard": "updateRoundMask(){if(this.initRoundMask(),!this._roundMask)return;this._maskDirty=!1;if(!(this._cornerRadius>0||this._cornerRadiusTL>0||this._cornerRadiusTR>0||this._cornerRadiusBL>0||this._cornerRadiusBR>0)||this.width<=0||this.height<=0)return this._roundMask.parent&&this._roundMask.removeSelf(),void(this.render&&this.render.mask&&(this.render.mask=null));this.render&&!this._roundMask.parent&&this.render.addChild(this._roundMask),this._roundMask.pos(0,0),this._roundMask.size(this.width,this.height),this._roundMask.graphics.clear(),this.drawRoundMask(),this.render&&(this.render.mask=this._roundMask)}",
+      "drawFullTexture": "drawTexture(){let t=arguments.length>0&&void 0!==arguments[0]?arguments[0]:-1;if(!this._texture)return;this._needChangeGrid&&this.changeGridTextures();let i=this.cmds?this.cmds.length:0;if(this._texture.width,this._texture.height,this._sizeGrid&&this._sizeGrid.length>=4)var s=this._sizeGrid[0],e=this._sizeGrid[1],h=this._sizeGrid[2],r=this._sizeGrid[3];if(!this.gridTextures||this.gridTextures.length<9||!this.isSetWidth||!this.isSetHeight||this._rWidth.value<r+e||this._rHeight.value<s+h)return this.delDrawCmd(1),i=this.cmds?this.cmds.length:0,i>0?this.updateSingleTexture(this.cmds[0],this._texture,this.renderX,this.renderY,this.width,this.height,!1):this.drawSingleTexture(this._texture,this.renderX,this.renderY,this.width,this.height,t,!1),void this.requestRenderRefresh();if(i<=0){if(-1==t){let i=this.render.graphi"
+    }
+  },
+  "atlas": {
+    "url": "/res/assets/cards/cards.atlas",
+    "member": "assets/cache/https.__web.sanguosha.com_220_sgsolApp/bec0945b",
+    "sha256": "05b9af853ebedb66ad46a96bc02885e7088951f1cde4f3ec9844762c78d98f58",
+    "frame": {
+      "frame": {
+        "h": 174,
+        "idx": 0,
+        "w": 126,
+        "x": 0,
+        "y": 0
+      },
+      "sourceSize": {
+        "h": 174,
+        "w": 126
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0
+      }
+    }
+  },
+  "texture": {
+    "url": "/res/assets/cards/cards.png",
+    "member": "assets/cache/https.__web.sanguosha.com_220_sgsolApp/ba0005aa",
+    "sha256": "fb38a94f9c5d61573a4355ca4eb5a31114ad2786b99794393fb482a197573d9a",
+    "bottomCenterRgba": [
+      0,
+      0,
+      0,
+      80
+    ]
+  },
+  "observed": [
+    "原版直接把完整cardFace_*纹理赋给bmpFace，按126x174绘制。",
+    "fNs及其Iji父类未设置clipRect/scrollRect，fNs未启用xZt圆角遮罩，AH绘制路径使用完整纹理。",
+    "当前APK默认底图最后一行中心像素为RGBA(0,0,0,80)，图集frame和sourceSize均为126x174。",
+    "当前窗口裁切规则已撤回，牌面clip-path恢复none；素材文件未修改。"
+  ],
+  "decision": "保留素材中的暗边，只保留此前去除宿主CSS额外border和box-shadow的修复。",
+  "limitations": [
+    "未运行官方Android客户端，只核验当前APK静态代码与资源。",
+    "当前APK内置cardFace_0及6至11，本机使用的cardFace_5未在该图集中找到；不宣称本地cardFace_5与当前APK素材逐像素相同。",
+    "是否为了立体感属于对美术意图的推断；代码可直接证明原版保留完整底图和半透明暗边。"
+  ],
+  "currentWindow": {
+    "style": "onlineUI",
+    "cards": [
+      {
+        "name": "sha",
+        "shadow": "none",
+        "faceClip": "none",
+        "maskClip": "none"
+      },
+      {
+        "name": "shan",
+        "shadow": "none",
+        "faceClip": "none",
+        "maskClip": "none"
+      },
+      {
+        "name": "jiedao",
+        "shadow": "none",
+        "faceClip": "none",
+        "maskClip": "none"
+      }
+    ]
+  }
+}

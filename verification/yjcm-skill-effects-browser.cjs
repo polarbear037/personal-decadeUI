@@ -5,7 +5,11 @@ const { server, chromium, seed } = require("./online-player-tips-browser.cjs");
 const { dependencies } = require("./xinsha-prompt-engine.cjs");
 
 (async () => {
-	const style = process.argv.includes("--online") ? "onlineUI" : "othersOff";
+	if (process.argv.includes("--online")) {
+		require('./online-skill-apng-browser.cjs');
+		return;
+	}
+	const style = "othersOff";
 	const mobile = process.argv.includes("--mobile");
 	const artifactStyle = style + (mobile ? "-mobile" : "");
 	Object.assign(seed, { mode: "identity", characters: ["standard"], cards: ["standard", "extra"], extension_十周年UI_newDecadeStyle: style, phonelayout: true, touchscreen: false });

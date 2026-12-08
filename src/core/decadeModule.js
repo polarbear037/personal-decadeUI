@@ -27,7 +27,10 @@ function r() {
 			const style = a("newDecadeStyle", "on"),
 				styleIndex = n.indexOf(style);
 			document.body.setAttribute("data-style", style);
+			this.css(`${decadeUIPath}src/styles/dialog-baby-frame.css`);
+			this.css(`${decadeUIPath}src/styles/baby-timing.css`);
 			if (style === "othersOff") this.css(`${decadeUIPath}ui/styles/fonts-xinsha.css`);
+			if (style === "babysha") this.css(`${decadeUIPath}ui/styles/fonts-baby.css`);
 			if (style === "othersOff") this.css(`${decadeUIPath}src/styles/xinsha-faction-dialog.css`);
 			["extension", "decadeLayout", "card", "meihua", "online-faction-dialog", "online-hand-cards"].forEach(name => this.css(`${decadeUIPath}src/styles/${getStyleFile(name, style)}`));
 			(this.css(`${decadeUIPath}src/styles/player${-1 !== styleIndex ? styleIndex + 1 : 2}.css`), this.css(`${decadeUIPath}src/styles/${getStyleFile("equip", style)}`), this.css(`${decadeUIPath}src/styles/${getStyleFile("layout", style)}`), a("meanPrettify", !1) && (ui.css.decadeMenu = this.css(`${decadeUIPath}src/styles/menu.css`)), await this.js(`${decadeUIPath}src/libs/spine.js`));

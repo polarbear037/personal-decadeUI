@@ -1,0 +1,43 @@
+{
+  "updated": "body[data-style=\"babysha\"] .player > .camp-wrap > .camp-border { --baby-star: url(\"../../image/ui/baby/seatminiStar.png\"); inset: 0px 0px 0px -4px; background-repeat: no-repeat; background-size: 8px 8px; transition-property: none; padding-left: 4px; background-origin: content-box; }",
+  "unchanged": {
+    "event": true,
+    "players": true,
+    "hand": true,
+    "selected": true
+  },
+  "visiblePlayers": [
+    {
+      "name": "hl_nian_dongzhuo",
+      "level": "five"
+    },
+    {
+      "name": "jin_zhouchu",
+      "level": "one"
+    },
+    {
+      "name": "simahui",
+      "level": "three"
+    },
+    {
+      "name": "ol_quancong",
+      "level": "two"
+    },
+    {
+      "name": "shen_zhugeliang",
+      "level": "two"
+    },
+    {
+      "name": "dm_lvbu",
+      "level": "two"
+    },
+    {
+      "name": "ol_sb_yuanshao",
+      "level": "one"
+    },
+    {
+      "name": "clan_wanglun",
+      "level": "one"
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+--- a/utils/optionListBeautify.js
++++ b/utils/optionListBeautify.js
+@@ -10,6 +10,38 @@
+     if (tagged) return [tagged[1], tagged[2]];
+     const split = /^[^：:<]{1,20}[：:]/.exec(prompt);
+     return split ? [split[0].slice(0, -1), prompt.slice(split[0].length)] : [prompt, ''];
++}
++
++function optionSourceTitle(event, lib, get) {
++    const seen = new Set();
++    while (event && !seen.has(event) && seen.size < 32) {
++        seen.add(event);
++        const name = typeof event.name === 'string' ? event.name.replace(/_(?:cost|backup)$/, '') : '';
++        if (/^chooseCharacter/.test(name) || /^(?:game|phase|phaseLoop|phaseZhunbei|phaseJudge|phaseDraw|phaseUse|phaseDiscard|phaseJieshu)$/.test(name)) break;
++        // 普通牌结算到此为止，不能借用发动该牌的外层技能。
++        if (name === 'useCard' || name === 'respond' || event.type === 'card') {
++            const card = event.card?.name || name;
++            return lib.card?.[card] && lib.translate?.[card] ? get.translation(card) : '';
++        }
++        for (const value of [event.sourceSkill, event.skill, event.hsskill, event.hiddenSkill, event.logSkill, name]) {
++            const id = Array.isArray(value) ? value[0] : value;
++            if (typeof id !== 'string') continue;
++            const base = id.replace(/_(?:cost|backup)$/, '');
++            if (!lib.skill?.[base]) continue;
++            const source = get.sourceSkillFor?.(base) || base;
++            const title = get.skillTranslation?.(source, event.player) || lib.translate?.[source];
++            if (title && (title !== source || lib.translate?.[source])) return title;
++        }
++        try { event = event.getParent?.() || event.parent; }
++        catch { event = event.parent; }
++    }
++    return '';
++}
++
++function optionPromptParts(prompt, fallback, event, lib, get) {
++    const [title, hint] = promptParts(prompt, fallback);
++    const source = optionSourceTitle(event, lib, get);
++    return source ? [source, hint || event.prompt2 || (prompt && title !== source ? title : '')] : [title, hint];
+ }
+ 
+ function controlChoices(event, get) {
+@@ -146,9 +178,9 @@
+ }
+ 
+ // 自定义文本、多选仍由本体处理点击、校验和确认；这里只移动原节点并换展示容器。
+-function mountNativeOptionList(event, ui) {
++function mountNativeOptionList(event, ui, lib, get) {
+     const dialog = event.dialog;
+-    const [title, hint] = promptParts(event.createDialog[0], '请选择一项');
++    const [title, hint] = optionPromptParts(event.createDialog[0], '请选择一项', event, lib, get);
+     const close = openOptionList(ui.window, {
+         title, hint: hint || event.prompt2,
+         rows: dialog.buttons.map(native => ({ native })), nativeButtons: true,
+@@ -212,7 +244,7 @@
+         const model = controlChoices(event, get);
+         if (!model) return false;
+         if (!await ready() || !eligible(event) || event.finished) return false;
+-        const [title, hint] = promptParts(event.prompt, '请选择一项');
++        const [title, hint] = optionPromptParts(event.prompt, '请选择一项', event, lib, get);
+         event.controls = model.controls;
+         await present(event, { title, hint: hint || event.prompt2, rows: model.rows, cancel: model.controls.includes('cancel2') }, row => {
+             ui.click.dialogcontrol.call({ link: row?.control ?? 'cancel2' });
+@@ -237,7 +269,7 @@
+         if (text && (get.select(event.selectButton).some(count => count !== 1) || event.filterOk || event.custom?.replace?.button || event.custom?.add?.button || event.custom?.add?.confirm)) {
+             await runNative();
+             if (event.result || event.finished || _status.event !== event || !_status.paused) return true;
+-            const close = mountNativeOptionList(event, ui);
++            const close = mountNativeOptionList(event, ui, lib, get);
+             try { await game.pause(); } finally { close(); }
+             return true;
+         }
+@@ -250,7 +282,7 @@
+             description: skills ? get.skillInfoTranslation(native.link, player) : Array.isArray(items[0][index]) ? items[0][index][1] : items[0][index],
+             disabled: event.filterButton ? !event.filterButton(native, player) : false,
+         }));
+-        const [title, hint] = promptParts(prompt, '选择技能');
++        const [title, hint] = optionPromptParts(prompt, '选择技能', event, lib, get);
+         const wutian = event.getParent('wutian')?.name === 'wutian';
+         if (event.onfree) lib.init.onfree();
+         try {
