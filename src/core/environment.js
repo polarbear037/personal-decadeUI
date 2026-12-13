@@ -1,4 +1,4 @@
-import { lib } from "noname";
+import { lib, ui } from "noname";
 import { initializeUiSizeSettings } from "../config/handlers/ui-size-handlers.js";
 import { SVG_NS as SVG_NS, CLIP_PATHS as CLIP_PATHS } from "./constants.js";
 function n() {
@@ -9,6 +9,17 @@ function n() {
 	});
 }
 function i(ctx) {
+	if (typeof ui.create.cardTempName === "function") {
+		const original = ui.create.cardTempName;
+		ui.create.cardTempName = function (card, applyNode) {
+			const node = (applyNode || card)?._tempName;
+			// 本体首次创建图片背景时会追加牌名，先清除十周年UI写入的旧文字。
+			if (lib.config.cardtempname === "image" && node?.classList.contains("temp-name") && !node.querySelector("div")) {
+				node.textContent = "";
+			}
+			return original.apply(this, arguments);
+		};
+	}
 	if (window.get) {
 		if ("function" == typeof window.get.cardsetion) {
 			const t = window.get.cardsetion;

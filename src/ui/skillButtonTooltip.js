@@ -56,7 +56,7 @@ class t {
 				if (i.prompt) {
 					if (typeof i.prompt === "function") {
 						try {
-							const s = i.prompt(player, skillName);
+							const s = i.prompt(get.event(), player);
 							"string" == typeof s && s && (str = s);
 						} catch (s) {
 							console.warn(`执行技能 ${skillName} 的 prompt 函数时出错:`, s);

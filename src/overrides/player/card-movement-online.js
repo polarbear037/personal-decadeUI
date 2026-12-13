@@ -1892,6 +1892,7 @@ function isExpansionGiveTo(target) {
 }
 
 function playerThrow(cards, time, record, nosource) {
+	if (cards == null) return;
 	let itemtype;
 	const duiMod = cards.duiMod && game.me == this && !nosource;
 	if (typeof cards == "number") {
@@ -1908,6 +1909,8 @@ function playerThrow(cards, time, record, nosource) {
 			if (evt.card.suit == "none") card.node.suitnum.style.display = "none";
 			card.dataset.virtual = 1;
 			cards = [card];
+		} else {
+			return;
 		}
 	}
 	let card;

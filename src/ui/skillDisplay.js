@@ -27,8 +27,9 @@ function t() {
 		getAllPlayersCount = () => game.players.length + (game.dead?.length || 0),
 		i = (e, player) => {
 			if (!player || player === game.me || !lib.translate?.[e]) return !1;
-			const t = get.info(e);
-			return !t?.nopop || t.enable || e.startsWith("olhedao_tianshu_");
+			const info = lib.skill[e];
+			if (!info || info.sub || player.tempSkills?.[e]) return false;
+			return !info.nopop || info.enable || e.startsWith("olhedao_tianshu_");
 		},
 		getSkillName = skill => lib.translate?.[skill] || skill,
 		r = player => {

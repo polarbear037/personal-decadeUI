@@ -26,6 +26,7 @@ function xinshaUseThrowCards(player) {
 
 // $throwordered2逐张unshift：反向登记本次批量副本，整批左插后仍保持飞入顺序。
 function l(cards, time, broadcast, nosource) {
+	if (cards == null) return;
 	const handOrigin = cards.duiMod && game.me === this && !nosource;
 	let type = get.itemtype(cards);
 	if (typeof cards === "number") { type = "number"; cards = new Array(cards); }
@@ -38,6 +39,8 @@ function l(cards, time, broadcast, nosource) {
 			if (event.card.suit === "none") card.node.suitnum.style.display = "none";
 			card.dataset.virtual = 1;
 			cards = [card];
+		} else {
+			return;
 		}
 	}
 	const player = this, dui = a(), use = xinshaUseThrowCards(player), displayed = [];

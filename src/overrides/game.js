@@ -1,4 +1,4 @@
-import { get, game, lib, ui } from "noname";
+import { get, game, lib, ui, _status } from "noname";
 import { wrapAfter as wrapAfter } from "../utils/safeOverride.js";
 import { refreshOnlineMarkView } from "./player/marks.js";
 function a() {
@@ -52,7 +52,7 @@ function a() {
 	);
 }
 function t(player, card, targets, event, forced, logvid) {
-	const { _status: _status, ui: n } = window;
+	const n = ui;
 	if (!player && !(player = _status.event.getParent().logvid)) return;
 	const node = n.create.div(".hidden");
 	if (((node.node = {}), (logvid = logvid || get.id()), game.broadcast((player, card, targets, event, forced, logvid) => game.logv(player, card, targets, event, forced, logvid), player, card, targets, event, forced, logvid), "string" == typeof player)) {
