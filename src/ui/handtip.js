@@ -41,10 +41,10 @@ function t(t, n) {
 						return ((span.textContent = text), (span.dataset.type = type), this.appendChild(span));
 					}),
 					(tip.strokeText = function () {
-						// 两种优化提示均有明确行节点；保留行内 BR，不用 innerText 强制排版。
+						// 优化提示均有明确行节点，无需读取 innerText 触发排版。
 						const style = this.dataset.optimizedPromptStyle;
 						const text = style === "online" ? Array.from(this.children, promptText).join("\n")
-							: style === "xinsha" ? Array.from(this.children, line => line.textContent).join("\n") : this.innerText;
+							: style === "xinsha" || style === "baby" ? Array.from(this.children, line => line.textContent).join("\n") : this.innerText;
 						if (this.dataset.text !== text) this.dataset.text = text;
 					}),
 					(tip.show = function () {

@@ -430,7 +430,7 @@ animation: player-hurt 0.3s ease-out forwards;
 }
 
 /** 技能名称弹出动画 - 文字从两边飞入 */
-/* 优化提示：技能触发画布在 arena 的5层，飘字6层，全屏动画画布7层。 */
+/* 技能弹字在武将上方，低于飞往武将的卡牌副本。 */
 #arena.decadeUI[data-decade-official-player-popups="true"]>.damage.skill-popup {
 	transition: none;
 }
@@ -456,7 +456,7 @@ animation: player-hurt 0.3s ease-out forwards;
 		0 -3px 0 #000,
 		0 3px 0 #000;
 	opacity: 1;
-	z-index: 6;
+	z-index: 5;
 	pointer-events: none;
 	position: absolute;
 }

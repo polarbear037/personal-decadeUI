@@ -2,6 +2,7 @@ import { get, lib } from "noname";
 
 const EQUIP_SWEEP_NAME = "FX_PaiJu_ZhuangBei_saoguang";
 const installedApis = new WeakSet();
+const guardedSweeps = new WeakSet();
 
 function fitXinshaTurnSweep(sprite, position) {
 	const name = typeof sprite === "string" ? sprite : sprite?.name;
@@ -85,6 +86,15 @@ function fitEquipSweep(sprite, position) {
 }
 
 function installEquipSweepCompatibility() {
+	const sweep = lib.skill?._zhuangbeisaoguang_;
+	if (lib.config.extension_十周年UI_newDecadeStyle === "babysha" && sweep && !guardedSweeps.has(sweep)) {
+		const filter = sweep.filter;
+		sweep.filter = function (...args) {
+			if (lib.config.extension_十周年UI_newDecadeStyle === "babysha") return false;
+			return filter ? filter.apply(this, args) : true;
+		};
+		guardedSweeps.add(sweep);
+	}
 	const api = globalThis.skinSwitch?.chukuangWorkerApi;
 	if (!api || typeof api.playEffect !== "function" || installedApis.has(api)) return;
 	const original = api.playEffect;
@@ -92,7 +102,7 @@ function installEquipSweepCompatibility() {
 		const name = typeof sprite === "string" ? sprite : sprite?.name;
 		// 6.4.5 EquipArea.addCard / MoveCardController 没有 OL 通用入栏扫光。
 		// 标记补充的延时回调仍会到达此入口；按实际风格拦截，保留 Online 原路径。
-		if (lib.config.extension_十周年UI_newDecadeStyle === "othersOff" && name?.split("/").pop() === EQUIP_SWEEP_NAME) return;
+		if (["othersOff", "babysha"].includes(lib.config.extension_十周年UI_newDecadeStyle) && name?.split("/").pop() === EQUIP_SWEEP_NAME) return;
 		const fitted = fitXinshaTurnSweep(sprite, position) || fitOnlineArmorEffect(sprite, position) || fitEquipSweep(sprite, position);
 		return original.call(this, fitted?.sprite || sprite, fitted?.position || position, ...args);
 	};

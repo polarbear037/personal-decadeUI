@@ -1,0 +1,532 @@
+[
+  {
+    "style": "babysha",
+    "errors": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "loadSpine: [effect_baguazhen] 加载失败.",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "loadSpine: [effect_baiyinshizi] 加载失败.",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ],
+    "badAssets": [],
+    "initial": [
+      {
+        "marks": 2,
+        "icons": 2,
+        "buttons": 0
+      },
+      {
+        "marks": 2,
+        "icons": 2,
+        "buttons": 0
+      }
+    ],
+    "geometry": [
+      {
+        "player": {
+          "x": 1293.90625,
+          "y": 660.71875,
+          "w": 138.015625,
+          "h": 180
+        },
+        "marks": [
+          {
+            "x": 419.78125,
+            "y": 639.34375,
+            "w": 46.86968994140625,
+            "h": 46.875
+          },
+          {
+            "x": 468.984375,
+            "y": 639.34375,
+            "w": 46.86968994140625,
+            "h": 46.875
+          }
+        ],
+        "judges": [
+          {
+            "x": 279.15625,
+            "y": 637,
+            "w": 46.86968994140625,
+            "h": 46.875
+          },
+          {
+            "x": 326.02593994140625,
+            "y": 637,
+            "w": 46.86968994140625,
+            "h": 46.875
+          },
+          {
+            "x": 372.8956298828125,
+            "y": 637,
+            "w": 46.86968994140625,
+            "h": 46.875
+          }
+        ],
+        "icons": [
+          {
+            "x": 279.15625,
+            "y": 637,
+            "w": 46.86968994140625,
+            "h": 46.875
+          },
+          {
+            "x": 326.02593994140625,
+            "y": 637,
+            "w": 46.86968994140625,
+            "h": 46.875
+          },
+          {
+            "x": 372.62103271484375,
+            "y": 636.6337890625,
+            "w": 46.96124267578125,
+            "h": 46.966552734375
+          }
+        ],
+        "cardFaces": [
+          {
+            "before": "none",
+            "after": "none",
+            "visible": []
+          },
+          {
+            "before": "none",
+            "after": "none",
+            "visible": []
+          },
+          {
+            "before": "none",
+            "after": "none",
+            "visible": []
+          }
+        ]
+      },
+      {
+        "player": {
+          "x": 679.484375,
+          "y": 87.34375,
+          "w": 138.015625,
+          "h": 180
+        },
+        "marks": [
+          {
+            "x": 771.453125,
+            "y": 254.796875,
+            "w": 20.98858642578125,
+            "h": 20.990966796875
+          },
+          {
+            "x": 708.484375,
+            "y": 275.796875,
+            "w": 20.98858642578125,
+            "h": 20.990966796875
+          }
+        ],
+        "judges": [
+          {
+            "x": 708.453125,
+            "y": 254.796875,
+            "w": 20.98858642578125,
+            "h": 20.990966796875
+          },
+          {
+            "x": 729.4417114257812,
+            "y": 254.796875,
+            "w": 20.98858642578125,
+            "h": 20.990966796875
+          },
+          {
+            "x": 750.4302978515625,
+            "y": 254.796875,
+            "w": 20.98858642578125,
+            "h": 20.990966796875
+          }
+        ],
+        "icons": [
+          {
+            "x": 708.3301391601562,
+            "y": 254.6328887939453,
+            "w": 21.02960205078125,
+            "h": 21.031967163085938
+          },
+          {
+            "x": 729.3187255859375,
+            "y": 254.6328887939453,
+            "w": 21.02960205078125,
+            "h": 21.031967163085938
+          },
+          {
+            "x": 750.3073120117188,
+            "y": 254.6328887939453,
+            "w": 21.02960205078125,
+            "h": 21.031967163085938
+          }
+        ],
+        "cardFaces": [
+          {
+            "before": "none",
+            "after": "none",
+            "visible": []
+          },
+          {
+            "before": "none",
+            "after": "none",
+            "visible": []
+          },
+          {
+            "before": "none",
+            "after": "none",
+            "visible": []
+          }
+        ]
+      }
+    ],
+    "afterJudgeRemoval": [
+      {
+        "player": {
+          "x": 1293.90625,
+          "y": 660.71875,
+          "w": 138.015625,
+          "h": 180
+        },
+        "marks": [
+          {
+            "x": 372.90625,
+            "y": 639.34375,
+            "w": 46.86968994140625,
+            "h": 46.875
+          },
+          {
+            "x": 422.125,
+            "y": 639.34375,
+            "w": 46.86968994140625,
+            "h": 46.875
+          }
+        ],
+        "judges": [
+          {
+            "x": 279.15625,
+            "y": 637,
+            "w": 46.86968994140625,
+            "h": 46.875
+          },
+          {
+            "x": 326.02593994140625,
+            "y": 637,
+            "w": 46.86968994140625,
+            "h": 46.875
+          }
+        ],
+        "icons": [
+          {
+            "x": 279.15625,
+            "y": 637,
+            "w": 46.86968994140625,
+            "h": 46.875
+          },
+          {
+            "x": 326.02593994140625,
+            "y": 637,
+            "w": 46.86968994140625,
+            "h": 46.875
+          }
+        ],
+        "cardFaces": [
+          {
+            "before": "none",
+            "after": "none",
+            "visible": []
+          },
+          {
+            "before": "none",
+            "after": "none",
+            "visible": []
+          }
+        ]
+      },
+      {
+        "player": {
+          "x": 679.484375,
+          "y": 87.34375,
+          "w": 138.015625,
+          "h": 180
+        },
+        "marks": [
+          {
+            "x": 771.453125,
+            "y": 254.796875,
+            "w": 20.98858642578125,
+            "h": 20.990966796875
+          },
+          {
+            "x": 708.484375,
+            "y": 275.796875,
+            "w": 20.98858642578125,
+            "h": 20.990966796875
+          }
+        ],
+        "judges": [
+          {
+            "x": 708.453125,
+            "y": 254.796875,
+            "w": 20.98858642578125,
+            "h": 20.990966796875
+          },
+          {
+            "x": 729.4417114257812,
+            "y": 254.796875,
+            "w": 20.98858642578125,
+            "h": 20.990966796875
+          },
+          {
+            "x": 750.4302978515625,
+            "y": 254.796875,
+            "w": 20.98858642578125,
+            "h": 20.990966796875
+          }
+        ],
+        "icons": [
+          {
+            "x": 708.453125,
+            "y": 254.796875,
+            "w": 20.98858642578125,
+            "h": 20.990966796875
+          },
+          {
+            "x": 729.4417114257812,
+            "y": 254.796875,
+            "w": 20.98858642578125,
+            "h": 20.990966796875
+          },
+          {
+            "x": 750.4302978515625,
+            "y": 254.796875,
+            "w": 20.98858642578125,
+            "h": 20.990966796875
+          }
+        ],
+        "cardFaces": [
+          {
+            "before": "none",
+            "after": "none",
+            "visible": []
+          },
+          {
+            "before": "none",
+            "after": "none",
+            "visible": []
+          },
+          {
+            "before": "none",
+            "after": "none",
+            "visible": []
+          }
+        ]
+      }
+    ],
+    "afterSwap": {
+      "self": "0",
+      "icons": 4,
+      "marks": 4
+    },
+    "afterResize": [
+      {
+        "player": {
+          "x": 569.484375,
+          "y": 74.34375,
+          "w": 138.015625,
+          "h": 180
+        },
+        "marks": [
+          {
+            "x": 640.453125,
+            "y": 241.796875,
+            "w": 20.98858642578125,
+            "h": 20.990966796875
+          },
+          {
+            "x": 661.453125,
+            "y": 241.796875,
+            "w": 20.98858642578125,
+            "h": 20.990966796875
+          }
+        ],
+        "judges": [
+          {
+            "x": 598.453125,
+            "y": 241.796875,
+            "w": 20.98858642578125,
+            "h": 20.990966796875
+          },
+          {
+            "x": 619.4417114257812,
+            "y": 241.796875,
+            "w": 20.98858642578125,
+            "h": 20.990966796875
+          }
+        ],
+        "icons": [
+          {
+            "x": 598.453125,
+            "y": 241.796875,
+            "w": 20.98858642578125,
+            "h": 20.990966796875
+          },
+          {
+            "x": 619.4417114257812,
+            "y": 241.796875,
+            "w": 20.98858642578125,
+            "h": 20.990966796875
+          }
+        ],
+        "cardFaces": [
+          {
+            "before": "none",
+            "after": "none",
+            "visible": []
+          },
+          {
+            "before": "none",
+            "after": "none",
+            "visible": []
+          }
+        ]
+      },
+      {
+        "player": {
+          "x": 1073.90625,
+          "y": 532.03125,
+          "w": 138.015625,
+          "h": 180
+        },
+        "marks": [
+          {
+            "x": 398.09375,
+            "y": 540.015625,
+            "w": 39.9954833984375,
+            "h": 40
+          },
+          {
+            "x": 440.09375,
+            "y": 540.015625,
+            "w": 39.9954833984375,
+            "h": 40
+          }
+        ],
+        "judges": [
+          {
+            "x": 278.09375,
+            "y": 538,
+            "w": 39.9954833984375,
+            "h": 40
+          },
+          {
+            "x": 318.0892333984375,
+            "y": 538,
+            "w": 39.9954833984375,
+            "h": 40
+          },
+          {
+            "x": 358.084716796875,
+            "y": 538,
+            "w": 39.9954833984375,
+            "h": 40
+          }
+        ],
+        "icons": [
+          {
+            "x": 278.09375,
+            "y": 538,
+            "w": 39.9954833984375,
+            "h": 40
+          },
+          {
+            "x": 318.0892333984375,
+            "y": 538,
+            "w": 39.9954833984375,
+            "h": 40
+          },
+          {
+            "x": 358.084716796875,
+            "y": 538,
+            "w": 39.9954833984375,
+            "h": 40
+          }
+        ],
+        "cardFaces": [
+          {
+            "before": "none",
+            "after": "none",
+            "visible": []
+          },
+          {
+            "before": "none",
+            "after": "none",
+            "visible": []
+          },
+          {
+            "before": "none",
+            "after": "none",
+            "visible": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "style": "onlineUI",
+    "errors": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "loadSpine: [effect_baguazhen] 加载失败.",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "loadSpine: [effect_baiyinshizi] 加载失败."
+    ],
+    "badAssets": [],
+    "initial": [
+      {
+        "marks": 0,
+        "icons": 0,
+        "buttons": 0
+      },
+      {
+        "marks": 0,
+        "icons": 0,
+        "buttons": 0
+      }
+    ]
+  },
+  {
+    "style": "othersOff",
+    "errors": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "loadSpine: [effect_baiyinshizi] 加载失败.",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "loadSpine: [effect_baguazhen] 加载失败."
+    ],
+    "badAssets": [],
+    "initial": [
+      {
+        "marks": 0,
+        "icons": 0,
+        "buttons": 0
+      },
+      {
+        "marks": 0,
+        "icons": 0,
+        "buttons": 0
+      }
+    ]
+  }
+]

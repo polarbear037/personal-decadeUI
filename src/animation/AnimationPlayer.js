@@ -244,7 +244,9 @@ class t {
 				s = h.speed ?? 1;
 			((e.flipX = h.flipX), (e.flipY = h.flipY), (e.opacity = h.renderOpacity ?? 1), (i.hideSlots = h.hideSlots), i.update((delta / 1e3) * s), i.apply(e), e.updateWorldTransform(), shader.setUniform4x4f(spine.webgl.Shader.MVP_MATRIX, h.mvp.values), batcher.begin(shader), (renderer.premultipliedAlpha = h.premultipliedAlpha), (renderer.outcropMask = this.outcropMask), (renderer.unpackPremultipliedAlpha = this.unpackPremultipliedAlpha), renderer.outcropMask && ((renderer.outcropX = h.renderX), (renderer.outcropY = h.renderY), (renderer.outcropScale = h.renderScale), (renderer.outcropAngle = h.renderAngle), (renderer.clipSlots = h.clipSlots)), (renderer.hideSlots = h.hideSlots), (renderer.disableMask = h.disableMask), renderer.draw(batcher, e), batcher.end(), gl.clipping && ((gl.clipping = void 0), gl.scissor(0, 0, canvas.width, canvas.height)));
 		}
-		(gl.disable(gl.SCISSOR_TEST), this.offscreen || (this.canvas.style.visibility = "visible"), (this.requestId = requestAnimationFrame(this.render.bind(this))));
+		gl.disable(gl.SCISSOR_TEST);
+		if (!this.offscreen && canvas.style.visibility !== "visible") canvas.style.visibility = "visible";
+		this.requestId = requestAnimationFrame(this.render.bind(this));
 	}
 }
 export { t as AnimationPlayer };

@@ -3,6 +3,7 @@ import { initGTBB as initGTBB } from "./gtbb.js";
 import { initPhaseTipsSkills as initPhaseTipsSkills } from "./phase-tips.js";
 import { initOnlinePlayerTips } from "./online-player-tips.js";
 import { initXinshaPlayerTips, refreshXinshaPlayerTips } from "./xinsha-player-tips.js";
+import { initBabyPlayerTips, refreshBabyPlayerTips } from "./baby-player-tips.js";
 import { createOnlineProgress } from "./progress-bar-online.js";
 
 const a = "jindutiaopl";
@@ -511,7 +512,14 @@ const u = e => {
 			const imgBg = document.createElement("img");
 			const isShousha = l();
 
-			if (isShousha) {
+			if (lib.config.extension_十周年UI_newDecadeStyle === "babysha") {
+				container.classList.add(isPhase ? "timePhase" : "timeai", "decade-baby-player-progress");
+				boxTime.className = "decade-baby-player-progress-fill";
+				boxTime.data = 125;
+				boxTime.style.width = "100%";
+				container.appendChild(boxTime);
+				return { container, boxTime };
+			} else if (isShousha) {
 				container.classList.add(isPhase ? "timePhase" : "timeai");
 				container.style.cssText = "display:block;position:absolute;z-index:90;--w:122px;--h:calc(var(--w)*4/145);width:var(--w);height:var(--h);left:3.5px;bottom:-6.2px;";
 				boxTime.data = 125;
@@ -533,13 +541,16 @@ const u = e => {
 
 		player.appendChild(e);
 		if (lib.config.extension_十周年UI_newDecadeStyle === "othersOff") refreshXinshaPlayerTips();
+		if (lib.config.extension_十周年UI_newDecadeStyle === "babysha") refreshBabyPlayerTips();
 		const timerKey = `timerai_${player.playerid}`;
 		window[timerKey] = setInterval(() => {
-			t.style.width = --t.data + "px";
+			--t.data;
+			t.style.width = e.classList.contains("decade-baby-player-progress") ? `${Math.max(0, t.data) / 125 * 100}%` : t.data + "px";
 			if (t.data === 0) {
 				n(timerKey);
 				e.remove();
 				if (lib.config.extension_十周年UI_newDecadeStyle === "othersOff") refreshXinshaPlayerTips();
+				if (lib.config.extension_十周年UI_newDecadeStyle === "babysha") refreshBabyPlayerTips();
 			}
 		}, 150);
 	};
@@ -554,6 +565,7 @@ const u = e => {
 			});
 			s = [];
 			if (lib.config.extension_十周年UI_newDecadeStyle === "othersOff") refreshXinshaPlayerTips();
+			if (lib.config.extension_十周年UI_newDecadeStyle === "babysha") refreshBabyPlayerTips();
 		}
 	};
 
@@ -621,6 +633,7 @@ function g(a) {
 	initPhaseTipsSkills();
 	initOnlinePlayerTips();
 	initXinshaPlayerTips();
+	initBabyPlayerTips();
 
 	if ("connect" !== get.mode()) {
 		u();
@@ -629,7 +642,7 @@ function g(a) {
 			let t = null;
 			const a = () => {
 				if (!_status.gameStarted || !game.players) return;
-				if (["onlineUI", "othersOff"].includes(lib.config.extension_十周年UI_newDecadeStyle)) {
+				if (["onlineUI", "othersOff", "babysha"].includes(lib.config.extension_十周年UI_newDecadeStyle)) {
 					e && (p(e, "playertip"), (e = null));
 					t && (p(t, "playertipQP"), (t = null));
 					return;
@@ -677,7 +690,7 @@ function g(a) {
 
 			lib.announce.subscribe("Noname.Game.Event.Trigger", data => {
 				const { name: name, event: event } = data;
-				if (lib.config.extension_十周年UI_newDecadeStyle === "onlineUI") return;
+				if (["onlineUI", "babysha"].includes(lib.config.extension_十周年UI_newDecadeStyle)) return;
 				if (!["useCardBegin", "respondBegin"].includes(name)) return;
 				if (!event?.card || event.player === game.me) return;
 				const cardName = event.card.name || event.card.viewAs;

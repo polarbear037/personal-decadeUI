@@ -11,7 +11,7 @@ const { dependencies } = require("./xinsha-prompt-engine.cjs");
 	const browser = await chromium.launch({ channel: "msedge", headless: true, args: ["--enable-unsafe-swiftshader"] });
 	const results = [];
 	try {
-		for (const style of ["othersOff", "onlineUI", "on"]) {
+		for (const style of ["othersOff", "onlineUI", "on", "babysha"]) {
 			seed.extension_十周年UI_newDecadeStyle = style;
 			const page = await browser.newPage({ viewport: { width: 1500, height: 800 } });
 			const errors = [];
@@ -38,6 +38,9 @@ const { dependencies } = require("./xinsha-prompt-engine.cjs");
 				lib.skill.popup_probe_skill = {};
 				lib.translate.popup_probe_skill = "回归扩展技能";
 				lib.translate.popup_probe_skill_info = "专项回归用技能";
+				if (lib.config.extension_十周年UI_newDecadeStyle === "babysha") {
+					for (const player of [actor, game.me]) player.addSkill(["bazhen", "jianxiong", "popup_probe_skill"]);
+				}
 				const calls = [], records = [], broadcasts = [];
 				// 只替换绘制出口，保留本体 trySkillAnimate、popup 和扩展注册的动画回调。
 				decadeUI.animation.playSpine = (...args) => { calls.push(args); };
@@ -48,6 +51,8 @@ const { dependencies } = require("./xinsha-prompt-engine.cjs");
 					calls.length = records.length = broadcasts.length = 0;
 					invoke();
 					const activity = { effects: calls.length, records: records.map(args => args[0]), broadcasts: broadcasts.length };
+					// 先让浏览器提交新增文字的首帧，再采样动画中段。
+					await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
 					await new Promise(resolve => setTimeout(resolve, 450));
 					const nodes = [...ui.arena.querySelectorAll(".damage.skill-popup")];
 					return { label, texts: nodes.map(node => node.textContent), visible: nodes.every(node => {
@@ -65,6 +70,16 @@ const { dependencies } = require("./xinsha-prompt-engine.cjs");
 					}
 				}
 				rows.push(await run("system", () => actor.popup("判定生效", "wood", false)));
+				if (lib.config.extension_十周年UI_newDecadeStyle === "babysha") {
+					for (const text of ["胜", "负", "平", "判定失效"]) actor.popup(text, "fire", false);
+					if (ui.arena.querySelector(".damage.skill-popup")) throw Error("非技能结果产生了武将弹字");
+					for (const text of ["被借刀", "出杀目标"]) {
+						actor.prompt(text);
+						const node = actor.node.prompt;
+						if (node.innerHTML !== text || getComputedStyle(node).display !== "none") throw Error("借刀目标浮字仍可见或选取顺序丢失");
+					}
+					actor.unprompt();
+				}
 				// 模拟联机接收的本地播放入口：没有再次调用 trySkillAnimate 或广播弹字。
 				rows.push(await run("received", () => lib.animate.skill.bazhen_bagua.call(actor, "bazhen_bagua", "bazhen")));
 				// delete() 另有本体退场延时，连同1.5秒弹字生命周期一起观察。
@@ -80,8 +95,8 @@ const { dependencies } = require("./xinsha-prompt-engine.cjs");
 				if (row.label === "system") { assert.deepEqual(row.texts, []); continue; }
 				const missing = baseline && ["spine", "equipment", "extension", "received"].includes(row.label);
 				const text = { spine: "八阵", equipment: "八卦阵", extension: "回归扩展技能", ordinary: "奸雄", received: "八阵" }[row.label];
-				assert.deepEqual(row.texts, missing ? [] : [text], JSON.stringify({ style, row }));
-				assert(row.visible);
+				assert.deepEqual(row.texts, missing || style === "babysha" && row.label === "equipment" ? [] : [text], JSON.stringify({ style, row }));
+				assert(row.visible, JSON.stringify({ style, row }));
 				const animated = ["spine", "equipment", "received"].includes(row.label);
 				assert.equal(row.effects, animated ? 1 : 0);
 				assert.equal(row.broadcasts, row.label === "received" ? 0 : 1);

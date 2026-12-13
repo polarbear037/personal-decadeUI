@@ -1,0 +1,321 @@
+{
+  "baseline": false,
+  "scenes": [
+    {
+      "scene": "native-create-confirm-disabled-with-real-ol-css",
+      "state": {
+        "text": "确定",
+        "action": "ok",
+        "disabled": true,
+        "background": "url(\"http://127.0.0.1:12444/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/baby/selfSeatOkBtn1_disabled.png\")",
+        "size": "100% 100%",
+        "repeat": "no-repeat",
+        "color": "rgba(0, 0, 0, 0)",
+        "filter": "none",
+        "before": {
+          "content": "none",
+          "borderImage": "none"
+        },
+        "rect": {
+          "x": 591,
+          "y": 576.203125,
+          "width": 129,
+          "height": 43.5,
+          "top": 576.203125,
+          "right": 720,
+          "bottom": 619.703125,
+          "left": 591
+        }
+      }
+    },
+    {
+      "scene": "oc",
+      "state": {
+        "text": "确定",
+        "action": "ok",
+        "disabled": false,
+        "background": "url(\"http://127.0.0.1:12444/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/baby/selfSeatOkBtn1_normal.png\")",
+        "size": "100% 100%",
+        "repeat": "no-repeat",
+        "color": "rgba(0, 0, 0, 0)",
+        "filter": "none",
+        "before": {
+          "content": "none",
+          "borderImage": "none"
+        },
+        "rect": {
+          "x": 591,
+          "y": 576.203125,
+          "width": 129,
+          "height": 43.5,
+          "top": 576.203125,
+          "right": 720,
+          "bottom": 619.703125,
+          "left": 591
+        }
+      }
+    },
+    {
+      "scene": "c",
+      "state": {
+        "text": "确定",
+        "action": "ok",
+        "disabled": true,
+        "background": "url(\"http://127.0.0.1:12444/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/baby/selfSeatOkBtn1_disabled.png\")",
+        "size": "100% 100%",
+        "repeat": "no-repeat",
+        "color": "rgba(0, 0, 0, 0)",
+        "filter": "none",
+        "before": {
+          "content": "none",
+          "borderImage": "none"
+        },
+        "rect": {
+          "x": 591,
+          "y": 576.203125,
+          "width": 129,
+          "height": 43.5,
+          "top": 576.203125,
+          "right": 720,
+          "bottom": 619.703125,
+          "left": 591
+        }
+      }
+    },
+    {
+      "scene": "oc",
+      "state": {
+        "text": "确定",
+        "action": "ok",
+        "disabled": false,
+        "background": "url(\"http://127.0.0.1:12444/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/baby/selfSeatOkBtn1_normal.png\")",
+        "size": "100% 100%",
+        "repeat": "no-repeat",
+        "color": "rgba(0, 0, 0, 0)",
+        "filter": "none",
+        "before": {
+          "content": "none",
+          "borderImage": "none"
+        },
+        "rect": {
+          "x": 591,
+          "y": 576.203125,
+          "width": 129,
+          "height": 43.5,
+          "top": 576.203125,
+          "right": 720,
+          "bottom": 619.703125,
+          "left": 591
+        }
+      }
+    },
+    {
+      "scene": "c",
+      "state": {
+        "text": "确定",
+        "action": "ok",
+        "disabled": true,
+        "background": "url(\"http://127.0.0.1:12444/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/baby/selfSeatOkBtn1_disabled.png\")",
+        "size": "100% 100%",
+        "repeat": "no-repeat",
+        "color": "rgba(0, 0, 0, 0)",
+        "filter": "none",
+        "before": {
+          "content": "none",
+          "borderImage": "none"
+        },
+        "rect": {
+          "x": 591,
+          "y": 576.203125,
+          "width": 129,
+          "height": 43.5,
+          "top": 576.203125,
+          "right": 720,
+          "bottom": 619.703125,
+          "left": 591
+        }
+      }
+    },
+    {
+      "scene": "oc",
+      "state": {
+        "text": "确定",
+        "action": "ok",
+        "disabled": false,
+        "background": "url(\"http://127.0.0.1:12444/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/baby/selfSeatOkBtn1_normal.png\")",
+        "size": "100% 100%",
+        "repeat": "no-repeat",
+        "color": "rgba(0, 0, 0, 0)",
+        "filter": "none",
+        "before": {
+          "content": "none",
+          "borderImage": "none"
+        },
+        "rect": {
+          "x": 591,
+          "y": 576.203125,
+          "width": 129,
+          "height": 43.5,
+          "top": 576.203125,
+          "right": 720,
+          "bottom": 619.703125,
+          "left": 591
+        }
+      }
+    },
+    {
+      "scene": "pressed-and-native-click",
+      "state": {
+        "text": "确定",
+        "action": "ok",
+        "disabled": false,
+        "background": "url(\"http://127.0.0.1:12444/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/baby/selfSeatOkBtn1_down.png\")",
+        "size": "100% 100%",
+        "repeat": "no-repeat",
+        "color": "rgba(0, 0, 0, 0)",
+        "filter": "none",
+        "before": {
+          "content": "none",
+          "borderImage": "none"
+        },
+        "rect": {
+          "x": 593.5800170898438,
+          "y": 577.0731201171875,
+          "width": 123.8399658203125,
+          "height": 41.760009765625,
+          "top": 577.0731201171875,
+          "right": 717.4199829101562,
+          "bottom": 618.8331298828125,
+          "left": 593.5800170898438
+        }
+      }
+    },
+    {
+      "scene": "custom-recast-label",
+      "state": {
+        "text": "重铸",
+        "disabled": false,
+        "background": "url(\"http://127.0.0.1:12444/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/baby/SpellOptSelectorButton_normal.png\")",
+        "size": "100% 100%",
+        "repeat": "no-repeat",
+        "color": "rgb(212, 129, 40)",
+        "filter": "none",
+        "before": {
+          "content": "none",
+          "borderImage": "none"
+        },
+        "rect": {
+          "x": 591,
+          "y": 576.203125,
+          "width": 129,
+          "height": 43.5,
+          "top": 576.203125,
+          "right": 720,
+          "bottom": 619.703125,
+          "left": 591
+        }
+      }
+    },
+    {
+      "scene": "end-disabled",
+      "state": {
+        "text": "回合结束",
+        "action": "end",
+        "disabled": true,
+        "background": "url(\"http://127.0.0.1:12444/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/baby/selfSeatEndBtn_disabled.png\")",
+        "size": "100% 100%",
+        "repeat": "no-repeat",
+        "color": "rgba(0, 0, 0, 0)",
+        "filter": "none",
+        "before": {
+          "content": "none",
+          "borderImage": "none"
+        },
+        "rect": {
+          "x": 777,
+          "y": 576.203125,
+          "width": 129,
+          "height": 43.5,
+          "top": 576.203125,
+          "right": 906,
+          "bottom": 619.703125,
+          "left": 777
+        }
+      }
+    },
+    {
+      "scene": "onlineUI-isolated",
+      "state": {
+        "bg": "none",
+        "before": "url(\"http://127.0.0.1:12444/extension/%E9%9B%B7%E7%9A%84ol/image/skillBeautify/seatui_btns_confirm_1_gray.png\")",
+        "content": "\"\""
+      }
+    },
+    {
+      "scene": "othersOff-isolated",
+      "state": {
+        "bg": "none",
+        "before": "url(\"http://127.0.0.1:12444/extension/%E9%9B%B7%E7%9A%84ol/image/skillBeautify/seatui_btns_confirm_1_gray.png\")",
+        "content": "\"\""
+      }
+    },
+    {
+      "scene": "on-isolated",
+      "state": {
+        "bg": "none",
+        "before": "url(\"http://127.0.0.1:12444/extension/%E9%9B%B7%E7%9A%84ol/image/skillBeautify/seatui_btns_confirm_1_gray.png\")",
+        "content": "\"\""
+      }
+    },
+    {
+      "scene": "off-isolated",
+      "state": {
+        "bg": "none",
+        "before": "url(\"http://127.0.0.1:12444/extension/%E9%9B%B7%E7%9A%84ol/image/skillBeautify/seatui_btns_confirm_1_gray.png\")",
+        "content": "\"\""
+      }
+    },
+    {
+      "scene": "codename-isolated",
+      "state": {
+        "bg": "none",
+        "before": "url(\"http://127.0.0.1:12444/extension/%E9%9B%B7%E7%9A%84ol/image/skillBeautify/seatui_btns_confirm_1_gray.png\")",
+        "content": "\"\""
+      }
+    }
+  ],
+  "errors": [],
+  "dialogs": [],
+  "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "loadSpine: [effect_baguazhen] 加载失败.",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "loadSpine: [effect_baiyinshizi] 加载失败."
+  ],
+  "failedResponses": [
+    {
+      "status": 404,
+      "path": "/theme/style/card"
+    },
+    {
+      "status": 404,
+      "path": "/extension/十周年UI/assets/animation/effect_baguazhen.skel"
+    },
+    {
+      "status": 404,
+      "path": "/extension/十周年UI/assets/animation/effect_baguazhen.atlas"
+    },
+    {
+      "status": 404,
+      "path": "/extension/十周年UI/assets/animation/effect_baiyinshizi.skel"
+    },
+    {
+      "status": 404,
+      "path": "/extension/十周年UI/assets/animation/effect_baiyinshizi.atlas"
+    }
+  ],
+  "assetFailures": []
+}

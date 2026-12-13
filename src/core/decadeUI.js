@@ -40,6 +40,7 @@ import "../config/utils.js";
 import { cardMoveDelete as ce, cardMoveTo as ue, cardUpdateTransform as ye, cardInit as fe, cardCopy as he, setBaseCardMethods as je } from "../overrides/card/overrides.js";
 import { setBasePlayerMethods as ge } from "../overrides/player/base.js";
 import { registerDecadeUIHooks as ke } from "../overrides/player/hooks.js";
+import { generalPopupSkill, withPopupSource } from "../ui/officialPlayerPopup.js";
 import { playerSetModeState as $e, playerUpdate as Se, playerReinit as ve, playerUninit as be, playerSetSeatNum as Ae, playerReinitCharacter as Ce, playerGetState as we, playerSetIdentity as ze, playerAwakenSkill as De } from "../overrides/player/state.js";
 import { playerHandleEquipChange as Ie, playerRespondAnimateBefore as Pe, playerUseCardAnimateBefore as xe, playerLose as Me, playerRespond as Ue, playerUseCard as Be } from "../overrides/player/card-route.js";
 import { playerMarkSkillCharacter as Ee, playerUpdateMark as Ne, playerMarkCharacter as Te, playerMark as qe, playerUnmarkSkill as Ye, playerMarkSkill as _e } from "../overrides/player/marks.js";
@@ -59,6 +60,7 @@ const Dr = () => ({
 		return ((this.extensionName = decadeUIName), (this.bodySensor = initializeDecadeUIEnvironment(this)), this.initOverride(), this);
 	},
 	initOverride() {
+		this.generalPopupSkill = generalPopupSkill;
 		const override = (r, t) => {
 				let i = !0;
 				for (const a in t) (r[a] ? ((i = override(r[a], t[a])), i && (r[a] = t[a])) : (r[a] = t[a]), (i = !1));
@@ -70,6 +72,7 @@ const Dr = () => ({
 					element: {
 						card: { $init: lib.element.card.$init, copy: lib.element.card.copy },
 						player: {
+							prompt: lib.element.player.prompt,
 							addSkill: lib.element.player.addSkill,
 							removeSkill: lib.element.player.removeSkill,
 							awakenSkill: lib.element.player.awakenSkill,
@@ -94,6 +97,7 @@ const Dr = () => ({
 							respondAnimateBefore: lib.element.player.respondAnimateBefore,
 							$changeZhuanhuanji: lib.element.player.$changeZhuanhuanji,
 							trySkillAnimate: lib.element.player.trySkillAnimate,
+							tryCardAnimate: lib.element.player.tryCardAnimate,
 						},
 						content: { lose: lib.element.content.lose, gain: lib.element.content.gain },
 					},
@@ -106,7 +110,18 @@ const Dr = () => ({
 						event: { addMessageHook: eventAddMessageHook, triggerMessage: eventTriggerMessage },
 						card: { copy: he, $init: fe, updateTransform: ye, moveTo: ue, moveDelete: ce },
 						control: { add: controlAdd, open: controlOpen, close: controlClose, replace: controlReplace, updateLayout: controlUpdateLayout },
-						player: { awakenSkill: De, setIdentity: ze, getState: we, markSkill: _e, unmarkSkill: Ye, reinitCharacter: Ce, setSeatNum: Ae, $uninit: be, $reinit: ve, $update: Se, useCard: Be, respond: Ue, lose: Me, useCardAnimateBefore: xe, respondAnimateBefore: Pe, $changeZhuanhuanji: Je, setModeState: $e, $handleEquipChange: Ie, mark: qe, markCharacter: Te, updateMark: Ne, markSkillCharacter: Ee, playDynamic: Ve, stopDynamic: He, _decadeUIApplyDynamicSkin: Re, say: jr, $dieAfter: tr, $skill: rr, $syncExpand: hr, $init: createPlayerInit(base), checkAndAddExperienceSuffix: fr, $addVirtualJudge: cr, line: er, checkBoundsCache: yr, queueCssAnimation: Xe, $draw: pr, $give: dr, $gain2: sr, $damage: Qe, $throw: lr, $throwordered2: mr, $phaseJudge: nr, decadeUI_updateShowCards: ur, setSkillYinYang: Fe, $setSkillYinYang: Ze, setSkillState: Oe, $setSkillState: Le, $damagepop: Ke, $compare: Ge, $compareMultiple: We, directgain: or, directgains: ar },
+						player: {
+							trySkillAnimate(...args) {
+								return withPopupSource(this, args[0], base.lib.element.player.trySkillAnimate, args);
+							},
+							tryCardAnimate(...args) {
+								return withPopupSource(this, false, base.lib.element.player.tryCardAnimate, args);
+							},
+							prompt(...args) {
+								const value = base.lib.element.player.prompt.apply(this, args);
+								this.node.prompt?.classList.add("decade-target-prompt");
+								return value;
+						}, awakenSkill: De, setIdentity: ze, getState: we, markSkill: _e, unmarkSkill: Ye, reinitCharacter: Ce, setSeatNum: Ae, $uninit: be, $reinit: ve, $update: Se, useCard: Be, respond: Ue, lose: Me, useCardAnimateBefore: xe, respondAnimateBefore: Pe, $changeZhuanhuanji: Je, setModeState: $e, $handleEquipChange: Ie, mark: qe, markCharacter: Te, updateMark: Ne, markSkillCharacter: Ee, playDynamic: Ve, stopDynamic: He, _decadeUIApplyDynamicSkin: Re, say: jr, $dieAfter: tr, $skill: rr, $syncExpand: hr, $init: createPlayerInit(base), checkAndAddExperienceSuffix: fr, $addVirtualJudge: cr, line: er, checkBoundsCache: yr, queueCssAnimation: Xe, $draw: pr, $give: dr, $gain2: sr, $damage: Qe, $throw: lr, $throwordered2: mr, $phaseJudge: nr, decadeUI_updateShowCards: ur, setSkillYinYang: Fe, $setSkillYinYang: Ze, setSkillState: Oe, $setSkillState: Le, $damagepop: Ke, $compare: Ge, $compareMultiple: We, directgain: or, directgains: ar },
 						content: { gain: createContentGain(base.lib.element.content.gain), judge: contentJudge(), lose: createContentLose(base.lib.element.content.lose) },
 					},
 				},

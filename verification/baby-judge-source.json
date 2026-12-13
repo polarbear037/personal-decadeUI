@@ -1,0 +1,230 @@
+{
+  "apk": {
+    "name": "hlsgs_310007.apk",
+    "package": "com.yk.happysha",
+    "versionName": "2.4.0",
+    "versionCode": 62,
+    "sha256": "3a5e54b487e3a00113488f1125eb5357f11093a0c08f2e2fd78180130268dc01"
+  },
+  "reaEvidence": [
+    "ev_b8e43dc9fddc1a061a266827b82bae04fdcb3a8a9a64cb4233a10b3de5a8f793",
+    "ev_865c601da22d1f311e5f154d72eba1ef8cdcb366e9c0e3044cce8d3fda2640ec"
+  ],
+  "provenance": {
+    "observedAt": "2026-12-12T07:07:14.223909+00:00",
+    "downloads": [
+      {
+        "url": "https://hlsgs.sanguosha.com/app/update/assetsid.txt",
+        "bytes": 32,
+        "sha256": "5ea32633e058e3a63744214166fbe00b79049618647452183f03b97a7b1febc1"
+      },
+      {
+        "url": "https://hlsgs.sanguosha.com/app/res/assets/animate/battle/decidecard/h5_paiju_eff_bing.sk",
+        "bytes": 6920,
+        "sha256": "d91b28cd6517edda346cf8999d2257af8df7ca2ecec392444d3b6ea221f84bc8"
+      },
+      {
+        "url": "https://hlsgs.sanguosha.com/app/res/assets/animate/battle/decidecard/h5_paiju_eff_bing.png",
+        "bytes": 66993,
+        "sha256": "650921d16c474c595fbc2a2363be048dc42a553e892a9fa46fc31f4fdcf6bba4"
+      },
+      {
+        "url": "https://hlsgs.sanguosha.com/app/res/assets/animate/battle/decidecard/h5_paiju_eff_le.sk",
+        "bytes": 6368,
+        "sha256": "54e39accd65631f1af7583c6165cdee9ef69431af6fd93b00105b8ae8479a5c1"
+      },
+      {
+        "url": "https://hlsgs.sanguosha.com/app/res/assets/animate/battle/decidecard/h5_paiju_eff_le.png",
+        "bytes": 58205,
+        "sha256": "0e6ce143969350a475b6bd0df373bcb286f018782c41531ea188b9d018f31059"
+      },
+      {
+        "url": "https://hlsgs.sanguosha.com/app/res/assets/animate/battle/decidecard/h5_paiju_eff_dian.sk",
+        "bytes": 6912,
+        "sha256": "b8c158d3c391c2760b25421914f7ea7125bf3c564ff3209396497890531ac143"
+      },
+      {
+        "url": "https://hlsgs.sanguosha.com/app/res/assets/animate/battle/decidecard/h5_paiju_eff_dian.png",
+        "bytes": 57014,
+        "sha256": "37a904efac03ee8d95c7aa9f1cde089ddded5577c5c34b3dcb872548db19aa1a"
+      },
+      {
+        "url": "https://hlsgs.sanguosha.com/app/sgsGame2.sgs",
+        "bytes": 3250035,
+        "sha256": "69bfa83774b68a4fa4eb7577a87a226fc243af2c38688976d37261acf9113049"
+      }
+    ],
+    "currentSource": {
+      "bytes": 18442858,
+      "sha256": "07fe67ac93def32151666e5e78838ed93772f4aff3a97b43236474f01b755c77",
+      "decideCardUIOffset": 12277810,
+      "decideCardUIChars": 3690,
+      "decideCardUIUnchanged": true,
+      "decideCardUISha256": "ed5de0d4bf8d9fc395561bae79e95eba40d909c6445fabed785278dc1b34f619",
+      "verifiedAt": "2026-12-12T07:11:50.678428+00:00"
+    }
+  },
+  "mapping": {
+    "BingLiangCunDuan": "h5_paiju_eff_bing",
+    "LeBuSiShu": "h5_paiju_eff_le",
+    "ShanDian": "h5_paiju_eff_dian"
+  },
+  "officialClassSource": "class DecideCardUI extends CardUi{constructor(e=!1,t=!1,i=\"black_2\"){super(e,i),this.remainFrames=0,this.endScale=1,this.startScale=1,this.big=!0,this.isSelf=!1,this.presentTime=0,this.isSelf=t,this.SetActualSize(40,40)}Clear(){super.Clear(),this.clearCardAnimate()}static get pool(){return SimpleObjectPool.GetInstance(\"DecideCardUI\",DecideCardUI)}static Borrow(){return DecideCardUI.pool.BorrowObject()}static Return(e){e&&DecideCardUI.pool.returnObject(e)}static ClearPool(){return DecideCardUI.pool.clearObject()}static get flatPool(){return FlatCardUIPool.GetInstance(\"DecideCardUI\")}static FlatBorrow(e=!1,t=!1,i=\"black_2\"){return DecideCardUI.flatPool.BorrowObject(e,t,i)}static FlatReturn(e,t=!1,i=!1,s=\"black_2\"){e&&DecideCardUI.flatPool.returnObject(e,t,i,s)}static ClearFlatPool(){return DecideCardUI.flatPool.clearObject()}set RemainFrames(e){this.remainFrames=e}get RemainFrames(){return this.remainFrames}Reset(){this.remainFrames=0,this.endScale=this.startScale=this.scaleX=this.scaleY=1,this.presentTime=0,this.LightOn(!0)}get EndScale(){return this.endScale}set EndScale(e){this.endScale=e}get StartScale(){return this.startScale}set StartScale(e){this.startScale=e}setOriginScale(e){super.setOriginScale(e),this.endScale=this.startScale=e}UpdateCoordinates(e){super.UpdateCoordinates(e);let t=this.startScale+(this.endScale-this.startScale)*e;this.scaleX=this.scaleY=t}Draw(e,t=-1){super.Draw(e,t),this.addSkeleton()}UpdateCardFace(){if(this.theCard==null)this.clearCardAnimate();else{let e=this.theCard;e.FirstSkill instanceof JudgeSkill&&(this.bmpFace.texture=UIUtils.GetEmptyTextrue(this.emptyRes),this.clearCardAnimate(),this.UpdateCardFaceByQin()==!1&&this.updateCardEffectFace(e.FirstSkill.ClassName)),this.measure()}}updateCardEffectFace(e){this.skeleton||(this.skeleton=new SgsSkeleton,this.skeleton.on(AnimateManager.ANIMATE_LOAD_COMPLETE,this,this.onAnimateLoadComplete));let t=this.getEffectUrl(e);AnimateManager.GetInstane().LoadAnimate(t,this.skeleton)}onAnimateLoadComplete(e){if(!e||typeof e==\"string\"){this.clearCardAnimate();return}GameContext.AddGameTempletByUrl(e.name),this.skeleton&&(this.skeleton.init(e,1),this.skeleton.play(0,!0),this.addSkeleton())}addSkeleton(){this.skeleton&&!this.skeleton.parent&&(this.isFlat?this.textureContainer&&this.textureContainer.render&&this.textureContainer.render.addChild(this.skeleton):this.addChild(this.skeleton),this.skeleton.scale(this.scaleX,this.scaleY),this.updateCardEffectPos())}clearCardAnimate(){this.skeleton&&(this.skeleton.off(AnimateManager.ANIMATE_LOAD_COMPLETE,this,this.onAnimateLoadComplete),this.skeleton.destroy(!0),this.skeleton=null)}updateCardEffectPos(){super.updateCardEffectPos(),this.skeleton&&this.skeleton.parent&&(this.effectPoint.x=this.x,this.effectPoint.y=this.y,this.skeleton.x=this.effectPoint.x+this.width*.5,this.skeleton.y=this.effectPoint.y+this.height*.5)}getEffectUrl(e){let t=\"\";switch(e){case\"BingLiangCunDuan\":t=\"res/assets/animate/battle/decidecard/h5_paiju_eff_bing.sk\";break;case\"ShanDian\":t=\"res/assets/animate/battle/decidecard/h5_paiju_eff_dian.sk\";break;case\"LeBuSiShu\":t=\"res/assets/animate/battle/decidecard/h5_paiju_eff_le.sk\";break}return t}set Seat(e){this.seat=e}UpdateCardFaceByQin(){if(this.isQin=!1,this.seat){let e=this.theCard,t=[SkillId.LEBUSISHU,SkillId.BINGLIANGCUNDUAN,SkillId.SHANDIAN];for(let i=0;i<t.length;i++){const s=t[i];if(GameContext.GetQinCardBySkillID(this.seat.Index,s)==e.CardId){let n=Skill.GetInstance(s);this.bmpFace.texture=RES.GetRes(\"Decide\"+n.ClassName+\"_qin\");let l=51;this.isSelf&&(l=Math.ceil(51*.7)),this.isSelf||(l=Math.ceil(51*.7)),this.bmpFace.size(l,l),this.isQin=!0,this.clearCardAnimate();break}}}return this.isQin}}",
+  "observedBehavior": {
+    "containerSize": [
+      40,
+      40
+    ],
+    "resourceMethod": "DecideCardUI.getEffectUrl",
+    "playback": "onAnimateLoadComplete: skeleton.init(e,1); skeleton.play(0,true)",
+    "anchor": "updateCardEffectPos: card x/y + half width/height",
+    "cleanup": "clearCardAnimate destroys its own skeleton"
+  },
+  "conversion": {
+    "command": "node verification/baby-judge-export.cjs",
+    "inputs": "Downloaded .sk and .png in .codex-tmp/baby-judge; official Laya libraries in .codex-tmp/baby-source",
+    "method": "Original Laya Templet/buildArmature, 30 fps sampling; centered 72x72 crop; translucent black matte converted into alpha; outer 6px smooth fade; lossless APNG encoding with consecutive-frame coalescing",
+    "loop": 0,
+    "frameBlend": 0,
+    "frameDisposal": 0,
+    "validation": "All 60 processed source samples per effect match decoded APNG pixels and frame durations; cycle 2000ms. Alpha regression checks all 28 stored frames: fully transparent outer edges, unmodified solid center artwork, visible width 1.4167 times previous 102x102 export.",
+    "alphaAdaptation": {
+      "oldCanvas": [
+        102,
+        102
+      ],
+      "newCanvas": [
+        72,
+        72
+      ],
+      "origin": [
+        36,
+        36
+      ],
+      "weakAlphaThreshold": 128,
+      "blackMatteConversion": "For source alpha<128: alpha=round(alpha*max(R,G,B)/255), RGB=round(RGB*255/max(R,G,B)); zero brightness becomes transparent. This keeps emitted color on black while removing the dark backdrop on light backgrounds.",
+      "edgeFade": "Smoothstep in the outer 6 pixels, last two pixel rows/columns transparent",
+      "scope": "Local display adaptation explicitly requested by user; processed alpha is not identical to raw official render."
+    }
+  },
+  "assets": [
+    {
+      "name": "h5_paiju_eff_bing",
+      "duration": 2000,
+      "fps": 30,
+      "animation": "play",
+      "canvas": [
+        256,
+        256
+      ],
+      "origin": [
+        128,
+        128
+      ],
+      "sourceFrameCount": 60,
+      "apngFrames": 28,
+      "outputSize": [
+        72,
+        72
+      ],
+      "originInExport": [
+        36,
+        36
+      ],
+      "sourceAlphaBounds": [
+        78,
+        78,
+        178,
+        178
+      ],
+      "sha256": "2840e556314543df75728417f7f5a72ba7824e3ebd7127eb7ea4c8eccf6cc2e3",
+      "bytes": 240492,
+      "output": "image/ui/baby/h5_paiju_eff_bing_dynamic.png"
+    },
+    {
+      "name": "h5_paiju_eff_le",
+      "duration": 2000,
+      "fps": 30,
+      "animation": "play",
+      "canvas": [
+        256,
+        256
+      ],
+      "origin": [
+        128,
+        128
+      ],
+      "sourceFrameCount": 60,
+      "apngFrames": 28,
+      "outputSize": [
+        72,
+        72
+      ],
+      "originInExport": [
+        36,
+        36
+      ],
+      "sourceAlphaBounds": [
+        80,
+        81,
+        175,
+        178
+      ],
+      "sha256": "feff24dee9737ef9e46c9f07915c278b54b225525cf2e2d8079121a7be8a10fb",
+      "bytes": 205440,
+      "output": "image/ui/baby/h5_paiju_eff_le_dynamic.png"
+    },
+    {
+      "name": "h5_paiju_eff_dian",
+      "duration": 2000,
+      "fps": 30,
+      "animation": "play",
+      "canvas": [
+        256,
+        256
+      ],
+      "origin": [
+        128,
+        128
+      ],
+      "sourceFrameCount": 60,
+      "apngFrames": 28,
+      "outputSize": [
+        72,
+        72
+      ],
+      "originInExport": [
+        36,
+        36
+      ],
+      "sourceAlphaBounds": [
+        78,
+        78,
+        178,
+        178
+      ],
+      "sha256": "0384ab23d6e94c8ce76f022ff53eaaff0e612f962e108502245e67524bf72dac",
+      "bytes": 199097,
+      "output": "image/ui/baby/h5_paiju_eff_dian_dynamic.png"
+    }
+  ],
+  "runtimeLibraries": [
+    {
+      "name": "laya.core.min.js",
+      "sha256": "c8d691215147fd39eb75407d6cf6f580e964c93bf75e73f21c48b318fed615f7"
+    },
+    {
+      "name": "laya.ani.min.js",
+      "sha256": "b4b69bf00127e11e749f92a6f372b53e2f676ef20641d2ab2553c0e49c60a52b"
+    }
+  ],
+  "integration": "Only babysha chooses these resources inside existing broadcastAll callback. Current judge node sizing is retained as local layout adaptation. dczixi aliases and viewAs resolve to logical card name. Other styles use their existing resource paths.",
+  "boundary": "APK identity rechecked by REA open_binary. Current server bundle differs from prior cache; downloaded, decrypted and unzipped again, and the entire 3690-character DecideCardUI class is byte-identical to the REA-analyzed selection. REA graph is partial and static; this is not an official Android runtime capture. Browser verification exercises real noname entry, not real multiplayer or complete Electron play.",
+  "regression": {
+    "alphaCommand": "python verification/baby-judge-alpha.py",
+    "browserCommand": "node verification/baby-judge-apng-browser.cjs --baby-only",
+    "comparison": "verification/baby-judge-alpha-comparison.png",
+    "alphaResults": "verification/baby-judge-alpha-results.json",
+    "browserResults": "verification/baby-judge-apng-baby-only-results.json"
+  }
+}

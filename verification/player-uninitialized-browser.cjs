@@ -44,7 +44,7 @@ function source(file, binding) {
           window._status = {};
           window.decadeUIPath = base;
           window.decadeUI = { get: { extend(target, additions) { Object.assign(target, additions); } }, config: { dynamicSkin: false }, isMobile: () => false };
-          window.installDynamicOutcrop = window.restoreEquipPresentation = window.clearOnlineJudgeLayout = window.clearXinshaJudgeLayout = window.closeOnlineHandCards = () => {};
+          window.installDynamicOutcrop = window.restoreEquipPresentation = window.clearOnlineJudgeLayout = window.clearSelfJudgeLayout = window.closeOnlineHandCards = () => {};
           window.getBasePlayerMethods = () => ({ $uninit() { this.classList.remove('unseen', 'unseen2', 'fullskin2'); }, setSeatNum: engineSeatMethods.setSeatNum });
           window.baseMethods = { lib: { element: { player: { $init(character, character2) { this.name = character; this.classList.toggle('fullskin2', !!character2); } } } } };
         }, { style, base });

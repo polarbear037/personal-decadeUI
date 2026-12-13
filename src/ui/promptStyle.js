@@ -4,7 +4,7 @@ const optimizePromptKey = "extension_十周年UI_optimizePrompt";
 
 function normalizePromptStyle(value) {
 	if (value === true) return "online";
-	return value === "online" || value === "xinsha" ? value : "off";
+	return value === "online" || value === "xinsha" || value === "baby" ? value : "off";
 }
 
 function getOptimizedPromptStyle() {

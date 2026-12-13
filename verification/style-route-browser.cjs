@@ -101,9 +101,13 @@ async function verifyBabyComponents(page) {
 		const ok = ui.arena.querySelector(".primary"), cancel = ui.arena.querySelector(".primary2");
 		const confirm = { node: { ok, cancel } };
 		syncBabyActionButtons(confirm);
-		const okSkin = getComputedStyle(ok, "::before").backgroundImage;
 		ok.classList.add("disabled");
-		const disabledOkSkin = getComputedStyle(ok, "::before").backgroundImage;
+		const disabledOkSkinBeforeLabelChange = getComputedStyle(ok).backgroundImage;
+		ok.classList.remove("disabled");
+		const okSkin = getComputedStyle(ok).backgroundImage;
+		const cancelSkin = getComputedStyle(cancel).backgroundImage;
+		ok.classList.add("disabled");
+		const disabledOkSkin = getComputedStyle(ok).backgroundImage;
 		const okLabel = getComputedStyle(ok.firstElementChild).color;
 		ok.classList.remove("disabled");
 		cancel.textContent = "回合结束";
@@ -168,7 +172,7 @@ async function verifyBabyComponents(page) {
 			options: [componentConfigs.loadingStyle.item.dialog_欢杀.includes("dialog_欢杀.png") && !componentConfigs.loadingStyle.item.dialog_欢杀.includes(">dialog_欢杀<"),
 				componentConfigs.jindutiaoYangshi.item[6], componentConfigs.JDTSYangshi.item[4], componentConfigs.gameStartAudio.item.baby],
 			font: font.length > 0 && labelFont.includes("FZZhunYuan-M02S"),
-			frame, title, collapsed, restored, independentDialog, closed, okSkin, disabledOkSkin, okLabel, endSkin, customLabel,
+			frame, title, collapsed, restored, independentDialog, closed, okSkin, cancelSkin, disabledOkSkinBeforeLabelChange, disabledOkSkin, okLabel, endSkin, customLabel,
 			defaultWidth, configuredWidth, fill, flameImage, aligned, shrinking, expired, cleared, phases, phaseCleared, audioPath, duration: decoded.duration,
 		};
 	}, base);
@@ -177,8 +181,10 @@ async function verifyBabyComponents(page) {
 	assert.match(decodeURIComponent(result.frame), /dialog_欢杀\.png/);
 	assert.match(result.title, /skillwindow_title_bg\.png/);
 	assert.match(result.okSkin, /selfSeatOkBtn1_normal\.png/);
+	assert.match(result.cancelSkin, /selfSeatCancelBtn1_normal\.png/);
+	assert.match(result.disabledOkSkinBeforeLabelChange, /selfSeatOkBtn1_disabled\.png/);
 	assert.match(result.disabledOkSkin, /selfSeatOkBtn1_disabled\.png/);
-	assert.equal(result.okLabel, "rgb(73, 73, 73)");
+	assert.equal(result.okLabel, "rgba(0, 0, 0, 0)");
 	assert.match(result.endSkin, /selfSeatEndBtn_disabled\.png/);
 	assert.match(result.fill, /selfSeatCountdownBar\.png/);
 	assert.match(result.flameImage, /selfseatcounteffect_dynamic\.png/);

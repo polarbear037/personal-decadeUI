@@ -1,0 +1,149 @@
+{
+  "reference": "欢乐三国杀 com.yk.happysha 2.4.0 (62)，APK 身份及远程加载入口见 baby-style-source.json。本次读取的是同一已解码服务器脚本和本机留存的配套配置。",
+  "origin": "https://hlsgs.sanguosha.com/app/",
+  "sha256": {
+    "sgsGame2.js": "d3ec25e7d1c89b753783b268fda5b61bac6bca27f1359f36c35e9a15fbe4f69e",
+    "res/config/gameconfing.sgs": "28fc27c8c22aaee7cf5d46256717e16b9dec2c5a5afbf90c575e0db207f3a110",
+    "gameconfing1.json": "ead8c2fd55f3e1f06bff55bfff187e705e05d4ac111961c822eb39b38d6cb963",
+    "words.json": "5eff2c3fb9ab1e50be5b80fba3f360ce4fbeac33880522a0eab8693501802f61"
+  },
+  "rea": [
+    {
+      "source": [
+        "GameButtonBar",
+        "TableSelfSeatUI"
+      ],
+      "evidence": "ev_f4c86c9312558f41339a3a54cc457880e666e0ac30841a85e93dec4bbe8b4569"
+    },
+    {
+      "source": [
+        "TableBottomLeftOptView",
+        "CardUIContainer"
+      ],
+      "evidence": "ev_507f2a0d5223a112dba67863d76ab48e05c8617b981a373bc360144ef3f21db2"
+    }
+  ],
+  "sourceCharacterOffsets": {
+    "GameButtonBar": 11365113,
+    "TableSelfSeatUI": 16327853,
+    "TableBottomLeftOptView": 10908481,
+    "CardUIContainer": 11433331,
+    "Tao": 12673294,
+    "Shan": 12678963,
+    "JueDou": 12647398,
+    "WuXieKeJi": 12629545,
+    "TieSuoLianHuan": 12635324
+  },
+  "prompt": "TableSelfSeatUI 根据选牌、选技、弃牌或触发事件设置 OperateMessage。GameButtonBar.txtOptMsg 居中，白字，字号 22，描边 3 / #BB7430。沿用本地操作按钮的 0.75 倍缩放，保留用户字号和高度。",
+  "rows": {
+    "babyWords": {
+      "phase": "653",
+      "discard": "651",
+      "trigger": "652",
+      "tiesuoTargets": "5651",
+      "ask": "654",
+      "choice": "659",
+      "wuxie": "656",
+      "effective": "wuxie1",
+      "ineffective": "wuxie2",
+      "compare": "582"
+    },
+    "babyCardTips": {
+      "sha": "1",
+      "tao": "3",
+      "shunshou": "4",
+      "guohe": "5",
+      "wugu": "6",
+      "wuzhong": "7",
+      "juedou": "8",
+      "nanman": "9",
+      "wanjian": "10",
+      "shandian": "11",
+      "taoyuan": "12",
+      "wuxie": "13",
+      "jiedao": "14",
+      "lebu": "15",
+      "bagua": "16",
+      "chitu": "17",
+      "zixin": "18",
+      "dawan": "19",
+      "jueying": "20",
+      "dilu": "21",
+      "zhuahuang": "22",
+      "zhuge": "23",
+      "cixiong": "24",
+      "qinggang": "25",
+      "qinglong": "26",
+      "zhangba": "27",
+      "guanshi": "28",
+      "fangtian": "29",
+      "qilin": "30",
+      "jiu": "82",
+      "huogong": "83",
+      "bingliang": "84",
+      "guding": "86",
+      "zhuque": "87",
+      "tengjia": "88",
+      "baiyin": "89",
+      "hualiu": "90"
+    },
+    "babyDefenseTips": {
+      "sha": "1",
+      "juedou": "8",
+      "nanman": "9",
+      "wanjian": "10",
+      "shan": "2"
+    },
+    "babySkillTips": {
+      "rende": "31",
+      "wusheng": "33",
+      "longdan": "37",
+      "qingguo": "46",
+      "zhiheng": "53",
+      "qingnang": "65",
+      "lijian": "68",
+      "huoji": "97",
+      "kanpo": "98",
+      "rekurou": "710",
+      "new_rewusheng": "685",
+      "rezhiheng": "689"
+    },
+    "babyAskTips": {
+      "haoshi": "120",
+      "hujia": "43",
+      "luoyi": "50",
+      "fangquan": "128"
+    }
+  },
+  "fields": "babyWords 对应 words.words.id；牌及主动技能采用 skills.Skills.Skill.ActiveTip；应答采用 DefensiveTip，闪的计数用 Shan.ActiveTip；发动询问采用 AskTip。只按可确定的操作匹配。",
+  "nianGamePrompts": {
+    "evidence": "ev_235a970b68f7c9b4d0bc05c39b74602d554fe72800822ff9443baf16cdcd3fe9",
+    "stairs": "DengJiWindow.enterWindow 使用 ShowCountDownTimerUI(Timeout) 和 words.dengjieDesc。",
+    "balance": "QuanHengWindow.enterWindow 使用 ShowCountDownTimerUI(Timeout,20) 和 words.quanheng4。独立条均按 NewStylePopUpWindow.txtOptMsg 的 y=countTimer.y-20 居中。",
+    "formation": "TaZhenWindow 创建独立条，单独更新棋盘奖励和剩余步数。条上新增的短句摘自 skills.Skills.Skill[ID=9815].Describe 的开头。",
+    "bottles": "XingHanWindow 使用普通倒计时。条上新增的操作短句摘自 skills.Skills.Skill[ID=9814].Describe，去掉时限条件和结算结果。",
+    "music": "SuHuiWindow.Init 将 words.suihuiLock 赋给 Desc；SkillNormalStyleWindow.Desc 转到本机座位的 OperateMessage。words.suihuidesc 仍是棋盘内的说明。三服已有锁音说明，牌桌条显示时在条上展示同一原文。",
+    "seatLayout": "普通横屏 TableSelfSeatUI 默认条顶 height-211、buttonBar.y=height-284，GameButtonBar.txtOptMsg.y=63，差值为 -10 个设计单位。"
+  },
+  "lifan": {
+    "ropeWindow": {
+      "evidence": "ev_a009b9391d7ab5bcb02cb08f4ecde8071a843b79980ecab415f643c04d67373f",
+      "sourceCharacterOffsets": { "LiFanWindow": 15386725, "NewStylePopUpWindow": 7911718 },
+      "word": "words.words[lifan4] = 拖动绳子下方的绳头，把打结的部分解开",
+      "layout": "LiFanWindow.enterWindow 调用 ShowCountDownTimerUI(Timeout, 0, isVertical ? -450 : 0) 并设置 OperateMessage。NewStylePopUpWindow 将条顶设为横屏 595 或竖屏 1096-450，txtOptMsg.y=countTimer.y-20，赋值后水平居中。字号22、白字、3单位 #BB7430 描边。三服负责实际条位置，本地只对齐其窗口。"
+    },
+    "evidence": "ev_e0251c3ce532e262e96fb4ee5ef06eea1be0d5db81b5d2f8d526fe68797e85b0",
+    "offset": 2278976,
+    "source": "skills.Skills.Skill[ID=4208].AskTip 与 LiFan.get AskTip()。effectIndex == 1 返回分支 0「是否发动【理烦】」。分支 1「是否将目标改为{0}」另属改目标询问。42080 的六烦说明不属于发动提示。"
+  },
+  "quickSelect": {
+    "reaEvidence": "ev_6470b80392a50f594244aa39d2ed22a55cf862ebd83812e7c9dea0342a2390b4",
+    "targetTransition": "TableSelfSeatUI.ApplyRoundState 经 StartSelectSkillInhand 以单张 DealCardSelector 开始出牌。CardUI_SelectedChanged 在选定牌后启动目标选择，此分支未调用 endSelectCard。按本地交互要求，在无剩余可选牌且进入手动选目标时提前收起快选。纯单张响应与弃牌继续支持快选。",
+    "display": "CardUIContainer.StartSelectCard 以 PrivateUpdateCardUis() 返回可选数大于零发出 GAME_SHOW_QUICK_SELECT_CARD_CHANGE，EndSelectCard 收起。TableBottomLeftOptView 按 game_bottom_left_select_card 和 game_bottom_left_arrange_card 创建全选、整理，横向牌桌两者 y 分别为 0、56。",
+    "selection": "QuickSelectHandCard(true) 保留已选牌，从激活且未选的牌补到 SelectCountMax，false 撤销选择。官方优先 IsAiHelp；本地沿用无名杀可选牌顺序、实际数量和选牌回调，保留本体全选开关。",
+    "assets": [
+      "image/ui/baby/selfSeatOptBtn.png",
+      "image/ui/baby/selfSeatOptBtn_selected.png"
+    ]
+  }
+}

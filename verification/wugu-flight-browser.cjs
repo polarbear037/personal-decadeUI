@@ -14,6 +14,8 @@ async function run() {
     page.on('console', message => { if (message.type() === 'error') errors.push(message.text()); });
     page.on('response', response => { if (response.status() >= 400) errors.push(`${response.status()} ${response.url()}`); });
     await installFixture(page, origin);
+    await page.addScriptTag({ content: script('extension/雷的ol/utils/playerAvatar.js', 'window.renderPlayerAvatar=renderPlayerAvatar;') });
+    await page.addScriptTag({ content: script('extension/雷的ol/utils/olCardDialog.js', 'window.useOlCardDialog=useOlCardDialog;') });
     await page.addScriptTag({ content: script('extension/雷的ol/utils/wuguBeautify.js', 'installWuguBeautify();') });
     await page.addScriptTag({ content: script('extension/十周年UI/src/ui/layout-utils.js', 'window.getDrawStackStart=getDrawStackStart;window.realLayoutDrawCards=e;') });
     await page.addScriptTag({ content: script('extension/十周年UI/src/utils/core.js', 'decadeUI.delayRemoveCards=o;') });
@@ -41,6 +43,7 @@ async function run() {
       const handContainer = ui.create.div('.hand-cards', handWrap);
       const mainHand = ui.create.div('.handcards', handContainer);
       ui.me = handWrap; ui.handcards1Container = handContainer; ui.handcards1 = mainHand;
+      decadeUI.boundsCaches.hand = { ...bounds, width: mainHand.offsetWidth };
       const makeRecipient = (local, left, top) => {
         const player = ui.create.div('.player', ui.arena);
         player.style.cssText = `left:${left}px;top:${top}px;width:160px;height:220px;z-index:4;background:#504231`;

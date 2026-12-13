@@ -7,6 +7,14 @@ import { createBaseLbtnPlugin } from "./base.js";
 import { syncBabyActionButtons } from "../../../src/ui/baby-action-buttons.js";
 import { createBabyBackgroundSelector } from "./baby-backgrounds.js";
 
+function createCounterText(host) {
+	const span = document.createElement("span");
+	const text = document.createTextNode("");
+	span.appendChild(text);
+	host.appendChild(span);
+	return text;
+}
+
 export function createBabyLbtnPlugin(lib, game, ui, get, ai, _status, app) {
 	const base = createBaseLbtnPlugin(lib, game, ui, get, ai, _status, app);
 	const assetPath = "extension/十周年UI/ui/assets/lbtn/";
@@ -38,7 +46,8 @@ export function createBabyLbtnPlugin(lib, game, ui, get, ai, _status, app) {
 		precontent() {
 			base.initBaseRewrites.call(this);
 			this.initArenaReady();
-			this.initSelectAllOverride();
+			// 本风格由整理上方的选牌按钮接管本体全选入口。
+			ui.create.cardChooseAll = () => null;
 		},
 
 		initArenaReady() {
@@ -55,9 +64,10 @@ export function createBabyLbtnPlugin(lib, game, ui, get, ai, _status, app) {
 
 		// 初始化玩家昵称
 		initPlayerNicknames() {
+			clearInterval(this.nicknameTimer);
 			const nicknames = ["缘之空", "小小恐龙", "自然萌", "海边的ebao", "小云云", "点点", "猫猫虫", "小爱莉", "冰佬", "鹿鹿", "黎佬", "浮牢师", "U佬", "蓝宝", "影宝", "柳下跖", "无语", "小曦", "墨渊", "k9", "扶苏", "皇叔"];
 
-			setInterval(() => {
+			this.nicknameTimer = setInterval(() => {
 				game.countPlayer(player => {
 					if (!player.nickname) {
 						player.nickname = player === game.me ? lib.config.connect_nickname : nicknames.randomGet();
@@ -66,54 +76,65 @@ export function createBabyLbtnPlugin(lib, game, ui, get, ai, _status, app) {
 			}, 1000);
 		},
 
-		// 初始化全选按钮覆盖
-		initSelectAllOverride() {
-			ui.create.cardChooseAll = () => null;
-
-			const initObserver = () => {
-				if (!ui.control) return;
-				const observer = new MutationObserver(mutations => {
-					mutations.forEach(mutation => {
-						mutation.addedNodes.forEach(node => {
-							if (node.nodeType === 1 && node.classList?.contains("control")) {
-								const first = node.firstElementChild;
-								if (first && /^[全反]选$/.test(first.innerHTML) && node.childElementCount === 1) {
-									node.remove();
-									ui.updatec?.();
-								}
-							}
-						});
-					});
-				});
-				observer.observe(ui.control, { childList: true });
-			};
-
-			if (ui.control) initObserver();
-			else lib.arenaReady?.push(initObserver);
-		},
-
 		createTableTools() {
 			const tools = ui.create.div(".baby-table-tools", ui.arena);
-			const all = ui.create.div(".baby-select-all-button", "全选", tools, () => {
-				game.playAudio("../extension/十周年UI/audio/card_click.mp3");
-				this.toggleSelectAllCards(updateSelectAll);
-			});
+			const all = ui.create.div(".baby-select-all-button", "全选", tools, toggleSelection);
+			all.setAttribute("role", "button");
+			all.hidden = true;
 			ui.create.div(".baby-sort-button", "整理", tools, () => this.sortHandCards());
 			ui.create.div(".meiguiButton_new", tools).setAttribute("aria-label", "互动");
 			ui.create.div(".jiluButton_new", tools, ui.click.pause).setAttribute("aria-label", "交流");
 
-			function updateSelectAll() {
-				const event = _status.event;
-				const available = event?.isMine?.() && event.allowChooseAll && !event.complexCard && !event.complexSelect
-					&& event.selectCard && get.select(event.selectCard)[1] > 1;
-				all.hidden = !available;
-				const selected = ui.selected.cards.length > 0;
-				all.classList.toggle("selected", selected);
-				const label = selected ? "反选" : "全选";
-				if (all.textContent !== label) all.textContent = label;
+			let owner;
+			function hide() {
+				owner = null;
+				all.hidden = true;
+				all.setAttribute("aria-pressed", "false");
 			}
-			updateSelectAll();
-			setInterval(updateSelectAll, 100);
+
+			function sync(event) {
+				if (event !== _status.event || !event?.isMine?.() || event.finished || _status.auto || _status.video || _status.over ||
+					!lib.config.choose_all_button || ui.arena.classList.contains("choose-character") || !event.filterCard ||
+					event.custom?.replace?.card || !(get.select(event.selectCard)[1] > 0)) return hide();
+				const available = get.selectableCards().length;
+				const selected = ui.selected.cards.length;
+				if (!selected && !available) return hide();
+				// 本体在同一事件中先选牌再选目标。保留纯选牌时的撤销入口。
+				if (selected && !available && event.filterTarget && get.select(event.selectTarget)[1] > 0) return hide();
+				const filled = selected > 0 && !available;
+				owner = event;
+				all.hidden = false;
+				all.setAttribute("aria-pressed", String(filled));
+			}
+
+			function toggleSelection(click) {
+				click?.stopPropagation();
+				const event = _status.event;
+				if (all.hidden || owner !== event) return;
+				game.playAudio("../extension/十周年UI/audio/card_click.mp3");
+				const clear = all.getAttribute("aria-pressed") === "true";
+				const candidates = clear ? [...ui.selected.cards] : get.selectableCards();
+				// 快选只改变选牌，逐张走本体过滤、数量和转化牌检查，留给玩家确认。
+				const touchCheck = _status.touchnocheck, clicked = _status.clicked;
+				try {
+					_status.touchnocheck = true;
+					for (const card of candidates) {
+						if (_status.event !== event || owner !== event || event.finished || (!clear && ui.selected.cards.length >= get.select(event.selectCard)[1])) break;
+						if (!card.classList.contains("selectable") || card.classList.contains("selected") !== clear) continue;
+						_status.clicked = false;
+						ui.click.card.call(card);
+						card._syncSelection?.();
+					}
+				} finally {
+					_status.touchnocheck = touchCheck;
+					_status.clicked = clicked;
+				}
+				if (_status.event === event && owner === event && !event.finished) sync(event);
+			}
+			lib.hooks.checkEnd.add(sync);
+			lib.hooks.uncheckEnd.add((event, types) => { if (types.includes("card")) hide(); });
+			lib.announce.subscribe("Noname.Game.Event.Changed", hide);
+			lib.onover.push(hide);
 		},
 
 		createTopLeftMenu() {
@@ -213,6 +234,7 @@ export function createBabyLbtnPlugin(lib, game, ui, get, ai, _status, app) {
 			},
 
 			handcardNumber() {
+				clearInterval(ui.handcardNumber?.node.cardNumber.interval);
 				const isRight = lib.config["extension_十周年UI_rightLayout"] === "on";
 
 				// 手牌数量
@@ -222,6 +244,12 @@ export function createBabyLbtnPlugin(lib, game, ui, get, ai, _status, app) {
 					cardPicture: ui.create.div(".cardPicture", node),
 					cardNumber: ui.create.div(".cardNumber", node),
 				};
+				const number = node.node.cardNumber;
+				number.innerHTML = '<span><font></font><sp style="font-size:15px;font-family:yuanli;color:#FFFCF5;">/</sp></span>';
+				const currentFont = number.querySelector("font");
+				const currentText = currentFont.appendChild(document.createTextNode(""));
+				const limitText = document.createTextNode("");
+				number.firstChild.appendChild(limitText);
 
 				node.updateCardnumber = function () {
 					if (!game.me) return;
@@ -230,7 +258,9 @@ export function createBabyLbtnPlugin(lib, game, ui, get, ai, _status, app) {
 					const color = current > limit ? "red" : "white";
 					const displayLimit = limit === Infinity ? "∞" : limit;
 
-					this.node.cardNumber.innerHTML = `<span><font color="${color}">${current}</font><sp style="font-size:15px;font-family:yuanli;color:#FFFCF5;">/</sp>${displayLimit}</span>`;
+					if (currentText.data !== String(current)) currentText.data = current;
+					if (currentFont.getAttribute("color") !== color) currentFont.setAttribute("color", color);
+					if (limitText.data !== String(displayLimit)) limitText.data = displayLimit;
 					this.show();
 					game.addVideo("updateCardnumber", null, { cardNumber: limit });
 				};
@@ -241,6 +271,8 @@ export function createBabyLbtnPlugin(lib, game, ui, get, ai, _status, app) {
 			},
 
 			cardRoundTime() {
+				clearInterval(ui.time4?.interval);
+				clearTimeout(ui.cardRoundTime?.node.cardPileNumber.interval);
 				const node = ui.create.div(".cardRoundNumber", ui.window, ui.click.pause).hide();
 				node.node = {
 					cardPileNumber: ui.create.div(".cardPileNumber", node),
@@ -248,11 +280,14 @@ export function createBabyLbtnPlugin(lib, game, ui, get, ai, _status, app) {
 					time: ui.create.div(".time", node),
 					record: ui.create.div(".baby-record-label", "记录", node),
 				};
+				const roundText = createCounterText(node.node.roundNumber);
+				const pileText = createCounterText(node.node.cardPileNumber);
+				const timeText = createCounterText(node.node.time);
 
 				node.updateRoundCard = function () {
 					const cardNum = ui.cardPile.childNodes.length || 0;
 					const round = Math.max(1, game.roundNumber || 1);
-					this.node.roundNumber.innerHTML = `<span>${round}轮</span>`;
+					if (roundText.data !== `${round}轮`) roundText.data = `${round}轮`;
 					this.setNumberAnimation(cardNum);
 					this.show();
 					game.addVideo("updateCardRoundTime", null, { cardNumber: cardNum, roundNumber: round });
@@ -263,12 +298,12 @@ export function createBabyLbtnPlugin(lib, game, ui, get, ai, _status, app) {
 					clearTimeout(item.interval);
 
 					if (!item._num) {
-						item.innerHTML = `<span>${num}</span>`;
+						if (pileText.data !== String(num)) pileText.data = num;
 						item._num = num;
 					} else if (item._num !== num) {
 						if (!step) step = 500 / Math.abs(item._num - num);
 						item._num += item._num > num ? -1 : 1;
-						item.innerHTML = `<span>${item._num}</span>`;
+						pileText.data = item._num;
 						if (item._num !== num) {
 							item.interval = setTimeout(() => this.setNumberAnimation(num, step), step);
 						}
@@ -285,11 +320,11 @@ export function createBabyLbtnPlugin(lib, game, ui, get, ai, _status, app) {
 						const h = Math.floor(num / 3600);
 						const m = Math.floor((num - h * 3600) / 60);
 						const s = num - h * 3600 - m * 60;
-						ui.time4.innerHTML = `<span>${pad(h)}:${pad(m)}:${pad(s)}</span>`;
+						timeText.data = `${pad(h)}:${pad(m)}:${pad(s)}`;
 					} else {
 						const m = Math.floor(num / 60);
 						const s = num - m * 60;
-						ui.time4.innerHTML = `<span>${pad(m)}:${pad(s)}</span>`;
+						timeText.data = `${pad(m)}:${pad(s)}`;
 					}
 				}, 1000);
 

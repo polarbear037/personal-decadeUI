@@ -111,3 +111,113 @@ body[data-style="othersOff"] #window #arena.decadeUI > .hand-tip[data-optimized-
 	line-height: 1;
 	color: #fff3de;
 }
+
+/* 欢乐 GameButtonBar.txtOptMsg 与现有确认按钮共用 0.75 的设计缩放。 */
+@font-face {
+	font-family: "dui-baby-prompt";
+	src: url("../../ui/assets/fonts/FZZhunYuan-M02S.ttf") format("truetype");
+	font-display: swap;
+}
+
+/* 念武将小游戏。独立条沿用三服的布局；定乱和溯洄使用牌桌条。 */
+#arena[data-baby-operation-prompt][data-loading-style="dialog_欢杀"] > .hl-nian-game-dialog[data-nian-game] {
+	overflow: visible !important;
+	--nian-board-height: 502;
+
+	&[data-nian-game="rope"] { --nian-message: "拖动绳子下方的绳头，把打结的部分解开"; }
+	&[data-nian-game="stairs"] { --nian-message: "请进行一次登阶，击败目标可获得技能"; }
+	&[data-nian-game="formation"] { --nian-message: "规划路线并行进于九宫阵中"; }
+	&[data-nian-game="balance"] {
+		--nian-message: "点击选取合适的图形填入左侧天平，使两边天平平衡";
+		--nian-board-height: 522;
+	}
+
+	& .hl-nian-board { anchor-name: --nian-board; }
+	& > .hl-nian-window-progress { overflow: visible !important; }
+
+	& > .hl-nian-window-progress::after { top: calc(-20 * var(--nian-unit)); }
+
+	/* 条顶比棋盘底边低 93 单位。独立条消失后，文字仍以实际棋盘为基准。 */
+	&:not([data-nian-game="bottles"]):not([data-baby-window-progress])::after {
+		top: calc(100% - var(--nian-footer, 0px) + 73 * var(--nian-unit));
+		top: calc(anchor(--nian-board bottom, 100%) + (anchor(--nian-board bottom, 100%) - anchor(--nian-board top, var(--dialog-baby-title-height))) * 93 / var(--nian-board-height) - 20 * var(--nian-unit));
+	}
+}
+
+body[data-baby-seat-message="bottles"] {
+	--nian-seat-message: "将任意一种颜色的种子全部放入同一樽礼器";
+}
+body[data-baby-seat-message="music"] {
+	--nian-seat-message: "点击可以锁定音，下次谱乐被锁定的音不会被改变";
+
+	/* 没有牌桌条时沿用三服棋盘内的锁音说明。 */
+	&[data-baby-progress] .sf-hl-music-dialog .sf-hl-music-help { display: none; }
+}
+
+body[data-baby-seat-message] > #jindutiaopl {
+	overflow: visible !important;
+	pointer-events: none;
+	z-index: 102;
+	--nian-unit: .75px;
+	--nian-message: var(--nian-seat-message);
+	/* 横屏牌桌 GameButtonBar.y + txtOptMsg.y = 条顶 - 10。 */
+	&::after { top: calc(-10 * var(--nian-unit)); }
+}
+
+/* 未启用牌桌条或倒计时已结束时，定乱的说明留在礼器下方。 */
+body:not([data-baby-progress]) #arena[data-baby-operation-prompt][data-loading-style="dialog_欢杀"] > [data-nian-game="bottles"]::after {
+	--nian-message: var(--nian-seat-message);
+	top: calc(100% + 10 * var(--nian-unit));
+}
+
+body[data-baby-seat-message] > #jindutiaopl::after,
+#arena[data-baby-operation-prompt][data-loading-style="dialog_欢杀"] > .hl-nian-game-dialog[data-nian-game]:not(.hidden,.removing,.dialog-baby-collapsed) > .hl-nian-window-progress::after,
+#arena[data-baby-operation-prompt][data-loading-style="dialog_欢杀"] > .hl-nian-game-dialog[data-nian-game]:not(.hidden,.removing,.dialog-baby-collapsed):not([data-baby-window-progress])::after {
+	content: var(--nian-message, none);
+	position: absolute;
+	z-index: 2;
+	left: 50%;
+	transform: translateX(-50%);
+	width: max-content;
+	font: normal var(--hand-tip-font-size, calc(22 * var(--nian-unit))) / 1 "dui-baby-prompt", sans-serif;
+	color: white;
+	-webkit-text-stroke: calc(3 * var(--nian-unit)) #bb7430;
+	paint-order: stroke fill;
+	text-shadow: none;
+	white-space: nowrap;
+	pointer-events: none;
+}
+
+body #window #arena.decadeUI > .hand-tip.decade-optimized-hand-tip[data-optimized-prompt-style="baby"] {
+	--hand-tip-bottom: inherit;
+	left: 24px;
+	right: 24px;
+	bottom: var(--hand-tip-bottom, calc(20% + 10px)) !important;
+	height: auto;
+	min-height: 0;
+	font: normal var(--hand-tip-font-size, 16.5px) / 1.36 "dui-baby-prompt", sans-serif !important;
+	letter-spacing: 0;
+	color: #fff;
+	text-align: center;
+	text-shadow: none !important;
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+	pointer-events: none;
+	z-index: 102;
+}
+
+body #window #arena.decadeUI > .hand-tip[data-optimized-prompt-style="baby"]::before {
+	content: none;
+}
+
+body #window #arena.decadeUI > .hand-tip[data-optimized-prompt-style="baby"] > span {
+	display: block;
+	position: static;
+	margin: 0;
+	padding: 0;
+	font: inherit !important;
+	color: inherit;
+	text-shadow: none !important;
+	-webkit-text-stroke: 2.25px #bb7430;
+	paint-order: stroke fill;
+}

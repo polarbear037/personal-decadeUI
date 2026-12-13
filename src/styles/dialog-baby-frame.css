@@ -1,5 +1,5 @@
 /* FguiSkillNormalStyle: 1680×184 九宫格底板和 411×44 标题。 */
-#arena.decadeUI[data-loading-style="dialog_欢杀"]:has(> .dialog.dialog-ol-layout:not(.prompt, .no-background, .hidden, .removing, .dialog-baby-collapsed))::after {
+#arena.decadeUI[data-loading-style="dialog_欢杀"][data-baby-frame-open]::after {
 	content: "";
 	position: absolute;
 	top: -2%;
@@ -18,7 +18,7 @@
 	--dialog-baby-bottom: calc(25% + 45px);
 	position: absolute !important;
 	inset: auto auto var(--dialog-baby-bottom) var(--dialog-ol-center-x, 50%) !important;
-	width: min(var(--dialog-ol-width, 100%), 1260px) !important;
+	width: var(--dialog-ol-width, 100%) !important;
 	min-width: min(308.25px, 100%) !important;
 	min-height: 138px !important;
 	height: calc(var(--dialog-ol-content-height, 138px) + var(--dialog-ol-frame-padding, 8px) + var(--dialog-ol-footer-space, 0px)) !important;
@@ -38,7 +38,7 @@
 	--dialog-baby-bottom: 70px;
 }
 
-body:has(> #jindutiaopl.decade-baby-progress) #arena.decadeUI:not(.choose-character)[data-loading-style="dialog_欢杀"]>.dialog.dialog-ol-layout {
+body[data-baby-official-progress] #arena.decadeUI:not(.choose-character)[data-loading-style="dialog_欢杀"]>.dialog.dialog-ol-layout {
 	/* 进度条固定在视口，百分比不能按较矮的 arena 高度计算。 */
 	--dialog-baby-bottom: max(calc(25% + 45px), calc(var(--dui-baby-progress-height, 27.5vh) + 20px));
 }
@@ -47,11 +47,59 @@ body:has(> #jindutiaopl.decade-baby-progress) #arena.decadeUI:not(.choose-charac
 	content: "";
 	position: absolute;
 	inset: var(--dialog-baby-title-height) 0 0;
-	z-index: -1;
+	z-index: -2;
 	pointer-events: none;
 	border: 12px solid transparent;
 	border-image: url("../../image/ui/dialog/dialog_欢杀.png") 16 fill / 12px stretch;
 	background: none;
+}
+
+.dialog-baby-portrait { display: none; }
+
+/* 雷的欢杀自行缩放 1280×720 舞台，立绘直接使用设计尺寸。 */
+#arena.decadeUI[data-loading-style="dialog_欢杀"] > [data-hs-window] { isolation: isolate; }
+#arena.decadeUI[data-loading-style="dialog_欢杀"] > [data-hs-window] > .hs-window-mask { z-index: -3; }
+#arena.decadeUI[data-loading-style="dialog_欢杀"] > [data-hs-window]::before { z-index: -2; }
+/* 现有选牌框的 ::after 也是立绘。新窗口可保留自己的前景伪元素。 */
+#arena.decadeUI[data-loading-style="dialog_欢杀"] > .dialog[data-hs-window]:is([data-hs-window="choose"],[data-hs-window="wugu"])::after { content: none; }
+#arena.decadeUI[data-loading-style="dialog_欢杀"] > [data-hs-window]:not(.hs-collapsed,.dialog-baby-collapsed,.prompt,.no-background,[data-baby-portrait="off"]) > .dialog-baby-portrait {
+	display: block;
+	position: absolute;
+	z-index: -1;
+	bottom: 2px;
+	left: calc(50% + 235px);
+	width: 430px;
+	height: 430px;
+	object-fit: contain;
+	object-position: center bottom;
+	pointer-events: none;
+}
+
+/* SkilWindowBgView.changeGeneralPos：430 方框，中心右移 450，底边上移 2。 */
+#arena.decadeUI[data-loading-style="dialog_欢杀"] > .dialog.dialog-ol-layout:not(.dialog-baby-collapsed,.prompt,.no-background) > .dialog-baby-portrait {
+	display: block;
+	position: absolute;
+	z-index: -1;
+	width: min(322.5px, 32.33%);
+	height: auto;
+	aspect-ratio: 1;
+	left: calc(50% + min(337.5px, 33.83%));
+	bottom: 1.5px;
+	transform: translateX(-50%);
+	object-fit: contain;
+	object-position: center bottom;
+	pointer-events: none;
+}
+
+@media (orientation: portrait) {
+	#arena.decadeUI[data-loading-style="dialog_欢杀"] > .dialog.dialog-ol-layout:not(.dialog-baby-collapsed,.prompt,.no-background) > .dialog-baby-portrait {
+		/* 原版竖屏以标题左侧加 (标题宽 - 360) / 2 定位，y 相对底板为 -249。 */
+		left: calc(50% - 135px);
+		top: calc(var(--dialog-baby-title-height) - 186.75px);
+		bottom: auto;
+		width: min(322.5px, 100%);
+		transform: none;
+	}
 }
 
 #arena.decadeUI[data-loading-style="dialog_欢杀"]>.dialog.dialog-ol-layout>.content-container {
@@ -105,10 +153,6 @@ body:has(> #jindutiaopl.decade-baby-progress) #arena.decadeUI:not(.choose-charac
 	pointer-events: none;
 }
 
-#arena.decadeUI[data-loading-style="dialog_欢杀"]>.dialog.dialog-baby-collapsed>.content-container>.content>.dialog-ol-caption {
-	transform: translateY(calc(var(--dialog-ol-content-height, 138px) + var(--dialog-ol-frame-padding, 8px) + var(--dialog-ol-footer-space, 0px) - var(--dialog-baby-title-height)));
-}
-
 #arena.decadeUI[data-loading-style="dialog_欢杀"]>.dialog.dialog-ol-layout.dialog-ol-skill-prompt {
 	--dialog-ol-footer-space: calc(var(--dialog-ol-footer-height, 26px) + 12px);
 }
@@ -131,18 +175,28 @@ body:has(> #jindutiaopl.decade-baby-progress) #arena.decadeUI:not(.choose-charac
 	pointer-events: none;
 }
 
-#arena.decadeUI[data-loading-style="dialog_欢杀"]>.dialog.dialog-baby-collapsed {
+#arena.decadeUI[data-loading-style="dialog_欢杀"]>.dialog.dialog-ol-layout.dialog-baby-collapsed:not(.prompt, .no-background) {
+	height: var(--dialog-baby-title-height) !important;
+	min-height: var(--dialog-baby-title-height) !important;
+	max-height: var(--dialog-baby-title-height) !important;
 	pointer-events: none !important;
 }
 
 #arena.decadeUI[data-loading-style="dialog_欢杀"]>.dialog.dialog-baby-collapsed::before,
-#arena.decadeUI[data-loading-style="dialog_欢杀"]>.dialog.dialog-baby-collapsed>.dialog-ol-footer,
+#arena.decadeUI[data-loading-style="dialog_欢杀"]>.dialog.dialog-baby-collapsed> :not(.content-container,.content,.dialog-ol-caption),
+#arena.decadeUI[data-loading-style="dialog_欢杀"]>.dialog.dialog-baby-collapsed>.content> :not(.dialog-ol-caption),
 #arena.decadeUI[data-loading-style="dialog_欢杀"]>.dialog.dialog-baby-collapsed>.content-container>.content> :not(.dialog-ol-caption) {
-	visibility: hidden;
+	display: none !important;
 }
 
 #arena.decadeUI[data-loading-style="dialog_欢杀"]>.dialog.dialog-baby-collapsed>.content-container {
-	overflow: hidden;
+	inset: 0;
+	transition: none;
+	overflow: visible;
+}
+
+#arena.decadeUI[data-loading-style="dialog_欢杀"]>.dialog.dialog-baby-collapsed .dialog-ol-caption {
+	margin: 0 auto;
 }
 
 #arena.decadeUI[data-loading-style="dialog_欢杀"] .dialog-baby-collapsed .dialog-ol-collapse {

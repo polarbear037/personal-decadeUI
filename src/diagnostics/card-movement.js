@@ -74,8 +74,9 @@ function record(kind, details = {}, stack = false) {
 }
 function pose(node, computed = true) {
 	const style = computed && node.isConnected && !document.hidden ? getComputedStyle(node) : node.style;
-	const matrix = new DOMMatrixReadOnly(style.transform === "none" ? undefined : style.transform || undefined);
-	return { transform: style.transform, x: matrix.e, y: matrix.f, scaleX: matrix.a, scaleY: matrix.d,
+	const transform = style.transform;
+	const matrix = transform && transform !== "none" ? new DOMMatrixReadOnly(transform) : null;
+	return { transform, x: matrix?.e ?? 0, y: matrix?.f ?? 0, scaleX: matrix?.a ?? 1, scaleY: matrix?.d ?? 1,
 		translate: style.translate, scale: style.scale, rotate: style.rotate, visibility: style.visibility, opacity: style.opacity,
 		left: style.left, top: style.top, zone: zone(node.parentNode), connected: node.isConnected, fixed: !!node.fixed };
 }
@@ -165,8 +166,15 @@ function sample() {
 	if (!active) return;
 	for (const [node, state] of watching) safely(() => {
 		if (performance.now() > state.until) return unwatch(node);
-		const current = pose(node);
-		const effects = !document.hidden && node.isConnected ? node.getAnimations().filter(animation => animation.effect?.target === node).slice(0, 6).map(animation => {
+		// 牌堆和已移除的节点没有可见轨迹；只记录区位切换，移回桌面后恢复逐帧采样。
+		const parent = node.parentNode;
+		const visible = node.isConnected && !document.hidden && parent !== ui.cardPile && parent !== ui.discardPile &&
+			parent !== ui.ordering && parent !== ui.special;
+		if (!visible && state.inactive && state.parent === parent) return;
+		state.inactive = !visible;
+		state.parent = parent;
+		const current = pose(node, visible);
+		const effects = visible ? node.getAnimations().filter(animation => animation.effect?.target === node).slice(0, 6).map(animation => {
 			if (!state.effects.has(animation)) {
 				state.effects.add(animation);
 				record("animation-observed", { node: cardInfo(node), ...endpoints(animation), kindOfAnimation: animation.constructor.name, property: animation.transitionProperty });

@@ -1,0 +1,3979 @@
+[
+  {
+    "style": "babysha",
+    "errors": [],
+    "badAssets": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "loadSpine: [effect_baguazhen] 加载失败.",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "loadSpine: [effect_baiyinshizi] 加载失败."
+    ],
+    "scenes": {
+      "wuxie": {
+        "text": "无懈可击思考中...",
+        "tip": true,
+        "bar": true,
+        "count": 1,
+        "color": "rgb(255, 255, 255)",
+        "strokeColor": "rgb(106, 70, 35)",
+        "stroke": "1.56651px",
+        "font": "FZZhunYuan-M02S, sans-serif",
+        "fontSize": "14.0986px",
+        "background": "none",
+        "rect": {
+          "x": 1340.921875,
+          "y": 486.421875,
+          "width": 133.8125,
+          "height": 14.09375,
+          "top": 486.421875,
+          "right": 1474.734375,
+          "bottom": 500.515625,
+          "left": 1340.921875
+        },
+        "seat": {
+          "x": 1333.0625,
+          "y": 294.53125,
+          "width": 138.015625,
+          "height": 180,
+          "top": 294.53125,
+          "right": 1471.078125,
+          "bottom": 474.53125,
+          "left": 1333.0625
+        },
+        "barRect": {
+          "x": 1340.921875,
+          "y": 478.203125,
+          "width": 133.8125,
+          "height": 7.828125,
+          "top": 478.203125,
+          "right": 1474.734375,
+          "bottom": 486.03125,
+          "left": 1340.921875
+        },
+        "barClass": "timePhase decade-baby-player-progress",
+        "fillRect": {
+          "x": 1340.921875,
+          "y": 478.203125,
+          "width": 133.8125,
+          "height": 7.828125,
+          "top": 478.203125,
+          "right": 1474.734375,
+          "bottom": 486.03125,
+          "left": 1340.921875
+        },
+        "bgImage": "url(\"http://127.0.0.1:3822/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/progress/baby/seatui_countdown_bg_png.png\")",
+        "bgSlice": "2 5 fill",
+        "fillImage": "url(\"http://127.0.0.1:3822/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/progress/baby/seatui_countdown_bar_png.png\")",
+        "fillSlice": "1 10 fill",
+        "step": 125
+      },
+      "shan": {
+        "text": "闪思考中...",
+        "tip": true,
+        "bar": true,
+        "count": 1,
+        "color": "rgb(255, 255, 255)",
+        "strokeColor": "rgb(106, 70, 35)",
+        "stroke": "1.56651px",
+        "font": "FZZhunYuan-M02S, sans-serif",
+        "fontSize": "14.0986px",
+        "background": "none",
+        "rect": {
+          "x": 1340.921875,
+          "y": 486.421875,
+          "width": 133.8125,
+          "height": 14.09375,
+          "top": 486.421875,
+          "right": 1474.734375,
+          "bottom": 500.515625,
+          "left": 1340.921875
+        },
+        "seat": {
+          "x": 1333.0625,
+          "y": 294.53125,
+          "width": 138.015625,
+          "height": 180,
+          "top": 294.53125,
+          "right": 1471.078125,
+          "bottom": 474.53125,
+          "left": 1333.0625
+        },
+        "barRect": {
+          "x": 1340.921875,
+          "y": 478.203125,
+          "width": 133.8125,
+          "height": 7.828125,
+          "top": 478.203125,
+          "right": 1474.734375,
+          "bottom": 486.03125,
+          "left": 1340.921875
+        },
+        "barClass": "timePhase decade-baby-player-progress",
+        "fillRect": {
+          "x": 1340.921875,
+          "y": 478.203125,
+          "width": 133.8125,
+          "height": 7.828125,
+          "top": 478.203125,
+          "right": 1474.734375,
+          "bottom": 486.03125,
+          "left": 1340.921875
+        },
+        "bgImage": "url(\"http://127.0.0.1:3822/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/progress/baby/seatui_countdown_bg_png.png\")",
+        "bgSlice": "2 5 fill",
+        "fillImage": "url(\"http://127.0.0.1:3822/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/progress/baby/seatui_countdown_bar_png.png\")",
+        "fillSlice": "1 10 fill",
+        "step": 125
+      },
+      "sha": {
+        "text": "杀思考中...",
+        "tip": true,
+        "bar": true,
+        "count": 1,
+        "color": "rgb(255, 255, 255)",
+        "strokeColor": "rgb(106, 70, 35)",
+        "stroke": "1.56651px",
+        "font": "FZZhunYuan-M02S, sans-serif",
+        "fontSize": "14.0986px",
+        "background": "none",
+        "rect": {
+          "x": 1340.921875,
+          "y": 486.421875,
+          "width": 133.8125,
+          "height": 14.09375,
+          "top": 486.421875,
+          "right": 1474.734375,
+          "bottom": 500.515625,
+          "left": 1340.921875
+        },
+        "seat": {
+          "x": 1333.0625,
+          "y": 294.53125,
+          "width": 138.015625,
+          "height": 180,
+          "top": 294.53125,
+          "right": 1471.078125,
+          "bottom": 474.53125,
+          "left": 1333.0625
+        },
+        "barRect": {
+          "x": 1340.921875,
+          "y": 478.203125,
+          "width": 133.8125,
+          "height": 7.828125,
+          "top": 478.203125,
+          "right": 1474.734375,
+          "bottom": 486.03125,
+          "left": 1340.921875
+        },
+        "barClass": "timePhase decade-baby-player-progress",
+        "fillRect": {
+          "x": 1340.921875,
+          "y": 478.203125,
+          "width": 131.65625,
+          "height": 7.828125,
+          "top": 478.203125,
+          "right": 1472.578125,
+          "bottom": 486.03125,
+          "left": 1340.921875
+        },
+        "bgImage": "url(\"http://127.0.0.1:3822/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/progress/baby/seatui_countdown_bg_png.png\")",
+        "bgSlice": "2 5 fill",
+        "fillImage": "url(\"http://127.0.0.1:3822/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/progress/baby/seatui_countdown_bar_png.png\")",
+        "fillSlice": "1 10 fill",
+        "step": 123
+      },
+      "dying": {
+        "text": "桃思考中...",
+        "tip": true,
+        "bar": true,
+        "count": 1,
+        "color": "rgb(255, 255, 255)",
+        "strokeColor": "rgb(106, 70, 35)",
+        "stroke": "1.56651px",
+        "font": "FZZhunYuan-M02S, sans-serif",
+        "fontSize": "14.0986px",
+        "background": "none",
+        "rect": {
+          "x": 1340.921875,
+          "y": 486.421875,
+          "width": 133.8125,
+          "height": 14.09375,
+          "top": 486.421875,
+          "right": 1474.734375,
+          "bottom": 500.515625,
+          "left": 1340.921875
+        },
+        "seat": {
+          "x": 1333.0625,
+          "y": 294.53125,
+          "width": 138.015625,
+          "height": 180,
+          "top": 294.53125,
+          "right": 1471.078125,
+          "bottom": 474.53125,
+          "left": 1333.0625
+        },
+        "barRect": {
+          "x": 1340.921875,
+          "y": 478.203125,
+          "width": 133.8125,
+          "height": 7.828125,
+          "top": 478.203125,
+          "right": 1474.734375,
+          "bottom": 486.03125,
+          "left": 1340.921875
+        },
+        "barClass": "timePhase decade-baby-player-progress",
+        "fillRect": {
+          "x": 1340.921875,
+          "y": 478.203125,
+          "width": 130.59375,
+          "height": 7.828125,
+          "top": 478.203125,
+          "right": 1471.515625,
+          "bottom": 486.03125,
+          "left": 1340.921875
+        },
+        "bgImage": "url(\"http://127.0.0.1:3822/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/progress/baby/seatui_countdown_bg_png.png\")",
+        "bgSlice": "2 5 fill",
+        "fillImage": "url(\"http://127.0.0.1:3822/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/progress/baby/seatui_countdown_bar_png.png\")",
+        "fillSlice": "1 10 fill",
+        "step": 122
+      },
+      "skill": {
+        "text": "武圣思考中...",
+        "tip": true,
+        "bar": true,
+        "count": 1,
+        "color": "rgb(255, 255, 255)",
+        "strokeColor": "rgb(106, 70, 35)",
+        "stroke": "1.56651px",
+        "font": "FZZhunYuan-M02S, sans-serif",
+        "fontSize": "14.0986px",
+        "background": "none",
+        "rect": {
+          "x": 1340.921875,
+          "y": 486.421875,
+          "width": 133.8125,
+          "height": 14.09375,
+          "top": 486.421875,
+          "right": 1474.734375,
+          "bottom": 500.515625,
+          "left": 1340.921875
+        },
+        "seat": {
+          "x": 1333.0625,
+          "y": 294.53125,
+          "width": 138.015625,
+          "height": 180,
+          "top": 294.53125,
+          "right": 1471.078125,
+          "bottom": 474.53125,
+          "left": 1333.0625
+        },
+        "barRect": {
+          "x": 1340.921875,
+          "y": 478.203125,
+          "width": 133.8125,
+          "height": 7.828125,
+          "top": 478.203125,
+          "right": 1474.734375,
+          "bottom": 486.03125,
+          "left": 1340.921875
+        },
+        "barClass": "timePhase decade-baby-player-progress",
+        "fillRect": {
+          "x": 1340.921875,
+          "y": 478.203125,
+          "width": 129.515625,
+          "height": 7.828125,
+          "top": 478.203125,
+          "right": 1470.4375,
+          "bottom": 486.03125,
+          "left": 1340.921875
+        },
+        "bgImage": "url(\"http://127.0.0.1:3822/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/progress/baby/seatui_countdown_bg_png.png\")",
+        "bgSlice": "2 5 fill",
+        "fillImage": "url(\"http://127.0.0.1:3822/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/progress/baby/seatui_countdown_bar_png.png\")",
+        "fillSlice": "1 10 fill",
+        "step": 121
+      },
+      "cancelSkill": {
+        "text": "出牌思考中...",
+        "tip": true,
+        "bar": true,
+        "count": 1,
+        "color": "rgb(255, 255, 255)",
+        "strokeColor": "rgb(106, 70, 35)",
+        "stroke": "1.56651px",
+        "font": "FZZhunYuan-M02S, sans-serif",
+        "fontSize": "14.0986px",
+        "background": "none",
+        "rect": {
+          "x": 1340.921875,
+          "y": 486.421875,
+          "width": 133.8125,
+          "height": 14.09375,
+          "top": 486.421875,
+          "right": 1474.734375,
+          "bottom": 500.515625,
+          "left": 1340.921875
+        },
+        "seat": {
+          "x": 1333.0625,
+          "y": 294.53125,
+          "width": 138.015625,
+          "height": 180,
+          "top": 294.53125,
+          "right": 1471.078125,
+          "bottom": 474.53125,
+          "left": 1333.0625
+        },
+        "barRect": {
+          "x": 1340.921875,
+          "y": 478.203125,
+          "width": 133.8125,
+          "height": 7.828125,
+          "top": 478.203125,
+          "right": 1474.734375,
+          "bottom": 486.03125,
+          "left": 1340.921875
+        },
+        "barClass": "timePhase decade-baby-player-progress",
+        "fillRect": {
+          "x": 1340.921875,
+          "y": 478.203125,
+          "width": 128.453125,
+          "height": 7.828125,
+          "top": 478.203125,
+          "right": 1469.375,
+          "bottom": 486.03125,
+          "left": 1340.921875
+        },
+        "bgImage": "url(\"http://127.0.0.1:3822/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/progress/baby/seatui_countdown_bg_png.png\")",
+        "bgSlice": "2 5 fill",
+        "fillImage": "url(\"http://127.0.0.1:3822/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/progress/baby/seatui_countdown_bar_png.png\")",
+        "fillSlice": "1 10 fill",
+        "step": 120
+      }
+    },
+    "native": {
+      "result": "ai",
+      "seat": {
+        "text": "出牌思考中...",
+        "tip": true,
+        "bar": true,
+        "count": 1,
+        "color": "rgb(255, 255, 255)",
+        "strokeColor": "rgb(106, 70, 35)",
+        "stroke": "1.56651px",
+        "font": "FZZhunYuan-M02S, sans-serif",
+        "fontSize": "14.0986px",
+        "background": "none",
+        "rect": {
+          "x": 1340.921875,
+          "y": 486.421875,
+          "width": 133.8125,
+          "height": 14.09375,
+          "top": 486.421875,
+          "right": 1474.734375,
+          "bottom": 500.515625,
+          "left": 1340.921875
+        },
+        "seat": {
+          "x": 1333.0625,
+          "y": 294.53125,
+          "width": 138.015625,
+          "height": 180,
+          "top": 294.53125,
+          "right": 1471.078125,
+          "bottom": 474.53125,
+          "left": 1333.0625
+        },
+        "barRect": {
+          "x": 1340.921875,
+          "y": 478.203125,
+          "width": 133.8125,
+          "height": 7.828125,
+          "top": 478.203125,
+          "right": 1474.734375,
+          "bottom": 486.03125,
+          "left": 1340.921875
+        },
+        "barClass": "timePhase decade-baby-player-progress",
+        "fillRect": {
+          "x": 1340.921875,
+          "y": 478.203125,
+          "width": 132.734375,
+          "height": 7.828125,
+          "top": 478.203125,
+          "right": 1473.65625,
+          "bottom": 486.03125,
+          "left": 1340.921875
+        },
+        "bgImage": "url(\"http://127.0.0.1:3822/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/progress/baby/seatui_countdown_bg_png.png\")",
+        "bgSlice": "2 5 fill",
+        "fillImage": "url(\"http://127.0.0.1:3822/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/progress/baby/seatui_countdown_bar_png.png\")",
+        "fillSlice": "1 10 fill",
+        "step": 124
+      }
+    },
+    "wuxieSeats": [
+      {
+        "text": "",
+        "tip": false,
+        "bar": false,
+        "count": 0,
+        "seat": {
+          "x": 1293.90625,
+          "y": 660.71875,
+          "width": 138.015625,
+          "height": 180,
+          "top": 660.71875,
+          "right": 1431.921875,
+          "bottom": 840.71875,
+          "left": 1293.90625
+        }
+      },
+      {
+        "text": "无懈可击思考中...",
+        "tip": true,
+        "bar": true,
+        "count": 1,
+        "color": "rgb(255, 255, 255)",
+        "strokeColor": "rgb(106, 70, 35)",
+        "stroke": "1.56651px",
+        "font": "FZZhunYuan-M02S, sans-serif",
+        "fontSize": "14.0986px",
+        "background": "none",
+        "rect": {
+          "x": 1340.921875,
+          "y": 486.421875,
+          "width": 133.8125,
+          "height": 14.09375,
+          "top": 486.421875,
+          "right": 1474.734375,
+          "bottom": 500.515625,
+          "left": 1340.921875
+        },
+        "seat": {
+          "x": 1333.0625,
+          "y": 294.53125,
+          "width": 138.015625,
+          "height": 180,
+          "top": 294.53125,
+          "right": 1471.078125,
+          "bottom": 474.53125,
+          "left": 1333.0625
+        },
+        "barRect": {
+          "x": 1340.921875,
+          "y": 478.203125,
+          "width": 133.8125,
+          "height": 7.828125,
+          "top": 478.203125,
+          "right": 1474.734375,
+          "bottom": 486.03125,
+          "left": 1340.921875
+        },
+        "barClass": "timePhase decade-baby-player-progress",
+        "fillRect": {
+          "x": 1340.921875,
+          "y": 478.203125,
+          "width": 133.8125,
+          "height": 7.828125,
+          "top": 478.203125,
+          "right": 1474.734375,
+          "bottom": 486.03125,
+          "left": 1340.921875
+        },
+        "bgImage": "url(\"http://127.0.0.1:3822/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/progress/baby/seatui_countdown_bg_png.png\")",
+        "bgSlice": "2 5 fill",
+        "fillImage": "url(\"http://127.0.0.1:3822/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/progress/baby/seatui_countdown_bar_png.png\")",
+        "fillSlice": "1 10 fill",
+        "step": 125
+      },
+      {
+        "text": "无懈可击思考中...",
+        "tip": true,
+        "bar": true,
+        "count": 1,
+        "color": "rgb(255, 255, 255)",
+        "strokeColor": "rgb(106, 70, 35)",
+        "stroke": "1.56651px",
+        "font": "FZZhunYuan-M02S, sans-serif",
+        "fontSize": "14.0986px",
+        "background": "none",
+        "rect": {
+          "x": 687.34375,
+          "y": 279.234375,
+          "width": 133.8125,
+          "height": 14.09375,
+          "top": 279.234375,
+          "right": 821.15625,
+          "bottom": 293.328125,
+          "left": 687.34375
+        },
+        "seat": {
+          "x": 679.484375,
+          "y": 87.34375,
+          "width": 138.015625,
+          "height": 180,
+          "top": 87.34375,
+          "right": 817.5,
+          "bottom": 267.34375,
+          "left": 679.484375
+        },
+        "barRect": {
+          "x": 687.34375,
+          "y": 271.015625,
+          "width": 133.8125,
+          "height": 7.828125,
+          "top": 271.015625,
+          "right": 821.15625,
+          "bottom": 278.84375,
+          "left": 687.34375
+        },
+        "barClass": "timeai decade-baby-player-progress",
+        "fillRect": {
+          "x": 687.34375,
+          "y": 271.015625,
+          "width": 133.8125,
+          "height": 7.828125,
+          "top": 271.015625,
+          "right": 821.15625,
+          "bottom": 278.84375,
+          "left": 687.34375
+        },
+        "bgImage": "url(\"http://127.0.0.1:3822/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/progress/baby/seatui_countdown_bg_png.png\")",
+        "bgSlice": "2 5 fill",
+        "fillImage": "url(\"http://127.0.0.1:3822/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/progress/baby/seatui_countdown_bar_png.png\")",
+        "fillSlice": "1 10 fill",
+        "step": 125
+      },
+      {
+        "text": "无懈可击思考中...",
+        "tip": true,
+        "bar": true,
+        "count": 1,
+        "color": "rgb(255, 255, 255)",
+        "strokeColor": "rgb(106, 70, 35)",
+        "stroke": "1.56651px",
+        "font": "FZZhunYuan-M02S, sans-serif",
+        "fontSize": "14.0986px",
+        "background": "none",
+        "rect": {
+          "x": 29.859375,
+          "y": 486.421875,
+          "width": 133.8125,
+          "height": 14.09375,
+          "top": 486.421875,
+          "right": 163.671875,
+          "bottom": 500.515625,
+          "left": 29.859375
+        },
+        "seat": {
+          "x": 22,
+          "y": 294.53125,
+          "width": 138.015625,
+          "height": 180,
+          "top": 294.53125,
+          "right": 160.015625,
+          "bottom": 474.53125,
+          "left": 22
+        },
+        "barRect": {
+          "x": 29.859375,
+          "y": 478.203125,
+          "width": 133.8125,
+          "height": 7.828125,
+          "top": 478.203125,
+          "right": 163.671875,
+          "bottom": 486.03125,
+          "left": 29.859375
+        },
+        "barClass": "timeai decade-baby-player-progress",
+        "fillRect": {
+          "x": 29.859375,
+          "y": 478.203125,
+          "width": 133.8125,
+          "height": 7.828125,
+          "top": 478.203125,
+          "right": 163.671875,
+          "bottom": 486.03125,
+          "left": 29.859375
+        },
+        "bgImage": "url(\"http://127.0.0.1:3822/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/progress/baby/seatui_countdown_bg_png.png\")",
+        "bgSlice": "2 5 fill",
+        "fillImage": "url(\"http://127.0.0.1:3822/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/progress/baby/seatui_countdown_bar_png.png\")",
+        "fillSlice": "1 10 fill",
+        "step": 125
+      }
+    ],
+    "actions": {
+      "useCard": {
+        "expected": "无中生有思考中...",
+        "actual": "无中生有思考中..."
+      },
+      "respond": {
+        "expected": "闪思考中...",
+        "actual": "闪思考中..."
+      },
+      "useSkill": {
+        "expected": "制衡思考中...",
+        "actual": "制衡思考中..."
+      },
+      "wusheng_cost": {
+        "expected": "武圣思考中...",
+        "actual": "武圣思考中..."
+      },
+      "otherSkill": {
+        "expected": "闪思考中...",
+        "actual": "闪思考中..."
+      },
+      "phaseZhunbei": {
+        "expected": "开始阶段",
+        "actual": "开始阶段"
+      },
+      "phaseJudge": {
+        "expected": "判定阶段",
+        "actual": "判定阶段"
+      },
+      "phaseDraw": {
+        "expected": "摸牌阶段",
+        "actual": "摸牌阶段"
+      },
+      "phaseUse": {
+        "expected": "出牌思考中...",
+        "actual": "出牌思考中..."
+      },
+      "phaseDiscard": {
+        "expected": "弃牌思考中...",
+        "actual": "弃牌思考中..."
+      }
+    },
+    "geometry": [
+      {
+        "height": 180,
+        "zoom": 1,
+        "text": "出牌思考中...",
+        "tip": true,
+        "bar": true,
+        "count": 1,
+        "color": "rgb(255, 255, 255)",
+        "strokeColor": "rgb(106, 70, 35)",
+        "stroke": "1.56651px",
+        "font": "FZZhunYuan-M02S, sans-serif",
+        "fontSize": "14.0986px",
+        "background": "none",
+        "rect": {
+          "x": 1340.921875,
+          "y": 486.421875,
+          "width": 133.8125,
+          "height": 14.09375,
+          "top": 486.421875,
+          "right": 1474.734375,
+          "bottom": 500.515625,
+          "left": 1340.921875
+        },
+        "seat": {
+          "x": 1333.0625,
+          "y": 294.53125,
+          "width": 138.015625,
+          "height": 180,
+          "top": 294.53125,
+          "right": 1471.078125,
+          "bottom": 474.53125,
+          "left": 1333.0625
+        },
+        "barRect": {
+          "x": 1340.921875,
+          "y": 478.203125,
+          "width": 133.8125,
+          "height": 7.828125,
+          "top": 478.203125,
+          "right": 1474.734375,
+          "bottom": 486.03125,
+          "left": 1340.921875
+        },
+        "barClass": "timePhase decade-baby-player-progress",
+        "fillRect": {
+          "x": 1340.921875,
+          "y": 478.203125,
+          "width": 128.453125,
+          "height": 7.828125,
+          "top": 478.203125,
+          "right": 1469.375,
+          "bottom": 486.03125,
+          "left": 1340.921875
+        },
+        "bgImage": "url(\"http://127.0.0.1:3822/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/progress/baby/seatui_countdown_bg_png.png\")",
+        "bgSlice": "2 5 fill",
+        "fillImage": "url(\"http://127.0.0.1:3822/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/progress/baby/seatui_countdown_bar_png.png\")",
+        "fillSlice": "1 10 fill",
+        "step": 120
+      },
+      {
+        "height": 180,
+        "zoom": 1.25,
+        "text": "出牌思考中...",
+        "tip": true,
+        "bar": true,
+        "count": 1,
+        "color": "rgb(255, 255, 255)",
+        "strokeColor": "rgb(106, 70, 35)",
+        "stroke": "1.56651px",
+        "font": "FZZhunYuan-M02S, sans-serif",
+        "fontSize": "14.0986px",
+        "background": "none",
+        "rect": {
+          "x": 1301.15625,
+          "y": 492.203125,
+          "width": 167.265625,
+          "height": 17.625,
+          "top": 492.203125,
+          "right": 1468.421875,
+          "bottom": 509.828125,
+          "left": 1301.15625
+        },
+        "seat": {
+          "x": 1291.328125,
+          "y": 252.34375,
+          "width": 172.515625,
+          "height": 225,
+          "top": 252.34375,
+          "right": 1463.84375,
+          "bottom": 477.34375,
+          "left": 1291.328125
+        },
+        "barRect": {
+          "x": 1301.15625,
+          "y": 481.921875,
+          "width": 167.265625,
+          "height": 9.78125,
+          "top": 481.921875,
+          "right": 1468.421875,
+          "bottom": 491.703125,
+          "left": 1301.15625
+        },
+        "barClass": "timePhase decade-baby-player-progress",
+        "fillRect": {
+          "x": 1301.15625,
+          "y": 481.921875,
+          "width": 159.234375,
+          "height": 9.78125,
+          "top": 481.921875,
+          "right": 1460.390625,
+          "bottom": 491.703125,
+          "left": 1301.15625
+        },
+        "bgImage": "url(\"http://127.0.0.1:3822/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/progress/baby/seatui_countdown_bg_png.png\")",
+        "bgSlice": "2 5 fill",
+        "fillImage": "url(\"http://127.0.0.1:3822/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/progress/baby/seatui_countdown_bar_png.png\")",
+        "fillSlice": "1 10 fill",
+        "step": 119
+      },
+      {
+        "height": 240,
+        "zoom": 1,
+        "text": "出牌思考中...",
+        "tip": true,
+        "bar": true,
+        "count": 1,
+        "color": "rgb(255, 255, 255)",
+        "strokeColor": "rgb(106, 70, 35)",
+        "stroke": "2.08868px",
+        "font": "FZZhunYuan-M02S, sans-serif",
+        "fontSize": "18.7981px",
+        "background": "none",
+        "rect": {
+          "x": 1296.28125,
+          "y": 494.109375,
+          "width": 178.359375,
+          "height": 18.796875,
+          "top": 494.109375,
+          "right": 1474.640625,
+          "bottom": 512.90625,
+          "left": 1296.28125
+        },
+        "seat": {
+          "x": 1285.796875,
+          "y": 238.34375,
+          "width": 183.96875,
+          "height": 239.921875,
+          "top": 238.34375,
+          "right": 1469.765625,
+          "bottom": 478.265625,
+          "left": 1285.796875
+        },
+        "barRect": {
+          "x": 1296.28125,
+          "y": 483.15625,
+          "width": 178.359375,
+          "height": 10.4375,
+          "top": 483.15625,
+          "right": 1474.640625,
+          "bottom": 493.59375,
+          "left": 1296.28125
+        },
+        "barClass": "timePhase decade-baby-player-progress",
+        "fillRect": {
+          "x": 1296.28125,
+          "y": 483.15625,
+          "width": 165.515625,
+          "height": 10.4375,
+          "top": 483.15625,
+          "right": 1461.796875,
+          "bottom": 493.59375,
+          "left": 1296.28125
+        },
+        "bgImage": "url(\"http://127.0.0.1:3822/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/progress/baby/seatui_countdown_bg_png.png\")",
+        "bgSlice": "2 5 fill",
+        "fillImage": "url(\"http://127.0.0.1:3822/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/progress/baby/seatui_countdown_bar_png.png\")",
+        "fillSlice": "1 10 fill",
+        "step": 116
+      },
+      {
+        "height": 240,
+        "zoom": 1.25,
+        "text": "出牌思考中...",
+        "tip": true,
+        "bar": true,
+        "count": 1,
+        "color": "rgb(255, 255, 255)",
+        "strokeColor": "rgb(106, 70, 35)",
+        "stroke": "2.08868px",
+        "font": "FZZhunYuan-M02S, sans-serif",
+        "fontSize": "18.7981px",
+        "background": "none",
+        "rect": {
+          "x": 1245.296875,
+          "y": 501.875,
+          "width": 223.015625,
+          "height": 23.5,
+          "top": 501.875,
+          "right": 1468.3125,
+          "bottom": 525.375,
+          "left": 1245.296875
+        },
+        "seat": {
+          "x": 1232.1875,
+          "y": 182.046875,
+          "width": 230.015625,
+          "height": 300,
+          "top": 182.046875,
+          "right": 1462.203125,
+          "bottom": 482.046875,
+          "left": 1232.1875
+        },
+        "barRect": {
+          "x": 1245.296875,
+          "y": 488.15625,
+          "width": 223.015625,
+          "height": 13.046875,
+          "top": 488.15625,
+          "right": 1468.3125,
+          "bottom": 501.203125,
+          "left": 1245.296875
+        },
+        "barClass": "timePhase decade-baby-player-progress",
+        "fillRect": {
+          "x": 1245.296875,
+          "y": 488.15625,
+          "width": 205.171875,
+          "height": 13.046875,
+          "top": 488.15625,
+          "right": 1450.46875,
+          "bottom": 501.203125,
+          "left": 1245.296875
+        },
+        "bgImage": "url(\"http://127.0.0.1:3822/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/progress/baby/seatui_countdown_bg_png.png\")",
+        "bgSlice": "2 5 fill",
+        "fillImage": "url(\"http://127.0.0.1:3822/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/progress/baby/seatui_countdown_bar_png.png\")",
+        "fillSlice": "1 10 fill",
+        "step": 115
+      }
+    ],
+    "resizeFrames": [
+      {
+        "tipTop": 494.140625,
+        "barBottom": 493.609375
+      },
+      {
+        "tipTop": 493.921875,
+        "barBottom": 493.390625
+      },
+      {
+        "tipTop": 493.75,
+        "barBottom": 493.21875
+      },
+      {
+        "tipTop": 493.640625,
+        "barBottom": 493.109375
+      },
+      {
+        "tipTop": 493.53125,
+        "barBottom": 493.015625
+      },
+      {
+        "tipTop": 493.390625,
+        "barBottom": 492.875
+      },
+      {
+        "tipTop": 493.109375,
+        "barBottom": 492.609375
+      },
+      {
+        "tipTop": 492.609375,
+        "barBottom": 492.109375
+      },
+      {
+        "tipTop": 492.4375,
+        "barBottom": 491.9375
+      },
+      {
+        "tipTop": 492.25,
+        "barBottom": 491.75
+      },
+      {
+        "tipTop": 492.03125,
+        "barBottom": 491.546875
+      },
+      {
+        "tipTop": 491.859375,
+        "barBottom": 491.375
+      },
+      {
+        "tipTop": 491.640625,
+        "barBottom": 491.15625
+      },
+      {
+        "tipTop": 491.46875,
+        "barBottom": 490.984375
+      },
+      {
+        "tipTop": 491.25,
+        "barBottom": 490.78125
+      },
+      {
+        "tipTop": 491.078125,
+        "barBottom": 490.609375
+      },
+      {
+        "tipTop": 490.890625,
+        "barBottom": 490.421875
+      },
+      {
+        "tipTop": 490.703125,
+        "barBottom": 490.234375
+      },
+      {
+        "tipTop": 490.515625,
+        "barBottom": 490.046875
+      },
+      {
+        "tipTop": 490.34375,
+        "barBottom": 489.875
+      },
+      {
+        "tipTop": 490.15625,
+        "barBottom": 489.703125
+      },
+      {
+        "tipTop": 490,
+        "barBottom": 489.53125
+      },
+      {
+        "tipTop": 489.84375,
+        "barBottom": 489.375
+      },
+      {
+        "tipTop": 489.6875,
+        "barBottom": 489.234375
+      },
+      {
+        "tipTop": 489.546875,
+        "barBottom": 489.078125
+      },
+      {
+        "tipTop": 489.390625,
+        "barBottom": 488.9375
+      },
+      {
+        "tipTop": 489.234375,
+        "barBottom": 488.78125
+      },
+      {
+        "tipTop": 489.125,
+        "barBottom": 488.671875
+      },
+      {
+        "tipTop": 488.984375,
+        "barBottom": 488.53125
+      },
+      {
+        "tipTop": 488.875,
+        "barBottom": 488.421875
+      },
+      {
+        "tipTop": 488.734375,
+        "barBottom": 488.28125
+      },
+      {
+        "tipTop": 488.640625,
+        "barBottom": 488.203125
+      },
+      {
+        "tipTop": 488.515625,
+        "barBottom": 488.078125
+      },
+      {
+        "tipTop": 488.421875,
+        "barBottom": 487.984375
+      },
+      {
+        "tipTop": 488.296875,
+        "barBottom": 487.875
+      },
+      {
+        "tipTop": 488.203125,
+        "barBottom": 487.78125
+      },
+      {
+        "tipTop": 488.125,
+        "barBottom": 487.703125
+      },
+      {
+        "tipTop": 488.015625,
+        "barBottom": 487.59375
+      },
+      {
+        "tipTop": 487.921875,
+        "barBottom": 487.5
+      },
+      {
+        "tipTop": 487.84375,
+        "barBottom": 487.421875
+      }
+    ],
+    "stable": {
+      "sameText": true,
+      "mutations": 0
+    },
+    "lifecycle": {
+      "samples": [
+        [
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": true,
+            "tip": true
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          }
+        ],
+        [
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": true,
+            "tip": true
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          }
+        ],
+        [
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": true,
+            "tip": true
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          }
+        ],
+        [
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": true,
+            "tip": true
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          }
+        ],
+        [
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": true,
+            "tip": true
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          }
+        ],
+        [
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": true,
+            "tip": true
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          }
+        ],
+        [
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": true,
+            "tip": true
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          }
+        ],
+        [
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          }
+        ],
+        [
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          }
+        ],
+        [
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          }
+        ],
+        [
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          }
+        ],
+        [
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          }
+        ],
+        [
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          }
+        ],
+        [
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          }
+        ],
+        [
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          }
+        ],
+        [
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          }
+        ],
+        [
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          }
+        ],
+        [
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          }
+        ],
+        [
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          }
+        ],
+        [
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          }
+        ],
+        [
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          }
+        ],
+        [
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          }
+        ],
+        [
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          }
+        ],
+        [
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          }
+        ],
+        [
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          }
+        ],
+        [
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          }
+        ],
+        [
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          }
+        ],
+        [
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          }
+        ],
+        [
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          }
+        ],
+        [
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          }
+        ],
+        [
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          }
+        ],
+        [
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          }
+        ],
+        [
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          }
+        ],
+        [
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          }
+        ],
+        [
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          }
+        ],
+        [
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          }
+        ],
+        [
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          }
+        ],
+        [
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          }
+        ],
+        [
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          }
+        ],
+        [
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          }
+        ],
+        [
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          }
+        ],
+        [
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          }
+        ],
+        [
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          }
+        ],
+        [
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          }
+        ],
+        [
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          }
+        ],
+        [
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          }
+        ],
+        [
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          }
+        ],
+        [
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          }
+        ],
+        [
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          }
+        ],
+        [
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          }
+        ],
+        [
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          }
+        ],
+        [
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          }
+        ],
+        [
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          }
+        ],
+        [
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          }
+        ],
+        [
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          }
+        ],
+        [
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          }
+        ],
+        [
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          }
+        ],
+        [
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          }
+        ],
+        [
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          }
+        ],
+        [
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          }
+        ],
+        [
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          }
+        ],
+        [
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": true,
+            "tip": true
+          },
+          {
+            "bar": true,
+            "tip": true
+          },
+          {
+            "bar": true,
+            "tip": true
+          }
+        ],
+        [
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": true,
+            "tip": true
+          },
+          {
+            "bar": true,
+            "tip": true
+          },
+          {
+            "bar": true,
+            "tip": true
+          }
+        ],
+        [
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": true,
+            "tip": true
+          },
+          {
+            "bar": true,
+            "tip": true
+          },
+          {
+            "bar": true,
+            "tip": true
+          }
+        ],
+        [
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": true,
+            "tip": true
+          },
+          {
+            "bar": true,
+            "tip": true
+          },
+          {
+            "bar": true,
+            "tip": true
+          }
+        ],
+        [
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": true,
+            "tip": true
+          },
+          {
+            "bar": true,
+            "tip": true
+          },
+          {
+            "bar": true,
+            "tip": true
+          }
+        ],
+        [
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": true,
+            "tip": true
+          },
+          {
+            "bar": true,
+            "tip": true
+          },
+          {
+            "bar": true,
+            "tip": true
+          }
+        ],
+        [
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": true,
+            "tip": true
+          },
+          {
+            "bar": true,
+            "tip": true
+          },
+          {
+            "bar": true,
+            "tip": true
+          }
+        ],
+        [
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": true,
+            "tip": true
+          },
+          {
+            "bar": true,
+            "tip": true
+          },
+          {
+            "bar": true,
+            "tip": true
+          }
+        ],
+        [
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": true,
+            "tip": true
+          },
+          {
+            "bar": true,
+            "tip": true
+          },
+          {
+            "bar": true,
+            "tip": true
+          }
+        ],
+        [
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": true,
+            "tip": true
+          },
+          {
+            "bar": true,
+            "tip": true
+          },
+          {
+            "bar": true,
+            "tip": true
+          }
+        ],
+        [
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": true,
+            "tip": true
+          },
+          {
+            "bar": true,
+            "tip": true
+          },
+          {
+            "bar": true,
+            "tip": true
+          }
+        ],
+        [
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": true,
+            "tip": true
+          },
+          {
+            "bar": true,
+            "tip": true
+          },
+          {
+            "bar": true,
+            "tip": true
+          }
+        ],
+        [
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": true,
+            "tip": true
+          },
+          {
+            "bar": true,
+            "tip": true
+          },
+          {
+            "bar": true,
+            "tip": true
+          }
+        ],
+        [
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": true,
+            "tip": true
+          },
+          {
+            "bar": true,
+            "tip": true
+          },
+          {
+            "bar": true,
+            "tip": true
+          }
+        ],
+        [
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": true,
+            "tip": true
+          },
+          {
+            "bar": true,
+            "tip": true
+          },
+          {
+            "bar": true,
+            "tip": true
+          }
+        ],
+        [
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": true,
+            "tip": true
+          },
+          {
+            "bar": true,
+            "tip": true
+          },
+          {
+            "bar": true,
+            "tip": true
+          }
+        ],
+        [
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": true,
+            "tip": true
+          },
+          {
+            "bar": true,
+            "tip": true
+          },
+          {
+            "bar": true,
+            "tip": true
+          }
+        ],
+        [
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": true,
+            "tip": true
+          },
+          {
+            "bar": true,
+            "tip": true
+          },
+          {
+            "bar": true,
+            "tip": true
+          }
+        ],
+        [
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": true,
+            "tip": true
+          },
+          {
+            "bar": true,
+            "tip": true
+          },
+          {
+            "bar": true,
+            "tip": true
+          }
+        ],
+        [
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": true,
+            "tip": true
+          },
+          {
+            "bar": true,
+            "tip": true
+          },
+          {
+            "bar": true,
+            "tip": true
+          }
+        ],
+        [
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": true,
+            "tip": true
+          },
+          {
+            "bar": true,
+            "tip": true
+          },
+          {
+            "bar": true,
+            "tip": true
+          }
+        ],
+        [
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": true,
+            "tip": true
+          },
+          {
+            "bar": true,
+            "tip": true
+          },
+          {
+            "bar": true,
+            "tip": true
+          }
+        ],
+        [
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": true,
+            "tip": true
+          },
+          {
+            "bar": true,
+            "tip": true
+          },
+          {
+            "bar": true,
+            "tip": true
+          }
+        ],
+        [
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": true,
+            "tip": true
+          },
+          {
+            "bar": true,
+            "tip": true
+          },
+          {
+            "bar": true,
+            "tip": true
+          }
+        ],
+        [
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": true,
+            "tip": true
+          },
+          {
+            "bar": true,
+            "tip": true
+          },
+          {
+            "bar": true,
+            "tip": true
+          }
+        ],
+        [
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": true,
+            "tip": true
+          },
+          {
+            "bar": true,
+            "tip": true
+          },
+          {
+            "bar": true,
+            "tip": true
+          }
+        ],
+        [
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": true,
+            "tip": true
+          },
+          {
+            "bar": true,
+            "tip": true
+          },
+          {
+            "bar": true,
+            "tip": true
+          }
+        ],
+        [
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": true,
+            "tip": true
+          },
+          {
+            "bar": true,
+            "tip": true
+          },
+          {
+            "bar": true,
+            "tip": true
+          }
+        ],
+        [
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          }
+        ],
+        [
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          }
+        ],
+        [
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          }
+        ],
+        [
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          }
+        ],
+        [
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          }
+        ],
+        [
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          }
+        ],
+        [
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          }
+        ],
+        [
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          }
+        ],
+        [
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          }
+        ],
+        [
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          }
+        ],
+        [
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          }
+        ],
+        [
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          }
+        ],
+        [
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          }
+        ],
+        [
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          }
+        ],
+        [
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          }
+        ],
+        [
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          }
+        ],
+        [
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          }
+        ],
+        [
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          }
+        ],
+        [
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          }
+        ],
+        [
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          }
+        ],
+        [
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          }
+        ],
+        [
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          }
+        ],
+        [
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          }
+        ],
+        [
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          }
+        ],
+        [
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          }
+        ],
+        [
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          }
+        ],
+        [
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          }
+        ],
+        [
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          }
+        ],
+        [
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          }
+        ],
+        [
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          }
+        ],
+        [
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          }
+        ],
+        [
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          }
+        ],
+        [
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          }
+        ],
+        [
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          }
+        ],
+        [
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          }
+        ],
+        [
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          }
+        ],
+        [
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          }
+        ],
+        [
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          }
+        ],
+        [
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          }
+        ],
+        [
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          }
+        ],
+        [
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          },
+          {
+            "bar": false,
+            "tip": false
+          }
+        ]
+      ],
+      "exit": [
+        {
+          "bar": false,
+          "tip": false
+        },
+        {
+          "bar": false,
+          "tip": false
+        },
+        {
+          "bar": false,
+          "tip": false
+        },
+        {
+          "bar": false,
+          "tip": false
+        }
+      ],
+      "enter": [
+        {
+          "bar": false,
+          "tip": false
+        },
+        {
+          "bar": true,
+          "tip": true
+        },
+        {
+          "bar": true,
+          "tip": true
+        },
+        {
+          "bar": true,
+          "tip": true
+        }
+      ],
+      "widths": [
+        {
+          "text": "无懈可击思考中...",
+          "tip": true,
+          "bar": true,
+          "count": 1,
+          "color": "rgb(255, 255, 255)",
+          "strokeColor": "rgb(106, 70, 35)",
+          "stroke": "1.56651px",
+          "font": "FZZhunYuan-M02S, sans-serif",
+          "fontSize": "14.0986px",
+          "background": "none",
+          "rect": {
+            "x": 1340.921875,
+            "y": 486.421875,
+            "width": 133.8125,
+            "height": 14.09375,
+            "top": 486.421875,
+            "right": 1474.734375,
+            "bottom": 500.515625,
+            "left": 1340.921875
+          },
+          "seat": {
+            "x": 1333.0625,
+            "y": 294.53125,
+            "width": 138.015625,
+            "height": 180,
+            "top": 294.53125,
+            "right": 1471.078125,
+            "bottom": 474.53125,
+            "left": 1333.0625
+          },
+          "barRect": {
+            "x": 1340.921875,
+            "y": 478.203125,
+            "width": 133.8125,
+            "height": 7.828125,
+            "top": 478.203125,
+            "right": 1474.734375,
+            "bottom": 486.03125,
+            "left": 1340.921875
+          },
+          "barClass": "timePhase decade-baby-player-progress",
+          "fillRect": {
+            "x": 1340.921875,
+            "y": 478.203125,
+            "width": 131.65625,
+            "height": 7.828125,
+            "top": 478.203125,
+            "right": 1472.578125,
+            "bottom": 486.03125,
+            "left": 1340.921875
+          },
+          "bgImage": "url(\"http://127.0.0.1:3822/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/progress/baby/seatui_countdown_bg_png.png\")",
+          "bgSlice": "2 5 fill",
+          "fillImage": "url(\"http://127.0.0.1:3822/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/progress/baby/seatui_countdown_bar_png.png\")",
+          "fillSlice": "1 10 fill",
+          "step": 123
+        },
+        {
+          "text": "无懈可击思考中...",
+          "tip": true,
+          "bar": true,
+          "count": 1,
+          "color": "rgb(255, 255, 255)",
+          "strokeColor": "rgb(106, 70, 35)",
+          "stroke": "1.56651px",
+          "font": "FZZhunYuan-M02S, sans-serif",
+          "fontSize": "14.0986px",
+          "background": "none",
+          "rect": {
+            "x": 1340.921875,
+            "y": 486.421875,
+            "width": 133.8125,
+            "height": 14.09375,
+            "top": 486.421875,
+            "right": 1474.734375,
+            "bottom": 500.515625,
+            "left": 1340.921875
+          },
+          "seat": {
+            "x": 1333.0625,
+            "y": 294.53125,
+            "width": 138.015625,
+            "height": 180,
+            "top": 294.53125,
+            "right": 1471.078125,
+            "bottom": 474.53125,
+            "left": 1333.0625
+          },
+          "barRect": {
+            "x": 1340.921875,
+            "y": 478.203125,
+            "width": 133.8125,
+            "height": 7.828125,
+            "top": 478.203125,
+            "right": 1474.734375,
+            "bottom": 486.03125,
+            "left": 1340.921875
+          },
+          "barClass": "timePhase decade-baby-player-progress",
+          "fillRect": {
+            "x": 1340.921875,
+            "y": 478.203125,
+            "width": 67.4375,
+            "height": 7.828125,
+            "top": 478.203125,
+            "right": 1408.359375,
+            "bottom": 486.03125,
+            "left": 1340.921875
+          },
+          "bgImage": "url(\"http://127.0.0.1:3822/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/progress/baby/seatui_countdown_bg_png.png\")",
+          "bgSlice": "2 5 fill",
+          "fillImage": "url(\"http://127.0.0.1:3822/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/progress/baby/seatui_countdown_bar_png.png\")",
+          "fillSlice": "1 10 fill",
+          "step": 63
+        },
+        {
+          "text": "无懈可击思考中...",
+          "tip": true,
+          "bar": true,
+          "count": 1,
+          "color": "rgb(255, 255, 255)",
+          "strokeColor": "rgb(106, 70, 35)",
+          "stroke": "1.56651px",
+          "font": "FZZhunYuan-M02S, sans-serif",
+          "fontSize": "14.0986px",
+          "background": "none",
+          "rect": {
+            "x": 1340.921875,
+            "y": 486.421875,
+            "width": 133.8125,
+            "height": 14.09375,
+            "top": 486.421875,
+            "right": 1474.734375,
+            "bottom": 500.515625,
+            "left": 1340.921875
+          },
+          "seat": {
+            "x": 1333.0625,
+            "y": 294.53125,
+            "width": 138.015625,
+            "height": 180,
+            "top": 294.53125,
+            "right": 1471.078125,
+            "bottom": 474.53125,
+            "left": 1333.0625
+          },
+          "barRect": {
+            "x": 1340.921875,
+            "y": 478.203125,
+            "width": 133.8125,
+            "height": 7.828125,
+            "top": 478.203125,
+            "right": 1474.734375,
+            "bottom": 486.03125,
+            "left": 1340.921875
+          },
+          "barClass": "timePhase decade-baby-player-progress",
+          "fillRect": {
+            "x": 1340.921875,
+            "y": 478.203125,
+            "width": 3.203125,
+            "height": 7.828125,
+            "top": 478.203125,
+            "right": 1344.125,
+            "bottom": 486.03125,
+            "left": 1340.921875
+          },
+          "bgImage": "url(\"http://127.0.0.1:3822/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/progress/baby/seatui_countdown_bg_png.png\")",
+          "bgSlice": "2 5 fill",
+          "fillImage": "url(\"http://127.0.0.1:3822/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/progress/baby/seatui_countdown_bar_png.png\")",
+          "fillSlice": "1 10 fill",
+          "step": 3
+        }
+      ],
+      "timeout": [
+        {
+          "bar": false,
+          "tip": false
+        },
+        {
+          "bar": false,
+          "tip": false
+        },
+        {
+          "bar": false,
+          "tip": false
+        },
+        {
+          "bar": false,
+          "tip": false
+        }
+      ],
+      "later": [
+        {
+          "bar": false,
+          "tip": false
+        },
+        {
+          "bar": false,
+          "tip": false
+        },
+        {
+          "bar": false,
+          "tip": false
+        },
+        {
+          "bar": false,
+          "tip": false
+        }
+      ],
+      "callbackCount": 3
+    },
+    "cleanup": {
+      "character": false,
+      "switched": false,
+      "over": false
+    }
+  },
+  {
+    "style": "onlineUI",
+    "errors": [],
+    "badAssets": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "loadSpine: [effect_baguazhen] 加载失败.",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "loadSpine: [effect_baiyinshizi] 加载失败."
+    ],
+    "scenes": {},
+    "native": {
+      "result": "ai",
+      "seat": {
+        "text": "",
+        "tip": false,
+        "bar": true,
+        "count": 1,
+        "seat": {
+          "x": 1276.171875,
+          "y": 269.203125,
+          "width": 132,
+          "height": 175,
+          "top": 269.203125,
+          "right": 1408.171875,
+          "bottom": 444.203125,
+          "left": 1276.171875
+        },
+        "barRect": {
+          "x": 1279.671875,
+          "y": 447.03125,
+          "width": 122,
+          "height": 3.359375,
+          "top": 447.03125,
+          "right": 1401.671875,
+          "bottom": 450.390625,
+          "left": 1279.671875
+        },
+        "barClass": "timePhase",
+        "fillRect": {
+          "x": 1280.671875,
+          "y": 448.03125,
+          "width": 38.765625,
+          "height": 1.09375,
+          "top": 448.03125,
+          "right": 1319.4375,
+          "bottom": 449.125,
+          "left": 1280.671875
+        },
+        "bgImage": "none",
+        "bgSlice": "100%",
+        "fillImage": "none",
+        "fillSlice": "100%",
+        "step": 124,
+        "legacyImage": "http://127.0.0.1:3822/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/ui/assets/lbtn/uibutton/time.png"
+      }
+    }
+  },
+  {
+    "style": "othersOff",
+    "errors": [],
+    "badAssets": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "loadSpine: [effect_baguazhen] 加载失败.",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "loadSpine: [effect_baiyinshizi] 加载失败."
+    ],
+    "scenes": {},
+    "native": {
+      "result": "ai",
+      "seat": {
+        "text": "",
+        "tip": false,
+        "bar": true,
+        "count": 1,
+        "seat": {
+          "x": 1317,
+          "y": 251.421875,
+          "width": 130,
+          "height": 180,
+          "top": 251.421875,
+          "right": 1447,
+          "bottom": 431.421875,
+          "left": 1317
+        },
+        "barRect": {
+          "x": 1318.5,
+          "y": 439.40625,
+          "width": 122,
+          "height": 6.015625,
+          "top": 439.40625,
+          "right": 1440.5,
+          "bottom": 445.421875,
+          "left": 1318.5
+        },
+        "barClass": "timePhase",
+        "fillRect": {
+          "x": 1319.5,
+          "y": 440.40625,
+          "width": 115.25,
+          "height": 3.296875,
+          "top": 440.40625,
+          "right": 1434.75,
+          "bottom": 443.703125,
+          "left": 1319.5
+        },
+        "bgImage": "none",
+        "bgSlice": "100%",
+        "fillImage": "none",
+        "fillSlice": "100%",
+        "step": 119,
+        "legacyImage": "http://127.0.0.1:3822/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/ui/assets/lbtn/uibutton/timeX.png"
+      }
+    }
+  },
+  {
+    "style": "on",
+    "errors": [],
+    "badAssets": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "loadSpine: [effect_baguazhen] 加载失败.",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "loadSpine: [effect_baiyinshizi] 加载失败."
+    ],
+    "scenes": {},
+    "native": {
+      "result": "ai",
+      "seat": {
+        "text": "",
+        "tip": false,
+        "bar": true,
+        "count": 1,
+        "seat": {
+          "x": 1320,
+          "y": 228.734375,
+          "width": 130,
+          "height": 180,
+          "top": 228.734375,
+          "right": 1450,
+          "bottom": 408.734375,
+          "left": 1320
+        },
+        "barRect": {
+          "x": 1321.5,
+          "y": 416.71875,
+          "width": 122,
+          "height": 6.015625,
+          "top": 416.71875,
+          "right": 1443.5,
+          "bottom": 422.734375,
+          "left": 1321.5
+        },
+        "barClass": "timePhase",
+        "fillRect": {
+          "x": 1322.5,
+          "y": 417.71875,
+          "width": 115.1875,
+          "height": 3.296875,
+          "top": 417.71875,
+          "right": 1437.6875,
+          "bottom": 421.015625,
+          "left": 1322.5
+        },
+        "bgImage": "none",
+        "bgSlice": "100%",
+        "fillImage": "none",
+        "fillSlice": "100%",
+        "step": 119,
+        "legacyImage": "http://127.0.0.1:3822/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/ui/assets/lbtn/uibutton/timeX.png"
+      }
+    }
+  },
+  {
+    "style": "off",
+    "errors": [],
+    "badAssets": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "loadSpine: [effect_baguazhen] 加载失败.",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "loadSpine: [effect_baiyinshizi] 加载失败."
+    ],
+    "scenes": {},
+    "native": {
+      "result": "ai",
+      "seat": {
+        "text": "",
+        "tip": false,
+        "bar": true,
+        "count": 1,
+        "seat": {
+          "x": 1322,
+          "y": 258.984375,
+          "width": 128,
+          "height": 171.5,
+          "top": 258.984375,
+          "right": 1450,
+          "bottom": 430.484375,
+          "left": 1322
+        },
+        "barRect": {
+          "x": 1325.5,
+          "y": 433.3125,
+          "width": 122,
+          "height": 3.359375,
+          "top": 433.3125,
+          "right": 1447.5,
+          "bottom": 436.671875,
+          "left": 1325.5
+        },
+        "barClass": "timePhase",
+        "fillRect": {
+          "x": 1326.5,
+          "y": 434.3125,
+          "width": 53.09375,
+          "height": 1.09375,
+          "top": 434.3125,
+          "right": 1379.59375,
+          "bottom": 435.40625,
+          "left": 1326.5
+        },
+        "bgImage": "none",
+        "bgSlice": "100%",
+        "fillImage": "none",
+        "fillSlice": "100%",
+        "step": 124,
+        "legacyImage": "http://127.0.0.1:3822/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/ui/assets/lbtn/uibutton/time.png"
+      }
+    }
+  },
+  {
+    "style": "codename",
+    "errors": [],
+    "badAssets": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "loadSpine: [effect_baguazhen] 加载失败.",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "loadSpine: [effect_baiyinshizi] 加载失败."
+    ],
+    "scenes": {},
+    "native": {
+      "result": "ai",
+      "seat": {
+        "text": "",
+        "tip": false,
+        "bar": true,
+        "count": 1,
+        "seat": {
+          "x": 1320,
+          "y": 228.734375,
+          "width": 130,
+          "height": 180,
+          "top": 228.734375,
+          "right": 1450,
+          "bottom": 408.734375,
+          "left": 1320
+        },
+        "barRect": {
+          "x": 1323.5,
+          "y": 411.5625,
+          "width": 122,
+          "height": 3.359375,
+          "top": 411.5625,
+          "right": 1445.5,
+          "bottom": 414.921875,
+          "left": 1323.5
+        },
+        "barClass": "timePhase",
+        "fillRect": {
+          "x": 1324.5,
+          "y": 412.5625,
+          "width": 36.484375,
+          "height": 1.09375,
+          "top": 412.5625,
+          "right": 1360.984375,
+          "bottom": 413.65625,
+          "left": 1324.5
+        },
+        "bgImage": "none",
+        "bgSlice": "100%",
+        "fillImage": "none",
+        "fillSlice": "100%",
+        "step": 124,
+        "legacyImage": "http://127.0.0.1:3822/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/ui/assets/lbtn/uibutton/time.png"
+      }
+    }
+  }
+]

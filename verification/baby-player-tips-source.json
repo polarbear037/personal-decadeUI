@@ -1,0 +1,123 @@
+{
+  "apk": {
+    "package": "com.yk.happysha",
+    "versionName": "2.4.0",
+    "versionCode": 62,
+    "sha256": "3a5e54b487e3a00113488f1125eb5357f11093a0c08f2e2fd78180130268dc01"
+  },
+  "observedAt": "2026-12-12T17:01:10.875761+00:00",
+  "source": {
+    "url": "https://hlsgs.sanguosha.com/app/sgsGame2.sgs",
+    "decodedSha256": "07fe67ac93def32151666e5e78838ed93772f4aff3a97b43236474f01b755c77"
+  },
+  "reaEvidence": [
+    "ev_1e1909e189257196eafb8c34b949bf8d8c746d3e4e33da375accc736f7d5355b",
+    "ev_29c3cbc71be618bcb48876f9af69a800a9eae6369a4e1f8a50cee65cb5b78181"
+  ],
+  "classes": [
+    {
+      "name": "SeatOtherTopContainer",
+      "offset": 16475308,
+      "sha256": "a5c67099c8a69f7da2ba3fc6381960f113a6d677480576970dbcfdc5a9484112",
+      "source": "class SeatOtherTopContainer extends SeatTopContainer{constructor(e,t,i,s,a=!0,n=!0){super(e,t,i,s,a,n),this.showIndex=!1}InitUI(){super.InitUI(),this.seatIndexBottom=new SgsTexture(RES.GetRes(\"TableSeatIndexBg\")),this.seatIndexBottom.visible=!1,this.seatIndexBottom.sizeGrid=\"20,40,20,40\",this.seatIndexBottom.size(114,41),this.addTexture(this.seatIndexBottom),this.fuNameBg=new SgsTexture(RES.GetRes(\"countryWarFuNameBg\")),this.fuNameBg.visible=!1,this.addTexture(this.fuNameBg),this.cardNumBg=new SgsTexture(RES.GetRes(\"cardNumBg_0\")),this.cardNumBg.mouseEnabled=!0,this.cardNumBg.visible=!1,this.addTexture(this.cardNumBg),this.roundTexture=new SgsTexture(RES.GetRes(\"SeatRoundOtherState_1\")),this.roundTexture.visible=!1,this.addTexture(this.roundTexture),this.generalFuNameTxt=new SgsText,this.generalFuNameTxt.wordWrap=!0,this.generalFuNameTxt.color=\"#fff5e9\",this.generalFuNameTxt.align=\"center\",this.generalFuNameTxt.valign=\"middle\",this.textSprite.addText(this.generalFuNameTxt),this.roundText=new SgsText,this.roundText.fontSize=18,this.roundText.color=\"#ffffff\",this.roundText.strokeColor=\"#6a4623\",this.roundText.stroke=2,this.roundText.align=\"center\",this.textSprite.addText(this.roundText),this.roundText.visible=!1,this.seatIndexText=new SgsText,this.seatIndexText.fontSize=18,this.seatIndexText.color=\"#FBF7E9\",this.textSprite.addText(this.seatIndexText),this.seatIndexText.visible=!1,this.seatStateText=new SgsText,this.seatStateText.fontSize=18,this.seatStateText.color=\"#FFF100\",this.textSprite.addText(this.seatStateText),this.seatStateText.visible=!1,this.invalidateDisplayList()}CreateCountdownTimer(){this.countdownTimer||(this.countdownTimer=new CountdownTimerOther,this.countdownTimer.SetActualSize(170,10))}ShowCountdownTimer(e,t=\"\",i=0){this.countdownTimer&&(this.setSeatIndexVisible(!1),this.countdownTimer.Stop(),this.countdownTimer.parent||this.textSprite.addChildAt(this.countdownTimer,0),this.countdownTimer.visible=!0,this.countdownTimer.hasListener(CountdownEvent.COUNT_ENDED)||this.countdownTimer.on(CountdownEvent.COUNT_ENDED,this,this.onCountdownEnd),this.countdownTimer.ShowCountdown(e,i,this.seat.ReserveTime,this.seat.ReserveTimeMax)),t?this.roundText.text=t:this.RoundStateChange(this.seat.RoundState),this.roundText.visible=!0,this.LayoutRoundTxt(this.decideCardNum)}UpdateSeatOnlineStatusStr(e){this.seatStateText&&(this.seatStateText.text=e),this.layoutSeatIndex()}setSeatIndexVisible(e){let t=e&&this.visible;this.seatIndexBottom.visible=t,this.seatIndexText.visible=t,this.seatStateText.visible=t}onCountdownEnd(e){this.HideCountdownTimer()}HideCountdownTimer(e=!0){this.countdownTimer&&this.countdownTimer.parent&&(this.countdownTimer.Stop(),this.countdownTimer.off(CountdownEvent.COUNT_ENDED,this,this.onCountdownEnd),this.countdownTimer.parent.removeChild(this.countdownTimer)),this.roundText.visible=!1,this.setSeatIndexVisible(this.showIndex&&this.visible)}CountdownPauseOrResume(e){this.countdownTimer&&this.countdownTimer.PauseOrResume(e)}PauseTimer(e){this.countdownTimer&&this.countdownTimer.PauseTimer(e)}get RemainValue(){return this.countdownTimer?this.countdownTimer.RemainValue:0}SetIndexVisible(e){this.showIndex=e,(!this.countdownTimer||!this.countdownTimer.visible)&&this.setSeatIndexVisible(e)}set visible(e){Laya.superSetter(SeatOtherTopContainer,this,\"visible\",e),this.generalNameTxt.visible=e,this.generalFuNameTxt.visible=e,this.setSeatIndexVisible(e&&this.showIndex),this.roundText&&(this.roundText.visible=e),this.deadTexture&&(this.deadTexture.visible=e),this.showHideCardNum()}ShowDeadFlag(){super.ShowDeadFlag(),this.updateCardNumVis()}HideDeadFlag(){super.HideDeadFlag(),this.SetCardNumBg()}get visible(){return Laya.superGetter(SeatOtherTopContainer,this,\"visible\")}LayoutRoundTxt(e){this.decideCardNum=e;let t=this.x+15*this.scaleX,i=Math.round(this.y+350*this.scaleY);this.countdownTimer&&this.countdownTimer.parent&&(this.countdownTimer.SetActualSize(255*this.scaleX,10),this.countdownTimer.x=t,this.countdownTimer.y=i),this.roundText.width=255*this.scaleX,this.roundText.posInteger(this.x+15*this.scaleX,this.y+245)}ShowCountry(e,t){super.ShowCountry(e,t),this.layoutSeatIndex()}ShowFuGeneralName(e,t){this.generalFuNameTxt&&(e?(this.generalFuNameTxt.text=e.CardName,this.fuNameBg.visible=!0):(this.generalFuNameTxt.text=\"副将\",this.fuNameBg.visible=!1),this.invalidateDisplayList())}layoutSeatIndex(){let e=0;this.seatStateText.text?(e=-26,this.seatIndexBottom.size(166,41)):this.seatIndexBottom.size(114,41),this.seat&&this.seat.IsSelf&&!AdapterManager.GetInstance().IsVertical?this.seatIndexBottom.posInteger(76+e,-36):this.seatIndexBottom.posInteger(76+e,343);let t=this.seatIndexText.textWidth+(this.seatStateText.text?this.seatStateText.textWidth+9*this.scaleX:0);this.seatIndexText.x=this.x+this.seatIndexBottom.x*this.scaleX+(this.seatIndexBottom.width*this.scaleX-t>>1),this.seatIndexText.y=this.y+(this.seatIndexBottom.y+7)*this.scaleY,this.seatStateText.x=this.seatIndexText.x+this.seatIndexText.textWidth+9*this.scaleX,this.seatStateText.y=this.seatIndexText.y}layout(e=1){super.layout(e),this.generalFuNameTxt&&(this.generalFuNameTxt.fontSize=this.generalFontSize,this.generalFuNameTxt.leading=this.generalLeading,this.generalFuNameTxt.width=this.generalFuNameTxt.fontSize,this.generalFuNameTxt.height=76*this.scaleX,this.generalFuNameTxt.posInteger(this.x+110*this.scaleX+(54*this.scaleX-this.generalFuNameTxt.width>>1),this.y+70*this.scaleY)),this.fuNameBg&&(this.fuNameBg.width=22*this.scaleX,this.fuNameBg.height=123*this.scaleY,this.fuNameBg.posInteger(this.generalFuNameTxt.x-this.x+(this.generalFuNameTxt.width-this.fuNameBg.width>>1),this.generalFuNameTxt.y-this.y+(this.generalFuNameTxt.height-this.fuNameBg.height>>1))),this.layoutSeatIndex(),this.cardNumBg.posInteger(13,300),this.layoutCardCount(),this.LayoutRoundTxt(this.decideCardNum)}UpdateState(e){super.UpdateState(e)}set SeatUI(e){Laya.superSetter(SeatOtherTopContainer,this,\"SeatUI\",e),this.showHideCardNum()}showHideCardNum(){let e=this.isCardNumShow;if(this.cardNumBg.visible=e,this.cardNums&&this.cardNums.length){let t=this.cardNums.length,i;for(let s=0;s<t;s++)i=this.cardNums[s],i.visible=e}if(e=this.isCardMaxNumShow,this.cardMaxNums&&this.cardMaxNums.length){let t=this.cardMaxNums.length,i;for(let s=0;s<t;s++)i=this.cardMaxNums[s],i.visible=e}}layoutCardCount(){if(this.cardNums&&this.cardNums.length){let e=this.cardNums.length,t=0;this.cardMaxNums&&this.cardMaxNums.length&&(t=this.cardMaxNums.length);let i=0,s;for(let l=0;l<e;l++)s=this.cardNums[l],i=i+s.width;for(let l=0;l<t;l++)s=this.cardMaxNums[l],i=i+s.width;let a=this.cardNumBg.x+(46-i>>1),n=this.cardNumBg.y+10;for(let l=0;l<e;l++)s=this.cardNums[l],s.x=a,s.y=n,a=a+s.width;for(let l=0;l<t;l++)s=this.cardMaxNums[l],s.x=a,s.y=n,a=a+s.width}}removeCardCount(e=!1){if(!this.cardNums)return;let t=this.cardNums.length,i;for(let s=0;s<t;s++)i=this.cardNums[s],this.removeTexture(i,e);e&&(this.cardNums=[])}removeCardMaxCount(e=!1){if(!this.cardMaxNums)return;let t=this.cardMaxNums.length,i;for(let s=0;s<t;s++)i=this.cardMaxNums[s],this.removeTexture(i,e);e&&(this.cardMaxNums=[])}get isCardNumShow(){var e;return this.visible&&!(!((e=this.seat)===null||e===void 0)&&e.IsDead)}get isCardMaxNumShow(){var e;let t=this.seatUI&&this.seatUI.IsMainSeatUI;return this.visible&&!(!((e=this.seat)===null||e===void 0)&&e.IsDead)?t:!1}SetSeatIndex(e){this.seatIndexText.text=StringUtils.digitToChinese(e)}SeatIndexTop(){}RoundStateChange(e){e<=SeatRoundState.DISCARD&&e>SeatRoundState.INIT?(this.showHideRoundTxt(!0),this.setSeatIndexVisible(!1),this.roundText.text=SeatRoundState.GetRoundStateName2(e)):(this.showHideRoundTxt(!1),this.setSeatIndexVisible(this.showIndex),this.countdownTimer&&(this.countdownTimer.visible=!1)),this.LayoutRoundTxt(this.decideCardNum)}showHideRoundTxt(e){if(e){let t=this.seatUI&&this.seatUI.IsMainSeatUI;this.roundText.visible=!t}else this.roundText.visible=!1}SetPlayerName(e,t){}SetCardNumBg(){let e=0;this.borderType==GeneralSeatBgBorderType.FiveGrade?e=1:e=0,this.cardNumBg.texture=RES.GetRes(\"cardNumBg_\"+e)}updateCardNumVis(){var e;let t=!(!((e=this.seat)===null||e===void 0)&&e.IsDead);if(this.cardNumBg.visible=t,this.cardNums&&this.cardNums.length){let i=this.cardNums.length,s;for(let a=0;a<i;a++)s=this.cardNums[a],s.visible=t}if(this.cardMaxNums&&this.cardMaxNums.length){let i=this.cardMaxNums.length,s;for(let a=0;a<i;a++)s=this.cardMaxNums[a],s.visible=t}}SetCardCount(e){let t=e.toString();this.cardNums||(this.cardNums=[]),t.length<this.cardNums.length?this.removeCardCount(!0):this.removeCardCount();let i=this.isCardNumShow,s=t.length,a;for(let n=0;n<s;n++)n<this.cardNums.length?a=this.cardNums[n]:(a=new SgsTexture,this.cardNums.push(a)),a.texture=RES.GetRes(\"cardNum_\"+t.charAt(n)),a.visible=i,this.addTexture(a);this.cardNumBg&&(this.cardNumBg.visible=i),this.layoutCardCount()}SetMaxCardCount(e){let t=\"%\"+e.toString();this.cardMaxNums||(this.cardMaxNums=[]),t.length<this.cardMaxNums.length?this.removeCardMaxCount(!0):this.removeCardMaxCount();let i=this.isCardMaxNumShow,s=t.length,a;for(let n=0;n<s;n++)n<this.cardMaxNums.length?a=this.cardMaxNums[n]:(a=new SgsTexture,this.cardMaxNums.push(a)),a.texture=RES.GetRes(\"cardNum_\"+t.charAt(n)),a.visible=i,this.addTexture(a);this.layoutCardCount()}ReconnectClear(){super.ReconnectClear(),this.showHideRoundTxt(!1),this.RoundStateChange(SeatRoundState.INIT)}Reset(){super.Reset(),this.removeCardCount(),this.removeCardMaxCount(),this.generalFuNameTxt&&(this.generalFuNameTxt.text=\"\"),this.roundText&&(this.roundText.text=\"\")}TextVisible(e){this.generalNameTxt.visible=e&&this.visible,this.generalFuNameTxt&&(this.generalFuNameTxt.visible=e&&this.visible)}ShowGuideDistanceTex(){this.guideDistanceTex||(this.guideDistanceTex=new SgsTexture(RES.GetRes(\"GuideDistance2\"))),this.guideDistanceTex.posInteger(this.width-this.guideDistanceTex.width>>1,this.height-this.guideDistanceTex.height>>1),this.addTexture(this.guideDistanceTex)}HideGuideDistanceTex(){this.guideDistanceTex&&(this.guideDistanceTex.clear(),this.guideDistanceTex=null)}ShowSoonAction(){this.soonActionFlag||(this.soonActionFlag=new SgsTexture(RES.GetRes(\"soonActionFlag\"))),this.seat.SeatUI&&this.seat.SeatUI.IsMainSeatUI?this.soonActionFlag.posInteger(-20-this.x,690-this.y):this.soonActionFlag.posInteger(30,200),this.soonActionFlag.visible=!0,this.SoomActionTop()}HideSoonAction(){this.soonActionFlag&&(this.soonActionFlag.visible=!1)}SoomActionTop(){this.soonActionFlag&&this.soonActionFlag.visible&&(this.removeTexture(this.soonActionFlag,!1),this.addTexture(this.soonActionFlag))}resetChildsVisible(){super.resetChildsVisible(),this.countdownTimer&&(this.countdownTimer.visible=this._visible)}destroy(){this.countdownTimer&&(this.countdownTimer.Stop(),this.countdownTimer.off(CountdownEvent.COUNT_ENDED,this,this.onCountdownEnd),this.countdownTimer.removeSelf(),this.countdownTimer.destroy(),this.countdownTimer=null),this.removeCardCount(!0),this.removeCardMaxCount(!0),this.generalFuNameTxt&&this.generalFuNameTxt.drawed&&this.generalFuNameTxt.clear(),this.roundTexture&&this.roundTexture.drawed&&this.roundTexture.clear(),this.guideDistanceTex&&this.guideDistanceTex.clear(),this.soonActionFlag&&this.soonActionFlag.clear(),super.destroy()}}"
+    },
+    {
+      "name": "CountdownTimerOther",
+      "offset": 11419726,
+      "sha256": "3c82b74f4bdbaaca935f946e2368a71b4727360f456148fcfabd35fd52d4c691",
+      "source": "class CountdownTimerOther extends SgsContainer{constructor(){super(),this.tweenPos=0,this.maskEndW=0,this.maskStartW=0,this.barOffsetW=6,this.onReserveTime=!1,this.bgName=\"seatui_countdown_bg_png\",this.barName=\"seatui_countdown_bar_png\",this.passedTime=0,this.reserveTime=0,this.reserveTimeMax=0,this.mouseEnabled=this.mouseThrough=!1,this.init()}SetActualSize(e,t){this.width=e,this.height=t,this.bg.width=e,this.bg.height=t,this.maskStartW=e,this.reserveTimeBar&&(this.reserveTimeBar.width=e),this.layout()}init(){this.bg=new SgsImage,this.bg.source=RES.GetRes(this.bgName),this.bg.sizeGrid=\"2,5,2,5,0\",this.addChild(this.bg),this.bar=new SgsImage,this.bar.source=RES.GetRes(this.barName),this.bar.sizeGrid=\"1,10,1,10,0\",this.addChild(this.bar)}layout(){this.bar.width=this.bg.width,this.bar.height=this.bg.height}ShowCountdown(e,t=0,i=0,s=0){this.Stop(),console.log(\"--------------reservetime:\"+i+\"-------------max:\"+s),this.reserveTimeMax=s,this.reserveTime=i,i>0&&s>0?(this.reserveTimeBar||this.createReserveTime(),this.setReserveTimePos(),this.reserveTimeBar.visible=!0):this.reserveTimeBar&&(this.reserveTimeBar.visible=!1),this.onReserveTime=!1,this.maxValue=e,this.passedTime=t;let a=this.maxValue-t;this.bar.source=RES.GetRes(this.barName),this.tweenPos=t/this.maxValue;let n=new Laya.Handler(this,this.onComplete),l=a*1e3;this.countTween=Laya.Tween.to(this,{tweenPos:1},l,null,n);let h=new Laya.Handler(this,this.onUpdate);this.countTween.update=h}getSpeed(){return GameReplayManager.GetInstance().IsReplaying?GameReplayManager.GetInstance().Speed:1}createReserveTime(){this.reserveTimeBar||(this.reserveTimeBar=new SgsImage,this.reserveTimeBar.source=RES.GetRes(\"seatui_reservetime\"),this.reserveTimeBar.sizeGrid=\"1,6,1,6,0\",this.reserveTimeBar.height=6,this.addChild(this.reserveTimeBar)),this.reserveTimeBar.pos(0,16)}setReserveTimePos(){this.reserveTimeBar&&(this.reserveTimeBar.width=this.width*this.reserveTime/this.reserveTimeMax)}PauseOrResume(e){this.countTween&&(e?this.countTween.pause():this.countTween.resume())}onUpdate(){let e=this.tweenPos*this.getSpeed();e>=1&&(e=1),this.bar.width=(1-e)*this.maskStartW,this.remain=(this.maxValue-this.passedTime)*(1-e),e==1&&this.getSpeed()>1&&(this.Stop(),this.onReserveTime?this.event(CountdownEvent.COUNT_ENDED,new CountdownEvent(CountdownEvent.COUNT_ENDED)):this.onComplete())}ShowProgress(e,t=0){this.maxValue=e,this.tweenPos=t/this.maxValue,this.bar.width=(1-this.tweenPos)*this.maskStartW}get TotalTime(){return this.maxValue}get RemainValue(){return this.remain}Stop(){this.countTween&&(Laya.Tween.clear(this.countTween),this.countTween=null),this.bar&&!this.destroyed&&(this.bar.mask=null)}onComplete(){console.log(\"onComplete -----------------------\"),this.countTween&&(Laya.Tween.clear(this.countTween),this.countTween=null),this.reserveTime>0?this.showReserveCountDown():this.event(CountdownEvent.COUNT_ENDED,new CountdownEvent(CountdownEvent.COUNT_ENDED))}showReserveCountDown(){this.Stop(),this.onReserveTime=!0,this.reserveTimeBar&&(this.reserveTimeBar.visible=!1),this.bar.source=RES.GetRes(\"seatui_reservetimeBar\"),this.maxValue=this.reserveTimeMax,this.passedTime=this.reserveTimeMax-this.reserveTime;let e=this.maxValue-this.passedTime;this.bar.width=(1-this.tweenPos)*this.maskStartW,this.tweenPos=this.passedTime/this.maxValue;let t=new Laya.Handler(this,this.onReserveComplete),i=e*1e3;this.countTween=Laya.Tween.to(this,{tweenPos:1},i,null,t);let s=new Laya.Handler(this,this.onUpdate);this.countTween.update=s}onReserveComplete(){this.countTween&&(Laya.Tween.clear(this.countTween),this.countTween=null),this.event(CountdownEvent.COUNT_ENDED,new CountdownEvent(CountdownEvent.COUNT_ENDED))}PauseTimer(e){this.countTween&&(e?this.countTween.pause():this.countTween.resume())}Clear(){this.countTween&&(Laya.Tween.clear(this.countTween),this.countTween=null),super.Clear()}destroy(){this.countTween&&(Laya.Tween.clear(this.countTween),this.countTween=null),super.destroy()}}"
+    },
+    {
+      "name": "SeatRoundState",
+      "offset": 2976592,
+      "sha256": "e8f7ec2da0a2c39bb5062c12ef4c033190f7b0e1eb5e6de330446d5cebc9e85e",
+      "source": "class SeatRoundState{static GetRoundStateName(e){let t=\"\";switch(e){case SeatRoundState.START:t=\"开始阶段\";break;case SeatRoundState.JUDGE:t=\"判定阶段\";break;case SeatRoundState.DESKTOP_DEAL:t=\"摸牌阶段\";break;case SeatRoundState.DEAL:t=\"出牌阶段\";break;case SeatRoundState.DISCARD:t=\"弃牌阶段\";break}return t}static GetRoundStateName2(e){let t=\"\";switch(e){case SeatRoundState.START:t=\"开始阶段\";break;case SeatRoundState.JUDGE:t=\"判定阶段\";break;case SeatRoundState.DESKTOP_DEAL:t=\"摸牌阶段\";break;case SeatRoundState.DEAL:t=\"出牌思考中...\";break;case SeatRoundState.DISCARD:t=\"弃牌思考中...\";break}return t}}SeatRoundState.INIT=0,SeatRoundState.START=1,SeatRoundState.JUDGE=2,SeatRoundState.DESKTOP_DEAL=3,SeatRoundState.DEAL=4,SeatRoundState.DISCARD=5,SeatRoundState.OVER=6,SeatRoundState.CLEARUP=7,SeatRoundState.TURN_OVER=8,SeatRoundState.TURN_OUT=255,SeatRoundState.ROUND_START=250,SeatRoundState.ROUND_END=251;"
+    },
+    {
+      "name": "SkillResponseManager",
+      "offset": 4395702,
+      "sha256": "80baa27caa5fba5113bccca5d1f38b97de306dc80cdbe91bebf0dfcddb472075",
+      "source": "class SkillResponseManager{constructor(){this.responsDict=new Dictionary,this.addResponse()}Response(e){let t=GameContext.GetSeat(e.SeatID),i=t&&e.SpellID?t.GetGeneralSkill(e.SpellID):null;i=i||e.Spell;let s=i?i.GetResponser(e):null;if(s=s||this.getResponse(e.Type),s){this.lastOptType=e.Type;let a=GameContext.GetSeat(e.SeatID);if(s.ResponseAlways||a.IsSelf)a.SetRoleOptTargetData(e),s.Response(e);else{let n=i?StringUtils.Format(Word.T(\"seat_countdown_tips_3\"),i.Name):\"\";a.UpdateCountdownTimer(e.Timeout,n)}}}get IsPopupWin(){return this.responsDict.getNumberKey(this.lastOptType)instanceof PopUpWindowResponser||this.lastOptType==GsCRoleOptTargetNtf.OPT_WUGU||this.lastOptType==GsCRoleOptTargetNtf.OPT_SEL_BUQU}get LastOptType(){return this.lastOptType}getResponse(e){return this.responsDict.getNumberKey(e)}ClearType(){this.lastOptType=0}Clear(){this.ClearType(),this.responsDict.destroy(),this.responsDict=null}addResponse(){let e=new PopUpWindowResponser;this.responsDict.addNumberKey(GsCRoleOptTargetNtf.OPT_SEL_CARD_DECIDE,e),this.responsDict.addNumberKey(GsCRoleOptTargetNtf.OPT_SEL_CARD_HAND,e),this.responsDict.addNumberKey(GsCRoleOptTargetNtf.OPT_SEL_CARD_TARGET,e),this.responsDict.addNumberKey(GsCRoleOptTargetNtf.OPT_QILIN,e),this.responsDict.addNumberKey(GsCRoleOptTargetNtf.OPT_SEL_CARD_HAND_EQUIP,e),e=new BuQuResponser,this.responsDict.addNumberKey(GsCRoleOptTargetNtf.OPT_SEL_BUQU,e),e=new WuGuWindowResponser,this.responsDict.addNumberKey(GsCRoleOptTargetNtf.OPT_WUGU,e),e=new GuanXingWindowResponser,this.responsDict.addNumberKey(GsCRoleOptTargetNtf.OPT_GUANXING,e),e=new SelectColorResponser,this.responsDict.addNumberKey(GsCRoleOptTargetNtf.OPT_SELCOLOR,e),e=new SelectCardResponser,this.responsDict.addNumberKey(GsCRoleOptTargetNtf.OPT_SHAN,e),this.responsDict.addNumberKey(GsCRoleOptTargetNtf.OPT_SHA,e),this.responsDict.addNumberKey(GsCRoleOptTargetNtf.OPT_HUJIA,e),this.responsDict.addNumberKey(GsCRoleOptTargetNtf.OPT_YIJI,e),this.responsDict.addNumberKey(GsCRoleOptTargetNtf.OPT_CI_XIONG_JIAN,e),this.responsDict.addNumberKey(GsCRoleOptTargetNtf.OPT_GANGLIE,e),this.responsDict.addNumberKey(GsCRoleOptTargetNtf.OPT_LUOSHEN,e),this.responsDict.addNumberKey(GsCRoleOptTargetNtf.OPT_SKILL_FLAG1,e),this.responsDict.addNumberKey(GsCRoleOptTargetNtf.OPT_SKILL_FLAG2,e),this.responsDict.addNumberKey(GsCRoleOptTargetNtf.OPT_SKILL_FLAG3,e),this.responsDict.addNumberKey(GsCRoleOptTargetNtf.OPT_SEL_ACT,e),this.responsDict.addNumberKey(GsCRoleOptTargetNtf.OPT_SELECT_TARGET,e),this.responsDict.addNumberKey(GsCRoleOptTargetNtf.OPT_DISCARD_TARGET_HAND,e),this.responsDict.addNumberKey(GsCRoleOptTargetNtf.OPT_SKILL_FLAG4,e),this.responsDict.addNumberKey(GsCRoleOptTargetNtf.OPT_SKILL_FLAG5,e),this.responsDict.addNumberKey(GsCRoleOptTargetNtf.OPT_SKILL_FLAG6,e),e=new PinDianResponser,this.responsDict.addNumberKey(GsCRoleOptTargetNtf.OPT_COMPARE_NUMBER,e),e=new MouYiMultiselectResponser,this.responsDict.addNumberKey(GsCRoleOptTargetNtf.OPT_MOUYI,e),e=new SkillMultiselectResponser,this.responsDict.addNumberKey(GsCRoleOptTargetNtf.OPT_ZHIBA,e),this.responsDict.addNumberKey(GsCRoleOptTargetNtf.OPT_ZHIYI,e),this.responsDict.addNumberKey(GsCRoleOptTargetNtf.OPT_BAZHEN,e),e=new FaceUpResponser,this.responsDict.addNumberKey(GsCRoleOptTargetNtf.OPT_ASK_SHOW_GENERAL,e),e=new MatrixSkillCalledResponser,this.responsDict.addNumberKey(GsCRoleOptTargetNtf.OPT_MATRIXSKILL_BE_CALLED,e),e=new MatrixSkillCallResponser,this.responsDict.addNumberKey(GsCRoleOptTargetNtf.OPT_MATRIXSKILL_CALL,e),GameContext.IsBattleTower?e=new BattleTowerReliveResponser:GameContext.IsHuLaoGuan||GameContext.IsXianYuanHui||GameContext.IsMelee?e=new HuLaoGuanReliveResponser:GameContext.IsYeXinChang?e=new YeXinChangReliveResponser:e=new ReliveResponser,this.responsDict.addNumberKey(GsCRoleOptTargetNtf.OPT_RELIVE,e),e=new QunxiongSkillSelectResponser,this.responsDict.addNumberKey(GsCRoleOptTargetNtf.OPT_QUNXIONGBATTLE_SPELL_SELECT,e),e=new XianHuaZuHeResponse,this.responsDict.addNumberKey(GsCRoleOptTargetNtf.OPT_XIANHUAZUHE_SPELL_SELECT,e),e=new HappyBreakoutSkillSelectResponser,this.responsDict.addNumberKey(GsCRoleOptTargetNtf.OPT_HAPPYBREAKOUT_SPELL_SELECT,e),e=new YiShiResponser,this.responsDict.addNumberKey(GsCRoleOptTargetNtf.OPT_YISHI_SELECT,e),this.responsDict.addNumberKey(GsCRoleOptTargetNtf.OPT_YISHI_RESULT,e),this.responsDict.addNumberKey(GsCRoleOptTargetNtf.OPT_YISHI_FINIALRESULT,e)}}"
+    }
+  ],
+  "words": {
+    "seat_countdown_tips_1": "求桃思考中...",
+    "seat_countdown_tips_2": "无懈可击响应中...",
+    "seat_countdown_tips_3": "{0}思考中...",
+    "seat_countdown_tips_4": "使用手气卡阶段",
+    "seat_countdown_tips_5": "正在选择武将中",
+    "seat_countdown_tips_6": "请等待其他玩家选择武将",
+    "seat_countdown_tips_7": "思考中...",
+    "seat_countdown_tips_8": "出牌思考中",
+    "seat_countdown_tips_9": "抢先手选择中",
+    "seat_countdown_tips_10": "请等待其他玩家抢先手选择"
+  },
+  "downloads": [
+    {
+      "url": "https://hlsgs.sanguosha.com/app/res/config/words.json",
+      "bytes": 463465,
+      "sha256": "5eff2c3fb9ab1e50be5b80fba3f360ce4fbeac33880522a0eab8693501802f61"
+    },
+    {
+      "url": "https://hlsgs.sanguosha.com/app/res/assets/baseui/baseui_phone.atlas",
+      "bytes": 187358,
+      "sha256": "6e2586ccb01442d44487a907da94f13998880338ed87b11d139f2a112a387911"
+    },
+    {
+      "url": "https://hlsgs.sanguosha.com/app/res/assets/baseui/baseui_phone.png",
+      "bytes": 1597505,
+      "sha256": "a1929934d46e3dbfcb5f01c028e940209ea4d04e1a14c221e0073a5ff70bcc3d"
+    }
+  ],
+  "assets": [
+    {
+      "path": "image/ui/progress/baby/seatui_countdown_bg_png.png",
+      "atlasFrame": {
+        "h": 14,
+        "idx": 0,
+        "w": 170,
+        "x": 1500,
+        "y": 981
+      },
+      "rgbaIdentical": true,
+      "sha256": "9670011fef24cb0294d99968f5e523305a4cefbee0b67fcdb0a925ee336b1982"
+    },
+    {
+      "path": "image/ui/progress/baby/seatui_countdown_bar_png.png",
+      "atlasFrame": {
+        "h": 14,
+        "idx": 0,
+        "w": 170,
+        "x": 1499,
+        "y": 865
+      },
+      "rgbaIdentical": true,
+      "sha256": "3dfb53a8c603e6cd72148fac483d8d2a9611b9f2e5df73ff4f6096b0afef3343"
+    }
+  ],
+  "layout": {
+    "seat": [
+      263,
+      343
+    ],
+    "officialSeatScale": 0.67,
+    "bar": [
+      15,
+      350,
+      255,
+      "10 / seatScale"
+    ],
+    "text": [
+      15,
+      "245 / seatScale",
+      255
+    ],
+    "fontSize": "18 / seatScale",
+    "color": "#ffffff",
+    "stroke": "2 / seatScale",
+    "strokeColor": "#6a4623",
+    "font": "FontName.FZZY = FZZhunYuan-M02S"
+  },
+  "adaptation": "按当前263x343座位等比换算设计坐标；沿用无名杀原有150ms/125步计时和timeai/timePhase生命周期，进度宽度改为百分比。当前引擎没有官方储备时间协议，因此不虚构储备时间。技能和牌名从本体公开事件映射到官方seat_countdown_tips_3模板；没有协议上下文时保留阶段或通用思考文案。所有文字保持官方纯白，不添加其他样式的彩色高亮或提示底图。",
+  "boundary": "官方APK身份、已解码服务端脚本静态核对与当前公开服务器图集RGBA比对；未运行官方Android客户端，不把静态证据或浏览器夹具当作Electron完整实局。"
+}

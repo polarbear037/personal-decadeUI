@@ -1,4 +1,4 @@
-import { game, get, ui, lib } from "noname";
+import { Game, game, get, ui, lib } from "noname";
 import { getDui as getDui } from "./base.js";
 import { isOfficialPlayerPopup, syncOfficialPlayerPopups } from "../../ui/officialPlayerPopup.js";
 const t = { thunder: ["play5", "play6"], fire: ["play3", "play4"], __default: ["play1", "play2"] };
@@ -8,7 +8,7 @@ function a(num, nature = "soil", font, nobroadcast) {
 		(game.addVideo("damagepop", player, [num, nature, font]), !1 !== nobroadcast && game.broadcast((e, t, na, n) => e.$damagepop(t, na, n), player, num, nature, font));
 		syncOfficialPlayerPopups();
 		// 所有界面样式共用技能名过滤，不随优化提示的样式或开关变化。
-		if (!isOfficialPlayerPopup(num)) return;
+		if (!isOfficialPlayerPopup(num, player)) return;
 		const e = ui.create.div(".damage.skill-popup", ui.arena);
 		e.dataset.nature = nature || "soil";
 		let t = 0,
@@ -25,7 +25,7 @@ function a(num, nature = "soil", font, nobroadcast) {
 				const span = document.createElement("span");
 				((span.textContent = char), (span.className = a < c ? "char-left" : "char-right"), (span.style.animationDelay = 0.05 * a + "s"), e.appendChild(span));
 			}),
-			void setTimeout(() => e.delete(), 1500)
+			void setTimeout(() => { if (e.isConnected && !e.hasAttribute("data-bjbc-banner-active")) e.delete(); }, 1500)
 		);
 	}
 	if ("number" != typeof num) {
@@ -84,8 +84,20 @@ function o(target, config) {
 		dui = getDui();
 	(game.broadcast((player, target, config) => player.line(target, config), player, target, config), game.addVideo("line", player, [target.dataset.position, config]), player.checkBoundsCache(!0), target.checkBoundsCache(!0));
 	const hand = dui.boundsCaches.hand;
-	let x1, y1, x2, y2;
-	(player === game.me ? (hand.check(), (x1 = ui.arena.offsetWidth / 2), (y1 = hand.y)) : ((x1 = player.cacheLeft + player.cacheWidth / 2), (y1 = player.cacheTop + player.cacheHeight / 2)), target === game.me ? (hand.check(), (x2 = ui.arena.offsetWidth / 2), (y2 = hand.y)) : ((x2 = target.cacheLeft + target.cacheWidth / 2), (y2 = target.cacheTop + target.cacheHeight / 2)), game.linexy([x1, y1, x2, y2], config, !0));
+	if (player === game.me || target === game.me) hand.check();
+	const x1 = player === game.me ? ui.arena.offsetWidth / 2 : player.cacheLeft + player.cacheWidth / 2;
+	const y1 = player === game.me ? hand.y : player.cacheTop + player.cacheHeight / 2;
+	const x2 = target === game.me ? ui.arena.offsetWidth / 2 : target.cacheLeft + target.cacheWidth / 2;
+	const y2 = target === game.me ? hand.y : target.cacheTop + target.cacheHeight / 2;
+
+	// 保存的特效可能晚于本体初始化注册，每次画线时以当前可用的实现为准。
+	let drawLine = game.linexy;
+	if (typeof drawLine !== "function") {
+		drawLine = game[`zs${lib.config.zhishixian}LineXy`];
+		if (typeof drawLine !== "function") drawLine = game.zsOriginLineXy;
+		if (typeof drawLine !== "function") drawLine = Game.prototype.linexy;
+	}
+	drawLine.call(game, [x1, y1, x2, y2], config, true);
 }
 function d() {
 	(this.stopDynamic(), (this.node.gainSkill.innerHTML = null), this.node.dieidentity || (this.node.dieidentity = ui.create.div("died-identity", this)), this.node.dieidentity.classList.add("died-identity"));

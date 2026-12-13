@@ -85,7 +85,7 @@ function t() {
 					if (!info) return null;
 					if (info.limited) return player.awakenedSkills.includes(skill) ? "SeatSate_XianDing_Grey.png" : "SeatSate_XianDing.png";
 					if (info.juexingji) return player.awakenedSkills.includes(skill) ? "SeatSate_JueXing_Grey.png" : "SeatSate_JueXing.png";
-					if (get.is.zhuanhuanji(skill, player)) {
+					if (lib.config.extension_十周年UI_newDecadeStyle !== "babysha" && get.is.zhuanhuanji(skill, player)) {
 						const markNode = player?.node?.xSkillMarks?.querySelector(`.skillMarkItem.zhuanhuanji[data-id="${skill}"]`);
 						return markNode?.classList.contains("yin") ? "SeatSate_Yin.png" : "SeatSate_Yang.png";
 					}
@@ -93,7 +93,7 @@ function t() {
 				})(e, player);
 				if (a) {
 					const icon = document.createElement("img");
-					if (get.is.zhuanhuanji(e, player)) {
+					if (lib.config.extension_十周年UI_newDecadeStyle !== "babysha" && get.is.zhuanhuanji(e, player)) {
 						icon.className = "baby_skill_conversion_mark";
 						const markNode = player?.node?.xSkillMarks?.querySelector(`.skillMarkItem.zhuanhuanji[data-id="${e}"]`);
 						icon.src = getConversionDisplaySrc(markNode?.classList.contains("yin") ? "yin" : "yang");

@@ -1,4 +1,5 @@
 import { game, ui, lib, get } from "noname";
+import { updateBabyMuniuCount } from "../../ui/equip-baby.js";
 import { getBasePlayerMethods as getBasePlayerMethods } from "./base.js";
 import { getOnlineCircleMark, observeOnlineMarks } from "../../ui/online-circle-marks.js";
 const e = ["xinfu_falu_"],
@@ -150,6 +151,9 @@ function l(name, info, learn, learn2) {
 	return (nodeMark.classList.add(hasCardDisplay ? "other-skill" : "own-skill"), c(nodeMark, this), this.node.marks.appendChild(nodeMark), ui.updatem(this), nodeMark);
 }
 function d(t, e) {
+	if (t === "muniu_skill" && lib.config.extension_十周年UI_newDecadeStyle === "babysha") {
+		for (const card of this.node.equips.children) updateBabyMuniuCount(card);
+	}
 	if (!this.marks[t]) {
 		const e = lib.skill[t];
 		if (!e?.intro || (!this.storage[t] && !e.intro.markcount)) return this;

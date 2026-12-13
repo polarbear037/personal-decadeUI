@@ -1,4 +1,5 @@
 import { lib, game, ui } from "noname";
+import { getOptimizedPromptStyle } from "../../ui/promptStyle.js";
 
 const sizeSettings = {
 	handTipFontSize: { property: "--hand-tip-font-size" },
@@ -24,7 +25,7 @@ export function getUiSizeValue(key) {
 		if (value > 0) return Math.round(value * 100) / 100;
 	}
 	const style = lib.config.extension_十周年UI_newDecadeStyle;
-	const prompt = lib.config.extension_十周年UI_optimizePrompt;
+	const prompt = getOptimizedPromptStyle();
 	const fallback = font ? (style === "onlineUI" ? 20 : style === "othersOff" ? 22 : 17)
 		: ({ 1: 620, 2: 400, 3: 400, 4: 582, 5: style === "onlineUI" ? 748 * 2 / 3 : 568, 6: 381 })[lib.config.extension_十周年UI_jindutiaoYangshi] || 400;
 	if (!host) return Math.round(fallback * 100) / 100;
@@ -33,9 +34,9 @@ export function getUiSizeValue(key) {
 	probe.style.cssText = "position:fixed;transition:none;pointer-events:none";
 	if (font) {
 		probe.className = "hand-tip";
-		if (prompt === true || prompt === "online" || prompt === "xinsha") {
+		if (prompt !== "off") {
 			probe.classList.add("decade-optimized-hand-tip");
-			probe.dataset.optimizedPromptStyle = prompt === "xinsha" ? "xinsha" : "online";
+			probe.dataset.optimizedPromptStyle = prompt;
 		}
 	} else probe.style.width = String(lib.config.extension_十周年UI_jindutiaoYangshi) === "4" ? "var(--yjcm-progress-width, 582px)" : `${fallback}px`;
 	host.appendChild(probe);

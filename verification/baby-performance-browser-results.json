@@ -1,0 +1,37 @@
+{
+  "baseline": false,
+  "stable": {
+    "duration": 1.5,
+    "childChanges": 0,
+    "same": true,
+    "count": 2,
+    "recalcs": [
+      1
+    ]
+  },
+  "behavior": {
+    "sameLimited": true,
+    "icon": "extension/十周年UI/image/ui/baby/SeatSate_XianDing_Grey.png",
+    "removed": true,
+    "switched": true,
+    "sameCounter": true,
+    "sameClock": true,
+    "sameClockText": true,
+    "clockChanges": 0,
+    "equipMarker": "1",
+    "copyMarker": false,
+    "restoreMarker": false
+  },
+  "layout": {
+    "frame": true,
+    "collapsed": true,
+    "message": "bottles",
+    "messagePriority": true,
+    "globalProgress": true,
+    "localProgress": true,
+    "localRemoved": true,
+    "cleared": true,
+    "stopped": true
+  },
+  "errors": []
+}

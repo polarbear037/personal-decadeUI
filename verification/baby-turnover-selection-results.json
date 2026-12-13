@@ -1,0 +1,1727 @@
+[
+  {
+    "style": "babysha",
+    "masks": [
+      {
+        "height": 180,
+        "masks": [
+          {
+            "left": 0.12158949394316766,
+            "top": 0.02621527777777778,
+            "width": 0.8744480923808445,
+            "height": 0.9620659722222222,
+            "url": "url(\"http://127.0.0.1:13527/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/baby/TurnOverMask.png\")",
+            "opacity": "1"
+          },
+          {
+            "left": 0.12158949394316766,
+            "top": 0.02621527777777778,
+            "width": 0.8744480923808445,
+            "height": 0.9620659722222222,
+            "url": "url(\"http://127.0.0.1:13527/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/baby/TurnOverMask.png\")",
+            "opacity": "1"
+          }
+        ]
+      },
+      {
+        "height": 240,
+        "masks": [
+          {
+            "left": 0.12160153859603112,
+            "top": 0.026208190897513237,
+            "width": 0.8744645510971238,
+            "height": 0.962061800388766,
+            "url": "url(\"http://127.0.0.1:13527/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/baby/TurnOverMask.png\")",
+            "opacity": "1"
+          },
+          {
+            "left": 0.12160153859603112,
+            "top": 0.026208190897513237,
+            "width": 0.8744645510971238,
+            "height": 0.962061800388766,
+            "url": "url(\"http://127.0.0.1:13527/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/baby/TurnOverMask.png\")",
+            "opacity": "1"
+          }
+        ]
+      }
+    ],
+    "animation": [
+      {
+        "id": "selection-probe",
+        "samples": [
+          {
+            "image": "url(\"http://127.0.0.1:13527/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/baby/normalcard_selected_3.png\")",
+            "opacity": "1",
+            "border": "0px",
+            "animation": "baby-card-selected"
+          },
+          {
+            "image": "url(\"http://127.0.0.1:13527/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/baby/normalcard_selected_1.png\")",
+            "opacity": "1",
+            "border": "0px",
+            "animation": "baby-card-selected"
+          },
+          {
+            "image": "url(\"http://127.0.0.1:13527/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/baby/normalcard_selected_1.png\")",
+            "opacity": "1",
+            "border": "0px",
+            "animation": "baby-card-selected"
+          },
+          {
+            "image": "url(\"http://127.0.0.1:13527/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/baby/normalcard_selected_2.png\")",
+            "opacity": "1",
+            "border": "0px",
+            "animation": "baby-card-selected"
+          },
+          {
+            "image": "url(\"http://127.0.0.1:13527/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/baby/normalcard_selected_2.png\")",
+            "opacity": "1",
+            "border": "0px",
+            "animation": "baby-card-selected"
+          },
+          {
+            "image": "url(\"http://127.0.0.1:13527/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/baby/normalcard_selected_3.png\")",
+            "opacity": "1",
+            "border": "0px",
+            "animation": "baby-card-selected"
+          },
+          {
+            "image": "url(\"http://127.0.0.1:13527/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/baby/normalcard_selected_3.png\")",
+            "opacity": "1",
+            "border": "0px",
+            "animation": "baby-card-selected"
+          },
+          {
+            "image": "url(\"http://127.0.0.1:13527/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/baby/normalcard_selected_1.png\")",
+            "opacity": "1",
+            "border": "0px",
+            "animation": "baby-card-selected"
+          },
+          {
+            "image": "url(\"http://127.0.0.1:13527/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/baby/normalcard_selected_1.png\")",
+            "opacity": "1",
+            "border": "0px",
+            "animation": "baby-card-selected"
+          },
+          {
+            "image": "url(\"http://127.0.0.1:13527/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/baby/normalcard_selected_2.png\")",
+            "opacity": "1",
+            "border": "0px",
+            "animation": "baby-card-selected"
+          },
+          {
+            "image": "url(\"http://127.0.0.1:13527/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/baby/normalcard_selected_2.png\")",
+            "opacity": "1",
+            "border": "0px",
+            "animation": "baby-card-selected"
+          },
+          {
+            "image": "url(\"http://127.0.0.1:13527/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/baby/normalcard_selected_3.png\")",
+            "opacity": "1",
+            "border": "0px",
+            "animation": "baby-card-selected"
+          }
+        ]
+      },
+      {
+        "id": "dialog-selection-probe",
+        "samples": [
+          {
+            "image": "url(\"http://127.0.0.1:13527/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/baby/normalcard_selected_3.png\")",
+            "opacity": "1",
+            "border": "0px",
+            "animation": "baby-card-selected"
+          },
+          {
+            "image": "url(\"http://127.0.0.1:13527/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/baby/normalcard_selected_1.png\")",
+            "opacity": "1",
+            "border": "0px",
+            "animation": "baby-card-selected"
+          },
+          {
+            "image": "url(\"http://127.0.0.1:13527/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/baby/normalcard_selected_2.png\")",
+            "opacity": "1",
+            "border": "0px",
+            "animation": "baby-card-selected"
+          },
+          {
+            "image": "url(\"http://127.0.0.1:13527/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/baby/normalcard_selected_2.png\")",
+            "opacity": "1",
+            "border": "0px",
+            "animation": "baby-card-selected"
+          },
+          {
+            "image": "url(\"http://127.0.0.1:13527/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/baby/normalcard_selected_3.png\")",
+            "opacity": "1",
+            "border": "0px",
+            "animation": "baby-card-selected"
+          },
+          {
+            "image": "url(\"http://127.0.0.1:13527/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/baby/normalcard_selected_3.png\")",
+            "opacity": "1",
+            "border": "0px",
+            "animation": "baby-card-selected"
+          },
+          {
+            "image": "url(\"http://127.0.0.1:13527/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/baby/normalcard_selected_1.png\")",
+            "opacity": "1",
+            "border": "0px",
+            "animation": "baby-card-selected"
+          },
+          {
+            "image": "url(\"http://127.0.0.1:13527/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/baby/normalcard_selected_1.png\")",
+            "opacity": "1",
+            "border": "0px",
+            "animation": "baby-card-selected"
+          },
+          {
+            "image": "url(\"http://127.0.0.1:13527/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/baby/normalcard_selected_2.png\")",
+            "opacity": "1",
+            "border": "0px",
+            "animation": "baby-card-selected"
+          },
+          {
+            "image": "url(\"http://127.0.0.1:13527/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/baby/normalcard_selected_2.png\")",
+            "opacity": "1",
+            "border": "0px",
+            "animation": "baby-card-selected"
+          },
+          {
+            "image": "url(\"http://127.0.0.1:13527/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/baby/normalcard_selected_3.png\")",
+            "opacity": "1",
+            "border": "0px",
+            "animation": "baby-card-selected"
+          },
+          {
+            "image": "url(\"http://127.0.0.1:13527/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/baby/normalcard_selected_3.png\")",
+            "opacity": "1",
+            "border": "0px",
+            "animation": "baby-card-selected"
+          }
+        ]
+      },
+      {
+        "id": "equip-selection-probe",
+        "samples": [
+          {
+            "image": "url(\"http://127.0.0.1:13527/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/baby/normalcard_selected_1.png\")",
+            "opacity": "1",
+            "border": "0px",
+            "animation": "baby-card-selected"
+          },
+          {
+            "image": "url(\"http://127.0.0.1:13527/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/baby/normalcard_selected_1.png\")",
+            "opacity": "1",
+            "border": "0px",
+            "animation": "baby-card-selected"
+          },
+          {
+            "image": "url(\"http://127.0.0.1:13527/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/baby/normalcard_selected_2.png\")",
+            "opacity": "1",
+            "border": "0px",
+            "animation": "baby-card-selected"
+          },
+          {
+            "image": "url(\"http://127.0.0.1:13527/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/baby/normalcard_selected_2.png\")",
+            "opacity": "1",
+            "border": "0px",
+            "animation": "baby-card-selected"
+          },
+          {
+            "image": "url(\"http://127.0.0.1:13527/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/baby/normalcard_selected_3.png\")",
+            "opacity": "1",
+            "border": "0px",
+            "animation": "baby-card-selected"
+          },
+          {
+            "image": "url(\"http://127.0.0.1:13527/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/baby/normalcard_selected_3.png\")",
+            "opacity": "1",
+            "border": "0px",
+            "animation": "baby-card-selected"
+          },
+          {
+            "image": "url(\"http://127.0.0.1:13527/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/baby/normalcard_selected_1.png\")",
+            "opacity": "1",
+            "border": "0px",
+            "animation": "baby-card-selected"
+          },
+          {
+            "image": "url(\"http://127.0.0.1:13527/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/baby/normalcard_selected_1.png\")",
+            "opacity": "1",
+            "border": "0px",
+            "animation": "baby-card-selected"
+          },
+          {
+            "image": "url(\"http://127.0.0.1:13527/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/baby/normalcard_selected_2.png\")",
+            "opacity": "1",
+            "border": "0px",
+            "animation": "baby-card-selected"
+          },
+          {
+            "image": "url(\"http://127.0.0.1:13527/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/baby/normalcard_selected_2.png\")",
+            "opacity": "1",
+            "border": "0px",
+            "animation": "baby-card-selected"
+          },
+          {
+            "image": "url(\"http://127.0.0.1:13527/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/baby/normalcard_selected_3.png\")",
+            "opacity": "1",
+            "border": "0px",
+            "animation": "baby-card-selected"
+          },
+          {
+            "image": "url(\"http://127.0.0.1:13527/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/baby/normalcard_selected_3.png\")",
+            "opacity": "1",
+            "border": "0px",
+            "animation": "baby-card-selected"
+          }
+        ]
+      },
+      {
+        "id": "slot-selection-probe",
+        "samples": [
+          {
+            "image": "url(\"http://127.0.0.1:13527/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/baby/normalcard_selected_1.png\")",
+            "opacity": "1",
+            "border": "0px",
+            "animation": "baby-card-selected"
+          },
+          {
+            "image": "url(\"http://127.0.0.1:13527/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/baby/normalcard_selected_1.png\")",
+            "opacity": "1",
+            "border": "0px",
+            "animation": "baby-card-selected"
+          },
+          {
+            "image": "url(\"http://127.0.0.1:13527/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/baby/normalcard_selected_2.png\")",
+            "opacity": "1",
+            "border": "0px",
+            "animation": "baby-card-selected"
+          },
+          {
+            "image": "url(\"http://127.0.0.1:13527/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/baby/normalcard_selected_2.png\")",
+            "opacity": "1",
+            "border": "0px",
+            "animation": "baby-card-selected"
+          },
+          {
+            "image": "url(\"http://127.0.0.1:13527/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/baby/normalcard_selected_3.png\")",
+            "opacity": "1",
+            "border": "0px",
+            "animation": "baby-card-selected"
+          },
+          {
+            "image": "url(\"http://127.0.0.1:13527/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/baby/normalcard_selected_3.png\")",
+            "opacity": "1",
+            "border": "0px",
+            "animation": "baby-card-selected"
+          },
+          {
+            "image": "url(\"http://127.0.0.1:13527/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/baby/normalcard_selected_1.png\")",
+            "opacity": "1",
+            "border": "0px",
+            "animation": "baby-card-selected"
+          },
+          {
+            "image": "url(\"http://127.0.0.1:13527/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/baby/normalcard_selected_1.png\")",
+            "opacity": "1",
+            "border": "0px",
+            "animation": "baby-card-selected"
+          },
+          {
+            "image": "url(\"http://127.0.0.1:13527/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/baby/normalcard_selected_2.png\")",
+            "opacity": "1",
+            "border": "0px",
+            "animation": "baby-card-selected"
+          },
+          {
+            "image": "url(\"http://127.0.0.1:13527/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/baby/normalcard_selected_2.png\")",
+            "opacity": "1",
+            "border": "0px",
+            "animation": "baby-card-selected"
+          },
+          {
+            "image": "url(\"http://127.0.0.1:13527/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/baby/normalcard_selected_3.png\")",
+            "opacity": "1",
+            "border": "0px",
+            "animation": "baby-card-selected"
+          },
+          {
+            "image": "url(\"http://127.0.0.1:13527/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/baby/normalcard_selected_3.png\")",
+            "opacity": "1",
+            "border": "0px",
+            "animation": "baby-card-selected"
+          }
+        ]
+      }
+    ],
+    "errors": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "loadSpine: [effect_baguazhen] 加载失败.",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "loadSpine: [effect_baiyinshizi] 加载失败."
+    ],
+    "badAssets": []
+  },
+  {
+    "style": "onlineUI",
+    "masks": [
+      {
+        "height": 180,
+        "masks": [
+          {
+            "left": 0.14393939393939395,
+            "top": 0,
+            "width": 0.8399621212121212,
+            "height": 1,
+            "url": "url(\"http://127.0.0.1:13527/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/mask/turn_over_mask.png\")",
+            "opacity": "0.8"
+          },
+          {
+            "left": 0.14393939393939395,
+            "top": 0,
+            "width": 0.8399621212121212,
+            "height": 1,
+            "url": "url(\"http://127.0.0.1:13527/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/mask/turn_over_mask.png\")",
+            "opacity": "0.8"
+          }
+        ]
+      }
+    ],
+    "animation": [
+      {
+        "id": "selection-probe",
+        "samples": [
+          {
+            "image": "none",
+            "opacity": "1",
+            "border": "7px",
+            "animation": "none"
+          },
+          {
+            "image": "none",
+            "opacity": "1",
+            "border": "7px",
+            "animation": "none"
+          },
+          {
+            "image": "none",
+            "opacity": "1",
+            "border": "7px",
+            "animation": "none"
+          },
+          {
+            "image": "none",
+            "opacity": "1",
+            "border": "7px",
+            "animation": "none"
+          },
+          {
+            "image": "none",
+            "opacity": "1",
+            "border": "7px",
+            "animation": "none"
+          },
+          {
+            "image": "none",
+            "opacity": "1",
+            "border": "7px",
+            "animation": "none"
+          },
+          {
+            "image": "none",
+            "opacity": "1",
+            "border": "7px",
+            "animation": "none"
+          },
+          {
+            "image": "none",
+            "opacity": "1",
+            "border": "7px",
+            "animation": "none"
+          },
+          {
+            "image": "none",
+            "opacity": "1",
+            "border": "7px",
+            "animation": "none"
+          },
+          {
+            "image": "none",
+            "opacity": "1",
+            "border": "7px",
+            "animation": "none"
+          },
+          {
+            "image": "none",
+            "opacity": "1",
+            "border": "7px",
+            "animation": "none"
+          },
+          {
+            "image": "none",
+            "opacity": "1",
+            "border": "7px",
+            "animation": "none"
+          }
+        ]
+      },
+      {
+        "id": "dialog-selection-probe",
+        "samples": [
+          {
+            "image": "none",
+            "opacity": "1",
+            "border": "6.91358px",
+            "animation": "none"
+          },
+          {
+            "image": "none",
+            "opacity": "1",
+            "border": "6.91358px",
+            "animation": "none"
+          },
+          {
+            "image": "none",
+            "opacity": "1",
+            "border": "6.91358px",
+            "animation": "none"
+          },
+          {
+            "image": "none",
+            "opacity": "1",
+            "border": "6.91358px",
+            "animation": "none"
+          },
+          {
+            "image": "none",
+            "opacity": "1",
+            "border": "6.91358px",
+            "animation": "none"
+          },
+          {
+            "image": "none",
+            "opacity": "1",
+            "border": "6.91358px",
+            "animation": "none"
+          },
+          {
+            "image": "none",
+            "opacity": "1",
+            "border": "6.91358px",
+            "animation": "none"
+          },
+          {
+            "image": "none",
+            "opacity": "1",
+            "border": "6.91358px",
+            "animation": "none"
+          },
+          {
+            "image": "none",
+            "opacity": "1",
+            "border": "6.91358px",
+            "animation": "none"
+          },
+          {
+            "image": "none",
+            "opacity": "1",
+            "border": "6.91358px",
+            "animation": "none"
+          },
+          {
+            "image": "none",
+            "opacity": "1",
+            "border": "6.91358px",
+            "animation": "none"
+          },
+          {
+            "image": "none",
+            "opacity": "1",
+            "border": "6.91358px",
+            "animation": "none"
+          }
+        ]
+      },
+      {
+        "id": "equip-selection-probe",
+        "samples": [
+          {
+            "image": "none",
+            "opacity": "0.120643",
+            "border": "0px",
+            "animation": "fade-in-out-selectable"
+          },
+          {
+            "image": "none",
+            "opacity": "0.0634794",
+            "border": "0px",
+            "animation": "fade-in-out-selectable"
+          },
+          {
+            "image": "none",
+            "opacity": "0.0352741",
+            "border": "0px",
+            "animation": "fade-in-out-selectable"
+          },
+          {
+            "image": "none",
+            "opacity": "0.017412",
+            "border": "0px",
+            "animation": "fade-in-out-selectable"
+          },
+          {
+            "image": "none",
+            "opacity": "0.00487262",
+            "border": "0px",
+            "animation": "fade-in-out-selectable"
+          },
+          {
+            "image": "none",
+            "opacity": "0.000677268",
+            "border": "0px",
+            "animation": "fade-in-out-selectable"
+          },
+          {
+            "image": "none",
+            "opacity": "0.00565617",
+            "border": "0px",
+            "animation": "fade-in-out-selectable"
+          },
+          {
+            "image": "none",
+            "opacity": "0.0442116",
+            "border": "0px",
+            "animation": "fade-in-out-selectable"
+          },
+          {
+            "image": "none",
+            "opacity": "0.0982829",
+            "border": "0px",
+            "animation": "fade-in-out-selectable"
+          },
+          {
+            "image": "none",
+            "opacity": "0.139596",
+            "border": "0px",
+            "animation": "fade-in-out-selectable"
+          },
+          {
+            "image": "none",
+            "opacity": "0.166769",
+            "border": "0px",
+            "animation": "fade-in-out-selectable"
+          },
+          {
+            "image": "none",
+            "opacity": "0.183825",
+            "border": "0px",
+            "animation": "fade-in-out-selectable"
+          }
+        ]
+      }
+    ],
+    "errors": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "loadSpine: [effect_baguazhen] 加载失败.",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "loadSpine: [effect_baiyinshizi] 加载失败."
+    ],
+    "badAssets": []
+  },
+  {
+    "style": "othersOff",
+    "masks": [
+      {
+        "height": 180,
+        "masks": [
+          {
+            "left": 0.06153846153846154,
+            "top": 0,
+            "width": 0.9399038461538461,
+            "height": 1,
+            "url": "url(\"http://127.0.0.1:13527/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/mask/turn_over_mask.png\")",
+            "opacity": "0.8"
+          },
+          {
+            "left": 0.06153846153846154,
+            "top": 0,
+            "width": 0.9399038461538461,
+            "height": 1,
+            "url": "url(\"http://127.0.0.1:13527/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/mask/turn_over_mask.png\")",
+            "opacity": "0.8"
+          }
+        ]
+      }
+    ],
+    "animation": [
+      {
+        "id": "selection-probe",
+        "samples": [
+          {
+            "image": "none",
+            "opacity": "1",
+            "border": "7px",
+            "animation": "none"
+          },
+          {
+            "image": "none",
+            "opacity": "1",
+            "border": "7px",
+            "animation": "none"
+          },
+          {
+            "image": "none",
+            "opacity": "1",
+            "border": "7px",
+            "animation": "none"
+          },
+          {
+            "image": "none",
+            "opacity": "1",
+            "border": "7px",
+            "animation": "none"
+          },
+          {
+            "image": "none",
+            "opacity": "1",
+            "border": "7px",
+            "animation": "none"
+          },
+          {
+            "image": "none",
+            "opacity": "1",
+            "border": "7px",
+            "animation": "none"
+          },
+          {
+            "image": "none",
+            "opacity": "1",
+            "border": "7px",
+            "animation": "none"
+          },
+          {
+            "image": "none",
+            "opacity": "1",
+            "border": "7px",
+            "animation": "none"
+          },
+          {
+            "image": "none",
+            "opacity": "1",
+            "border": "7px",
+            "animation": "none"
+          },
+          {
+            "image": "none",
+            "opacity": "1",
+            "border": "7px",
+            "animation": "none"
+          },
+          {
+            "image": "none",
+            "opacity": "1",
+            "border": "7px",
+            "animation": "none"
+          },
+          {
+            "image": "none",
+            "opacity": "1",
+            "border": "7px",
+            "animation": "none"
+          }
+        ]
+      },
+      {
+        "id": "dialog-selection-probe",
+        "samples": [
+          {
+            "image": "none",
+            "opacity": "1",
+            "border": "6.91358px",
+            "animation": "none"
+          },
+          {
+            "image": "none",
+            "opacity": "1",
+            "border": "6.91358px",
+            "animation": "none"
+          },
+          {
+            "image": "none",
+            "opacity": "1",
+            "border": "6.91358px",
+            "animation": "none"
+          },
+          {
+            "image": "none",
+            "opacity": "1",
+            "border": "6.91358px",
+            "animation": "none"
+          },
+          {
+            "image": "none",
+            "opacity": "1",
+            "border": "6.91358px",
+            "animation": "none"
+          },
+          {
+            "image": "none",
+            "opacity": "1",
+            "border": "6.91358px",
+            "animation": "none"
+          },
+          {
+            "image": "none",
+            "opacity": "1",
+            "border": "6.91358px",
+            "animation": "none"
+          },
+          {
+            "image": "none",
+            "opacity": "1",
+            "border": "6.91358px",
+            "animation": "none"
+          },
+          {
+            "image": "none",
+            "opacity": "1",
+            "border": "6.91358px",
+            "animation": "none"
+          },
+          {
+            "image": "none",
+            "opacity": "1",
+            "border": "6.91358px",
+            "animation": "none"
+          },
+          {
+            "image": "none",
+            "opacity": "1",
+            "border": "6.91358px",
+            "animation": "none"
+          },
+          {
+            "image": "none",
+            "opacity": "1",
+            "border": "6.91358px",
+            "animation": "none"
+          }
+        ]
+      },
+      {
+        "id": "equip-selection-probe",
+        "samples": [
+          {
+            "image": "none",
+            "opacity": "0.111165",
+            "border": "0px",
+            "animation": "fade-in-out-selectable"
+          },
+          {
+            "image": "none",
+            "opacity": "0.0574244",
+            "border": "0px",
+            "animation": "fade-in-out-selectable"
+          },
+          {
+            "image": "none",
+            "opacity": "0.0333103",
+            "border": "0px",
+            "animation": "fade-in-out-selectable"
+          },
+          {
+            "image": "none",
+            "opacity": "0.0162454",
+            "border": "0px",
+            "animation": "fade-in-out-selectable"
+          },
+          {
+            "image": "none",
+            "opacity": "0.00612911",
+            "border": "0px",
+            "animation": "fade-in-out-selectable"
+          },
+          {
+            "image": "none",
+            "opacity": "0.000893983",
+            "border": "0px",
+            "animation": "fade-in-out-selectable"
+          },
+          {
+            "image": "none",
+            "opacity": "0.00376988",
+            "border": "0px",
+            "animation": "fade-in-out-selectable"
+          },
+          {
+            "image": "none",
+            "opacity": "0.0393285",
+            "border": "0px",
+            "animation": "fade-in-out-selectable"
+          },
+          {
+            "image": "none",
+            "opacity": "0.0935701",
+            "border": "0px",
+            "animation": "fade-in-out-selectable"
+          },
+          {
+            "image": "none",
+            "opacity": "0.136449",
+            "border": "0px",
+            "animation": "fade-in-out-selectable"
+          },
+          {
+            "image": "none",
+            "opacity": "0.164717",
+            "border": "0px",
+            "animation": "fade-in-out-selectable"
+          },
+          {
+            "image": "none",
+            "opacity": "0.18256",
+            "border": "0px",
+            "animation": "fade-in-out-selectable"
+          }
+        ]
+      }
+    ],
+    "errors": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "loadSpine: [effect_baguazhen] 加载失败.",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "loadSpine: [effect_baiyinshizi] 加载失败."
+    ],
+    "badAssets": []
+  },
+  {
+    "style": "on",
+    "masks": [
+      {
+        "height": 180,
+        "masks": [
+          {
+            "left": 0,
+            "top": 0,
+            "width": 1,
+            "height": 1,
+            "url": "url(\"http://127.0.0.1:13527/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/mask/turn_over_mask.png\")",
+            "opacity": "0.8"
+          },
+          {
+            "left": 0,
+            "top": 0,
+            "width": 1,
+            "height": 1,
+            "url": "url(\"http://127.0.0.1:13527/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/mask/turn_over_mask.png\")",
+            "opacity": "0.8"
+          }
+        ]
+      }
+    ],
+    "animation": [
+      {
+        "id": "selection-probe",
+        "samples": [
+          {
+            "image": "none",
+            "opacity": "1",
+            "border": "7px",
+            "animation": "none"
+          },
+          {
+            "image": "none",
+            "opacity": "1",
+            "border": "7px",
+            "animation": "none"
+          },
+          {
+            "image": "none",
+            "opacity": "1",
+            "border": "7px",
+            "animation": "none"
+          },
+          {
+            "image": "none",
+            "opacity": "1",
+            "border": "7px",
+            "animation": "none"
+          },
+          {
+            "image": "none",
+            "opacity": "1",
+            "border": "7px",
+            "animation": "none"
+          },
+          {
+            "image": "none",
+            "opacity": "1",
+            "border": "7px",
+            "animation": "none"
+          },
+          {
+            "image": "none",
+            "opacity": "1",
+            "border": "7px",
+            "animation": "none"
+          },
+          {
+            "image": "none",
+            "opacity": "1",
+            "border": "7px",
+            "animation": "none"
+          },
+          {
+            "image": "none",
+            "opacity": "1",
+            "border": "7px",
+            "animation": "none"
+          },
+          {
+            "image": "none",
+            "opacity": "1",
+            "border": "7px",
+            "animation": "none"
+          },
+          {
+            "image": "none",
+            "opacity": "1",
+            "border": "7px",
+            "animation": "none"
+          },
+          {
+            "image": "none",
+            "opacity": "1",
+            "border": "7px",
+            "animation": "none"
+          }
+        ]
+      },
+      {
+        "id": "dialog-selection-probe",
+        "samples": [
+          {
+            "image": "none",
+            "opacity": "1",
+            "border": "6.91358px",
+            "animation": "none"
+          },
+          {
+            "image": "none",
+            "opacity": "1",
+            "border": "6.91358px",
+            "animation": "none"
+          },
+          {
+            "image": "none",
+            "opacity": "1",
+            "border": "6.91358px",
+            "animation": "none"
+          },
+          {
+            "image": "none",
+            "opacity": "1",
+            "border": "6.91358px",
+            "animation": "none"
+          },
+          {
+            "image": "none",
+            "opacity": "1",
+            "border": "6.91358px",
+            "animation": "none"
+          },
+          {
+            "image": "none",
+            "opacity": "1",
+            "border": "6.91358px",
+            "animation": "none"
+          },
+          {
+            "image": "none",
+            "opacity": "1",
+            "border": "6.91358px",
+            "animation": "none"
+          },
+          {
+            "image": "none",
+            "opacity": "1",
+            "border": "6.91358px",
+            "animation": "none"
+          },
+          {
+            "image": "none",
+            "opacity": "1",
+            "border": "6.91358px",
+            "animation": "none"
+          },
+          {
+            "image": "none",
+            "opacity": "1",
+            "border": "6.91358px",
+            "animation": "none"
+          },
+          {
+            "image": "none",
+            "opacity": "1",
+            "border": "6.91358px",
+            "animation": "none"
+          },
+          {
+            "image": "none",
+            "opacity": "1",
+            "border": "6.91358px",
+            "animation": "none"
+          }
+        ]
+      },
+      {
+        "id": "equip-selection-probe",
+        "samples": [
+          {
+            "image": "none",
+            "opacity": "0.125717",
+            "border": "0px",
+            "animation": "fade-in-out-selectable"
+          },
+          {
+            "image": "none",
+            "opacity": "0.0771656",
+            "border": "0px",
+            "animation": "fade-in-out-selectable"
+          },
+          {
+            "image": "none",
+            "opacity": "0.0491069",
+            "border": "0px",
+            "animation": "fade-in-out-selectable"
+          },
+          {
+            "image": "none",
+            "opacity": "0.0200558",
+            "border": "0px",
+            "animation": "fade-in-out-selectable"
+          },
+          {
+            "image": "none",
+            "opacity": "0.00997902",
+            "border": "0px",
+            "animation": "fade-in-out-selectable"
+          },
+          {
+            "image": "none",
+            "opacity": "0.00244514",
+            "border": "0px",
+            "animation": "fade-in-out-selectable"
+          },
+          {
+            "image": "none",
+            "opacity": "5.33016e-05",
+            "border": "0px",
+            "animation": "fade-in-out-selectable"
+          },
+          {
+            "image": "none",
+            "opacity": "0.0189586",
+            "border": "0px",
+            "animation": "fade-in-out-selectable"
+          },
+          {
+            "image": "none",
+            "opacity": "0.0691961",
+            "border": "0px",
+            "animation": "fade-in-out-selectable"
+          },
+          {
+            "image": "none",
+            "opacity": "0.119049",
+            "border": "0px",
+            "animation": "fade-in-out-selectable"
+          },
+          {
+            "image": "none",
+            "opacity": "0.15346",
+            "border": "0px",
+            "animation": "fade-in-out-selectable"
+          },
+          {
+            "image": "none",
+            "opacity": "0.179944",
+            "border": "0px",
+            "animation": "fade-in-out-selectable"
+          }
+        ]
+      }
+    ],
+    "errors": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "loadSpine: [effect_baguazhen] 加载失败.",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "loadSpine: [effect_baiyinshizi] 加载失败."
+    ],
+    "badAssets": []
+  },
+  {
+    "style": "off",
+    "masks": [
+      {
+        "height": 180,
+        "masks": [
+          {
+            "left": 0,
+            "top": 0,
+            "width": 1,
+            "height": 1,
+            "url": "url(\"http://127.0.0.1:13527/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/mask/turn_over_mask_shousha.png\")",
+            "opacity": "1"
+          },
+          {
+            "left": 0,
+            "top": 0,
+            "width": 1,
+            "height": 1,
+            "url": "url(\"http://127.0.0.1:13527/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/mask/turn_over_mask_shousha.png\")",
+            "opacity": "1"
+          }
+        ]
+      }
+    ],
+    "animation": [
+      {
+        "id": "selection-probe",
+        "samples": [
+          {
+            "image": "none",
+            "opacity": "1",
+            "border": "7px",
+            "animation": "none"
+          },
+          {
+            "image": "none",
+            "opacity": "1",
+            "border": "7px",
+            "animation": "none"
+          },
+          {
+            "image": "none",
+            "opacity": "1",
+            "border": "7px",
+            "animation": "none"
+          },
+          {
+            "image": "none",
+            "opacity": "1",
+            "border": "7px",
+            "animation": "none"
+          },
+          {
+            "image": "none",
+            "opacity": "1",
+            "border": "7px",
+            "animation": "none"
+          },
+          {
+            "image": "none",
+            "opacity": "1",
+            "border": "7px",
+            "animation": "none"
+          },
+          {
+            "image": "none",
+            "opacity": "1",
+            "border": "7px",
+            "animation": "none"
+          },
+          {
+            "image": "none",
+            "opacity": "1",
+            "border": "7px",
+            "animation": "none"
+          },
+          {
+            "image": "none",
+            "opacity": "1",
+            "border": "7px",
+            "animation": "none"
+          },
+          {
+            "image": "none",
+            "opacity": "1",
+            "border": "7px",
+            "animation": "none"
+          },
+          {
+            "image": "none",
+            "opacity": "1",
+            "border": "7px",
+            "animation": "none"
+          },
+          {
+            "image": "none",
+            "opacity": "1",
+            "border": "7px",
+            "animation": "none"
+          }
+        ]
+      },
+      {
+        "id": "dialog-selection-probe",
+        "samples": [
+          {
+            "image": "none",
+            "opacity": "1",
+            "border": "6.91358px",
+            "animation": "none"
+          },
+          {
+            "image": "none",
+            "opacity": "1",
+            "border": "6.91358px",
+            "animation": "none"
+          },
+          {
+            "image": "none",
+            "opacity": "1",
+            "border": "6.91358px",
+            "animation": "none"
+          },
+          {
+            "image": "none",
+            "opacity": "1",
+            "border": "6.91358px",
+            "animation": "none"
+          },
+          {
+            "image": "none",
+            "opacity": "1",
+            "border": "6.91358px",
+            "animation": "none"
+          },
+          {
+            "image": "none",
+            "opacity": "1",
+            "border": "6.91358px",
+            "animation": "none"
+          },
+          {
+            "image": "none",
+            "opacity": "1",
+            "border": "6.91358px",
+            "animation": "none"
+          },
+          {
+            "image": "none",
+            "opacity": "1",
+            "border": "6.91358px",
+            "animation": "none"
+          },
+          {
+            "image": "none",
+            "opacity": "1",
+            "border": "6.91358px",
+            "animation": "none"
+          },
+          {
+            "image": "none",
+            "opacity": "1",
+            "border": "6.91358px",
+            "animation": "none"
+          },
+          {
+            "image": "none",
+            "opacity": "1",
+            "border": "6.91358px",
+            "animation": "none"
+          },
+          {
+            "image": "none",
+            "opacity": "1",
+            "border": "6.91358px",
+            "animation": "none"
+          }
+        ]
+      },
+      {
+        "id": "equip-selection-probe",
+        "samples": [
+          {
+            "image": "none",
+            "opacity": "0.135823",
+            "border": "0px",
+            "animation": "fade-in-out-selectable"
+          },
+          {
+            "image": "none",
+            "opacity": "0.0735369",
+            "border": "0px",
+            "animation": "fade-in-out-selectable"
+          },
+          {
+            "image": "none",
+            "opacity": "0.0394903",
+            "border": "0px",
+            "animation": "fade-in-out-selectable"
+          },
+          {
+            "image": "none",
+            "opacity": "0.021466",
+            "border": "0px",
+            "animation": "fade-in-out-selectable"
+          },
+          {
+            "image": "none",
+            "opacity": "0.00752453",
+            "border": "0px",
+            "animation": "fade-in-out-selectable"
+          },
+          {
+            "image": "none",
+            "opacity": "0.00243974",
+            "border": "0px",
+            "animation": "fade-in-out-selectable"
+          },
+          {
+            "image": "none",
+            "opacity": "5.28963e-05",
+            "border": "0px",
+            "animation": "fade-in-out-selectable"
+          },
+          {
+            "image": "none",
+            "opacity": "0.0189845",
+            "border": "0px",
+            "animation": "fade-in-out-selectable"
+          },
+          {
+            "image": "none",
+            "opacity": "0.0692344",
+            "border": "0px",
+            "animation": "fade-in-out-selectable"
+          },
+          {
+            "image": "none",
+            "opacity": "0.119146",
+            "border": "0px",
+            "animation": "fade-in-out-selectable"
+          },
+          {
+            "image": "none",
+            "opacity": "0.155942",
+            "border": "0px",
+            "animation": "fade-in-out-selectable"
+          },
+          {
+            "image": "none",
+            "opacity": "0.177057",
+            "border": "0px",
+            "animation": "fade-in-out-selectable"
+          }
+        ]
+      }
+    ],
+    "errors": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "loadSpine: [effect_baguazhen] 加载失败.",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "loadSpine: [effect_baiyinshizi] 加载失败."
+    ],
+    "badAssets": []
+  },
+  {
+    "style": "codename",
+    "masks": [
+      {
+        "height": 180,
+        "masks": [
+          {
+            "left": 0,
+            "top": 0,
+            "width": 1,
+            "height": 1,
+            "url": "url(\"http://127.0.0.1:13527/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/mask/turn_over_mask.png\")",
+            "opacity": "0.8"
+          },
+          {
+            "left": 0,
+            "top": 0,
+            "width": 1,
+            "height": 1,
+            "url": "url(\"http://127.0.0.1:13527/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/mask/turn_over_mask.png\")",
+            "opacity": "0.8"
+          }
+        ]
+      }
+    ],
+    "animation": [
+      {
+        "id": "selection-probe",
+        "samples": [
+          {
+            "image": "none",
+            "opacity": "1",
+            "border": "7px",
+            "animation": "none"
+          },
+          {
+            "image": "none",
+            "opacity": "1",
+            "border": "7px",
+            "animation": "none"
+          },
+          {
+            "image": "none",
+            "opacity": "1",
+            "border": "7px",
+            "animation": "none"
+          },
+          {
+            "image": "none",
+            "opacity": "1",
+            "border": "7px",
+            "animation": "none"
+          },
+          {
+            "image": "none",
+            "opacity": "1",
+            "border": "7px",
+            "animation": "none"
+          },
+          {
+            "image": "none",
+            "opacity": "1",
+            "border": "7px",
+            "animation": "none"
+          },
+          {
+            "image": "none",
+            "opacity": "1",
+            "border": "7px",
+            "animation": "none"
+          },
+          {
+            "image": "none",
+            "opacity": "1",
+            "border": "7px",
+            "animation": "none"
+          },
+          {
+            "image": "none",
+            "opacity": "1",
+            "border": "7px",
+            "animation": "none"
+          },
+          {
+            "image": "none",
+            "opacity": "1",
+            "border": "7px",
+            "animation": "none"
+          },
+          {
+            "image": "none",
+            "opacity": "1",
+            "border": "7px",
+            "animation": "none"
+          },
+          {
+            "image": "none",
+            "opacity": "1",
+            "border": "7px",
+            "animation": "none"
+          }
+        ]
+      },
+      {
+        "id": "dialog-selection-probe",
+        "samples": [
+          {
+            "image": "none",
+            "opacity": "1",
+            "border": "6.91358px",
+            "animation": "none"
+          },
+          {
+            "image": "none",
+            "opacity": "1",
+            "border": "6.91358px",
+            "animation": "none"
+          },
+          {
+            "image": "none",
+            "opacity": "1",
+            "border": "6.91358px",
+            "animation": "none"
+          },
+          {
+            "image": "none",
+            "opacity": "1",
+            "border": "6.91358px",
+            "animation": "none"
+          },
+          {
+            "image": "none",
+            "opacity": "1",
+            "border": "6.91358px",
+            "animation": "none"
+          },
+          {
+            "image": "none",
+            "opacity": "1",
+            "border": "6.91358px",
+            "animation": "none"
+          },
+          {
+            "image": "none",
+            "opacity": "1",
+            "border": "6.91358px",
+            "animation": "none"
+          },
+          {
+            "image": "none",
+            "opacity": "1",
+            "border": "6.91358px",
+            "animation": "none"
+          },
+          {
+            "image": "none",
+            "opacity": "1",
+            "border": "6.91358px",
+            "animation": "none"
+          },
+          {
+            "image": "none",
+            "opacity": "1",
+            "border": "6.91358px",
+            "animation": "none"
+          },
+          {
+            "image": "none",
+            "opacity": "1",
+            "border": "6.91358px",
+            "animation": "none"
+          },
+          {
+            "image": "none",
+            "opacity": "1",
+            "border": "6.91358px",
+            "animation": "none"
+          }
+        ]
+      },
+      {
+        "id": "equip-selection-probe",
+        "samples": [
+          {
+            "image": "none",
+            "opacity": "0.115859",
+            "border": "0px",
+            "animation": "fade-in-out-selectable"
+          },
+          {
+            "image": "none",
+            "opacity": "0.0700236",
+            "border": "0px",
+            "animation": "fade-in-out-selectable"
+          },
+          {
+            "image": "none",
+            "opacity": "0.0394895",
+            "border": "0px",
+            "animation": "fade-in-out-selectable"
+          },
+          {
+            "image": "none",
+            "opacity": "0.0186959",
+            "border": "0px",
+            "animation": "fade-in-out-selectable"
+          },
+          {
+            "image": "none",
+            "opacity": "0.0054654",
+            "border": "0px",
+            "animation": "fade-in-out-selectable"
+          },
+          {
+            "image": "none",
+            "opacity": "0.000892164",
+            "border": "0px",
+            "animation": "fade-in-out-selectable"
+          },
+          {
+            "image": "none",
+            "opacity": "0.00381283",
+            "border": "0px",
+            "animation": "fade-in-out-selectable"
+          },
+          {
+            "image": "none",
+            "opacity": "0.0394492",
+            "border": "0px",
+            "animation": "fade-in-out-selectable"
+          },
+          {
+            "image": "none",
+            "opacity": "0.0936903",
+            "border": "0px",
+            "animation": "fade-in-out-selectable"
+          },
+          {
+            "image": "none",
+            "opacity": "0.136531",
+            "border": "0px",
+            "animation": "fade-in-out-selectable"
+          },
+          {
+            "image": "none",
+            "opacity": "0.164733",
+            "border": "0px",
+            "animation": "fade-in-out-selectable"
+          },
+          {
+            "image": "none",
+            "opacity": "0.182592",
+            "border": "0px",
+            "animation": "fade-in-out-selectable"
+          }
+        ]
+      }
+    ],
+    "errors": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "loadSpine: [effect_baguazhen] 加载失败.",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "loadSpine: [effect_baiyinshizi] 加载失败."
+    ],
+    "badAssets": []
+  }
+]

@@ -1,0 +1,392 @@
+{
+  "rows": [
+    {
+      "animate": "opening",
+      "local": true,
+      "copies": 0,
+      "deviations": [
+        3.745369692769315,
+        24.37117833248246
+      ],
+      "landingError": [
+        0.03448486328125,
+        0.03448486328125
+      ],
+      "start": {
+        "x": 431,
+        "y": -301
+      },
+      "end": {
+        "x": 446,
+        "y": 1
+      },
+      "cleaned": true,
+      "owned": true
+    },
+    {
+      "animate": "draw",
+      "local": true,
+      "copies": 0,
+      "deviations": [
+        3.7455317446573178,
+        24.371538741976803
+      ],
+      "landingError": [
+        0.03448486328125,
+        0.03448486328125
+      ],
+      "start": {
+        "x": 431,
+        "y": -301
+      },
+      "end": {
+        "x": 446,
+        "y": 1
+      },
+      "cleaned": true,
+      "owned": true
+    },
+    {
+      "animate": "give",
+      "local": true,
+      "copies": 0,
+      "deviations": [
+        148.59805977495324,
+        136.43336659040602
+      ],
+      "landingError": [
+        0.10833747111573522,
+        0.08917244683378615
+      ],
+      "start": {
+        "x": 921,
+        "y": -380
+      },
+      "end": {
+        "x": 446,
+        "y": 1
+      },
+      "cleaned": true,
+      "owned": true
+    },
+    {
+      "animate": "giveAuto",
+      "local": true,
+      "copies": 0,
+      "deviations": [
+        124.69140012884728,
+        91.44939122437891
+      ],
+      "landingError": [
+        0.06317150466097081,
+        0.04400651696287647
+      ],
+      "start": {
+        "x": 723,
+        "y": -572
+      },
+      "end": {
+        "x": 446,
+        "y": 1
+      },
+      "cleaned": true,
+      "owned": true
+    },
+    {
+      "animate": "gain2",
+      "local": true,
+      "copies": 0,
+      "deviations": [
+        3.7457930119869522,
+        24.37065182122122
+      ],
+      "landingError": [
+        0.03448486328125,
+        0.03448486328125
+      ],
+      "start": {
+        "x": 431,
+        "y": -301
+      },
+      "end": {
+        "x": 446,
+        "y": 1
+      },
+      "cleaned": true,
+      "owned": true
+    },
+    {
+      "animate": "draw",
+      "local": false,
+      "copies": 2,
+      "deviations": [
+        53.29388219635368,
+        53.30416166985639
+      ],
+      "start": {
+        "x": 661,
+        "y": 304
+      },
+      "end": {
+        "x": 1151,
+        "y": 225
+      },
+      "cleaned": true,
+      "owned": true
+    },
+    {
+      "animate": "giveAuto",
+      "local": false,
+      "copies": 2,
+      "deviations": [
+        139.1191895027062,
+        139.1191895027062
+      ],
+      "start": {
+        "x": 1274,
+        "y": 591
+      },
+      "end": {
+        "x": 953,
+        "y": 33
+      },
+      "cleaned": true,
+      "owned": true
+    },
+    {
+      "animate": "give",
+      "local": false,
+      "copies": 2,
+      "deviations": [
+        68.91987357208816,
+        68.91987357208816
+      ],
+      "start": {
+        "x": 1151,
+        "y": 225
+      },
+      "end": {
+        "x": 953,
+        "y": 33
+      },
+      "cleaned": true,
+      "owned": true
+    },
+    {
+      "animate": "gain2",
+      "local": false,
+      "copies": 2,
+      "deviations": [
+        68.9165668793668,
+        68.9165668793668
+      ],
+      "start": {
+        "x": 1151,
+        "y": 225
+      },
+      "end": {
+        "x": 953,
+        "y": 33
+      },
+      "cleaned": true,
+      "owned": true
+    }
+  ],
+  "arrivals": [
+    {
+      "zoom": 1,
+      "count": 0,
+      "insertedFirst": false,
+      "copies": 2,
+      "errors": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "zoom": 1,
+      "count": 0,
+      "insertedFirst": true,
+      "copies": 2,
+      "errors": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "zoom": 1,
+      "count": 3,
+      "insertedFirst": false,
+      "copies": 2,
+      "errors": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "zoom": 1,
+      "count": 3,
+      "insertedFirst": true,
+      "copies": 2,
+      "errors": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "zoom": 1,
+      "count": 15,
+      "insertedFirst": false,
+      "copies": 2,
+      "errors": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "zoom": 1,
+      "count": 15,
+      "insertedFirst": true,
+      "copies": 2,
+      "errors": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "zoom": 0.846154,
+      "count": 0,
+      "insertedFirst": false,
+      "copies": 2,
+      "errors": [
+        0.03973388671875,
+        0.0511474609375
+      ]
+    },
+    {
+      "zoom": 0.846154,
+      "count": 0,
+      "insertedFirst": true,
+      "copies": 2,
+      "errors": [
+        0.03973388671875,
+        0.0511474609375
+      ]
+    },
+    {
+      "zoom": 0.846154,
+      "count": 3,
+      "insertedFirst": false,
+      "copies": 2,
+      "errors": [
+        0.083251953125,
+        0.0994873046875
+      ]
+    },
+    {
+      "zoom": 0.846154,
+      "count": 3,
+      "insertedFirst": true,
+      "copies": 2,
+      "errors": [
+        0.083251953125,
+        0.0994873046875
+      ]
+    },
+    {
+      "zoom": 0.846154,
+      "count": 15,
+      "insertedFirst": false,
+      "copies": 2,
+      "errors": [
+        0.1485595703125,
+        0.156005859375
+      ]
+    },
+    {
+      "zoom": 0.846154,
+      "count": 15,
+      "insertedFirst": true,
+      "copies": 2,
+      "errors": [
+        0.1485595703125,
+        0.156005859375
+      ]
+    }
+  ],
+  "copies": [
+    {
+      "kind": "empty",
+      "expected": 1116.7908976863964,
+      "actual": 1116.9365234375,
+      "verticalError": 0.04060999108639862,
+      "overshoot": 0,
+      "spread": 777.4114379882812,
+      "expectedSpread": 777.3005399662343,
+      "writes": 0,
+      "count": 8,
+      "cleaned": true
+    },
+    {
+      "kind": "gain2",
+      "expected": 1449.8837017756637,
+      "actual": 1450.07861328125,
+      "verticalError": 0.03936767578125,
+      "overshoot": 0,
+      "spread": 777.4427490234375,
+      "expectedSpread": 777.3306655063425,
+      "writes": 0,
+      "count": 8,
+      "cleaned": true
+    },
+    {
+      "kind": "draw",
+      "expected": 1449.8837017756637,
+      "actual": 1450.07861328125,
+      "verticalError": 0.03936767578125,
+      "overshoot": 0,
+      "spread": 777.4427490234375,
+      "expectedSpread": 777.3306655063425,
+      "writes": 0,
+      "count": 8,
+      "cleaned": true
+    },
+    {
+      "kind": "give",
+      "expected": 1449.8837017756637,
+      "actual": 1450.076904296875,
+      "verticalError": 0.0379638671875,
+      "overshoot": 0,
+      "spread": 777.4359741210938,
+      "expectedSpread": 777.3306655063425,
+      "writes": 0,
+      "count": 8,
+      "cleaned": true
+    },
+    {
+      "kind": "mapped",
+      "expected": 339.8134765625,
+      "actual": 339.857666015625,
+      "verticalError": 0.0379638671875,
+      "overshoot": 0,
+      "spread": 0,
+      "expectedSpread": 0,
+      "writes": 0,
+      "count": 1,
+      "cleaned": true
+    },
+    {
+      "kind": "folded",
+      "expected": 2121.7342898252105,
+      "actual": 2122.026611328125,
+      "verticalError": 0.038818359375,
+      "overshoot": 0,
+      "spread": 777.4464111328125,
+      "expectedSpread": 777.3312548177626,
+      "writes": 0,
+      "count": 8,
+      "cleaned": true
+    }
+  ],
+  "errors": []
+}

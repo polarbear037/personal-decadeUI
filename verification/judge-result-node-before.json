@@ -1,0 +1,62 @@
+{
+  "baseline": true,
+  "cases": [
+    {
+      "style": "babysha",
+      "scenario": "missing-clone",
+      "success": true,
+      "error": {
+        "name": "TypeError",
+        "message": "Cannot read properties of undefined (reading 'querySelector')"
+      },
+      "effects": [],
+      "stopped": 0,
+      "apcardCleared": false,
+      "text": "八卦阵的判定牌",
+      "oldText": "八卦阵的判定牌",
+      "physicalUnchanged": true,
+      "resultUnchanged": true
+    },
+    {
+      "style": "babysha",
+      "scenario": "missing-clone",
+      "success": false,
+      "error": {
+        "name": "TypeError",
+        "message": "Cannot read properties of undefined (reading 'querySelector')"
+      },
+      "effects": [],
+      "stopped": 0,
+      "apcardCleared": false,
+      "text": "八卦阵的判定牌",
+      "oldText": "八卦阵的判定牌",
+      "physicalUnchanged": true,
+      "resultUnchanged": true
+    }
+  ],
+  "errors": [],
+  "dialogs": [],
+  "failedResponses": [
+    {
+      "status": 404,
+      "path": "/theme/style/card"
+    },
+    {
+      "status": 404,
+      "path": "/extension/十周年UI/assets/animation/effect_baguazhen.skel"
+    },
+    {
+      "status": 404,
+      "path": "/extension/十周年UI/assets/animation/effect_baguazhen.atlas"
+    },
+    {
+      "status": 404,
+      "path": "/extension/十周年UI/assets/animation/effect_baiyinshizi.skel"
+    },
+    {
+      "status": 404,
+      "path": "/extension/十周年UI/assets/animation/effect_baiyinshizi.atlas"
+    }
+  ],
+  "beforeBlob": "8f36124b8ef2c1f7d2ed29102867143d1819ab92"
+}

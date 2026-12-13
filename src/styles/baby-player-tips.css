@@ -1,0 +1,65 @@
+/* LayoutRoundTxt：座位263×343、scale=.67；条(15*s,350*s,255*s,10)。
+ * roundText 的 y=245、字号18、描边2 不乘座位scale，按同一舞台倍率换算。 */
+body[data-style="babysha"] .player > .decade-baby-player-progress,
+body[data-style="babysha"] .player > .decade-baby-player-tip {
+	position: absolute;
+	display: block;
+	left: calc(100% * 15 / 263);
+	width: calc(100% * 255 / 263);
+	margin: 0;
+	padding: 0;
+	bottom: auto;
+	border: none;
+	border-radius: 0;
+	box-shadow: none;
+	transform: none;
+	transition: none;
+	pointer-events: none;
+	z-index: 92;
+}
+
+body[data-style="babysha"] .player > .decade-baby-player-progress {
+	top: calc(100% * 350 / 343);
+	height: calc(100% * 10 / 343 / .67);
+	box-sizing: border-box;
+	border-style: solid;
+	border-width: 0;
+	border-image: url("../../image/ui/progress/baby/seatui_countdown_bg_png.png") 2 5 2 5 fill / calc(2 * var(--baby-seat-art-unit) / .67) calc(5 * var(--baby-seat-art-unit) / .67) / 0 stretch;
+}
+
+body[data-style="babysha"] .decade-baby-player-progress > .decade-baby-player-progress-fill {
+	position: absolute;
+	left: 0;
+	top: 0;
+	height: 100%;
+	box-sizing: border-box;
+	border-style: solid;
+	border-width: 0;
+	border-image: url("../../image/ui/progress/baby/seatui_countdown_bar_png.png") 1 10 1 10 fill / calc(var(--baby-seat-art-unit) / .67) calc(10 * var(--baby-seat-art-unit) / .67) / 0 stretch;
+	margin: 0;
+	padding: 0;
+	background: none;
+	border-radius: 0;
+	transition: none;
+}
+
+body[data-style="babysha"] .player > .decade-baby-player-tip {
+	top: calc(100% * 245 / 343 / .67);
+	height: auto;
+	background: none;
+	color: #ffffff;
+	font-family: "FZZhunYuan-M02S", sans-serif;
+	font-size: calc(18 * var(--baby-seat-art-unit) / .67);
+	font-weight: normal;
+	line-height: 1;
+	letter-spacing: 0;
+	text-align: center;
+	white-space: nowrap;
+	-webkit-text-stroke: calc(2 * var(--baby-seat-art-unit) / .67) #6a4623;
+	paint-order: stroke fill;
+	text-shadow: none;
+}
+
+body[data-style="babysha"] .player:not(:has(> .timeai, > .timePhase)) > .decade-baby-player-tip {
+	display: none;
+}

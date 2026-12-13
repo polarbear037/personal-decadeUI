@@ -54,10 +54,10 @@ class i {
 	}
 	update(t) {
 		const calc = (value, refer) => (Array.isArray(value) ? value[0] + value[1] * refer : value),
-			zoom = useNewDpr ? parseFloat(window.getComputedStyle(document.body).zoom) : 1,
+			domNode = this.referNode instanceof HTMLElement ? this.referNode : void 0,
+			zoom = domNode && useNewDpr ? (t.bodyZoom ??= parseFloat(window.getComputedStyle(document.body).zoom)) : 1,
 			dpr = t.dpr / zoom,
-			referSize = { width: t.canvas.width, height: t.canvas.height },
-			domNode = this.referNode instanceof HTMLElement ? this.referNode : void 0;
+			referSize = { width: t.canvas.width, height: t.canvas.height };
 		domNode && ((!this.referFollow && this.referBounds) || (this.referBounds = this._calcReferBounds(domNode)), (referSize.height = this.referBounds.height * dpr), (referSize.width = this.referBounds.width * dpr));
 		const skeletonSize = this.skeleton.bounds.size;
 		let renderX, renderY, renderScale, renderScaleX, renderScaleY;

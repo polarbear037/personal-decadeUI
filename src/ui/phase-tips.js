@@ -30,6 +30,7 @@ const e = () => {
 function d() {
 	const style = () => String(lib.config.extension_十周年UI_JDTSYangshi ?? "0");
 	const d = () => style() !== "0";
+	const showResponseTips = () => d() && style() !== "4";
 	// 一将成名接入原十周年选项，并兼容此前选择OL提示后出现裸文字的配置。
 	const isXinshaPhaseStyle = () => lib.config.extension_十周年UI_newDecadeStyle === "othersOff" && ["2", "3"].includes(style());
 	let currentStyle = style();
@@ -93,7 +94,7 @@ function d() {
 			trigger: { player: "chooseToRespondBegin" },
 			silent: !0,
 			direct: !0,
-			filter: (e, player) => d() && s(player) && r(),
+			filter: (e, player) => showResponseTips() && s(player) && r(),
 			async content(event, trigger) {
 				((trigger._jd_ddxy = !0), game.showJDTsImage("ddxy", 10));
 			},
@@ -103,7 +104,7 @@ function d() {
 			silent: !0,
 			charlotte: !0,
 			forced: !0,
-			filter: event => d() && s(event.target),
+			filter: event => showResponseTips() && s(event.target),
 			async content(event, trigger) {
 				((trigger._jd_ddxy = !0), game.showJDTsImage("ddxy", !0));
 			},
@@ -114,6 +115,7 @@ function d() {
 			charlotte: !0,
 			forced: !0,
 			filter(event, player) {
+				if (!showResponseTips()) return false;
 				if (event.card.storage?.nowuxie) return !1;
 				const info = get.info(event.card);
 				if (!1 === info.wuxieable) return !1;
@@ -134,7 +136,7 @@ function d() {
 			silent: !0,
 			charlotte: !0,
 			forced: !0,
-			filter: (event, player) => s(player) && "shan" === event.card.name,
+			filter: (event, player) => showResponseTips() && s(player) && "shan" === event.card.name,
 			async content(event, trigger) {
 				((trigger._jd_ddxy = !0), e());
 			},
@@ -143,7 +145,7 @@ function d() {
 			trigger: { player: ["chooseToRespondEnd", "useCardToEnd", "phaseJudgeEnd", "respondSha", "shanBegin"] },
 			silent: !0,
 			direct: !0,
-			filter: (event, player) => event._jd_ddxy && s(player) && r(),
+			filter: (event, player) => showResponseTips() && event._jd_ddxy && s(player) && r(),
 			async content() {
 				e();
 			},
@@ -153,7 +155,7 @@ function d() {
 			silent: !0,
 			charlotte: !0,
 			forced: !0,
-			filter: () => 2 === game.players.length && _status.currentPhase !== game.me,
+			filter: () => showResponseTips() && 2 === game.players.length && _status.currentPhase !== game.me,
 			async content() {
 				game.showJDTsImage("dfsk", !0);
 			},

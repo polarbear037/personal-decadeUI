@@ -1,4 +1,5 @@
 import { get, lib } from "noname";
+import { updateBabyEquipPresentation } from "./equip-baby.js";
 import { updateXinshaEquipPresentation, updateXinshaExtraEquipPresentation, updateXinshaEquipLayout } from "./equip-xinsha.js";
 
 const equipPresentations = new WeakMap();
@@ -79,6 +80,7 @@ function restoreEquipPresentation(card, source = card) {
 		if (originalNodes) name2.replaceChildren(...(source === card ? originalNodes : originalNodes.map(node => node.cloneNode(true))));
 		name2.querySelectorAll(".decade-equip-horse, .decade-equip-feichu").forEach(node => node.remove());
 		delete name2.dataset.decadeEquip;
+		delete name2.dataset.babyEquip;
 		delete name2.dataset.decadeHorse;
 		delete name2.dataset.decadeFeichu;
 		delete name2.dataset.xinshaEquip;
@@ -88,6 +90,7 @@ function restoreEquipPresentation(card, source = card) {
 	delete card.dataset.equipSlot;
 	delete card.dataset.equipReplaced;
 	delete card.dataset.xinshaEquip;
+	delete card.dataset.babyEquip;
 	delete card.dataset.xinshaExtraEquip;
 	card.style.removeProperty("--equip-row");
 	card.style.removeProperty("--equip-column");
@@ -102,13 +105,23 @@ function restoreEquipPresentation(card, source = card) {
 }
 
 // 横条仅由装备栏专属节点组成，普通卡面和其他扩展添加的节点保留在快照中。
-function updateEquipPresentation(card, virtualCard = card) {
+function updateEquipPresentation(card, virtualCard = card, player) {
 	const name2 = card?.node?.name2;
 	if (!name2 || card.classList.contains("feichu") || card.classList.contains("emptyequip") || card.extraEquip) return;
 	const info = get.info?.(virtualCard, false);
 	if (info?.type !== "equip") return;
 	rememberEquipPresentation(card);
 	const translated = get.translation(virtualCard.name);
+	if (lib.config.extension_十周年UI_newDecadeStyle === "babysha") {
+		const shortName = translated.length >= 4 && (EQUIP_NAMES[translated]?.replace(/(?:\s|&nbsp;)+[+-]?\d+$/, "") || lib.translate[virtualCard.name + "_ab"]);
+		updateBabyEquipPresentation(card, virtualCard, get.equipNum(virtualCard) || get.equipNum(card), getHorseSuit(card), getHorseNumber(card), shortName || translated, player);
+		return;
+	}
+	if (name2.dataset.babyEquip) {
+		delete card.dataset.babyEquip;
+		delete name2.dataset.babyEquip;
+		delete name2.dataset.decadeEquip;
+	}
 	if (lib.config.extension_十周年UI_newDecadeStyle === "othersOff" && updateXinshaEquipPresentation(card, virtualCard, EQUIP_NAMES[translated] || translated)) {
 		name2.dataset.decadeEquip = "1";
 		return;
@@ -164,10 +177,10 @@ function isLayoutEquipCard(card) {
 	return true;
 }
 
-function getEquipSlot(card) {
+function getEquipSlot(card, maxSlot = 5) {
 	try {
 		const slot = Number(get.equipNum(card));
-		return slot >= 1 && slot <= 5 ? slot : 0;
+		return slot >= 1 && slot <= maxSlot ? slot : 0;
 	} catch {
 		return 0;
 	}
@@ -295,14 +308,17 @@ function updateCompactHorsePresentation(card, slot, layout) {
 function updateExpandedEquipLayout(player, cards, layout, loneAttackHorse, wrapper) {
 	const equips = player.node.equips;
 	const counts = [0, 1, 1, 1, 1, 1];
-	for (let slot = 1; slot <= 5; slot++) {
+	const specialHorse = layout === "baby" && (cards.some(card => card.dataset.equipSlot === "6" && isLayoutEquipCard(card)) || player.expandedSlots?.equip6);
+	for (let slot = 1; slot <= (specialHorse ? 6 : 5); slot++) {
 		counts[slot] = Math.max(1 + (Number(player.expandedSlots?.[`equip${slot}`]) || 0), cards.filter(card => Number(card.dataset.equipSlot) === slot && isLayoutEquipCard(card)).length);
 	}
-	const expanded = counts.some(count => count > 1);
+	const expanded = specialHorse || counts.some(count => count > 1);
 	const replaceArmor = counts[1] > 1 && (Number(player.disabledSlots?.equip2) || 0) >= 1 + (Number(player.expandedSlots?.equip2) || 0);
 	const positions = {};
 	let row = 1;
-	for (const group of layout === "combined" || loneAttackHorse ? [[1], [2], [3, 4], [5]] : [[1], [2], [3], [4, 5]]) {
+	const groups = layout === "baby" ? [[5], [1], [2], [3], [4]] : layout === "combined" || loneAttackHorse ? [[1], [2], [3, 4], [5]] : [[1], [2], [3], [4, 5]];
+	if (specialHorse) groups.push([6]);
+	for (const group of groups) {
 		if (group[0] === 2 && replaceArmor) continue;
 		for (const slot of group) positions[slot] = row;
 		row += Math.max(...group.map(slot => counts[slot]));
@@ -310,7 +326,7 @@ function updateExpandedEquipLayout(player, cards, layout, loneAttackHorse, wrapp
 	const setPosition = (node, slot, index, replaced = false) => {
 		if (replaced) node.dataset.equipReplaced = "true";
 		else delete node.dataset.equipReplaced;
-		if (expanded && positions[slot]) {
+		if ((expanded || layout === "baby") && positions[slot]) {
 			const horseRow = loneAttackHorse && slot === 4 ? positions[3] : positions[slot];
 			node.style.setProperty("--equip-row", String(horseRow + index));
 			node.style.setProperty("--equip-column", layout === "combined" && (slot === 3 || slot === 4) ? slot === 4 && !loneAttackHorse ? "2" : "1" : "1 / -1");
@@ -357,12 +373,13 @@ function refreshEquipLayout(player) {
 	const equips = player?.node?.equips;
 	if (!equips?.children) return "normal";
 	const activeSlots = new Set();
+	const baby = lib.config.extension_十周年UI_newDecadeStyle === "babysha";
 	for (const card of Array.from(equips.children)) {
-		const slot = getEquipSlot(card);
+		const slot = getEquipSlot(card, baby ? 6 : 5);
 		updateXinshaExtraEquipPresentation(card);
 		if (slot) {
 			card.dataset.equipSlot = String(slot);
-			updateEquipPresentation(card, card[card.cardSymbol] || card);
+			updateEquipPresentation(card, card[card.cardSymbol] || card, player);
 			updateFeichuPresentation(card, slot);
 		} else {
 			delete card.dataset.equipSlot;
@@ -377,10 +394,10 @@ function refreshEquipLayout(player) {
 	}
 	const hasTreasure = activeSlots.has(5);
 	const hasAttackHorse = activeSlots.has(4);
-	const loneAttackHorse = hasAttackHorse && !activeSlots.has(3) && Array.from(equips.children).some(card =>
+	const loneAttackHorse = !baby && hasAttackHorse && !activeSlots.has(3) && Array.from(equips.children).some(card =>
 		card.dataset.equipSlot === "4" && isLayoutEquipCard(card) && !card.classList.contains("feichu") && !card.classList.contains("emptyequip") && !card.extraEquip
 	);
-	const layout = hasTreasure ? "combined" : hasAttackHorse ? "attack" : "normal";
+	const layout = baby ? "baby" : hasTreasure ? "combined" : hasAttackHorse ? "attack" : "normal";
 	for (const card of Array.from(equips.children)) {
 		updateCompactHorsePresentation(card, Number(card.dataset.equipSlot || 0), layout);
 	}

@@ -91,13 +91,29 @@ async function main() {
       updateDialogOlLayout(testDialog, ui.arena);
       const card = testDialog.buttons[0].getBoundingClientRect();
       const footer = testDialog.querySelector('.dialog-ol-footer').getBoundingClientRect();
-      return { gap: footer.top - card.bottom, inside: footer.bottom <= testDialog.getBoundingClientRect().bottom };
+      return { gap: footer.top - card.bottom, inside: footer.bottom <= testDialog.getBoundingClientRect().bottom, height: testDialog.offsetHeight };
     });
     assert.ok(geometry.gap >= 0 && geometry.inside, JSON.stringify(geometry));
-    await page.locator('.dialog-ol-collapse').click();
-    await page.waitForFunction(() => testDialog.classList.contains('dialog-baby-collapsed') && getComputedStyle(testDialog.querySelector('.dialog-ol-footer')).visibility === 'hidden');
-    assert.equal(await page.locator('.dialog-ol-footer').evaluate(node => getComputedStyle(node).visibility), 'hidden');
-    await page.locator('.dialog-ol-collapse').click();
+    const collapsed = await page.evaluate(() => {
+      const caption = testDialog.querySelector('.dialog-ol-caption');
+      const bottom = testDialog.getBoundingClientRect().bottom;
+      caption.querySelector('button').click();
+      const frame = testDialog.getBoundingClientRect(), title = caption.getBoundingClientRect();
+      return {
+        bodyHidden: !testDialog.buttons[0].getClientRects().length,
+        footerHidden: !testDialog.querySelector('.dialog-ol-footer').getClientRects().length,
+        fullTitle: title.height === 33 && Math.abs(frame.top - title.top) < 1 && Math.abs(bottom - title.bottom) < 1,
+        containerFits: testDialog.contentContainer.getBoundingClientRect().bottom >= title.bottom - 1
+      };
+    });
+    assert.deepEqual(collapsed, { bodyHidden: true, footerHidden: true, fullTitle: true, containerFits: true });
+    // 收起期间的布局刷新不能把标题高度记作展开高度。
+    const restoredHeight = await page.evaluate(() => {
+      updateDialogOlLayout(testDialog, ui.arena);
+      testDialog.querySelector('.dialog-ol-collapse').click();
+      return testDialog.offsetHeight;
+    });
+    assert.equal(restoredHeight, geometry.height);
     await page.waitForFunction(() => !testDialog.classList.contains('dialog-baby-collapsed') && getComputedStyle(testDialog.querySelector('.dialog-ol-footer')).visibility === 'visible');
     assert.equal(await page.locator('.dialog-ol-footer').evaluate(node => getComputedStyle(node).visibility), 'visible');
     await page.locator('.buttons>.button').click();

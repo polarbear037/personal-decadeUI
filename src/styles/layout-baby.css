@@ -7,6 +7,7 @@
 @import "card-baby.css";
 @import "icon.css";
 @import "effect-baby.css";
+@import "baby-player-tips.css";
 
 /** 基础样式 */
 
@@ -772,6 +773,26 @@ body[data-style="babysha"] .touchinfo.left {
 
 body[data-style="babysha"] .touchinfo.right {
 	right: 2%;
+}
+
+/* 隐藏席位上的选目标文字，保留本体读取的节点和选取顺序。 */
+body[data-style="babysha"] #arena .player > .decade-target-prompt {
+	display: none !important;
+}
+
+/* 没有横幅时，技能名同样从整行文字的中心放大。 */
+body[data-style="babysha"] #arena > .damage.skill-popup:not(.bjbc-huanle-skill-popup) {
+	animation: baby-skill-popup-enter 150ms linear both;
+	transform-origin: center;
+	transition: none;
+}
+body[data-style="babysha"] #arena > .damage.skill-popup:not(.bjbc-huanle-skill-popup) > span {
+	opacity: 1;
+	animation: none;
+}
+@keyframes baby-skill-popup-enter {
+	from { transform: scale(.01); }
+	to { transform: scale(1); }
 }
 
 /* 手牌样式 */

@@ -45,6 +45,13 @@ async function loadPlayerCardOverrides(style) {
 function playerHandleEquipChange() {
 	const result = actionOverrides.playerHandleEquipChange.apply(this, arguments);
 	refreshEquipLayout(this);
+	if (movementOverrides.showBabyEquippedCard) {
+		for (const card of this.node.equips.children) {
+			if (!card.cardSymbol) continue;
+			const virtualCard = card[card.cardSymbol];
+			movementOverrides.showBabyEquippedCard(this, card, card.cards || virtualCard.cards || [card]);
+		}
+	}
 	installEquipSweepCompatibility();
 	return result;
 }
@@ -63,7 +70,7 @@ function playerRespondAnimateBefore() {
 
 function playerUseCard() {
 	const event = actionOverrides.playerUseCard.apply(this, arguments);
-	// 仅主视角使用装备牌时跳过展示等待；其他用牌保留原生节奏。
+	// 本方沿用快速展示，其他座位保留本体的连续出牌间隔。
 	if (this === game.me && get.type(event.card, null, this) === "equip") event.delayx = false;
 	return event;
 }

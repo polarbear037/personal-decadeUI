@@ -1,0 +1,418 @@
+[
+  {
+    "style": "babysha",
+    "marks": [
+      {
+        "seat": 0,
+        "name": "shandian",
+        "url": "url(\"http://127.0.0.1:12943/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/baby/h5_paiju_eff_dian_dynamic.png\")",
+        "width": 46.86968994140625,
+        "height": 46.875,
+        "visible": true
+      },
+      {
+        "seat": 0,
+        "name": "bingliang",
+        "url": "url(\"http://127.0.0.1:12943/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/baby/h5_paiju_eff_bing_dynamic.png\")",
+        "width": 46.86968994140625,
+        "height": 46.875,
+        "visible": true
+      },
+      {
+        "seat": 0,
+        "name": "lebu",
+        "url": "url(\"http://127.0.0.1:12943/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/baby/h5_paiju_eff_le_dynamic.png\")",
+        "width": 46.86968994140625,
+        "height": 46.875,
+        "visible": true
+      },
+      {
+        "seat": 1,
+        "name": "shandian",
+        "url": "url(\"http://127.0.0.1:12943/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/baby/h5_paiju_eff_dian_dynamic.png\")",
+        "width": 45,
+        "height": 45,
+        "visible": true
+      },
+      {
+        "seat": 1,
+        "name": "bingliang",
+        "url": "url(\"http://127.0.0.1:12943/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/baby/h5_paiju_eff_bing_dynamic.png\")",
+        "width": 45,
+        "height": 45,
+        "visible": true
+      },
+      {
+        "seat": 1,
+        "name": "lebu",
+        "url": "url(\"http://127.0.0.1:12943/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/baby/h5_paiju_eff_le_dynamic.png\")",
+        "width": 45,
+        "height": 45,
+        "visible": true
+      }
+    ],
+    "errors": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "loadSpine: [effect_baguazhen] 加载失败.",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "loadSpine: [effect_baiyinshizi] 加载失败."
+    ],
+    "badAssets": [],
+    "animation": [
+      {
+        "name": "lebu",
+        "durationObservedMs": 2867,
+        "distinctScreenshots": 7
+      },
+      {
+        "name": "bingliang",
+        "durationObservedMs": 2867,
+        "distinctScreenshots": 6
+      },
+      {
+        "name": "shandian",
+        "durationObservedMs": 2824,
+        "distinctScreenshots": 6
+      }
+    ],
+    "virtual": {
+      "seat": 0,
+      "name": "lebu",
+      "url": "url(\"http://127.0.0.1:12943/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/baby/h5_paiju_eff_le_dynamic.png\")",
+      "width": 46.86968994140625,
+      "height": 46.875,
+      "visible": true
+    }
+  },
+  {
+    "style": "onlineUI",
+    "marks": [
+      {
+        "seat": 0,
+        "name": "shandian",
+        "url": "url(\"http://127.0.0.1:12943/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/judge-mark/FX_SD_icon_play_dynamic.png\")",
+        "width": 50,
+        "height": 60,
+        "visible": true
+      },
+      {
+        "seat": 0,
+        "name": "bingliang",
+        "url": "url(\"http://127.0.0.1:12943/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/judge-mark/FX_BLCD_icon_play_dynamic.png\")",
+        "width": 50,
+        "height": 60,
+        "visible": true
+      },
+      {
+        "seat": 0,
+        "name": "lebu",
+        "url": "url(\"http://127.0.0.1:12943/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/judge-mark/FX_LBSS_icon_play_dynamic.png\")",
+        "width": 50,
+        "height": 60,
+        "visible": true
+      },
+      {
+        "seat": 1,
+        "name": "shandian",
+        "url": "url(\"http://127.0.0.1:12943/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/judge-mark/FX_SD_icon_play_dynamic.png\")",
+        "width": 45,
+        "height": 60,
+        "visible": true
+      },
+      {
+        "seat": 1,
+        "name": "bingliang",
+        "url": "url(\"http://127.0.0.1:12943/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/judge-mark/FX_BLCD_icon_play_dynamic.png\")",
+        "width": 45,
+        "height": 60,
+        "visible": true
+      },
+      {
+        "seat": 1,
+        "name": "lebu",
+        "url": "url(\"http://127.0.0.1:12943/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/judge-mark/FX_LBSS_icon_play_dynamic.png\")",
+        "width": 45,
+        "height": 60,
+        "visible": true
+      }
+    ],
+    "errors": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "loadSpine: [effect_baguazhen] 加载失败.",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "loadSpine: [effect_baiyinshizi] 加载失败."
+    ],
+    "badAssets": []
+  },
+  {
+    "style": "othersOff",
+    "marks": [
+      {
+        "seat": 0,
+        "name": "shandian",
+        "url": "url(\"http://127.0.0.1:12943/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/judge-mark/shandian1.png\")",
+        "width": 50.5997314453125,
+        "height": 50.5997314453125,
+        "visible": true
+      },
+      {
+        "seat": 0,
+        "name": "bingliang",
+        "url": "url(\"http://127.0.0.1:12943/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/judge-mark/bingliang1.png\")",
+        "width": 50.599609375,
+        "height": 50.5997314453125,
+        "visible": true
+      },
+      {
+        "seat": 0,
+        "name": "lebu",
+        "url": "url(\"http://127.0.0.1:12943/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/judge-mark/lebu1.png\")",
+        "width": 50.5997314453125,
+        "height": 50.5997314453125,
+        "visible": true
+      },
+      {
+        "seat": 1,
+        "name": "shandian",
+        "url": "url(\"http://127.0.0.1:12943/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/judge-mark/shandian1.png\")",
+        "width": 45,
+        "height": 45,
+        "visible": true
+      },
+      {
+        "seat": 1,
+        "name": "bingliang",
+        "url": "url(\"http://127.0.0.1:12943/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/judge-mark/bingliang1.png\")",
+        "width": 45,
+        "height": 45,
+        "visible": true
+      },
+      {
+        "seat": 1,
+        "name": "lebu",
+        "url": "url(\"http://127.0.0.1:12943/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/judge-mark/lebu1.png\")",
+        "width": 45,
+        "height": 45,
+        "visible": true
+      }
+    ],
+    "errors": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "loadSpine: [effect_baguazhen] 加载失败.",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "loadSpine: [effect_baiyinshizi] 加载失败."
+    ],
+    "badAssets": []
+  },
+  {
+    "style": "on",
+    "marks": [
+      {
+        "seat": 0,
+        "name": "shandian",
+        "url": "url(\"http://127.0.0.1:12943/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/judge-mark/shandian1.png\")",
+        "width": 45,
+        "height": 45,
+        "visible": true
+      },
+      {
+        "seat": 0,
+        "name": "bingliang",
+        "url": "url(\"http://127.0.0.1:12943/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/judge-mark/bingliang1.png\")",
+        "width": 45,
+        "height": 45,
+        "visible": true
+      },
+      {
+        "seat": 0,
+        "name": "lebu",
+        "url": "url(\"http://127.0.0.1:12943/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/judge-mark/lebu1.png\")",
+        "width": 45,
+        "height": 45,
+        "visible": true
+      },
+      {
+        "seat": 1,
+        "name": "shandian",
+        "url": "url(\"http://127.0.0.1:12943/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/judge-mark/shandian1.png\")",
+        "width": 45,
+        "height": 45,
+        "visible": true
+      },
+      {
+        "seat": 1,
+        "name": "bingliang",
+        "url": "url(\"http://127.0.0.1:12943/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/judge-mark/bingliang1.png\")",
+        "width": 45,
+        "height": 45,
+        "visible": true
+      },
+      {
+        "seat": 1,
+        "name": "lebu",
+        "url": "url(\"http://127.0.0.1:12943/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/judge-mark/lebu1.png\")",
+        "width": 45,
+        "height": 45,
+        "visible": true
+      }
+    ],
+    "errors": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "loadSpine: [effect_baguazhen] 加载失败.",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "loadSpine: [effect_baiyinshizi] 加载失败."
+    ],
+    "badAssets": []
+  },
+  {
+    "style": "off",
+    "marks": [
+      {
+        "seat": 0,
+        "name": "shandian",
+        "url": "url(\"http://127.0.0.1:12943/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/judge-mark/shandian.png\")",
+        "width": 50,
+        "height": 50,
+        "visible": true
+      },
+      {
+        "seat": 0,
+        "name": "bingliang",
+        "url": "url(\"http://127.0.0.1:12943/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/judge-mark/bingliang.png\")",
+        "width": 50,
+        "height": 50,
+        "visible": true
+      },
+      {
+        "seat": 0,
+        "name": "lebu",
+        "url": "url(\"http://127.0.0.1:12943/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/judge-mark/lebu.png\")",
+        "width": 50,
+        "height": 50,
+        "visible": true
+      },
+      {
+        "seat": 1,
+        "name": "shandian",
+        "url": "url(\"http://127.0.0.1:12943/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/judge-mark/shandian.png\")",
+        "width": 45,
+        "height": 45,
+        "visible": true
+      },
+      {
+        "seat": 1,
+        "name": "bingliang",
+        "url": "url(\"http://127.0.0.1:12943/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/judge-mark/bingliang.png\")",
+        "width": 45,
+        "height": 45,
+        "visible": true
+      },
+      {
+        "seat": 1,
+        "name": "lebu",
+        "url": "url(\"http://127.0.0.1:12943/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/judge-mark/lebu.png\")",
+        "width": 45,
+        "height": 45,
+        "visible": true
+      }
+    ],
+    "errors": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "loadSpine: [effect_baguazhen] 加载失败.",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "loadSpine: [effect_baiyinshizi] 加载失败."
+    ],
+    "badAssets": []
+  },
+  {
+    "style": "codename",
+    "marks": [
+      {
+        "seat": 0,
+        "name": "shandian",
+        "url": "url(\"http://127.0.0.1:12943/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/judge-mark/shandian.png\")",
+        "width": 45,
+        "height": 45,
+        "visible": true
+      },
+      {
+        "seat": 0,
+        "name": "bingliang",
+        "url": "url(\"http://127.0.0.1:12943/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/judge-mark/bingliang.png\")",
+        "width": 45,
+        "height": 45,
+        "visible": true
+      },
+      {
+        "seat": 0,
+        "name": "lebu",
+        "url": "url(\"http://127.0.0.1:12943/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/judge-mark/lebu.png\")",
+        "width": 45,
+        "height": 45,
+        "visible": true
+      },
+      {
+        "seat": 1,
+        "name": "shandian",
+        "url": "url(\"http://127.0.0.1:12943/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/judge-mark/shandian.png\")",
+        "width": 45,
+        "height": 45,
+        "visible": true
+      },
+      {
+        "seat": 1,
+        "name": "bingliang",
+        "url": "url(\"http://127.0.0.1:12943/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/judge-mark/bingliang.png\")",
+        "width": 45,
+        "height": 45,
+        "visible": true
+      },
+      {
+        "seat": 1,
+        "name": "lebu",
+        "url": "url(\"http://127.0.0.1:12943/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/judge-mark/lebu.png\")",
+        "width": 45,
+        "height": 45,
+        "visible": true
+      }
+    ],
+    "errors": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "loadSpine: [effect_baguazhen] 加载失败.",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "loadSpine: [effect_baiyinshizi] 加载失败."
+    ],
+    "badAssets": []
+  }
+]

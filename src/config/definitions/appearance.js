@@ -32,7 +32,7 @@ const w = { clear: !0, onclick: onExtensionToggleClick, update: onExtensionToggl
 	b = { name: "动态皮肤", intro: "开启后显示动态皮肤，阵亡后也保留", init: !1, onclick: onDynamicSkinClick },
 	v = { name: "动皮露头", init: !1, update: onDynamicSkinOutcropUpdate },
 	C = { name: "击杀特效", intro: "开启后，击杀敌方角色时会显示击杀特效", init: !0 },
-	M = { name: "优化提示", intro: "在手牌上方显示技能、用牌、响应、弃牌及目标选择提示。一将成名使用官方技能、出牌提示及字体配色；online 沿用现有OL提示和武将飘字配置。未匹配的技能保留本体提示。独立于出牌信息提示与简化技能提示开关。", init: "off", item: { off: "关闭", xinsha: "一将成名", online: "online" }, onclick: onOptimizePromptClick },
+	M = { name: "优化提示", intro: "在手牌上方显示技能、用牌、响应、弃牌及目标选择提示。一将成名和欢乐三国杀使用各自的操作提示与配色；online 沿用现有OL提示和武将飘字配置。未匹配的技能保留本体提示。独立于出牌信息提示与简化技能提示开关。", init: "off", item: { off: "关闭", xinsha: "一将成名", online: "online", baby: "欢乐三国杀" }, onclick: onOptimizePromptClick },
 	I = createCollapseEnd("outward_title"),
 	U = { extensionToggle: w, newConfigWindow: p, eruda: s, outward_title: h, newDecadeStyle: k, outcropSkin: g, borderStyle: B, borderLevel: y, aloneEquip: _, meanPrettify: S, dynamicSkin: b, dynamicSkinOutcrop: v, killEffect: C, optimizePrompt: M, simplifySkillPrompt, outward_title_end: I };
 export { _ as aloneEquip, U as appearanceConfigs, y as borderLevel, B as borderStyle, b as dynamicSkin, v as dynamicSkinOutcrop, s as eruda, w as extensionToggle, C as killEffect, S as meanPrettify, p as newConfigWindow, k as newDecadeStyle, g as outcropSkin, h as outward_title, M as optimizePrompt, I as outward_title_end };

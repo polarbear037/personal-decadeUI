@@ -27,7 +27,7 @@ function a(baseGain) {
 						if (!pendingWugu) {
 							_dui.layoutHandDraws(cards);
 							// 本人实体已负责入手表现；无 source 的 gain2 也不能再生成飞向武将的副本。
-							if (lib.config.extension_十周年UI_newDecadeStyle === "othersOff") cards._duiHandDraws = true;
+							if (["othersOff", "babysha"].includes(lib.config.extension_十周年UI_newDecadeStyle)) cards._duiHandDraws = true;
 							_dui.queueNextFrameTick(_dui.layoutHand, _dui);
 						}
 						game.addVideo("gain12", player, [get.cardsInfo(fragment.childNodes), gaintag]);

@@ -45,6 +45,7 @@ function exported(file) {
     for (const [file, expose] of [
       ['ui/constants.js', 'Object.assign(window,{STYLE_TO_SKIN,DEFAULT_SKIN});'],
       ['src/styles/style-route.js', 'window.getStyleFile=getStyleFile;'],
+      ['src/ui/promptStyle.js', 'window.getOptimizedPromptStyle=getOptimizedPromptStyle;'],
       ['src/config/handlers/ui-size-handlers.js', 'Object.assign(window,{getUiSizeValue,initializeUiSizeSettings,onHandTipFontSizeBlur,onHandTipFontSizeUpdate,onJindutiaoWidthBlur,onJindutiaoWidthUpdate});'],
       ['src/core/environment.js', 'window.initializeEnvironment=o;'],
       ['src/ui/handTip.js', 'window.showHandTip=t;'],

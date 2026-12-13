@@ -14,12 +14,8 @@ const stages = {
 
 export function showBabyPhaseTip(phase, time) {
 	const stage = stages[phase];
-	if (!ui.window) return false;
-	if (!stage) {
-		// 等待响应和对方思考沿用原欢乐提示，官方阶段图集没有对应帧。
-		if (phase !== "ddxy" && phase !== "dfsk") return false;
-		return game.as_showImage(`extension/十周年UI/ui/assets/lbtn/tips/${phase}.jpg`, [7, 61.5, 8, 4.4], time);
-	}
+	// SeatRoundState 只随阶段变化，响应和对方思考不替换当前帧。
+	if (!ui.window || !stage) return false;
 	const [frame, label] = stage;
 	game.as_removeImage();
 	const tip = ui.create.div(".decade-baby-phase-tip", ui.window);

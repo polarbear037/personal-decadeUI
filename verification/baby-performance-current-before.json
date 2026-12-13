@@ -1,0 +1,448 @@
+{
+  "url": "http://localhost:8089/app.html",
+  "errors": [],
+  "groups": {
+    "FunctionCall": {
+      "count": 16670,
+      "ms": 5733.314000000049,
+      "maxMs": 19.247
+    },
+    "MinorGC": {
+      "count": 105,
+      "ms": 85.46100000000004,
+      "maxMs": 1.567
+    },
+    "UpdateLayoutTree": {
+      "count": 48,
+      "ms": 310.8,
+      "maxMs": 22.475
+    },
+    "Layout": {
+      "count": 48,
+      "ms": 27.651999999999997,
+      "maxMs": 18.647
+    },
+    "Paint": {
+      "count": 48,
+      "ms": 10.719,
+      "maxMs": 0.571
+    },
+    "MajorGC": {
+      "count": 6,
+      "ms": 11.66,
+      "maxMs": 2.064
+    }
+  },
+  "readers": [],
+  "invalidations": [
+    [
+      "{\"type\":\"ScheduleStyleInvalidationTracking\",\"node\":\"DIV id='arena' class='oblongcard phone decadeUI outcrop-skin-disabled selecting tempnoe'\",\"stack\":[{\"columnNumber\":55,\"functionName\":\"\",\"lineNumber\":330,\"scriptId\":\"3458\",\"url\":\"http://localhost:8089/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/ui/skill/skins/baby.js\"}]}",
+      128
+    ],
+    [
+      "{\"type\":\"ScheduleStyleInvalidationTracking\",\"node\":\"DIV id='window' class='low_performance oblongcard'\",\"stack\":[{\"columnNumber\":55,\"functionName\":\"\",\"lineNumber\":330,\"scriptId\":\"3458\",\"url\":\"http://localhost:8089/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/ui/skill/skins/baby.js\"}]}",
+      128
+    ],
+    [
+      "{\"type\":\"ScheduleStyleInvalidationTracking\",\"node\":\"BODY\",\"stack\":[{\"columnNumber\":55,\"functionName\":\"\",\"lineNumber\":330,\"scriptId\":\"3458\",\"url\":\"http://localhost:8089/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/ui/skill/skins/baby.js\"}]}",
+      128
+    ],
+    [
+      "{\"type\":\"ScheduleStyleInvalidationTracking\",\"node\":\"DIV id='arena' class='oblongcard phone decadeUI outcrop-skin-disabled selecting tempnoe'\",\"stack\":[{\"columnNumber\":18,\"functionName\":\"div\",\"lineNumber\":623,\"scriptId\":\"179\",\"url\":\"http://localhost:8089/noname/ui/create/index.js\"}]}",
+      64
+    ],
+    [
+      "{\"type\":\"ScheduleStyleInvalidationTracking\",\"node\":\"DIV id='window' class='low_performance oblongcard'\",\"stack\":[{\"columnNumber\":18,\"functionName\":\"div\",\"lineNumber\":623,\"scriptId\":\"179\",\"url\":\"http://localhost:8089/noname/ui/create/index.js\"}]}",
+      64
+    ],
+    [
+      "{\"type\":\"ScheduleStyleInvalidationTracking\",\"node\":\"BODY\",\"stack\":[{\"columnNumber\":18,\"functionName\":\"div\",\"lineNumber\":623,\"scriptId\":\"179\",\"url\":\"http://localhost:8089/noname/ui/create/index.js\"}]}",
+      64
+    ],
+    [
+      "{\"type\":\"StyleRecalcInvalidationTracking\",\"reason\":\"Affected by :has()\",\"node\":\"DIV id='arena' class='oblongcard phone decadeUI outcrop-skin-disabled selecting tempnoe'\",\"stack\":[{\"columnNumber\":55,\"functionName\":\"\",\"lineNumber\":330,\"scriptId\":\"3458\",\"url\":\"http://localhost:8089/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/ui/skill/skins/baby.js\"}]}",
+      64
+    ],
+    [
+      "{\"type\":\"StyleRecalcInvalidationTracking\",\"reason\":\"Affected by :has()\",\"node\":\"BODY\",\"stack\":[{\"columnNumber\":55,\"functionName\":\"\",\"lineNumber\":330,\"scriptId\":\"3458\",\"url\":\"http://localhost:8089/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/ui/skill/skins/baby.js\"}]}",
+      64
+    ],
+    [
+      "{\"type\":\"LayoutInvalidationTracking\",\"reason\":\"Removed from layout\",\"node\":\"DIV class='skillitem trigger-skill'\",\"stack\":[{\"columnNumber\":47,\"functionName\":\"skillControl\",\"lineNumber\":57,\"scriptId\":\"3458\",\"url\":\"http://localhost:8089/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/ui/skill/skins/baby.js\"}]}",
+      48
+    ],
+    [
+      "{\"type\":\"LayoutInvalidationTracking\",\"reason\":\"Added to layout\",\"node\":\"DIV class='skillitem trigger-skill'\"}",
+      48
+    ],
+    [
+      "{\"type\":\"LayoutInvalidationTracking\",\"reason\":\"Added to layout\",\"node\":\"#text\"}",
+      40
+    ],
+    [
+      "{\"type\":\"StyleRecalcInvalidationTracking\",\"reason\":\"Inline CSS style declaration was mutated\",\"node\":\"DIV class='decade-baby-progress-fill'\",\"stack\":[{\"columnNumber\":18,\"functionName\":\"updateProgress\",\"lineNumber\":355,\"scriptId\":\"735\",\"url\":\"http://localhost:8089/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/src/ui/progress-bar.js\"}]}",
+      32
+    ],
+    [
+      "{\"type\":\"LayoutInvalidationTracking\",\"reason\":\"Removed from layout\",\"node\":\"#text\",\"stack\":[{\"columnNumber\":47,\"functionName\":\"skillControl\",\"lineNumber\":57,\"scriptId\":\"3458\",\"url\":\"http://localhost:8089/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/ui/skill/skins/baby.js\"}]}",
+      32
+    ],
+    [
+      "{\"type\":\"StyleRecalcInvalidationTracking\",\"reason\":\"Affected by :has()\",\"node\":\"DIV id='arena' class='oblongcard phone decadeUI outcrop-skin-disabled selecting tempnoe'\",\"stack\":[{\"columnNumber\":18,\"functionName\":\"div\",\"lineNumber\":623,\"scriptId\":\"179\",\"url\":\"http://localhost:8089/noname/ui/create/index.js\"}]}",
+      32
+    ],
+    [
+      "{\"type\":\"StyleRecalcInvalidationTracking\",\"reason\":\"Affected by :has()\",\"node\":\"BODY\",\"stack\":[{\"columnNumber\":18,\"functionName\":\"div\",\"lineNumber\":623,\"scriptId\":\"179\",\"url\":\"http://localhost:8089/noname/ui/create/index.js\"}]}",
+      32
+    ],
+    [
+      "{\"type\":\"ScheduleStyleInvalidationTracking\",\"node\":\"DIV id='window' class='low_performance oblongcard'\",\"stack\":[{\"columnNumber\":26,\"functionName\":\"\",\"lineNumber\":304,\"scriptId\":\"3423\",\"url\":\"http://localhost:8089/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/ui/lbtn/skins/baby.js\"}]}",
+      32
+    ],
+    [
+      "{\"type\":\"ScheduleStyleInvalidationTracking\",\"node\":\"BODY\",\"stack\":[{\"columnNumber\":26,\"functionName\":\"\",\"lineNumber\":304,\"scriptId\":\"3423\",\"url\":\"http://localhost:8089/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/ui/lbtn/skins/baby.js\"}]}",
+      32
+    ],
+    [
+      "{\"type\":\"ScheduleStyleInvalidationTracking\",\"node\":\"DIV id='arena' class='oblongcard phone decadeUI outcrop-skin-disabled selecting tempnoe'\",\"stack\":[{\"columnNumber\":37,\"functionName\":\"node.updateCardnumber\",\"lineNumber\":245,\"scriptId\":\"3423\",\"url\":\"http://localhost:8089/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/ui/lbtn/skins/baby.js\"}]}",
+      32
+    ]
+  ],
+  "top": [
+    [
+      "(idle) :0",
+      7656.159000000015
+    ],
+    [
+      "(program) :0",
+      1048.6829999999998
+    ],
+    [
+      "getElementLogicalSize http://localhost:8089/extension/雷霆/src/SpineViewportCompat.js:23",
+      19.466
+    ],
+    [
+      "getAppliedDocumentZoom http://localhost:8089/extension/雷霆/src/PcRatioFrame.js:60",
+      19.455000000000002
+    ],
+    [
+      "watchDocumentZoom http://localhost:8089/extension/雷霆/src/PcRatioFrame.js:90",
+      16.073999999999998
+    ],
+    [
+      "querySelectorAll :0",
+      14.216999999999999
+    ],
+    [
+      "requestAnimationFrame :0",
+      12.025
+    ],
+    [
+      "(garbage collector) :0",
+      11.428
+    ],
+    [
+      "_updateCanvas5Position http://localhost:8089/extension/皮肤切换/js/modules/chukuang-worker-api.js:739",
+      11.052
+    ],
+    [
+      "skinSwitch.waitUntil.window.duilib http://localhost:8089/extension/皮肤切换/js/modules/dynamic-init.js:123",
+      8.985999999999999
+    ],
+    [
+      "updateLoop http://localhost:8089/extension/皮肤切换/js/modules/chukuang-worker-api.js:792",
+      6.038
+    ],
+    [
+      "getElementById :0",
+      4.025
+    ],
+    [
+      "refreshOnlinePlayerTips http://localhost:8089/extension/十周年UI/src/ui/online-player-tips.js:228",
+      3.5509999999999997
+    ],
+    [
+      "appendChild :0",
+      3.4450000000000003
+    ],
+    [
+      "(anonymous) http://localhost:8089/extension/十周年UI/ui/skill/skins/base.js:22",
+      2.075
+    ],
+    [
+      "g http://localhost:8089/extension/十周年UI/src/ui/progress-bar.js:560",
+      2.054
+    ],
+    [
+      "waitUntil http://localhost:8089/extension/皮肤切换/js/utils/wait-utils.js:3",
+      2.015
+    ],
+    [
+      "(anonymous) http://localhost:8089/extension/十周年UI/ui/skill/skins/baby.js:330",
+      2.005
+    ],
+    [
+      "windowmousemove http://localhost:8089/noname/ui/click/index.js:1792",
+      1.998
+    ],
+    [
+      "(anonymous) http://localhost:8089/extension/雷霆/src/PcRatioFrame.js:97",
+      1.998
+    ],
+    [
+      "timeInterval http://localhost:8089/noname/ui/create/index.js:2768",
+      1.512
+    ],
+    [
+      "itemtype http://localhost:8089/noname/get/index.js:3074",
+      1.504
+    ]
+  ],
+  "slowLayouts": [
+    {
+      "args": {
+        "beginData": {
+          "dirtyObjects": 4,
+          "frame": "C17B5D6FA7BBA30B12C085D970BDF1F6",
+          "partialLayout": false,
+          "totalObjects": 948
+        },
+        "endData": {
+          "layoutRoots": [
+            {
+              "depth": 1,
+              "nodeId": 32,
+              "quads": [
+                [
+                  0,
+                  0,
+                  2052,
+                  0,
+                  2052,
+                  919,
+                  0,
+                  919
+                ]
+              ]
+            }
+          ]
+        }
+      },
+      "cat": "devtools.timeline",
+      "dur": 18647,
+      "name": "Layout",
+      "ph": "X",
+      "pid": 23608,
+      "tdur": 18054,
+      "tid": 23420,
+      "ts": 10374281597,
+      "tts": 83543584
+    }
+  ],
+  "largeRecalcs": [
+    {
+      "args": {
+        "beginData": {
+          "frame": "C17B5D6FA7BBA30B12C085D970BDF1F6"
+        },
+        "elementCount": 1031
+      },
+      "cat": "blink,devtools.timeline",
+      "dur": 19045,
+      "name": "UpdateLayoutTree",
+      "ph": "X",
+      "pid": 23608,
+      "tdur": 18300,
+      "tid": 23420,
+      "ts": 10368231967,
+      "tts": 82840130
+    },
+    {
+      "args": {
+        "beginData": {
+          "frame": "C17B5D6FA7BBA30B12C085D970BDF1F6"
+        },
+        "elementCount": 1031
+      },
+      "cat": "blink,devtools.timeline",
+      "dur": 19492,
+      "name": "UpdateLayoutTree",
+      "ph": "X",
+      "pid": 23608,
+      "tdur": 19160,
+      "tid": 23420,
+      "ts": 10368609041,
+      "tts": 82888505
+    },
+    {
+      "args": {
+        "beginData": {
+          "frame": "C17B5D6FA7BBA30B12C085D970BDF1F6"
+        },
+        "elementCount": 1031
+      },
+      "cat": "blink,devtools.timeline",
+      "dur": 17869,
+      "name": "UpdateLayoutTree",
+      "ph": "X",
+      "pid": 23608,
+      "tdur": 17748,
+      "tid": 23420,
+      "ts": 10369231320,
+      "tts": 82954301
+    },
+    {
+      "args": {
+        "beginData": {
+          "frame": "C17B5D6FA7BBA30B12C085D970BDF1F6"
+        },
+        "elementCount": 1031
+      },
+      "cat": "blink,devtools.timeline",
+      "dur": 17903,
+      "name": "UpdateLayoutTree",
+      "ph": "X",
+      "pid": 23608,
+      "tdur": 17633,
+      "tid": 23420,
+      "ts": 10369609148,
+      "tts": 83003330
+    },
+    {
+      "args": {
+        "beginData": {
+          "frame": "C17B5D6FA7BBA30B12C085D970BDF1F6"
+        },
+        "elementCount": 1031
+      },
+      "cat": "blink,devtools.timeline",
+      "dur": 18827,
+      "name": "UpdateLayoutTree",
+      "ph": "X",
+      "pid": 23608,
+      "tdur": 18526,
+      "tid": 23420,
+      "ts": 10370231313,
+      "tts": 83071212
+    },
+    {
+      "args": {
+        "beginData": {
+          "frame": "C17B5D6FA7BBA30B12C085D970BDF1F6"
+        },
+        "elementCount": 1031
+      },
+      "cat": "blink,devtools.timeline",
+      "dur": 16856,
+      "name": "UpdateLayoutTree",
+      "ph": "X",
+      "pid": 23608,
+      "tdur": 16729,
+      "tid": 23420,
+      "ts": 10370609098,
+      "tts": 83117731
+    },
+    {
+      "args": {
+        "beginData": {
+          "frame": "C17B5D6FA7BBA30B12C085D970BDF1F6"
+        },
+        "elementCount": 1031
+      },
+      "cat": "blink,devtools.timeline",
+      "dur": 17793,
+      "name": "UpdateLayoutTree",
+      "ph": "X",
+      "pid": 23608,
+      "tdur": 17610,
+      "tid": 23420,
+      "ts": 10371232082,
+      "tts": 83180505
+    },
+    {
+      "args": {
+        "beginData": {
+          "frame": "C17B5D6FA7BBA30B12C085D970BDF1F6"
+        },
+        "elementCount": 1031
+      },
+      "cat": "blink,devtools.timeline",
+      "dur": 17573,
+      "name": "UpdateLayoutTree",
+      "ph": "X",
+      "pid": 23608,
+      "tdur": 17436,
+      "tid": 23420,
+      "ts": 10371609090,
+      "tts": 83226835
+    },
+    {
+      "args": {
+        "beginData": {
+          "frame": "C17B5D6FA7BBA30B12C085D970BDF1F6"
+        },
+        "elementCount": 1031
+      },
+      "cat": "blink,devtools.timeline",
+      "dur": 18604,
+      "name": "UpdateLayoutTree",
+      "ph": "X",
+      "pid": 23608,
+      "tdur": 18409,
+      "tid": 23420,
+      "ts": 10372231345,
+      "tts": 83289376
+    },
+    {
+      "args": {
+        "beginData": {
+          "frame": "C17B5D6FA7BBA30B12C085D970BDF1F6"
+        },
+        "elementCount": 1031
+      },
+      "cat": "blink,devtools.timeline",
+      "dur": 19115,
+      "name": "UpdateLayoutTree",
+      "ph": "X",
+      "pid": 23608,
+      "tdur": 18390,
+      "tid": 23420,
+      "ts": 10372609209,
+      "tts": 83341100
+    },
+    {
+      "args": {
+        "beginData": {
+          "frame": "C17B5D6FA7BBA30B12C085D970BDF1F6"
+        },
+        "elementCount": 1031
+      },
+      "cat": "blink,devtools.timeline",
+      "dur": 20181,
+      "name": "UpdateLayoutTree",
+      "ph": "X",
+      "pid": 23608,
+      "tdur": 19837,
+      "tid": 23420,
+      "ts": 10373231408,
+      "tts": 83410702
+    },
+    {
+      "args": {
+        "beginData": {
+          "frame": "C17B5D6FA7BBA30B12C085D970BDF1F6"
+        },
+        "elementCount": 1031
+      },
+      "cat": "blink,devtools.timeline",
+      "dur": 18951,
+      "name": "UpdateLayoutTree",
+      "ph": "X",
+      "pid": 23608,
+      "tdur": 18785,
+      "tid": 23420,
+      "ts": 10373609207,
+      "tts": 83458815
+    }
+  ]
+}

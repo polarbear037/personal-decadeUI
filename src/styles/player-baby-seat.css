@@ -178,17 +178,17 @@ body[data-style="babysha"] #arena>.player>.name.name2 {
 	transition-property: opacity;
 }
 
-body[data-style="babysha"] .player :is(.avatar-name, .name2)>span {
+body[data-style="babysha"] .player :is(.avatar-name, .name.name2)>span {
 	display: contents;
 	color: inherit !important;
 	font: inherit !important;
 }
 
-body[data-style="babysha"] .player :is(.avatar-name, .name2).baby-long-name {
+body[data-style="babysha"] .player :is(.avatar-name, .name.name2).baby-long-name {
 	--baby-name-size: 11.2px;
 }
 
-body[data-style="babysha"] .player :is(.avatar-name, .name2) br {
+body[data-style="babysha"] .player :is(.avatar-name, .name.name2) br {
 	display: none;
 }
 
@@ -283,6 +283,25 @@ body[data-style="babysha"] #arena>.player.decade-uninitialized>.seat {
 body[data-style="babysha"] .player[data-position="0"]>.seat {
 	top: -10.5%;
 	bottom: auto;
+}
+
+/* SeatOtherTopContainer.layoutSeatIndex：有状态时底图由 114 加宽至 166，中心不变。 */
+body[data-style="babysha"] #arena>.player.dead:not(.decade-uninitialized, [data-baby-dying])>.seat {
+	left: calc(100% * 50 / 263);
+	width: calc(100% * 166 / 263);
+	display: flex !important;
+	justify-content: center;
+	align-items: center;
+	gap: calc(9 * var(--baby-seat-art-unit));
+	font-size: calc(18 * var(--baby-seat-art-unit) / .67);
+	white-space: nowrap;
+	filter: none;
+	transition: none;
+}
+
+body[data-style="babysha"] #arena>.player.dead:not(.decade-uninitialized, [data-baby-dying])>.seat::after {
+	content: "（离开）";
+	color: #fff100;
 }
 
 body[data-style="babysha"] .player>.card-count {

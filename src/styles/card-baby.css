@@ -4,31 +4,47 @@
 
 /** 卡牌选中效果 */
 
-.card::before {
+body[data-style="babysha"] .card:not(.mark, .lei-huansha-card-hidden)::before,
+body[data-style="babysha"] .card.lei-huansha-card-hidden::after {
 	content: "";
 	position: absolute;
-	top: -7px;
-	left: -7px;
-	width: 100%;
-	height: 100%;
-	border-width: 7px;
-	border-style: solid;
-	border-image-source: url("../../image/ui/card/card_select.png");
-	border-image-slice: 8 7 7 8;
-	border-image-width: 8px 7px 7px 8px;
-	border-radius: inherit;
+	/* NormalCardUi.layout：100 × 141 牌面四边外扩 30，跟随牌面缩放。 */
+	top: calc(-100% * 30 / 141);
+	left: -30%;
+	width: 160%;
+	height: calc(100% * 201 / 141);
+	border: 0;
+	border-image: none;
+	border-radius: 0;
+	background: url("../../image/ui/baby/normalcard_selected_1.png") center / 100% 100% no-repeat;
+	animation: none;
 	box-shadow: none;
 	opacity: 0;
-	transition: opacity 0.3s linear;
-	z-index: 0;
+	transition: none;
+	pointer-events: none;
+	z-index: 8;
 }
 
 .card::after {
 	display: none;
 }
 
-.card.selected::before {
+body[data-style="babysha"] .card:not(.mark, .lei-huansha-card-hidden).selected::before,
+body[data-style="babysha"] .card.lei-huansha-card-hidden.selected::after {
+	display: block;
 	opacity: 1;
+	animation: baby-card-selected .36s steps(1, end) infinite;
+}
+
+@keyframes baby-card-selected {
+	33.333% { background-image: url("../../image/ui/baby/normalcard_selected_2.png"); }
+	66.666% { background-image: url("../../image/ui/baby/normalcard_selected_3.png"); }
+}
+
+/* 雷的欢杀的分区窗口已有独立同款框（五谷使用自己的动画），不叠加两层。 */
+body[data-style="babysha"] #arena .hs-region .card:not(.lei-huansha-card-hidden)::before,
+body[data-style="babysha"] #arena .hs-region .card.lei-huansha-card-hidden::after {
+	display: none;
 }
 
 /** 卡牌层级 */
@@ -269,6 +285,30 @@
 
 .card > .temp-name:empty {
 	display: none;
+}
+
+/* 欢杀的相对 URL 在本表中会换基准目录。按美化已分配给该牌的主题取牌背。 */
+body[data-style="babysha"] .card.miniyinyince[data-lei-huansha-theme="1"] {
+	--dui-yince-back: url("../../../雷的欢杀/image/cards/EmptyCard_1_png.png");
+}
+
+body[data-style="babysha"] .card.miniyinyince[data-lei-huansha-theme="2"] {
+	--dui-yince-back: url("../../../雷的欢杀/image/cards/EmptyCard_2_png.png");
+}
+
+/* 根背景由欢杀美化清空，::before 留给选中框。已有暗牌层时不重复绘制。 */
+body[data-style="babysha"] .handcards.miniyinyince > .card.miniyinyince.lei-huansha-card:not(.lei-huansha-card-hidden)::after {
+	content: "";
+	display: block;
+	position: absolute;
+	inset: 0;
+	z-index: 5;
+	border-radius: inherit;
+	background: var(--dui-yince-back, url("../../../雷的欢杀/image/cards/EmptyCard_png.png")) center / 100% 100% no-repeat;
+	box-shadow: none;
+	opacity: 1;
+	transition: none;
+	pointer-events: none;
 }
 
 /* 暗弱特殊显示 */

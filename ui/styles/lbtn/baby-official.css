@@ -1,14 +1,14 @@
 /* GameButtonBar：172×58，三类按钮分别使用原版三态图。 */
-body[data-style="babysha"] .lbtn-confirm {
+body[data-style="babysha"] #window #arena #dui-controls > .lbtn-confirm {
 	--baby-button-scale: .75;
-	gap: calc(43px * var(--baby-button-scale));
+	gap: calc(76px * var(--baby-button-scale));
 }
 
-body[data-style="babysha"] .lbtn-confirm> :is(.primary, .primary2) {
+body[data-style="babysha"] #window #arena #dui-controls > .lbtn-confirm> :is(.primary, .primary2) {
 	box-sizing: border-box;
 	width: calc(172px * var(--baby-button-scale)) !important;
 	min-width: calc(172px * var(--baby-button-scale)) !important;
-	height: calc(60px * var(--baby-button-scale)) !important;
+	height: calc(58px * var(--baby-button-scale)) !important;
 	max-height: none !important;
 	line-height: calc(58px * var(--baby-button-scale));
 	margin: 0 !important;
@@ -17,79 +17,63 @@ body[data-style="babysha"] .lbtn-confirm> :is(.primary, .primary2) {
 	border: 0;
 	border-radius: 0;
 	box-shadow: none;
-	background: url("../../../image/ui/baby/SpellOptSelectorButton_normal.png") center / 100% 100% no-repeat;
+	background: url("../../../image/ui/baby/SpellOptSelectorButton_normal.png") center / 100% 100% no-repeat !important;
 	color: #d48128;
 	font-size: 20px;
 	filter: none;
 	transition: none;
 }
 
-body[data-style="babysha"] .lbtn-confirm>[data-baby-action="ok"] {
+body[data-style="babysha"] #window #arena #dui-controls > .lbtn-confirm>[data-baby-action="ok"] {
 	--baby-normal: url("../../../image/ui/baby/selfSeatOkBtn1_normal.png");
 	--baby-down: url("../../../image/ui/baby/selfSeatOkBtn1_down.png");
 	--baby-disabled: url("../../../image/ui/baby/selfSeatOkBtn1_disabled.png");
 }
 
-body[data-style="babysha"] .lbtn-confirm>[data-baby-action="cancel"] {
+body[data-style="babysha"] #window #arena #dui-controls > .lbtn-confirm>[data-baby-action="cancel"] {
 	--baby-normal: url("../../../image/ui/baby/selfSeatCancelBtn1_normal.png");
 	--baby-down: url("../../../image/ui/baby/selfSeatCancelBtn1_down.png");
 	--baby-disabled: url("../../../image/ui/baby/selfSeatCancelBtn1_disabled.png");
 }
 
-body[data-style="babysha"] .lbtn-confirm>[data-baby-action="end"] {
+body[data-style="babysha"] #window #arena #dui-controls > .lbtn-confirm>[data-baby-action="end"] {
 	--baby-normal: url("../../../image/ui/baby/selfSeatEndBtn_normal.png");
 	--baby-down: url("../../../image/ui/baby/selfSeatEndBtn_down.png");
 	--baby-disabled: url("../../../image/ui/baby/selfSeatEndBtn_disabled.png");
 }
 
-body[data-style="babysha"] .lbtn-confirm>[data-baby-action] {
+body[data-style="babysha"] #window #arena #dui-controls > .lbtn-confirm>[data-baby-action] {
 	background-image: var(--baby-normal) !important;
 }
 
-/* 原生文字保留在 DOM，避免叠在已含字的官方贴图上。 */
-body[data-style="babysha"] .lbtn-confirm>[data-baby-action]:not([data-baby-action="ok"]),
-body[data-style="babysha"] .lbtn-confirm>[data-baby-action]:not([data-baby-action="ok"])>* {
+/* 官方按钮贴图已经包含文字；仅隐藏对应语义的 DOM 文字，自定义文案仍保留。 */
+body[data-style="babysha"] #window #arena #dui-controls > .lbtn-confirm>[data-baby-action],
+body[data-style="babysha"] #window #arena #dui-controls > .lbtn-confirm>[data-baby-action]>* {
 	color: transparent !important;
 	text-shadow: none !important;
 }
 
-body[data-style="babysha"] #arena #dui-controls .lbtn-confirm>[data-baby-action="ok"] {
-	position: relative;
-	background-image: none !important;
-	color: var(--baby-ok-label, #704316);
-}
-
-body[data-style="babysha"] #arena #dui-controls .lbtn-confirm>[data-baby-action="ok"]>span {
-	color: inherit;
-}
-
-body[data-style="babysha"] #arena #dui-controls .lbtn-confirm>[data-baby-action="ok"]::before {
-	content: "";
-	position: absolute;
-	inset: 0;
-	z-index: 1;
-	background: var(--baby-ok-skin, var(--baby-normal)) center / 100% 100% no-repeat;
-	pointer-events: none;
-}
-
-body[data-style="babysha"] .lbtn-confirm>[data-baby-action="ok"].disabled {
-	--baby-ok-skin: var(--baby-disabled);
-	--baby-ok-label: #494949;
-}
-
-body[data-style="babysha"] .lbtn-confirm>[data-baby-action="ok"]:not(.disabled):active {
-	--baby-ok-skin: var(--baby-down);
-}
-
-body[data-style="babysha"] .lbtn-confirm>[data-baby-action]:not(.disabled):active {
+body[data-style="babysha"] #window #arena #dui-controls > .lbtn-confirm>[data-baby-action]:not(.disabled):active {
 	background-image: var(--baby-down) !important;
 }
 
-body[data-style="babysha"] .lbtn-confirm>.disabled {
-	background-image: var(--baby-disabled, url("../../../image/ui/baby/SpellOptSelectorButton_disabled.png")) !important;
+body[data-style="babysha"] #window #arena #dui-controls > .lbtn-confirm>.disabled {
+	background-image: url("../../../image/ui/baby/SpellOptSelectorButton_disabled.png") !important;
 	opacity: 1;
 	filter: none;
 }
+
+body[data-style="babysha"] #window #arena #dui-controls > .lbtn-confirm>.disabled[data-baby-action] {
+	background-image: var(--baby-disabled) !important;
+}
+
+/* BABY_ACTION_PSEUDO_BEGIN */
+/* 雷的ol的全局禁用规则用 ::before 画 OL 灰底；欢乐三态图自身已含背景与文字。 */
+body[data-style="babysha"] #window #arena #dui-controls > .lbtn-confirm>[data-baby-action]::before {
+	content: none !important;
+	border-image: none !important;
+}
+/* BABY_ACTION_PSEUDO_END */
 
 /* TableBottomLeftOptView: 100 × 56，按原版顺序从底部排列。 */
 body[data-style="babysha"] #arena>.baby-table-tools {
@@ -121,7 +105,11 @@ body[data-style="babysha"] .baby-table-tools>[hidden] {
 	display: none;
 }
 
-body[data-style="babysha"] .baby-table-tools>.selected {
+body[data-style="babysha"] .baby-select-all-button {
+	transition: none;
+}
+
+body[data-style="babysha"] .baby-select-all-button[aria-pressed="true"] {
 	background-image: url("../../../image/ui/baby/selfSeatOptBtn_selected.png");
 	color: #d48128;
 }
@@ -261,6 +249,6 @@ body[data-style="babysha"] #arena.decadeUI>#autonode>div:last-child {
 }
 
 /* 本体快捷入口从欢杀菜单与记录栏右侧开始。 */
-body[data-style="babysha"] #window:has(> .baby-game-menu-button)>#system>#system1 {
+body[data-style="babysha"] #window[data-baby-game-menu]>#system>#system1 {
 	margin-left: 172px;
 }

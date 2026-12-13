@@ -1485,13 +1485,13 @@ body[data-style="othersOff"] .player>.hp-wrap>.hp>div:not(.shield) {
 /* GameSelfSeatUi.layoutYJCM / judgeshow.ccbi：场景左下(108,194)，槽位步进35。
  * 45px动态图仍按原尺寸绘制，仅将中心对齐官方39×41承载框。 */
 body[data-style="othersOff"] #arena>.player[data-position="0"]>.judges[data-xinsha-judge-layout] {
-	left: var(--xinsha-judge-x);
+	left: var(--self-judge-x);
 	right: auto;
 	top: auto;
-	bottom: var(--xinsha-judge-bottom);
+	bottom: var(--self-judge-bottom);
 	width: 0;
 	height: 41px;
-	transform: scale(var(--xinsha-judge-scale-x), var(--xinsha-judge-scale-y));
+	transform: scale(var(--self-judge-scale-x), var(--self-judge-scale-y));
 	transform-origin: left bottom;
 	transition: none;
 }

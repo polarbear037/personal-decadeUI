@@ -4,6 +4,7 @@ import { syncOfficialPlayerPopups } from "./officialPlayerPopup.js";
 import { isSkillPromptSimplified, getSimplifiedSkillPrompt } from "./simplifiedSkillPrompt.js";
 import { getOptimizedPromptStyle, optimizePromptKey } from "./promptStyle.js";
 import { buildXinshaPrompt, renderXinshaPrompt } from "./xinshaPrompt.js";
+import { buildBabyPrompt, renderBabyPrompt } from "./babyPrompt.js";
 
 const configKey = optimizePromptKey;
 const dialogs = new Map();
@@ -206,7 +207,7 @@ function isOpen(dialog) {
 function getMainText(state) {
 	let text = Array.from(state.mainNodes).filter(node => node.parentNode === state.dialog.content && !state.detailNodes.has(node)).map(node => node.textContent).join("").trim();
 	if (state.event.prompt === false) return text;
-	if (state.event.type === "wuxie") return /是否.*无懈可击/.test(text) ? text : `${text}${text ? " " : ""}是否使用【无懈可击】？`;
+	if (state.event.type === "wuxie" && getOptimizedPromptStyle() !== "baby") return /是否.*无懈可击/.test(text) ? text : `${text}${text ? " " : ""}是否使用【无懈可击】？`;
 	const skill = getPromptSkill(state.event);
 	if (skill) {
 		const name = skillNameForPrompt(skill, state.event.player);
@@ -268,6 +269,7 @@ function refreshOptimizedPrompt() {
 	syncOfficialPlayerPopups();
 	const currentEvent = getPromptEvent();
 	const style = getOptimizedPromptStyle();
+	ui.arena?.toggleAttribute("data-baby-operation-prompt", style === "baby");
 	const enabled = (style !== "off" || isSkillPromptSimplified() && currentEvent && getPromptSkill(currentEvent)) && typeof window.decadeUI?.showHandTip === "function";
 	if (currentEvent) {
 		// 同时接管本体的普通 dialog、openskilldialog 和后添加的 promptbar。
@@ -300,10 +302,11 @@ function refreshOptimizedPrompt() {
 		return deactivateOptimizedPrompt();
 	}
 	const rawMain = getSimplifiedSkillPrompt(event) ?? (state ? getMainText(state) : typeof event.prompt === "string" ? event.prompt : "");
-	const buildPrompt = style === "xinsha" ? buildXinshaPrompt : buildOfficialPrompt;
-	const prompt = event.prompt !== false || rawMain ? buildPrompt(event, rawMain, getPromptSkill(event), state ? getDetailText(state) : event.prompt2) : null;
+	const buildPrompt = style === "baby" ? buildBabyPrompt : style === "xinsha" ? buildXinshaPrompt : buildOfficialPrompt;
+	const detail = state ? getDetailText(state) : event.prompt2;
+	const prompt = event.prompt !== false || rawMain ? buildPrompt(event, rawMain, getPromptSkill(event), detail || (style === "baby" ? event.prompt2 : "")) : null;
 	// 一将发动确认只绘制一类提示，完整说明仍保留在原事件与窗口节点中。
-	if (prompt && lib.config.extension_十周年UI_newDecadeStyle === "othersOff" && /^是否(?:对.*?)?发动[“【].+[”】][？?]?$/.test(prompt.main)) prompt.detail = "";
+	if (prompt && style !== "baby" && lib.config.extension_十周年UI_newDecadeStyle === "othersOff" && /^是否(?:对.*?)?发动[“【].+[”】][？?]?$/.test(prompt.main)) prompt.detail = "";
 	if (!prompt) {
 		return deactivateOptimizedPrompt();
 	}
@@ -317,8 +320,9 @@ function refreshOptimizedPrompt() {
 		handTip?.classList.add("decade-optimized-hand-tip");
 	}
 	if (handTip && (text !== tipText || handTip.classList.contains("hidden"))) {
-		handTip.dataset.optimizedPromptStyle = style === "xinsha" ? "xinsha" : "online";
-		if (style === "xinsha") renderXinshaPrompt(handTip, prompt, event, richMain);
+		handTip.dataset.optimizedPromptStyle = style === "off" ? "online" : style;
+		if (style === "baby") renderBabyPrompt(handTip, prompt);
+		else if (style === "xinsha") renderXinshaPrompt(handTip, prompt, event, richMain);
 		else renderOfficialPrompt(handTip, prompt, event, richMain);
 		tipText = text;
 	}

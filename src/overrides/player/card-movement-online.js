@@ -148,6 +148,8 @@ function readTransform(card) {
 				if (Number.isFinite(matrix.m42)) result.y = matrix.m42;
 				const matrixScale = Math.hypot(matrix.a, matrix.b);
 				if (Number.isFinite(matrixScale) && matrixScale > 0) result.scale = matrixScale;
+				const scaleY = Math.hypot(matrix.c, matrix.d);
+				if (Number.isFinite(scaleY) && scaleY > 0 && scaleY !== matrixScale) result.scaleY = scaleY;
 			} catch (error) { }
 		}
 	}
@@ -158,7 +160,9 @@ function writeTransform(card, transform) {
 	card.tx = transform.x;
 	card.ty = transform.y;
 	card.scaled = true;
-	card.style.transform = `translate(${transform.x}px,${transform.y}px) scale(${transform.scale})`;
+	const scale = transform.scaleY == null || transform.scaleY === transform.scale
+		? transform.scale : `${transform.scale},${transform.scaleY}`;
+	card.style.transform = `translate(${transform.x}px,${transform.y}px) scale(${scale})`;
 }
 
 function easeOutSine(progress) {
@@ -567,10 +571,55 @@ function isLocalHandCard(card, target = game.me) {
 	return !!card && !!handNode && card.parentNode === handNode;
 }
 
-function getLocalHandCardTarget(card, target = game.me) {
+// 欢杀飞牌优先对齐本次入手实体；尚未入手时追加到现有牌尾右侧空位。
+export function layoutBabyHandCopies(cards, player, localHandTargets) {
+	if (player !== game.me || lib.config.extension_十周年UI_newDecadeStyle !== "babysha" || !ui.handcards1 || !cards.length) return false;
+	const bounds = getDui().boundsCaches;
+	// directgain 的手牌重排有防抖；实体已经入栏时，先提交本次布局再测落点。
+	if (localHandTargets?.size && [...localHandTargets.values()].some(card => isLocalHandCard(card, player))) getDui().layout.updateHand();
+	bounds.arena.check();
+	bounds.hand.check();
+	const arena = ui.arena.getBoundingClientRect();
+	const hand = ui.handcards1.getBoundingClientRect();
+	if (!arena.width || !hand.width) return false;
+	const zoomX = arena.width / ui.arena.offsetWidth, zoomY = arena.height / ui.arena.offsetHeight;
+	const viewport = ui.handcards1Container.getBoundingClientRect();
+	const incoming = new Set(localHandTargets?.values());
+	let rightmost;
+	for (const node of ui.handcards1.children) {
+		if (incoming.has(node)) continue;
+		if (!node.matches(".card:not(.removing):not(.glows)")) continue;
+		const rect = node.getBoundingClientRect();
+		if (rect.width && rect.height && rect.right > viewport.left && rect.left < viewport.right &&
+			(!rightmost || rect.right > rightmost.right)) rightmost = rect;
+	}
+	const width = rightmost ? rightmost.width / zoomX : bounds.hand.cardWidth * bounds.hand.cardScale;
+	const height = rightmost ? rightmost.height / zoomY : bounds.hand.cardHeight * bounds.hand.cardScale;
+	// 空手使用 layout-baby.css 的首张卡位（left: 20px）。
+	const gap = 2 * (hand.width / ui.handcards1.offsetWidth) / zoomX;
+	const left = rightmost ? (rightmost.right - arena.left) / zoomX + gap : (hand.left - arena.left) / zoomX + 20;
+	const fallback = { left, top: ((rightmost?.top ?? hand.top) - arena.top) / zoomY, width, height };
+	// 手牌美化和飞牌样式可以分别改变宽高、定位和边框。按每张副本自己的盒子对齐目标四边。
+	let pendingIndex = 0;
+	const placements = cards.map(card => {
+		const target = localHandTargets?.get(card);
+		const settled = isLocalHandCard(target, player) ? getLocalHandCardTarget(target, player, true) : null;
+		const dest = settled || { ...fallback, left: fallback.left + pendingIndex++ * (width + gap) };
+		const w = card.offsetWidth || bounds.arena.cardWidth, h = card.offsetHeight || bounds.arena.cardHeight;
+		const [originX, originY] = getComputedStyle(card).transformOrigin.split(" ").map(parseFloat);
+		const scale = dest.width / w, scaleY = dest.height / h;
+		return {
+			x: dest.left - card.offsetLeft - originX * (1 - scale),
+			y: dest.top - card.offsetTop - originY * (1 - scaleY),
+			scale, scaleY,
+		};
+	});
+	cards.forEach((card, i) => writeTransform(card, placements[i]));
+	return true;
+}
+
+function getLocalHandCardTarget(card, target = game.me, returnRect = false) {
 	if (!isLocalHandCard(card, target)) return null;
-	const arena = getDui().boundsCaches.arena;
-	arena.check();
 	const transition = card.style.getPropertyValue("transition-property");
 	const priority = card.style.getPropertyPriority("transition-property");
 	try {
@@ -579,6 +628,9 @@ function getLocalHandCardTarget(card, target = game.me) {
 		card.style.setProperty("transition-property", "none", "important");
 		const rect = getArenaRelativeRect(card);
 		if (!isUsableRect(rect)) return null;
+		if (returnRect) return rect;
+		const arena = getDui().boundsCaches.arena;
+		arena.check();
 		return {
 			x: rect.left + (rect.width - arena.cardWidth) / 2,
 			y: rect.top + (rect.height - arena.cardHeight) / 2,
@@ -829,6 +881,7 @@ function getCurrentLocalGainCards(source, target, count) {
 
 function applyLocalHandTargets(cards, player, localHandTargets, dui) {
 	dui.layoutHand?.();
+	if (layoutBabyHandCopies(cards, player, localHandTargets)) return;
 	dui.layoutDrawCards(cards, player, false, { compact: true });
 	for (const [card, targetCard] of localHandTargets) {
 		const target = getLocalHandCardTarget(targetCard, game.me);
@@ -1306,6 +1359,49 @@ function animateEquipCardToPlayer(card, player, index, total) {
 	return card;
 }
 
+export function babyFlightFrames(start, end, control) {
+	return Array.from({ length: 25 }, (_, index) => {
+		const t = easeOutSine(index / 24);
+		const x = quadraticBezier(t, start.x, control.x, end.x);
+		const y = quadraticBezier(t, start.y, control.y, end.y);
+		const scale = start.scale + (end.scale - start.scale) * t;
+		const scaleY = (start.scaleY ?? start.scale) + ((end.scaleY ?? end.scale) - (start.scaleY ?? start.scale)) * t;
+		return { transform: `translate(${x}px,${y}px) scale(${scale},${scaleY})` };
+	});
+}
+
+function playBabyCopyFlights(states, duration, player, origin, onComplete) {
+	let dx = 0, dy = 0, frame;
+	for (const state of states) {
+		state.motion = state.card.animate(babyFlightFrames(state.start, state.end, state.control), { duration, easing: "linear" });
+	}
+	// 行内 transform 已是终点。只有接牌座位移动时才重定关键帧，普通播放不逐帧写 DOM。
+	const follow = () => {
+		if (!player.isConnected) return;
+		const x = player.offsetLeft + player.offsetWidth / 2 - origin.x;
+		const y = player.offsetTop + player.offsetHeight / 2 - origin.y;
+		if (x !== dx || y !== dy) {
+			dx = x; dy = y;
+			for (const state of states) {
+				const end = { ...state.end, x: state.end.x + x, y: state.end.y + y };
+				const control = getOfficialBezierControlPoint(state.start, end, state.useSeatToSeatCurve);
+				state.motion.effect.setKeyframes(babyFlightFrames(state.start, end, control));
+				writeTransform(state.card, end);
+			}
+		}
+		frame = requestAnimationFrame(follow);
+	};
+	if (player) follow();
+	Promise.allSettled(states.map(state => state.motion.finished)).then(() => {
+		if (frame !== undefined) cancelAnimationFrame(frame);
+		for (const { card } of states) {
+			card.style.transition = "";
+			card.style.willChange = "";
+		}
+		onComplete?.();
+	});
+}
+
 function animateGainCards(cards, layoutTarget, moveDuration = GAIN_CARD_MOVE_DURATION, removeDelay = GAIN_CARD_REMOVE_DELAY, removeDuration = GAIN_CARD_REMOVE_DURATION, allowSeatToSeat = false, coverLoop = false, coverLoopUpward = false, onComplete) {
 	if (!cards.length) {
 		onComplete?.();
@@ -1336,6 +1432,10 @@ function animateGainCards(cards, layoutTarget, moveDuration = GAIN_CARD_MOVE_DUR
 		const end = readTransform(card);
 		const useSeatToSeatCurve = typeof allowSeatToSeat === "function" ? allowSeatToSeat(card, index) : allowSeatToSeat;
 		const control = getOfficialBezierControlPoint(start, end, useSeatToSeatCurve);
+		// 本地摸牌沿横向展开时，原摸牌控制点在手牌下方，会先越过下沿再折返。
+		if (lib.config.extension_十周年UI_newDecadeStyle === "babysha" && !followPlayer && !coverLoop && !useSeatToSeatCurve) {
+			control.y = (start.y + end.y) / 2;
+		}
 		const leftCardCount = cards.length === 1 ? 1 : cards.length - 1;
 		delete card._decadeMotionStartTransform;
 		return {
@@ -1350,6 +1450,12 @@ function animateGainCards(cards, layoutTarget, moveDuration = GAIN_CARD_MOVE_DUR
 				: 0,
 		};
 	});
+
+	if (!coverLoop && lib.config.extension_十周年UI_newDecadeStyle === "babysha" && typeof cards[0].animate === "function") {
+		playBabyCopyFlights(states, moveDuration, followPlayer, followOrigin, onComplete);
+		getDui().delayRemoveCards(cards, removeDelay, removeDuration);
+		return;
+	}
 
 	states.forEach(({ card, start }) => writeTransform(card, start));
 
@@ -1569,6 +1675,7 @@ function playerDraw(num, init, config) {
 	ui.arena.appendChild(fragment);
 	_dui.queueNextFrameTick(function () {
 		animateGainCards(draws, function () {
+			if (layoutBabyHandCopies(draws, player)) return;
 			player.checkBoundsCache?.(true);
 			_dui.layoutDrawCards(draws, player, false, { compact: true });
 			return { followPlayer: player };
@@ -1660,8 +1767,12 @@ function playerGain2(cards, log, dialogId) {
 }
 
 function playerGive(cards, target, log, record) {
+	return giveAlongCurve.call(this, cards, target, log, record);
+}
+
+function giveAlongCurve(cards, target, log, record, handArrival = false, useSourceSeat = false) {
 	let itemtype;
-	const duiMod = cards.duiMod && game.me == target;
+	const duiMod = (cards.duiMod || handArrival === true) && game.me == target;
 	if (typeof cards == "number") {
 		itemtype = "number";
 		cards = new Array(cards);
@@ -1711,7 +1822,10 @@ function playerGive(cards, target, log, record) {
 		const targetCard = sourceCard || localHandCards[index];
 		if (sourceCard) {
 			const isLocalTargetCard = target === game.me && isLocalHandCard(sourceCard, target);
-			const sourceTransform = !isLocalTargetCard && ui.arena.contains(sourceCard) ? getArenaRelativeTransform(sourceCard) : null;
+			// 对方的实体往往已经插进收牌者的隐藏手牌区，不能把它当成给牌起点。
+			const inHiddenHand = useSourceSeat &&
+				(isCardInPlayerHand(sourceCard, target) || player !== game.me && isCardInPlayerHand(sourceCard, player));
+			const sourceTransform = !isLocalTargetCard && !inHiddenHand && ui.arena.contains(sourceCard) ? getArenaRelativeTransform(sourceCard) : null;
 			const copy = sourceCard.copy("card", "thrown", "gainingcard", false);
 			if (sourceTransform) copy._decadeMotionStartTransform = sourceTransform;
 			if (!applyHandCardPosition(sourceCard, copy, player, arena)) {
@@ -1753,7 +1867,7 @@ function playerGive(cards, target, log, record) {
 				}
 				animateGainCards(cards, function () {
 					if (localHandTargets.size) applyLocalHandTargets(cards, target, localHandTargets, _dui);
-					else _dui.layoutDrawCards(cards, target);
+					else if (!layoutBabyHandCopies(cards, target)) _dui.layoutDrawCards(cards, target);
 				}, 750, 750, GAIN_CARD_REMOVE_DURATION, true, false, false, localVisibilityEntries.length ? finishLocal : undefined);
 			};
 			if (!localVisibilityEntries.length) return play();
@@ -2074,4 +2188,4 @@ function playerAddVirtualJudge(VCard, cards) {
 	);
 }
 
-export { animatePendingEquipEntries, hasPendingWuguGain, markPendingEquipEntry, playPendingWuguGain, playerAddVirtualJudge, playerDirectgain, playerDirectgains, playerDraw, playerGain2, playerGive, playerPhaseJudge, playerThrow, playerThrowordered2, setBasePlayerDraw };
+export { animateGainCards, easeOutSine, getOfficialBezierControlPoint, giveAlongCurve, quadraticBezier, setDrawCardStartPosition, animatePendingEquipEntries, hasPendingWuguGain, markPendingEquipEntry, playPendingWuguGain, playerAddVirtualJudge, playerDirectgain, playerDirectgains, playerDraw, playerGain2, playerGive, playerPhaseJudge, playerThrow, playerThrowordered2, setBasePlayerDraw };

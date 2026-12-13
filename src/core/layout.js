@@ -1,5 +1,6 @@
 import { ui, game, lib } from "noname";
 import { positionHandDisplays } from "../ui/hand-displays.js";
+import { commitBabyHandOrigins, curveBabyHandArrival } from "../ui/hand-gain-baby.js";
 import { finishXinshaHandMotion, withXinshaHandLayout } from "../ui/handcard-motion-xinsha.js";
 import { updateXinshaDiscardMotion, finishXinshaDiscardMotion } from "../ui/discard-motion-xinsha.js";
 function e() {
@@ -87,8 +88,10 @@ function e() {
 				// 基础位置交给 updateTransform 合成，避免已选牌先落下再抬起。
 				card.updateTransform(card.classList.contains("selected") || (style === "othersOff" && lib.config.spread_card && card === ui._handcardHover), 0, `translate(${a}px,${l}px) scale(${cs})`);
 			});
+			if (style === "babysha") commitBabyHandOrigins(t);
 			if (style === "othersOff") withXinshaHandLayout(updateCards);
 			else updateCards();
+			if (style === "babysha") for (const card of t) curveBabyHandArrival(card);
 			const container = ui.handcards1Container;
 			container.classList.toggle("scrollh", f);
 			f ? ((container.style.overflowX = "scroll"), (container.style.overflowY = "hidden"), (handNode.style.width = `${Math.round(t.length * xMargin + (csw - xMargin) + (style === "othersOff" ? csw / 2 : 0))}px`)) : ((container.style.overflowX = container.style.overflowY = ""), (handNode.style.width = "100%"));

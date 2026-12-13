@@ -1,0 +1,290 @@
+{
+  "url": "http://localhost:8089/app.html",
+  "errors": [],
+  "groups": {
+    "FunctionCall": {
+      "count": 14814,
+      "ms": 9371.447000000519,
+      "maxMs": 40.049
+    },
+    "MinorGC": {
+      "count": 94,
+      "ms": 135.61499999999995,
+      "maxMs": 3.697
+    },
+    "MajorGC": {
+      "count": 6,
+      "ms": 46.473000000000006,
+      "maxMs": 25.231
+    },
+    "Layout": {
+      "count": 12,
+      "ms": 4.3870000000000005,
+      "maxMs": 0.737
+    },
+    "Paint": {
+      "count": 26,
+      "ms": 7.062999999999999,
+      "maxMs": 1.594
+    },
+    "UpdateLayoutTree": {
+      "count": 186,
+      "ms": 201.53999999999996,
+      "maxMs": 37.888
+    }
+  },
+  "readers": [],
+  "invalidations": [
+    [
+      "{\"type\":\"StyleRecalcInvalidationTracking\",\"reason\":\"Animation\",\"node\":\"DIV class='player fullskin d-skin'\"}",
+      525
+    ],
+    [
+      "{\"type\":\"StyleRecalcInvalidationTracking\",\"reason\":\"Animation\",\"node\":\"DIV class='menubutton round'\"}",
+      300
+    ],
+    [
+      "{\"type\":\"StyleRecalcInvalidationTracking\",\"reason\":\"Animation\",\"node\":\"DIV\"}",
+      180
+    ],
+    [
+      "{\"type\":\"StyleRecalcInvalidationTracking\",\"reason\":\"Animation\",\"node\":\"DIV class='dialog prompt'\"}",
+      75
+    ],
+    [
+      "{\"type\":\"StyleRecalcInvalidationTracking\",\"reason\":\"Animation\",\"node\":\"DIV class='skill-control'\"}",
+      75
+    ],
+    [
+      "{\"type\":\"StyleRecalcInvalidationTracking\",\"reason\":\"Animation\",\"node\":\"DIV id='time'\"}",
+      75
+    ],
+    [
+      "{\"type\":\"StyleRecalcInvalidationTracking\",\"reason\":\"Animation\",\"node\":\"DIV id='historybar' class='shadowed'\"}",
+      75
+    ],
+    [
+      "{\"type\":\"StyleRecalcInvalidationTracking\",\"reason\":\"Animation\",\"node\":\"DIV id='roundmenu' class='roundarenabutton menubutton round'\"}",
+      75
+    ],
+    [
+      "{\"type\":\"StyleRecalcInvalidationTracking\",\"reason\":\"Animation\",\"node\":\"DIV id='shortcut'\"}",
+      75
+    ],
+    [
+      "{\"type\":\"StyleRecalcInvalidationTracking\",\"reason\":\"Animation\",\"node\":\"DIV id='message-container'\"}",
+      75
+    ],
+    [
+      "{\"type\":\"StyleRecalcInvalidationTracking\",\"reason\":\"Animation\",\"node\":\"DIV class='baby-table-tools'\"}",
+      75
+    ],
+    [
+      "{\"type\":\"StyleRecalcInvalidationTracking\",\"reason\":\"Animation\",\"node\":\"DIV class='cardRoundNumber'\"}",
+      75
+    ],
+    [
+      "{\"type\":\"StyleRecalcInvalidationTracking\",\"reason\":\"Animation\",\"node\":\"DIV class='handcardNumber'\"}",
+      75
+    ],
+    [
+      "{\"type\":\"StyleRecalcInvalidationTracking\",\"reason\":\"Animation\",\"node\":\"DIV class='player fullskin d-skin glow_phase'\"}",
+      75
+    ],
+    [
+      "{\"type\":\"StyleRecalcInvalidationTracking\",\"reason\":\"Animation\",\"node\":\"DIV class='decade-baby-phase-tip'\"}",
+      75
+    ],
+    [
+      "{\"type\":\"StyleRecalcInvalidationTracking\",\"reason\":\"Animation\",\"node\":\"DIV id='system1' class='shown'\"}",
+      50
+    ],
+    [
+      "{\"type\":\"StyleRecalcInvalidationTracking\",\"reason\":\"Animation\",\"node\":\"DIV id='system2' class='shown'\"}",
+      50
+    ],
+    [
+      "{\"type\":\"StyleRecalcInvalidationTracking\",\"reason\":\"Animation\",\"node\":\"DIV id='dui-controls'\"}",
+      50
+    ]
+  ],
+  "top": [
+    [
+      "(idle) :0",
+      6847.124000000013
+    ],
+    [
+      "(program) :0",
+      2092.740000000003
+    ],
+    [
+      "(garbage collector) :0",
+      131.89899999999997
+    ],
+    [
+      "checkroundtranslate http://localhost:8089/noname/ui/click/index.js:1767",
+      38.26399999999999
+    ],
+    [
+      "idbRequest.onsuccess http://localhost:8089/noname/game/index.js:8999",
+      36.583000000000006
+    ],
+    [
+      "compileForInternalLoader node:internal/bootstrap/realm:383",
+      35.119
+    ],
+    [
+      "_updateCanvas5Position http://localhost:8089/extension/皮肤切换/js/modules/chukuang-worker-api.js:739",
+      31.862
+    ],
+    [
+      "measure http://localhost:8089/noname/library/element/dialog.js:14",
+      31.302000000000007
+    ],
+    [
+      "querySelectorAll :0",
+      30.837000000000003
+    ],
+    [
+      "(anonymous) http://localhost:8089/noname/library/init/index.js:297",
+      28.079999999999995
+    ],
+    [
+      "loadExtension http://localhost:8089/noname/game/index.js:2685",
+      27.948000000000004
+    ],
+    [
+      "(anonymous) http://localhost:8089/_virtual/index.js:0",
+      18.043
+    ],
+    [
+      "(anonymous) http://localhost:8089/_virtual/preload-helper.js:21",
+      17.402
+    ],
+    [
+      "watchDocumentZoom http://localhost:8089/extension/雷霆/src/PcRatioFrame.js:90",
+      17.103
+    ],
+    [
+      "requestAnimationFrame :0",
+      16.532
+    ],
+    [
+      "compileFunction :0",
+      15.704999999999998
+    ],
+    [
+      "(anonymous) http://localhost:8089/extension/山河图/data/combat.js:0",
+      14.084000000000001
+    ],
+    [
+      "processCharacter http://localhost:8089/noname/game/index.js:5673",
+      13.097000000000001
+    ],
+    [
+      "updateLoop http://localhost:8089/extension/皮肤切换/js/modules/chukuang-worker-api.js:792",
+      12.667
+    ],
+    [
+      "elementFromPoint :0",
+      12.435
+    ],
+    [
+      "send :0",
+      10.899000000000001
+    ],
+    [
+      "(anonymous) http://localhost:8089/extension/十周年UI/src/skins/dynamicSkin.js:0",
+      9.439
+    ],
+    [
+      "skinSwitch.waitUntil.window.duilib http://localhost:8089/extension/皮肤切换/js/modules/dynamic-init.js:123",
+      9.384
+    ],
+    [
+      "getElementById :0",
+      8.35
+    ],
+    [
+      "getAppliedDocumentZoom http://localhost:8089/extension/雷霆/src/PcRatioFrame.js:60",
+      8.135
+    ],
+    [
+      "copy http://localhost:8089/noname/get/index.js:1632",
+      7.93
+    ],
+    [
+      "importFunction http://localhost:8089/noname/init/import.js:48",
+      7.502
+    ],
+    [
+      "invoke :0",
+      7.4879999999999995
+    ],
+    [
+      "appendChild :0",
+      7.247
+    ],
+    [
+      "slice node:buffer:633",
+      6.657
+    ],
+    [
+      "setPropertiesFromTrash http://localhost:8089/noname/library/element/character.js:239",
+      6.5249999999999995
+    ],
+    [
+      "(anonymous) http://localhost:8089/extension/山河图/data/presentation.js:0",
+      6.022
+    ],
+    [
+      "(anonymous) http://localhost:8089/extension/雷霆/src/GeneralRarity.js:54",
+      5.989
+    ],
+    [
+      "(anonymous) http://localhost:8089/extension/山河图/data/local-adventures.js:0",
+      5.564
+    ],
+    [
+      "createTacticRuntime http://localhost:8089/extension/山河图/tactic-runtime.js:12",
+      5.482
+    ]
+  ],
+  "slowLayouts": [],
+  "largeRecalcs": [
+    {
+      "args": {
+        "beginData": {
+          "frame": "C17B5D6FA7BBA30B12C085D970BDF1F6"
+        },
+        "elementCount": 1025
+      },
+      "cat": "blink,devtools.timeline",
+      "dur": 37888,
+      "name": "UpdateLayoutTree",
+      "ph": "X",
+      "pid": 23608,
+      "tdur": 36599,
+      "tid": 23420,
+      "ts": 11180532457,
+      "tts": 220419636
+    },
+    {
+      "args": {
+        "beginData": {
+          "frame": "C17B5D6FA7BBA30B12C085D970BDF1F6"
+        },
+        "elementCount": 1025
+      },
+      "cat": "blink,devtools.timeline",
+      "dur": 32674,
+      "name": "UpdateLayoutTree",
+      "ph": "X",
+      "pid": 23608,
+      "tdur": 31893,
+      "tid": 23420,
+      "ts": 11181360670,
+      "tts": 220832511
+    }
+  ]
+}

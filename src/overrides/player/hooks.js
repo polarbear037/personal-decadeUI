@@ -2,6 +2,7 @@ import { lib, get, game } from "noname";
 const t = ["_recasting", "jiu"];
 function n() {
 	const addHook = (name, fn) => (lib.hooks[name] ??= []).push(fn);
+	addHook("checkTarget", target => target.node.prompt2?.classList.add("decade-target-prompt"));
 	(addHook("addSkillCheck", e), addHook("removeSkillCheck", i), addHook("checkSkillAnimate", o));
 }
 function e(skill, player) {
@@ -22,6 +23,7 @@ function o(player, n) {
 	if (e.extension_十周年UI_newDecadeStyle === "onlineUI") return;
 	player.querySelector(".tipskill")?.remove();
 	const i = e.extension_十周年UI_newDecadeStyle;
+	if (i === "babysha") return;
 	t.includes(n) ||
 		"othersOff" === i ||
 		"on" === i ||

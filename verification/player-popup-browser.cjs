@@ -22,6 +22,7 @@ const { installNativeHarness, server, chromium, assert, script } = require('./op
       document.body.dataset.style = lib.config.extension_十周年UI_newDecadeStyle = 'onlineUI';
     }, origin);
     await page.waitForFunction(() => document.querySelector('#popup-animation-style').sheet);
+    await page.addStyleTag({ url: origin + '/extension/十周年UI/src/styles/card-online.css' });
     await page.addScriptTag({ content: script('extension/十周年UI/src/ui/officialPlayerPopup.js', 'Object.assign(window,{isOfficialPlayerPopup,syncOfficialPlayerPopups});') });
     const playerSource = fs.readFileSync(path.resolve(__dirname, '../../../noname/library/element/player.js'), 'utf8');
     const popupSource = playerSource.slice(playerSource.indexOf('\n  popup('), playerSource.indexOf('\n  popup_old('));
@@ -39,6 +40,11 @@ const { installNativeHarness, server, chromium, assert, script } = require('./op
       player.style.cssText = 'position:absolute;left:400px;top:220px;width:180px;height:250px';
       player.$damagepop = playerDamagepop;
       player.popup = nativePlayerPopup;
+      player.getSkills = () => ['wusheng'];
+      lib.skill.wusheng = {};
+      game.expandSkills = skills => skills;
+      get.sourceSkillFor = skill => skill;
+      get.skillTranslation = get.translation;
       const clear = () => ui.arena.querySelectorAll('.damage.skill-popup').forEach(node => node.remove());
       const pop = text => {
         clear();
@@ -50,10 +56,12 @@ const { installNativeHarness, server, chromium, assert, script } = require('./op
       const filtered = ['胜', '负', '判定生效', '判定失效', '拼点成功', '拼点失败', '闪', '八卦阵', '自定义系统提示'].map(text => ({ input: text, ...pop(text) }));
       const noAnimation = officialSkillPrompts.find(entry => entry.type === 2 && entry.aniType === 0 && !isOfficialPlayerPopup(entry.name));
       filtered.push({ input: noAnimation.name, ...pop(noAnimation.name) });
-      const skill = pop('wusheng');
-      const node = ui.arena.querySelector('.damage.skill-popup');
       const trigger = ui.create.div('.test-cover', ui.arena);
       trigger.style.zIndex = '5';
+      const flight = ui.create.div('.card.thrown.gainingcard.test-cover', ui.arena);
+      flight.style.cssText = 'width:100%;height:100%;pointer-events:auto';
+      const skill = pop('wusheng');
+      const node = ui.arena.querySelector('.damage.skill-popup');
       const full = document.createElement('canvas');
       full.id = 'decadeUI-canvas';
       full.className = 'test-cover';
@@ -61,7 +69,7 @@ const { installNativeHarness, server, chromium, assert, script } = require('./op
       const sample = () => {
         const rect = node.getBoundingClientRect();
         const stack = document.elementsFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2);
-        return { popup: stack.indexOf(node), trigger: stack.indexOf(trigger), full: stack.indexOf(full) };
+        return { popup: stack.indexOf(node), flight: stack.indexOf(flight), trigger: stack.indexOf(trigger), full: stack.indexOf(full) };
       };
       // 测量绘制顺序时临时开启命中测试，测完恢复，产品本身仍不拦截点击。
       node.style.setProperty('pointer-events', 'auto', 'important');
@@ -76,7 +84,7 @@ const { installNativeHarness, server, chromium, assert, script } = require('./op
       dialog.classList.add('dialog-ol-layout');
       dialog.style.setProperty('z-index', '101', 'important');
       const framedLayer = +getComputedStyle(dialog).zIndex;
-      dialog.remove(); trigger.remove(); full.remove();
+      dialog.remove(); flight.remove(); trigger.remove(); full.remove();
       const beforeNumbers = ui.arena.querySelectorAll('.skill-popup').length;
       player.$damagepop(-2, 'fire');
       const numeric = { addedText: ui.arena.querySelectorAll('.skill-popup').length - beforeNumbers, effect: effects.at(-1)?.[0] };
@@ -93,9 +101,9 @@ const { installNativeHarness, server, chromium, assert, script } = require('./op
     });
     assert(result.filtered.every(row => row.text === ''), `不属于官方技能名的广播未隐藏: ${JSON.stringify(result.filtered)}`);
     assert.equal(result.skill.text, '武圣');
-    assert(result.layers.skill > result.layers.trigger && result.layers.skill < result.layers.full);
+    assert(result.layers.skill >= result.layers.trigger && result.layers.skill < result.layers.full);
     const order = result.layers.order;
-    assert(order.full >= 0 && order.popup >= 0 && order.trigger >= 0 && order.full < order.popup && order.popup < order.trigger, JSON.stringify(order));
+    assert(order.full >= 0 && order.full < order.flight && order.flight < order.popup && order.popup < order.trigger, JSON.stringify(order));
     assert(result.dialogLayer > result.layers.skill && result.coveredByDialog);
     assert.equal(result.framedLayer, 101);
     assert.equal(result.numeric.addedText, 0);
@@ -141,7 +149,7 @@ const { installNativeHarness, server, chromium, assert, script } = require('./op
         assert.equal(row.numericText, '武圣');
         assert.equal(row.records, 10);
         assert.equal(row.broadcasts, 10);
-        assert.equal(row.animationFile, style === 'onlineUI' ? 'animation-online.css' : style === 'othersOff' ? 'animation-xinsha.css' : 'animation.css');
+        assert.equal(row.animationFile, style === 'onlineUI' ? 'animation-online.css' : style === 'othersOff' ? 'animation-xinsha.css' : style === 'babysha' ? 'animation-baby.css' : 'animation.css');
         matrix.push(row);
       }
     }

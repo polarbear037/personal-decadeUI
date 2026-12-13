@@ -134,9 +134,9 @@ body[data-style="babysha"] #arena > .hand-tip::before {
 #arena.decadeUI[data-loading-style="othersOn"] > .dialog.scroll1:not(.dclieqiong):where(:not(.dialog-ol-layout, .online-faction-dialog, .xinsha-faction-dialog)),
 #arena.decadeUI[data-loading-style="othersOn"] > .dialog.scroll2:not(.dclieqiong):where(:not(.dialog-ol-layout, .online-faction-dialog, .xinsha-faction-dialog)),
 #arena.decadeUI[data-loading-style="othersOn"] > .dialog.addNewRow:not(.dclieqiong):where(:not(.dialog-ol-layout, .online-faction-dialog, .xinsha-faction-dialog)) {
-	width: 900px !important;
+	width: var(--game-dialog-width, 100%) !important;
 	height: 200px;
-	left: calc(50% - 450px) !important;
+	left: var(--game-dialog-left, 0px) !important;
 	white-space: normal;
 	background-image: url("../../image/ui/dialog/dialog3.png") !important;
 	background-size: 102% 100% !important;
@@ -149,9 +149,9 @@ body[data-style="babysha"] #arena > .hand-tip::before {
 #arena.decadeUI[data-loading-style="othersOff"] > .dialog.scroll1:not(.dclieqiong):where(:not(.dialog-ol-layout, .online-faction-dialog, .xinsha-faction-dialog)),
 #arena.decadeUI[data-loading-style="othersOff"] > .dialog.scroll2:not(.dclieqiong):where(:not(.dialog-ol-layout, .online-faction-dialog, .xinsha-faction-dialog)),
 #arena.decadeUI[data-loading-style="othersOff"] > .dialog.addNewRow:not(.dclieqiong):where(:not(.dialog-ol-layout, .online-faction-dialog, .xinsha-faction-dialog)) {
-	width: 900px !important;
+	width: var(--game-dialog-width, 100%) !important;
 	height: 200px;
-	left: calc(50% - 450px) !important;
+	left: var(--game-dialog-left, 0px) !important;
 	white-space: normal;
 	background-image: url("../../image/ui/dialog/dialog4.png") !important;
 	background-size: 100% 100% !important;
@@ -164,9 +164,9 @@ body[data-style="babysha"] #arena > .hand-tip::before {
 #arena.decadeUI[data-loading-style="onlineUI"] > .dialog.scroll1:not(.dclieqiong):where(:not(.dialog-ol-layout, .online-faction-dialog, .xinsha-faction-dialog)),
 #arena.decadeUI[data-loading-style="onlineUI"] > .dialog.scroll2:not(.dclieqiong):where(:not(.dialog-ol-layout, .online-faction-dialog, .xinsha-faction-dialog)),
 #arena.decadeUI[data-loading-style="onlineUI"] > .dialog.addNewRow:not(.dclieqiong):where(:not(.dialog-ol-layout, .online-faction-dialog, .xinsha-faction-dialog)) {
-	width: 900px !important;
+	width: var(--game-dialog-width, 100%) !important;
 	height: 200px;
-	left: calc(50% - 450px) !important;
+	left: var(--game-dialog-left, 0px) !important;
 	white-space: normal;
 	background-image: url("../../image/ui/dialog/dialog5.png") !important;
 	background-size: 100% 100% !important;

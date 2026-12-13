@@ -34,6 +34,7 @@ const results = {};
 			["stacktrace-gps@3.1.2/node_modules/stacktrace-gps/stacktrace-gps.js", "stacktrace-gps@3.1.2/node_modules/stacktrace-gps/stacktrace-gps.js", "StackTraceGPS"],
 		]) {
 			const source = fs.readFileSync(path.resolve(root, "../../node_modules/.pnpm/", bundle), "utf8").replaceAll("}(this,", "}(globalThis,").replaceAll(")(this,", ")(globalThis,");
+			if (/as __require/.test(source) && request === bundle) continue;
 			const prefix = ["ErrorStackParser", "StackTraceGPS"].includes(globalName) ? 'import "/_virtual/stackframe.js";\n' : "";
 			await page.route("**/node_modules/.pnpm/" + request, route => route.fulfill({ contentType: "text/javascript", body: prefix + source + `\nexport function __require(){return globalThis.${globalName};}` }));
 		}
@@ -56,7 +57,7 @@ const results = {};
       const {installCardBeautify}=await import('/extension/雷的一将/utils/cardBeautify.js');
       await installCardBeautify();
     }
-    window.judgeLayout=await import('/extension/十周年UI/src/ui/xinsha-judge-layout.js');
+    window.judgeLayout=await import('/extension/十周年UI/src/ui/self-judge-layout.js');
     for(const player of [game.me,game.players[1]])for(const name of ['lebu','bingliang','shandian']){
       const card=game.createCard(name,'spade',6);player.$addVirtualJudge(card,[card]);
     }

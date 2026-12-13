@@ -36,6 +36,7 @@ const { server, chromium, assert, script } = require('../../雷的ol/verificatio
     });
     await page.addScriptTag({ content: script('extension/十周年UI/src/ui/handTip.js', 'window.showHandTip=t;') });
     await page.addScriptTag({ content: script('extension/十周年UI/src/config/handlers/card-handlers.js', 'Object.assign(window,{setHandTipHeight:o,updateHandTipHeight:s});') });
+    await page.addScriptTag({ content: script('extension/十周年UI/src/ui/promptStyle.js', 'window.getOptimizedPromptStyle=getOptimizedPromptStyle;') });
     await page.addScriptTag({ content: script('extension/十周年UI/src/config/handlers/ui-size-handlers.js', 'window.initializeUiSizeSettings=initializeUiSizeSettings;') });
     await page.addScriptTag({ content: script('extension/十周年UI/src/core/environment.js', 'window.initializeEnvironment=o;') });
 

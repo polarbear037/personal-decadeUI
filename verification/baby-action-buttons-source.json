@@ -1,0 +1,122 @@
+{
+  "observedAt": "2026-12-09T14:53:47.519918+00:00",
+  "sourceSha256": "d3ec25e7d1c89b753783b268fda5b61bac6bca27f1359f36c35e9a15fbe4f69e",
+  "origin": "https://hlsgs.sanguosha.com/app/",
+  "gameButtonBarOffset": 11365113,
+  "flatFilterButtonOffset": 12007817,
+  "flatFilterButtonSource": "class SgsFlatFilterButton extends SgsFlatButton{changeState(){if(this._stateChanged=!1,!this.skins)return;let e=\"\",t=\"\",i=\"\",s=\"\",a;if(!this._enabled)e=this._selected?this.skins[5]:this.skins[3],a=this._grayfilter||ColorFilterUtils.GetBtnDisFilter(),this._labelSkins&&(t=this._selected?this._labelSkins[5]:this._labelSkins[3]),i=this._labelColors[3],s=this._strokeColors[3];else if(this._selected){let n=4;this.skins.length==7&&this.phase==ButtonPhaseEnum.over&&(n=6),e=this.skins[n],this._labelSkins&&(t=this._labelSkins[n]),a=ColorFilterUtils.GetBtnLightFilter(),i=this._labelColors[n],s=this._strokeColors[n]}else e=this.skins[this.phase],this._labelSkins&&(t=this._labelSkins[this.phase]),this.phase==ButtonPhaseEnum.down&&(a=ColorFilterUtils.GetBtnLightFilter()),i=this._labelColors[this.phase],s=this._strokeColors[this.phase];e==\"\"&&(e=this.skins[0]),e===this.skins[0]?this.background.colorFilter=a:this.background.colorFilter=null,this.background.texture=RES.GetRes(e),t&&(this.labelImage.texture=RES.GetRes(t)),!t&&!this._enabled&&this.labelImage&&this.labelImage.texture?this.labelImage.colorFilter=a:this.labelImage&&this.labelImage.texture&&(this.labelImage.colorFilter=null),i&&(this.textField.color=i),s&&(this.textField.strokeColor=s),this.changeLayout()}}",
+  "conclusion": "GameButtonBar supplies a distinct skins[3] disabled texture. changeState clears background.colorFilter for that texture. Grayscale is a fallback only when skins[0] is selected.",
+  "atlasSha256": "55c781c56cd51f66e8c2b24150f05456a51f64444ba302bd36d69b262a9a9e74",
+  "textureSha256": "a92357701dbcfd23c1a8019f3530061345bae79a551f0ffde5bfbc6770f4bde5",
+  "assets": [
+    {
+      "path": "image/ui/baby/selfSeatOkBtn1_normal.png",
+      "frame": {
+        "h": 58,
+        "idx": 0,
+        "w": 172,
+        "x": 807,
+        "y": 59
+      },
+      "rgbaIdentical": true,
+      "sha256": "c2c8ff9f12f50c415dafec268a8f764c0037cffcb9aea5e4c7214f9c74d4ea6e"
+    },
+    {
+      "path": "image/ui/baby/selfSeatOkBtn1_down.png",
+      "frame": {
+        "h": 58,
+        "idx": 0,
+        "w": 172,
+        "x": 634,
+        "y": 59
+      },
+      "rgbaIdentical": true,
+      "sha256": "8dd05871eeae7dce7cc0f35cb3bcc1fe788a37c5d2a69fb0dbff65e591d75ed4"
+    },
+    {
+      "path": "image/ui/baby/selfSeatOkBtn1_disabled.png",
+      "frame": {
+        "h": 58,
+        "idx": 0,
+        "w": 172,
+        "x": 807,
+        "y": 0
+      },
+      "rgbaIdentical": true,
+      "sha256": "12762e00fc9d5cc1715bda8265984650deb4a6f4a1382fc1f8382a4382b96c3e"
+    },
+    {
+      "path": "image/ui/baby/selfSeatCancelBtn1_normal.png",
+      "frame": {
+        "h": 58,
+        "idx": 0,
+        "w": 172,
+        "x": 0,
+        "y": 874
+      },
+      "rgbaIdentical": true,
+      "sha256": "a20ad42e3696e42ffcecf87946ca79d0b1db3648a92997dee63fd6d2d08c2958"
+    },
+    {
+      "path": "image/ui/baby/selfSeatCancelBtn1_down.png",
+      "frame": {
+        "h": 58,
+        "idx": 0,
+        "w": 172,
+        "x": 859,
+        "y": 295
+      },
+      "rgbaIdentical": true,
+      "sha256": "a48e168188de3117cfde6d59df69f19ed003b98a919df5165b223ac2e7b03e0a"
+    },
+    {
+      "path": "image/ui/baby/selfSeatCancelBtn1_disabled.png",
+      "frame": {
+        "h": 58,
+        "idx": 0,
+        "w": 172,
+        "x": 810,
+        "y": 420
+      },
+      "rgbaIdentical": true,
+      "sha256": "29f7c125cfa75cf42d0594d900f64c1d7baaf121764aa43ae4a49ccb5f50d58a"
+    },
+    {
+      "path": "image/ui/baby/selfSeatEndBtn_normal.png",
+      "frame": {
+        "h": 58,
+        "idx": 0,
+        "w": 172,
+        "x": 634,
+        "y": 0
+      },
+      "rgbaIdentical": true,
+      "sha256": "37fd1d022d9190e40e809f60864e101b8474f46b8a58080e06855ecd38f5be6e"
+    },
+    {
+      "path": "image/ui/baby/selfSeatEndBtn_down.png",
+      "frame": {
+        "h": 58,
+        "idx": 0,
+        "w": 172,
+        "x": 173,
+        "y": 874
+      },
+      "rgbaIdentical": true,
+      "sha256": "0ef7ea05f558ac28269cbce37aedb9490f10a538376c2f21dcd13ffada17684a"
+    },
+    {
+      "path": "image/ui/baby/selfSeatEndBtn_disabled.png",
+      "frame": {
+        "h": 58,
+        "idx": 0,
+        "w": 172,
+        "x": 401,
+        "y": 846
+      },
+      "rgbaIdentical": true,
+      "sha256": "041f4b6650eb3110a33ba5f0c4c99960dbd705c1c27c00d1eea0ff4653ad7364"
+    }
+  ],
+  "boundary": "Static server-code inspection plus fresh public-server atlas RGBA comparison; no official Android execution."
+}

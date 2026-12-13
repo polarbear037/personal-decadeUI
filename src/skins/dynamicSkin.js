@@ -2,6 +2,284 @@
 import { lib, game, ui, get, ai, _status } from "noname";
 // import { setupDecadeAnimationTools } from "./decadeAnimationTools.js";
 export const dynamicSkinConfig = {
+	hl_nian_caopi: {
+		"经典形象": {
+			"name": "念曹丕/经典形象/daiji_game",
+			"background": "念曹丕/经典形象/static_bg.png",
+			"version": "4.0",
+			"json": false,
+			"action": "play",
+			"x": [0, 0.5],
+			"y": [0, 0.5],
+			"scale": 0.545455,
+			"skinName": "经典形象"
+		},
+		"幻境新生": {
+			"name": "念曹丕/幻境新生/daiji_game",
+			"background": "念曹丕/幻境新生/static_bg.png",
+			"version": "4.0",
+			"json": false,
+			"action": "play",
+			"x": [0, 0.5],
+			"y": [0, 0.5],
+			"scale": 0.545455,
+			"skinName": "幻境新生"
+		},
+		"洛水同心": {
+			"name": "念曹丕/洛水同心/daiji_game",
+			"background": "念曹丕/洛水同心/static_bg.png",
+			"version": "4.0",
+			"json": false,
+			"action": "play",
+			"x": [0, 0.5],
+			"y": [0, 0.5],
+			"scale": 0.545455,
+			"skinName": "洛水同心",
+			"chuchang": {
+				"name": "念曹丕/洛水同心/chuchang",
+				"version": "4.0",
+				"json": false,
+				"action": "play",
+				"scale": 0.6
+			},
+			"gongji": {
+				"name": "念曹丕/洛水同心/chusha2",
+				"version": "4.0",
+				"json": false,
+				"action": "play",
+				"scale": 0.7
+			},
+			"teshu": {
+				"name": "念曹丕/洛水同心/jineng",
+				"version": "4.0",
+				"json": false,
+				"action": "play",
+				"scale": 0.7
+			},
+			"huanshashan": {
+				"name": "念曹丕/洛水同心/shanbi",
+				"version": "4.0",
+				"json": false,
+				"action": "play",
+				"scale": 0.16662183489482305
+			}
+		}
+	},
+	hl_nian_dongzhuo: {
+		"幻境新生": {
+			"name": "念董卓/幻境新生/daiji_game",
+			"background": "念董卓/幻境新生/static_bg.png",
+			"version": "4.0",
+			"json": false,
+			"action": "play",
+			"x": [0, 0.5],
+			"y": [0, 0.5],
+			"scale": 0.3,
+			"skinName": "幻境新生"
+		}
+	},
+	hl_nian_lvbu: {
+		"经典形象": {
+			"name": "念吕布/经典形象/daiji_game",
+			"background": "念吕布/经典形象/static_bg.png",
+			"version": "4.0",
+			"json": false,
+			"action": "play",
+			"x": [0, 0.5],
+			"y": [0, 0.5],
+			"scale": 0.545455,
+			"skinName": "经典形象"
+		},
+		"九天烬覆": {
+			"name": "念吕布/九天烬覆/daiji_game",
+			"background": "念吕布/九天烬覆/static_bg.png",
+			"version": "4.0",
+			"json": false,
+			"action": "play",
+			"x": [0, 0.5],
+			"y": [0, 0.5],
+			"scale": 0.545455,
+			"skinName": "九天烬覆",
+			"chuchang": {
+				"name": "念吕布/九天烬覆/chuchang",
+				"version": "4.0",
+				"json": false,
+				"action": "play",
+				"scale": 0.5
+			},
+			"gongji": {
+				"name": "念吕布/九天烬覆/chusha",
+				"version": "4.0",
+				"json": false,
+				"action": "play",
+				"scale": 0.8
+			},
+			"teshu": {
+				"name": "念吕布/九天烬覆/jineng1",
+				"version": "4.0",
+				"json": false,
+				"action": "play",
+				"scale": 0.18479124892938603
+			},
+			"huanshashan": {
+				"name": "念吕布/九天烬覆/shanbi",
+				"version": "4.0",
+				"json": false,
+				"action": "play",
+				"scale": 0.18479124892938603
+			},
+			"zhishixian": {
+				"name": "念吕布/九天烬覆/dandao",
+				"version": "4.0",
+				"json": true,
+				"action": "play",
+				"scale": 1,
+				"effect": {
+					"name": "念吕布/九天烬覆/shouji",
+					"version": "4.0",
+					"json": true,
+					"action": "play",
+					"scale": 1
+				}
+			}
+		},
+		"幻境新生": {
+			"name": "念吕布/幻境新生/daiji_game",
+			"background": "念吕布/幻境新生/static_bg.png",
+			"version": "4.0",
+			"json": false,
+			"action": "play",
+			"x": [0, 0.5],
+			"y": [0, 0.5],
+			"scale": 0.545455,
+			"skinName": "幻境新生"
+		}
+	},
+	hl_nian_sunquan: {
+		"经典形象": {
+			"name": "念孙权/经典形象/daiji_game",
+			"background": "念孙权/经典形象/static_bg.png",
+			"version": "4.0",
+			"json": false,
+			"action": "play",
+			"x": [0, 0.5],
+			"y": [0, 0.5],
+			"scale": 0.545455,
+			"skinName": "经典形象"
+		},
+		"幻境新生": {
+			"name": "念孙权/幻境新生/daiji_game",
+			"background": "念孙权/幻境新生/static_bg.png",
+			"version": "4.0",
+			"json": false,
+			"action": "play",
+			"x": [0, 0.5],
+			"y": [0, 0.5],
+			"scale": 0.545455,
+			"skinName": "幻境新生"
+		}
+	},
+	hl_nian_zhouyu: {
+		"经典形象": {
+			"name": "念周瑜/经典形象/daiji_game",
+			"background": "念周瑜/经典形象/static_bg.png",
+			"version": "4.0",
+			"json": false,
+			"action": "play",
+			"x": [0, 0.5],
+			"y": [0, 0.5],
+			"scale": 0.545455,
+			"skinName": "经典形象"
+		},
+		"幻境新生": {
+			"name": "念周瑜/幻境新生/daiji_game",
+			"background": "念周瑜/幻境新生/static_bg.png",
+			"version": "4.0",
+			"json": false,
+			"action": "play",
+			"x": [0, 0.5],
+			"y": [0, 0.5],
+			"scale": 0.545455,
+			"skinName": "幻境新生"
+		}
+	},
+	hl_nian_zhugeliang: {
+		"经典形象": {
+			"name": "念诸葛亮/经典形象/daiji_game",
+			"background": "念诸葛亮/经典形象/static_bg.png",
+			"version": "4.0",
+			"json": false,
+			"action": "play",
+			"x": [0, 0.5],
+			"y": [0, 0.5],
+			"scale": 0.545455,
+			"skinName": "经典形象"
+		},
+		"幻境新生": {
+			"name": "念诸葛亮/幻境新生/daiji_game",
+			"background": "念诸葛亮/幻境新生/static_bg.png",
+			"version": "4.0",
+			"json": false,
+			"action": "play",
+			"x": [0, 0.5],
+			"y": [0, 0.5],
+			"scale": 0.545455,
+			"skinName": "幻境新生"
+		},
+		"星火誓原": {
+			"name": "念诸葛亮/星火誓原/daiji_game",
+			"background": "念诸葛亮/星火誓原/static_bg.png",
+			"version": "4.0",
+			"json": false,
+			"action": "play",
+			"x": [0, 0.5],
+			"y": [0, 0.5],
+			"scale": 0.545455,
+			"skinName": "星火誓原",
+			"chuchang": {
+				"name": "念诸葛亮/星火誓原/chuchang",
+				"version": "4.0",
+				"json": false,
+				"action": "play",
+				"scale": 0.5
+			},
+			"gongji": {
+				"name": "念诸葛亮/星火誓原/chusha",
+				"version": "4.0",
+				"json": false,
+				"action": "play",
+				"scale": 0.7
+			},
+			"teshu": {
+				"name": "念诸葛亮/星火誓原/jineng",
+				"version": "4.0",
+				"json": false,
+				"action": "play",
+				"scale": 0.7
+			},
+			"huanshashan": {
+				"name": "念诸葛亮/星火誓原/shanbi",
+				"version": "4.0",
+				"json": false,
+				"action": "play",
+				"scale": 0.1175871169786587
+			},
+			"zhishixian": {
+				"name": "念诸葛亮/星火誓原/dandao",
+				"version": "4.0",
+				"json": true,
+				"action": "play",
+				"scale": 1,
+				"effect": {
+					"name": "念诸葛亮/星火誓原/shouji",
+					"version": "4.0",
+					"json": true,
+					"action": "play",
+					"scale": 1
+				}
+			}
+		}
+	},
 	ol_huangfusong: {
 		奋钺斫熊: {
 			// 74301：局内采用 skinEffectSmall；Big 原件单独保存在 big/，不混用两套形象纹理。
@@ -1187,7 +1465,7 @@ export const dynamicSkinConfig = {
 	},
 	Mbaby_shen_zuoci: {
 		经典形象: {
-			name: "欢杀/神左慈/经典形象/daiji",
+			name: "欢杀/神左慈/神左慈/daiji",
 			version: "4.0",
 			x: [0, 0.55],
 			y: [0, 0.45],
@@ -1195,7 +1473,7 @@ export const dynamicSkinConfig = {
 			scale: 0.4,
 			//speed: 1,
 			shizhounian: true,
-			background: "欢杀/神左慈/经典形象/beijing.png",
+			background: "欢杀/神左慈/神左慈/beijing.png",
 		},
 		阴阳显象: {
 			name: "欢杀/神左慈/阴阳显象/daiji",
@@ -2138,23 +2416,23 @@ export const dynamicSkinConfig = {
 	Mbaby_xunyu: {
 		//欢荀彧
 		经典形象: {
-			name: "欢杀/神荀彧/daiji",
+			name: "欢杀/神荀彧/经典形象/daiji",
 			x: [0, 0.5],
 			y: [0, 0.5],
 			scale: 0.31,
 			version: "4.0",
-			background: "欢杀/神荀彧/beijing.png",
+			background: "欢杀/神荀彧/经典形象/beijing.png",
 		},
 	},
 	Mbaby_zhangfei: {
 		//欢张飞
 		经典形象: {
-			name: "欢杀/神张飞/daiji",
+			name: "欢杀/神张飞/经典形象/daiji",
 			x: [0, 0.5],
 			y: [0, 0.5],
 			scale: 0.31,
 			version: "4.0",
-			background: "欢杀/神张飞/beijing.png",
+			background: "欢杀/神张飞/经典形象/beijing.png",
 		},
 	},
 	Mbaby_re_sunyi: {
@@ -29730,17 +30008,19 @@ export const dynamicSkinConfig = {
 		},
 		冠绝天下: {
 			name: "南华老仙/冠绝天下/XingXiang",
-			x: [0, 0.6],
-			y: [0, 0.1],
+			x: [0, 0.672],
+			y: [0, 0.103],
 			scale: 0.5,
 			//speed: 1,
 			//action: 'DaiJi',
 			beijing: {
 				name: "南华老仙/冠绝天下/BeiJing",
-				scale: 0.3,
-				x: [0, 0.4],
-				y: [0, 0.5],
+				scale: 0.24,
+				x: [0, -0.152],
+				y: [0, 0.491],
+				angle: 0,
 			},
+			angle: 0,
 		},
 		野鹤闲云: {
 			name: "南华老仙/野鹤闲云/XingXiang",
@@ -56895,15 +57175,17 @@ export const dynamicSkinConfig = {
 		//郑玄
 		注经卫道: {
 			name: "郑玄/注经卫道/XingXiang",
-			x: [0, 1.0],
-			y: [0, 0.5],
-			scale: 0.4,
+			x: [0, 1.033],
+			y: [0, 0.437],
+			scale: 0.34,
 			beijing: {
 				name: "郑玄/注经卫道/BeiJing",
-				scale: 0.3,
-				x: [0, 0.4],
-				y: [0, 0.5],
+				scale: 0.23,
+				x: [0, 0.25],
+				y: [0, 0.566],
+				angle: 0,
 			},
+			angle: 0,
 		},
 	},
 	zhonghui: {

@@ -113,11 +113,20 @@ function a(card, player, event, a) {
 			"judge" === event.name
 				? (function (card, event, decadeUI) {
 						const initialText = lib.config.extension_十周年UI_newDecadeStyle === "othersOff" ? xinshaCardText(card, player, event) : event.judgestr + "的判定牌";
+						const initialJudgeCard = event.player?.judging?.[0];
 						return (
 							event.addMessageHook?.("judgeResult", function () {
 								const evt = this,
-									resultCard = evt.result.card.clone,
 									apcard = evt.apcard;
+								let resultCard = evt.result?.card?.clone;
+								// copy(false) 不写源牌 clone；仅同一实体牌可回退到本事件的展示节点。
+								if (!resultCard && initialJudgeCard && evt.result?.card === initialJudgeCard) {
+									resultCard = evt.result.node || evt.node || apcard || card;
+								}
+								apcard?._ap?.stopSpineAll?.();
+								evt.apcard = void 0;
+								// 改判后没有对应副本或原展示已移除时，只结束旧动画，不改写旧牌或实体牌。
+								if (!resultCard?.isConnected) return;
 								let judgeValue = resultCard.querySelector(".used-info");
 								(judgeValue || ((judgeValue = document.createElement("div")), (judgeValue.className = "used-info"), resultCard.appendChild(judgeValue)), (evt.result.suit === get.suit(resultCard) && evt.result.number === get.number(resultCard)) || e(resultCard, evt.result.suit, evt.result.number, decadeUI.element));
 								const getEffect = evt.judge2;
@@ -126,7 +135,7 @@ function a(card, player, event, a) {
 								const rawEffect = effect == null ? evt.result.judge : effect;
 								const numericEffect = typeof rawEffect === "boolean" ? (rawEffect ? 1 : -1) : Number(rawEffect);
 								const success = !Number.isNaN(numericEffect) && numericEffect >= 0;
-								((tagText = success ? "判定生效" : "判定失效"), apcard?._ap?.stopSpineAll?.(), playJudgeResultEffect(resultCard, success, decadeUI, apcard), (evt.apcard = void 0), (judgeValue.innerHTML = (get.translation(evt.judgestr) || "") + tagText));
+								((tagText = success ? "判定生效" : "判定失效"), playJudgeResultEffect(resultCard, success, decadeUI, apcard), (judgeValue.innerHTML = (get.translation(evt.judgestr) || "") + tagText));
 								if (lib.config.extension_十周年UI_newDecadeStyle === "othersOff") setXinshaCardText(judgeValue, xinshaCardText(resultCard, player, evt));
 							}),
 							// OL保留专用panding结果特效，避免再叠加通用判定循环。
@@ -165,7 +174,9 @@ function a(card, player, event, a) {
 									playXinshaCardEffect(card, key, undefined, decadeUI.animation?.cap);
 								} else {
 									const n = t[e];
-									n && playXinshaCardEffect(card, n.key, n.opts, decadeUI.animation?.cap);
+									if (n && (lib.config.extension_十周年UI_newDecadeStyle !== "babysha" || get.type(e) === "basic")) {
+										playXinshaCardEffect(card, n.key, n.opts, decadeUI.animation?.cap);
+									}
 								}
 							}
 						}

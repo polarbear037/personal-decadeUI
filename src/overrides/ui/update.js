@@ -2,7 +2,7 @@ import { ui, game, get, _status, lib } from "noname";
 import { throttle as t } from "../../animation/utils.js";
 import "../../animation/DynamicPlayer.js";
 import { syncOnlineJudgeLayout } from "../../ui/online-judge-layout.js";
-import { syncXinshaJudgeLayout } from "../../ui/xinsha-judge-layout.js";
+import { syncSelfJudgeLayout } from "../../ui/self-judge-layout.js";
 import { getBaseUiUpdate as getBaseUiUpdate } from "./base.js";
 import { syncDialogOlControls as syncDialogOlControls } from "../../ui/dialog-ol-controls.js";
 import { syncXinshaActionButtons } from "../../ui/xinsha-action-buttons.js";
@@ -11,7 +11,7 @@ function e() {
 	const controls = ui.control.childNodes;
 	// 一将和 Online 确认栏由固定锚点布局；隐藏的结束回合控件不参与 stayleft 避让。
 	// 没有待避让控件时不要读取 offsetLeft，避免每次 check/确认都同步排版。
-	if (["othersOff", "onlineUI"].includes(lib.config.extension_十周年UI_newDecadeStyle) &&
+	if (["othersOff", "onlineUI", "babysha"].includes(lib.config.extension_十周年UI_newDecadeStyle) &&
 		!Array.from(controls).some(control => control.stayleft && !control.classList.contains("yjcm-end-turn"))) return;
 	let stayleft, offsetLeft;
 	for (let i = 0; i < controls.length && (!stayleft && controls[i].stayleft ? (stayleft = controls[i]) : offsetLeft || (offsetLeft = controls[i].offsetLeft), !stayleft || !offsetLeft); i++);
@@ -23,7 +23,7 @@ function i() {
 function s(player) {
 	if (!player) return;
 	syncOnlineJudgeLayout(player);
-	syncXinshaJudgeLayout(player);
+	syncSelfJudgeLayout(player);
 	const judges = player.node.judges.childNodes;
 	for (let o = 0; o < judges.length; o++)
 		if (!judges[o].classList.contains("removing") && (judges[o].classList.remove("drawinghidden"), _status.connectMode)) {

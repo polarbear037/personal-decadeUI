@@ -1,0 +1,1403 @@
+{
+  "baseline": false,
+  "cases": [
+    {
+      "style": "babysha",
+      "scenario": "normal",
+      "success": true,
+      "error": null,
+      "effects": [
+        {
+          "target": "original",
+          "action": "play4"
+        }
+      ],
+      "stopped": 2,
+      "apcardCleared": true,
+      "text": "八卦阵判定生效",
+      "oldText": "八卦阵判定生效",
+      "physicalUnchanged": true,
+      "resultUnchanged": true
+    },
+    {
+      "style": "babysha",
+      "scenario": "normal",
+      "success": false,
+      "error": null,
+      "effects": [
+        {
+          "target": "original",
+          "action": "play5"
+        }
+      ],
+      "stopped": 2,
+      "apcardCleared": true,
+      "text": "八卦阵判定失效",
+      "oldText": "八卦阵判定失效",
+      "physicalUnchanged": true,
+      "resultUnchanged": true
+    },
+    {
+      "style": "babysha",
+      "scenario": "missing-clone",
+      "success": true,
+      "error": null,
+      "effects": [
+        {
+          "target": "original",
+          "action": "play4"
+        }
+      ],
+      "stopped": 2,
+      "apcardCleared": true,
+      "text": "八卦阵判定生效",
+      "oldText": "八卦阵判定生效",
+      "physicalUnchanged": true,
+      "resultUnchanged": true
+    },
+    {
+      "style": "babysha",
+      "scenario": "missing-clone",
+      "success": false,
+      "error": null,
+      "effects": [
+        {
+          "target": "original",
+          "action": "play5"
+        }
+      ],
+      "stopped": 2,
+      "apcardCleared": true,
+      "text": "八卦阵判定失效",
+      "oldText": "八卦阵判定失效",
+      "physicalUnchanged": true,
+      "resultUnchanged": true
+    },
+    {
+      "style": "babysha",
+      "scenario": "captured-node",
+      "success": true,
+      "error": null,
+      "effects": [
+        {
+          "target": "original",
+          "action": "play4"
+        }
+      ],
+      "stopped": 2,
+      "apcardCleared": true,
+      "text": "八卦阵判定生效",
+      "oldText": "八卦阵判定生效",
+      "physicalUnchanged": true,
+      "resultUnchanged": true
+    },
+    {
+      "style": "babysha",
+      "scenario": "captured-node",
+      "success": false,
+      "error": null,
+      "effects": [
+        {
+          "target": "original",
+          "action": "play5"
+        }
+      ],
+      "stopped": 2,
+      "apcardCleared": true,
+      "text": "八卦阵判定失效",
+      "oldText": "八卦阵判定失效",
+      "physicalUnchanged": true,
+      "resultUnchanged": true
+    },
+    {
+      "style": "babysha",
+      "scenario": "rejudge",
+      "success": true,
+      "error": null,
+      "effects": [
+        {
+          "target": "replacement",
+          "action": "play4"
+        }
+      ],
+      "stopped": 1,
+      "apcardCleared": true,
+      "text": "八卦阵判定生效",
+      "oldText": "八卦阵的判定牌",
+      "physicalUnchanged": true,
+      "resultUnchanged": true
+    },
+    {
+      "style": "babysha",
+      "scenario": "rejudge",
+      "success": false,
+      "error": null,
+      "effects": [
+        {
+          "target": "replacement",
+          "action": "play5"
+        }
+      ],
+      "stopped": 1,
+      "apcardCleared": true,
+      "text": "八卦阵判定失效",
+      "oldText": "八卦阵的判定牌",
+      "physicalUnchanged": true,
+      "resultUnchanged": true
+    },
+    {
+      "style": "babysha",
+      "scenario": "rejudge-missing-clone",
+      "success": true,
+      "error": null,
+      "effects": [],
+      "stopped": 1,
+      "apcardCleared": true,
+      "text": "",
+      "oldText": "八卦阵的判定牌",
+      "physicalUnchanged": true,
+      "resultUnchanged": true
+    },
+    {
+      "style": "babysha",
+      "scenario": "rejudge-missing-clone",
+      "success": false,
+      "error": null,
+      "effects": [],
+      "stopped": 1,
+      "apcardCleared": true,
+      "text": "",
+      "oldText": "八卦阵的判定牌",
+      "physicalUnchanged": true,
+      "resultUnchanged": true
+    },
+    {
+      "style": "babysha",
+      "scenario": "removed",
+      "success": true,
+      "error": null,
+      "effects": [],
+      "stopped": 1,
+      "apcardCleared": true,
+      "text": "八卦阵的判定牌",
+      "oldText": "八卦阵的判定牌",
+      "physicalUnchanged": true,
+      "resultUnchanged": true
+    },
+    {
+      "style": "babysha",
+      "scenario": "removed",
+      "success": false,
+      "error": null,
+      "effects": [],
+      "stopped": 1,
+      "apcardCleared": true,
+      "text": "八卦阵的判定牌",
+      "oldText": "八卦阵的判定牌",
+      "physicalUnchanged": true,
+      "resultUnchanged": true
+    },
+    {
+      "style": "babysha",
+      "scenario": "removed-clone",
+      "success": true,
+      "error": null,
+      "effects": [],
+      "stopped": 1,
+      "apcardCleared": true,
+      "text": "八卦阵的判定牌",
+      "oldText": "八卦阵的判定牌",
+      "physicalUnchanged": true,
+      "resultUnchanged": true
+    },
+    {
+      "style": "babysha",
+      "scenario": "removed-clone",
+      "success": false,
+      "error": null,
+      "effects": [],
+      "stopped": 1,
+      "apcardCleared": true,
+      "text": "八卦阵的判定牌",
+      "oldText": "八卦阵的判定牌",
+      "physicalUnchanged": true,
+      "resultUnchanged": true
+    },
+    {
+      "style": "onlineUI",
+      "scenario": "normal",
+      "success": true,
+      "error": null,
+      "effects": [
+        {
+          "target": "original",
+          "action": "play"
+        }
+      ],
+      "stopped": 2,
+      "apcardCleared": true,
+      "text": "八卦阵判定生效",
+      "oldText": "八卦阵判定生效",
+      "physicalUnchanged": true,
+      "resultUnchanged": true
+    },
+    {
+      "style": "onlineUI",
+      "scenario": "normal",
+      "success": false,
+      "error": null,
+      "effects": [
+        {
+          "target": "original",
+          "action": "play2"
+        }
+      ],
+      "stopped": 2,
+      "apcardCleared": true,
+      "text": "八卦阵判定失效",
+      "oldText": "八卦阵判定失效",
+      "physicalUnchanged": true,
+      "resultUnchanged": true
+    },
+    {
+      "style": "onlineUI",
+      "scenario": "missing-clone",
+      "success": true,
+      "error": null,
+      "effects": [
+        {
+          "target": "original",
+          "action": "play"
+        }
+      ],
+      "stopped": 2,
+      "apcardCleared": true,
+      "text": "八卦阵判定生效",
+      "oldText": "八卦阵判定生效",
+      "physicalUnchanged": true,
+      "resultUnchanged": true
+    },
+    {
+      "style": "onlineUI",
+      "scenario": "missing-clone",
+      "success": false,
+      "error": null,
+      "effects": [
+        {
+          "target": "original",
+          "action": "play2"
+        }
+      ],
+      "stopped": 2,
+      "apcardCleared": true,
+      "text": "八卦阵判定失效",
+      "oldText": "八卦阵判定失效",
+      "physicalUnchanged": true,
+      "resultUnchanged": true
+    },
+    {
+      "style": "onlineUI",
+      "scenario": "captured-node",
+      "success": true,
+      "error": null,
+      "effects": [
+        {
+          "target": "original",
+          "action": "play"
+        }
+      ],
+      "stopped": 2,
+      "apcardCleared": true,
+      "text": "八卦阵判定生效",
+      "oldText": "八卦阵判定生效",
+      "physicalUnchanged": true,
+      "resultUnchanged": true
+    },
+    {
+      "style": "onlineUI",
+      "scenario": "captured-node",
+      "success": false,
+      "error": null,
+      "effects": [
+        {
+          "target": "original",
+          "action": "play2"
+        }
+      ],
+      "stopped": 2,
+      "apcardCleared": true,
+      "text": "八卦阵判定失效",
+      "oldText": "八卦阵判定失效",
+      "physicalUnchanged": true,
+      "resultUnchanged": true
+    },
+    {
+      "style": "onlineUI",
+      "scenario": "rejudge",
+      "success": true,
+      "error": null,
+      "effects": [
+        {
+          "target": "replacement",
+          "action": "play"
+        }
+      ],
+      "stopped": 1,
+      "apcardCleared": true,
+      "text": "八卦阵判定生效",
+      "oldText": "八卦阵的判定牌",
+      "physicalUnchanged": true,
+      "resultUnchanged": true
+    },
+    {
+      "style": "onlineUI",
+      "scenario": "rejudge",
+      "success": false,
+      "error": null,
+      "effects": [
+        {
+          "target": "replacement",
+          "action": "play2"
+        }
+      ],
+      "stopped": 1,
+      "apcardCleared": true,
+      "text": "八卦阵判定失效",
+      "oldText": "八卦阵的判定牌",
+      "physicalUnchanged": true,
+      "resultUnchanged": true
+    },
+    {
+      "style": "onlineUI",
+      "scenario": "rejudge-missing-clone",
+      "success": true,
+      "error": null,
+      "effects": [],
+      "stopped": 1,
+      "apcardCleared": true,
+      "text": "",
+      "oldText": "八卦阵的判定牌",
+      "physicalUnchanged": true,
+      "resultUnchanged": true
+    },
+    {
+      "style": "onlineUI",
+      "scenario": "rejudge-missing-clone",
+      "success": false,
+      "error": null,
+      "effects": [],
+      "stopped": 1,
+      "apcardCleared": true,
+      "text": "",
+      "oldText": "八卦阵的判定牌",
+      "physicalUnchanged": true,
+      "resultUnchanged": true
+    },
+    {
+      "style": "onlineUI",
+      "scenario": "removed",
+      "success": true,
+      "error": null,
+      "effects": [],
+      "stopped": 1,
+      "apcardCleared": true,
+      "text": "八卦阵的判定牌",
+      "oldText": "八卦阵的判定牌",
+      "physicalUnchanged": true,
+      "resultUnchanged": true
+    },
+    {
+      "style": "onlineUI",
+      "scenario": "removed",
+      "success": false,
+      "error": null,
+      "effects": [],
+      "stopped": 1,
+      "apcardCleared": true,
+      "text": "八卦阵的判定牌",
+      "oldText": "八卦阵的判定牌",
+      "physicalUnchanged": true,
+      "resultUnchanged": true
+    },
+    {
+      "style": "onlineUI",
+      "scenario": "removed-clone",
+      "success": true,
+      "error": null,
+      "effects": [],
+      "stopped": 1,
+      "apcardCleared": true,
+      "text": "八卦阵的判定牌",
+      "oldText": "八卦阵的判定牌",
+      "physicalUnchanged": true,
+      "resultUnchanged": true
+    },
+    {
+      "style": "onlineUI",
+      "scenario": "removed-clone",
+      "success": false,
+      "error": null,
+      "effects": [],
+      "stopped": 1,
+      "apcardCleared": true,
+      "text": "八卦阵的判定牌",
+      "oldText": "八卦阵的判定牌",
+      "physicalUnchanged": true,
+      "resultUnchanged": true
+    },
+    {
+      "style": "othersOff",
+      "scenario": "normal",
+      "success": true,
+      "error": null,
+      "effects": [
+        {
+          "target": "original",
+          "action": "play4"
+        }
+      ],
+      "stopped": 2,
+      "apcardCleared": true,
+      "text": "八卦阵判定牌",
+      "oldText": "八卦阵判定牌",
+      "physicalUnchanged": true,
+      "resultUnchanged": true
+    },
+    {
+      "style": "othersOff",
+      "scenario": "normal",
+      "success": false,
+      "error": null,
+      "effects": [
+        {
+          "target": "original",
+          "action": "play5"
+        }
+      ],
+      "stopped": 2,
+      "apcardCleared": true,
+      "text": "八卦阵判定牌",
+      "oldText": "八卦阵判定牌",
+      "physicalUnchanged": true,
+      "resultUnchanged": true
+    },
+    {
+      "style": "othersOff",
+      "scenario": "missing-clone",
+      "success": true,
+      "error": null,
+      "effects": [
+        {
+          "target": "original",
+          "action": "play4"
+        }
+      ],
+      "stopped": 2,
+      "apcardCleared": true,
+      "text": "八卦阵判定牌",
+      "oldText": "八卦阵判定牌",
+      "physicalUnchanged": true,
+      "resultUnchanged": true
+    },
+    {
+      "style": "othersOff",
+      "scenario": "missing-clone",
+      "success": false,
+      "error": null,
+      "effects": [
+        {
+          "target": "original",
+          "action": "play5"
+        }
+      ],
+      "stopped": 2,
+      "apcardCleared": true,
+      "text": "八卦阵判定牌",
+      "oldText": "八卦阵判定牌",
+      "physicalUnchanged": true,
+      "resultUnchanged": true
+    },
+    {
+      "style": "othersOff",
+      "scenario": "captured-node",
+      "success": true,
+      "error": null,
+      "effects": [
+        {
+          "target": "original",
+          "action": "play4"
+        }
+      ],
+      "stopped": 2,
+      "apcardCleared": true,
+      "text": "八卦阵判定牌",
+      "oldText": "八卦阵判定牌",
+      "physicalUnchanged": true,
+      "resultUnchanged": true
+    },
+    {
+      "style": "othersOff",
+      "scenario": "captured-node",
+      "success": false,
+      "error": null,
+      "effects": [
+        {
+          "target": "original",
+          "action": "play5"
+        }
+      ],
+      "stopped": 2,
+      "apcardCleared": true,
+      "text": "八卦阵判定牌",
+      "oldText": "八卦阵判定牌",
+      "physicalUnchanged": true,
+      "resultUnchanged": true
+    },
+    {
+      "style": "othersOff",
+      "scenario": "rejudge",
+      "success": true,
+      "error": null,
+      "effects": [
+        {
+          "target": "replacement",
+          "action": "play4"
+        }
+      ],
+      "stopped": 1,
+      "apcardCleared": true,
+      "text": "八卦阵判定牌",
+      "oldText": "八卦阵判定牌",
+      "physicalUnchanged": true,
+      "resultUnchanged": true
+    },
+    {
+      "style": "othersOff",
+      "scenario": "rejudge",
+      "success": false,
+      "error": null,
+      "effects": [
+        {
+          "target": "replacement",
+          "action": "play5"
+        }
+      ],
+      "stopped": 1,
+      "apcardCleared": true,
+      "text": "八卦阵判定牌",
+      "oldText": "八卦阵判定牌",
+      "physicalUnchanged": true,
+      "resultUnchanged": true
+    },
+    {
+      "style": "othersOff",
+      "scenario": "rejudge-missing-clone",
+      "success": true,
+      "error": null,
+      "effects": [],
+      "stopped": 1,
+      "apcardCleared": true,
+      "text": "",
+      "oldText": "八卦阵判定牌",
+      "physicalUnchanged": true,
+      "resultUnchanged": true
+    },
+    {
+      "style": "othersOff",
+      "scenario": "rejudge-missing-clone",
+      "success": false,
+      "error": null,
+      "effects": [],
+      "stopped": 1,
+      "apcardCleared": true,
+      "text": "",
+      "oldText": "八卦阵判定牌",
+      "physicalUnchanged": true,
+      "resultUnchanged": true
+    },
+    {
+      "style": "othersOff",
+      "scenario": "removed",
+      "success": true,
+      "error": null,
+      "effects": [],
+      "stopped": 1,
+      "apcardCleared": true,
+      "text": "八卦阵判定牌",
+      "oldText": "八卦阵判定牌",
+      "physicalUnchanged": true,
+      "resultUnchanged": true
+    },
+    {
+      "style": "othersOff",
+      "scenario": "removed",
+      "success": false,
+      "error": null,
+      "effects": [],
+      "stopped": 1,
+      "apcardCleared": true,
+      "text": "八卦阵判定牌",
+      "oldText": "八卦阵判定牌",
+      "physicalUnchanged": true,
+      "resultUnchanged": true
+    },
+    {
+      "style": "othersOff",
+      "scenario": "removed-clone",
+      "success": true,
+      "error": null,
+      "effects": [],
+      "stopped": 1,
+      "apcardCleared": true,
+      "text": "八卦阵判定牌",
+      "oldText": "八卦阵判定牌",
+      "physicalUnchanged": true,
+      "resultUnchanged": true
+    },
+    {
+      "style": "othersOff",
+      "scenario": "removed-clone",
+      "success": false,
+      "error": null,
+      "effects": [],
+      "stopped": 1,
+      "apcardCleared": true,
+      "text": "八卦阵判定牌",
+      "oldText": "八卦阵判定牌",
+      "physicalUnchanged": true,
+      "resultUnchanged": true
+    },
+    {
+      "style": "on",
+      "scenario": "normal",
+      "success": true,
+      "error": null,
+      "effects": [
+        {
+          "target": "original",
+          "action": "play4"
+        }
+      ],
+      "stopped": 2,
+      "apcardCleared": true,
+      "text": "八卦阵判定生效",
+      "oldText": "八卦阵判定生效",
+      "physicalUnchanged": true,
+      "resultUnchanged": true
+    },
+    {
+      "style": "on",
+      "scenario": "normal",
+      "success": false,
+      "error": null,
+      "effects": [
+        {
+          "target": "original",
+          "action": "play5"
+        }
+      ],
+      "stopped": 2,
+      "apcardCleared": true,
+      "text": "八卦阵判定失效",
+      "oldText": "八卦阵判定失效",
+      "physicalUnchanged": true,
+      "resultUnchanged": true
+    },
+    {
+      "style": "on",
+      "scenario": "missing-clone",
+      "success": true,
+      "error": null,
+      "effects": [
+        {
+          "target": "original",
+          "action": "play4"
+        }
+      ],
+      "stopped": 2,
+      "apcardCleared": true,
+      "text": "八卦阵判定生效",
+      "oldText": "八卦阵判定生效",
+      "physicalUnchanged": true,
+      "resultUnchanged": true
+    },
+    {
+      "style": "on",
+      "scenario": "missing-clone",
+      "success": false,
+      "error": null,
+      "effects": [
+        {
+          "target": "original",
+          "action": "play5"
+        }
+      ],
+      "stopped": 2,
+      "apcardCleared": true,
+      "text": "八卦阵判定失效",
+      "oldText": "八卦阵判定失效",
+      "physicalUnchanged": true,
+      "resultUnchanged": true
+    },
+    {
+      "style": "on",
+      "scenario": "captured-node",
+      "success": true,
+      "error": null,
+      "effects": [
+        {
+          "target": "original",
+          "action": "play4"
+        }
+      ],
+      "stopped": 2,
+      "apcardCleared": true,
+      "text": "八卦阵判定生效",
+      "oldText": "八卦阵判定生效",
+      "physicalUnchanged": true,
+      "resultUnchanged": true
+    },
+    {
+      "style": "on",
+      "scenario": "captured-node",
+      "success": false,
+      "error": null,
+      "effects": [
+        {
+          "target": "original",
+          "action": "play5"
+        }
+      ],
+      "stopped": 2,
+      "apcardCleared": true,
+      "text": "八卦阵判定失效",
+      "oldText": "八卦阵判定失效",
+      "physicalUnchanged": true,
+      "resultUnchanged": true
+    },
+    {
+      "style": "on",
+      "scenario": "rejudge",
+      "success": true,
+      "error": null,
+      "effects": [
+        {
+          "target": "replacement",
+          "action": "play4"
+        }
+      ],
+      "stopped": 1,
+      "apcardCleared": true,
+      "text": "八卦阵判定生效",
+      "oldText": "八卦阵的判定牌",
+      "physicalUnchanged": true,
+      "resultUnchanged": true
+    },
+    {
+      "style": "on",
+      "scenario": "rejudge",
+      "success": false,
+      "error": null,
+      "effects": [
+        {
+          "target": "replacement",
+          "action": "play5"
+        }
+      ],
+      "stopped": 1,
+      "apcardCleared": true,
+      "text": "八卦阵判定失效",
+      "oldText": "八卦阵的判定牌",
+      "physicalUnchanged": true,
+      "resultUnchanged": true
+    },
+    {
+      "style": "on",
+      "scenario": "rejudge-missing-clone",
+      "success": true,
+      "error": null,
+      "effects": [],
+      "stopped": 1,
+      "apcardCleared": true,
+      "text": "",
+      "oldText": "八卦阵的判定牌",
+      "physicalUnchanged": true,
+      "resultUnchanged": true
+    },
+    {
+      "style": "on",
+      "scenario": "rejudge-missing-clone",
+      "success": false,
+      "error": null,
+      "effects": [],
+      "stopped": 1,
+      "apcardCleared": true,
+      "text": "",
+      "oldText": "八卦阵的判定牌",
+      "physicalUnchanged": true,
+      "resultUnchanged": true
+    },
+    {
+      "style": "on",
+      "scenario": "removed",
+      "success": true,
+      "error": null,
+      "effects": [],
+      "stopped": 1,
+      "apcardCleared": true,
+      "text": "八卦阵的判定牌",
+      "oldText": "八卦阵的判定牌",
+      "physicalUnchanged": true,
+      "resultUnchanged": true
+    },
+    {
+      "style": "on",
+      "scenario": "removed",
+      "success": false,
+      "error": null,
+      "effects": [],
+      "stopped": 1,
+      "apcardCleared": true,
+      "text": "八卦阵的判定牌",
+      "oldText": "八卦阵的判定牌",
+      "physicalUnchanged": true,
+      "resultUnchanged": true
+    },
+    {
+      "style": "on",
+      "scenario": "removed-clone",
+      "success": true,
+      "error": null,
+      "effects": [],
+      "stopped": 1,
+      "apcardCleared": true,
+      "text": "八卦阵的判定牌",
+      "oldText": "八卦阵的判定牌",
+      "physicalUnchanged": true,
+      "resultUnchanged": true
+    },
+    {
+      "style": "on",
+      "scenario": "removed-clone",
+      "success": false,
+      "error": null,
+      "effects": [],
+      "stopped": 1,
+      "apcardCleared": true,
+      "text": "八卦阵的判定牌",
+      "oldText": "八卦阵的判定牌",
+      "physicalUnchanged": true,
+      "resultUnchanged": true
+    },
+    {
+      "style": "off",
+      "scenario": "normal",
+      "success": true,
+      "error": null,
+      "effects": [
+        {
+          "target": "original",
+          "action": "play4"
+        }
+      ],
+      "stopped": 2,
+      "apcardCleared": true,
+      "text": "八卦阵判定生效",
+      "oldText": "八卦阵判定生效",
+      "physicalUnchanged": true,
+      "resultUnchanged": true
+    },
+    {
+      "style": "off",
+      "scenario": "normal",
+      "success": false,
+      "error": null,
+      "effects": [
+        {
+          "target": "original",
+          "action": "play5"
+        }
+      ],
+      "stopped": 2,
+      "apcardCleared": true,
+      "text": "八卦阵判定失效",
+      "oldText": "八卦阵判定失效",
+      "physicalUnchanged": true,
+      "resultUnchanged": true
+    },
+    {
+      "style": "off",
+      "scenario": "missing-clone",
+      "success": true,
+      "error": null,
+      "effects": [
+        {
+          "target": "original",
+          "action": "play4"
+        }
+      ],
+      "stopped": 2,
+      "apcardCleared": true,
+      "text": "八卦阵判定生效",
+      "oldText": "八卦阵判定生效",
+      "physicalUnchanged": true,
+      "resultUnchanged": true
+    },
+    {
+      "style": "off",
+      "scenario": "missing-clone",
+      "success": false,
+      "error": null,
+      "effects": [
+        {
+          "target": "original",
+          "action": "play5"
+        }
+      ],
+      "stopped": 2,
+      "apcardCleared": true,
+      "text": "八卦阵判定失效",
+      "oldText": "八卦阵判定失效",
+      "physicalUnchanged": true,
+      "resultUnchanged": true
+    },
+    {
+      "style": "off",
+      "scenario": "captured-node",
+      "success": true,
+      "error": null,
+      "effects": [
+        {
+          "target": "original",
+          "action": "play4"
+        }
+      ],
+      "stopped": 2,
+      "apcardCleared": true,
+      "text": "八卦阵判定生效",
+      "oldText": "八卦阵判定生效",
+      "physicalUnchanged": true,
+      "resultUnchanged": true
+    },
+    {
+      "style": "off",
+      "scenario": "captured-node",
+      "success": false,
+      "error": null,
+      "effects": [
+        {
+          "target": "original",
+          "action": "play5"
+        }
+      ],
+      "stopped": 2,
+      "apcardCleared": true,
+      "text": "八卦阵判定失效",
+      "oldText": "八卦阵判定失效",
+      "physicalUnchanged": true,
+      "resultUnchanged": true
+    },
+    {
+      "style": "off",
+      "scenario": "rejudge",
+      "success": true,
+      "error": null,
+      "effects": [
+        {
+          "target": "replacement",
+          "action": "play4"
+        }
+      ],
+      "stopped": 1,
+      "apcardCleared": true,
+      "text": "八卦阵判定生效",
+      "oldText": "八卦阵的判定牌",
+      "physicalUnchanged": true,
+      "resultUnchanged": true
+    },
+    {
+      "style": "off",
+      "scenario": "rejudge",
+      "success": false,
+      "error": null,
+      "effects": [
+        {
+          "target": "replacement",
+          "action": "play5"
+        }
+      ],
+      "stopped": 1,
+      "apcardCleared": true,
+      "text": "八卦阵判定失效",
+      "oldText": "八卦阵的判定牌",
+      "physicalUnchanged": true,
+      "resultUnchanged": true
+    },
+    {
+      "style": "off",
+      "scenario": "rejudge-missing-clone",
+      "success": true,
+      "error": null,
+      "effects": [],
+      "stopped": 1,
+      "apcardCleared": true,
+      "text": "",
+      "oldText": "八卦阵的判定牌",
+      "physicalUnchanged": true,
+      "resultUnchanged": true
+    },
+    {
+      "style": "off",
+      "scenario": "rejudge-missing-clone",
+      "success": false,
+      "error": null,
+      "effects": [],
+      "stopped": 1,
+      "apcardCleared": true,
+      "text": "",
+      "oldText": "八卦阵的判定牌",
+      "physicalUnchanged": true,
+      "resultUnchanged": true
+    },
+    {
+      "style": "off",
+      "scenario": "removed",
+      "success": true,
+      "error": null,
+      "effects": [],
+      "stopped": 1,
+      "apcardCleared": true,
+      "text": "八卦阵的判定牌",
+      "oldText": "八卦阵的判定牌",
+      "physicalUnchanged": true,
+      "resultUnchanged": true
+    },
+    {
+      "style": "off",
+      "scenario": "removed",
+      "success": false,
+      "error": null,
+      "effects": [],
+      "stopped": 1,
+      "apcardCleared": true,
+      "text": "八卦阵的判定牌",
+      "oldText": "八卦阵的判定牌",
+      "physicalUnchanged": true,
+      "resultUnchanged": true
+    },
+    {
+      "style": "off",
+      "scenario": "removed-clone",
+      "success": true,
+      "error": null,
+      "effects": [],
+      "stopped": 1,
+      "apcardCleared": true,
+      "text": "八卦阵的判定牌",
+      "oldText": "八卦阵的判定牌",
+      "physicalUnchanged": true,
+      "resultUnchanged": true
+    },
+    {
+      "style": "off",
+      "scenario": "removed-clone",
+      "success": false,
+      "error": null,
+      "effects": [],
+      "stopped": 1,
+      "apcardCleared": true,
+      "text": "八卦阵的判定牌",
+      "oldText": "八卦阵的判定牌",
+      "physicalUnchanged": true,
+      "resultUnchanged": true
+    },
+    {
+      "style": "codename",
+      "scenario": "normal",
+      "success": true,
+      "error": null,
+      "effects": [
+        {
+          "target": "original",
+          "action": "play4"
+        }
+      ],
+      "stopped": 2,
+      "apcardCleared": true,
+      "text": "八卦阵判定生效",
+      "oldText": "八卦阵判定生效",
+      "physicalUnchanged": true,
+      "resultUnchanged": true
+    },
+    {
+      "style": "codename",
+      "scenario": "normal",
+      "success": false,
+      "error": null,
+      "effects": [
+        {
+          "target": "original",
+          "action": "play5"
+        }
+      ],
+      "stopped": 2,
+      "apcardCleared": true,
+      "text": "八卦阵判定失效",
+      "oldText": "八卦阵判定失效",
+      "physicalUnchanged": true,
+      "resultUnchanged": true
+    },
+    {
+      "style": "codename",
+      "scenario": "missing-clone",
+      "success": true,
+      "error": null,
+      "effects": [
+        {
+          "target": "original",
+          "action": "play4"
+        }
+      ],
+      "stopped": 2,
+      "apcardCleared": true,
+      "text": "八卦阵判定生效",
+      "oldText": "八卦阵判定生效",
+      "physicalUnchanged": true,
+      "resultUnchanged": true
+    },
+    {
+      "style": "codename",
+      "scenario": "missing-clone",
+      "success": false,
+      "error": null,
+      "effects": [
+        {
+          "target": "original",
+          "action": "play5"
+        }
+      ],
+      "stopped": 2,
+      "apcardCleared": true,
+      "text": "八卦阵判定失效",
+      "oldText": "八卦阵判定失效",
+      "physicalUnchanged": true,
+      "resultUnchanged": true
+    },
+    {
+      "style": "codename",
+      "scenario": "captured-node",
+      "success": true,
+      "error": null,
+      "effects": [
+        {
+          "target": "original",
+          "action": "play4"
+        }
+      ],
+      "stopped": 2,
+      "apcardCleared": true,
+      "text": "八卦阵判定生效",
+      "oldText": "八卦阵判定生效",
+      "physicalUnchanged": true,
+      "resultUnchanged": true
+    },
+    {
+      "style": "codename",
+      "scenario": "captured-node",
+      "success": false,
+      "error": null,
+      "effects": [
+        {
+          "target": "original",
+          "action": "play5"
+        }
+      ],
+      "stopped": 2,
+      "apcardCleared": true,
+      "text": "八卦阵判定失效",
+      "oldText": "八卦阵判定失效",
+      "physicalUnchanged": true,
+      "resultUnchanged": true
+    },
+    {
+      "style": "codename",
+      "scenario": "rejudge",
+      "success": true,
+      "error": null,
+      "effects": [
+        {
+          "target": "replacement",
+          "action": "play4"
+        }
+      ],
+      "stopped": 1,
+      "apcardCleared": true,
+      "text": "八卦阵判定生效",
+      "oldText": "八卦阵的判定牌",
+      "physicalUnchanged": true,
+      "resultUnchanged": true
+    },
+    {
+      "style": "codename",
+      "scenario": "rejudge",
+      "success": false,
+      "error": null,
+      "effects": [
+        {
+          "target": "replacement",
+          "action": "play5"
+        }
+      ],
+      "stopped": 1,
+      "apcardCleared": true,
+      "text": "八卦阵判定失效",
+      "oldText": "八卦阵的判定牌",
+      "physicalUnchanged": true,
+      "resultUnchanged": true
+    },
+    {
+      "style": "codename",
+      "scenario": "rejudge-missing-clone",
+      "success": true,
+      "error": null,
+      "effects": [],
+      "stopped": 1,
+      "apcardCleared": true,
+      "text": "",
+      "oldText": "八卦阵的判定牌",
+      "physicalUnchanged": true,
+      "resultUnchanged": true
+    },
+    {
+      "style": "codename",
+      "scenario": "rejudge-missing-clone",
+      "success": false,
+      "error": null,
+      "effects": [],
+      "stopped": 1,
+      "apcardCleared": true,
+      "text": "",
+      "oldText": "八卦阵的判定牌",
+      "physicalUnchanged": true,
+      "resultUnchanged": true
+    },
+    {
+      "style": "codename",
+      "scenario": "removed",
+      "success": true,
+      "error": null,
+      "effects": [],
+      "stopped": 1,
+      "apcardCleared": true,
+      "text": "八卦阵的判定牌",
+      "oldText": "八卦阵的判定牌",
+      "physicalUnchanged": true,
+      "resultUnchanged": true
+    },
+    {
+      "style": "codename",
+      "scenario": "removed",
+      "success": false,
+      "error": null,
+      "effects": [],
+      "stopped": 1,
+      "apcardCleared": true,
+      "text": "八卦阵的判定牌",
+      "oldText": "八卦阵的判定牌",
+      "physicalUnchanged": true,
+      "resultUnchanged": true
+    },
+    {
+      "style": "codename",
+      "scenario": "removed-clone",
+      "success": true,
+      "error": null,
+      "effects": [],
+      "stopped": 1,
+      "apcardCleared": true,
+      "text": "八卦阵的判定牌",
+      "oldText": "八卦阵的判定牌",
+      "physicalUnchanged": true,
+      "resultUnchanged": true
+    },
+    {
+      "style": "codename",
+      "scenario": "removed-clone",
+      "success": false,
+      "error": null,
+      "effects": [],
+      "stopped": 1,
+      "apcardCleared": true,
+      "text": "八卦阵的判定牌",
+      "oldText": "八卦阵的判定牌",
+      "physicalUnchanged": true,
+      "resultUnchanged": true
+    }
+  ],
+  "errors": [],
+  "dialogs": [],
+  "failedResponses": [
+    {
+      "status": 404,
+      "path": "/theme/style/card"
+    },
+    {
+      "status": 404,
+      "path": "/extension/十周年UI/assets/animation/effect_baguazhen.atlas"
+    },
+    {
+      "status": 404,
+      "path": "/extension/十周年UI/assets/animation/effect_baguazhen.skel"
+    },
+    {
+      "status": 404,
+      "path": "/extension/十周年UI/assets/animation/effect_baiyinshizi.atlas"
+    },
+    {
+      "status": 404,
+      "path": "/extension/十周年UI/assets/animation/effect_baiyinshizi.skel"
+    }
+  ],
+  "native": [
+    {
+      "missingClone": false,
+      "success": true,
+      "callback": true,
+      "hasClone": true,
+      "result": true,
+      "resultCardUnchanged": true,
+      "text": "_judge_result_node_probe判定生效",
+      "apcardCleared": true
+    },
+    {
+      "missingClone": false,
+      "success": false,
+      "callback": true,
+      "hasClone": true,
+      "result": false,
+      "resultCardUnchanged": true,
+      "text": "_judge_result_node_probe判定失效",
+      "apcardCleared": true
+    },
+    {
+      "missingClone": true,
+      "success": true,
+      "callback": true,
+      "hasClone": false,
+      "result": true,
+      "resultCardUnchanged": true,
+      "text": "_judge_result_node_probe判定生效",
+      "apcardCleared": true
+    },
+    {
+      "missingClone": true,
+      "success": false,
+      "callback": true,
+      "hasClone": false,
+      "result": false,
+      "resultCardUnchanged": true,
+      "text": "_judge_result_node_probe判定失效",
+      "apcardCleared": true
+    }
+  ]
+}

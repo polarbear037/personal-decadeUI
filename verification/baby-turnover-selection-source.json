@@ -1,0 +1,145 @@
+{
+  "apkSha256": "3a5e54b487e3a00113488f1125eb5357f11093a0c08f2e2fd78180130268dc01",
+  "sourceSha256": "07fe67ac93def32151666e5e78838ed93772f4aff3a97b43236474f01b755c77",
+  "classes": [
+    {
+      "name": "CharacterCardTurnOver",
+      "offset": 13217816,
+      "sha256": "b4c56ad660284f5ac9beb24111c2f48bfa61b68b9ad66c7cba5c7417aab310d9"
+    },
+    {
+      "name": "SeatTopContainer",
+      "offset": 16450470,
+      "sha256": "548ee173b46a939273ea227090da2ee78ed8200f626774ce9d6b949dba440ce3"
+    },
+    {
+      "name": "NormalCardUi",
+      "offset": 12248564,
+      "sha256": "84b9fd34bd0b0d87fa3beb51d206d315c975ef839e5cead07f1576e7d163fc96"
+    },
+    {
+      "name": "TableSeatUI",
+      "offset": 10937841,
+      "sha256": "80e81acd5919b4a8ce519228393b1a7845dedf9faf11f397a0ee842f0e23e68f"
+    }
+  ],
+  "downloads": [
+    {
+      "url": "https://hlsgs.sanguosha.com/app/update/assetsid.txt",
+      "sha256": "dfc6a0b71c7ec98b01d8901e398d2cc7351034d1c23e638c3cf7b360710e4ff8",
+      "bytes": 32
+    },
+    {
+      "url": "https://hlsgs.sanguosha.com/app/res/assets/game/seat.atlas",
+      "sha256": "7873124421eb3441ee6f08cf90a1a8575f9c3f83b6df860e27bff76ddd25f849",
+      "bytes": 113675
+    },
+    {
+      "url": "https://hlsgs.sanguosha.com/app/res/assets/game/seat.png",
+      "sha256": "39c993f5ef5235885ba03f09385160104da0d3b4d0d808be566be9d700c9f591",
+      "bytes": 1438842
+    },
+    {
+      "url": "https://hlsgs.sanguosha.com/app/res/assets/cards/normal/card.atlas",
+      "sha256": "42fbfc500e82bafcfbf67b0b47cbaa3f66d5312bdcafe7fce1f0f2947747386b",
+      "bytes": 85371
+    },
+    {
+      "url": "https://hlsgs.sanguosha.com/app/res/assets/cards/normal/card.png",
+      "sha256": "6e17f3f97a9f77c52f6e36d9a3f986d464143f6cbd34d1d6b42e063c21cfda07",
+      "bytes": 3195784
+    }
+  ],
+  "assets": [
+    {
+      "path": "image/ui/baby/TurnOverMask.png",
+      "frame": {
+        "h": 222,
+        "idx": 0,
+        "w": 162,
+        "x": 171,
+        "y": 1056
+      },
+      "sha256": "2a310e819de42268f9237cf51b064d6089b31594647e2c0987aafbf90ab16761"
+    },
+    {
+      "path": "image/ui/baby/normalcard_selected_1.png",
+      "frame": {
+        "h": 210,
+        "idx": 0,
+        "w": 159,
+        "x": 1044,
+        "y": 1750
+      },
+      "sha256": "f16dda664dc99731ceee5153be779a83d7e77de219bc03f1649d59440d098404"
+    },
+    {
+      "path": "image/ui/baby/normalcard_selected_2.png",
+      "frame": {
+        "h": 210,
+        "idx": 0,
+        "w": 159,
+        "x": 884,
+        "y": 1750
+      },
+      "sha256": "04090d771c8cc40a8d0a0c065fd0a5a110c02b6c87cdc146b6390318fd047972"
+    },
+    {
+      "path": "image/ui/baby/normalcard_selected_3.png",
+      "frame": {
+        "h": 210,
+        "idx": 0,
+        "w": 159,
+        "x": 724,
+        "y": 1750
+      },
+      "sha256": "700cd569616cda2742203dd6710e538cd91690859d8d7131c9b8a79c1cee5adf"
+    }
+  ],
+  "reaEvidence": [
+    "ev_1e1909e189257196eafb8c34b949bf8d8c746d3e4e33da375accc736f7d5355b",
+    "ev_285b2c061d347535df1fec75562c6434a8fdde2820f7829fcb1f1fe10d1a322b"
+  ],
+  "observedAt": "2026-12-12T13:25:21.302201+00:00",
+  "boundary": "APK loader identity verified. Classes sliced from freshly downloaded and decoded official server bundle, not APK-embedded code. REA parsed all four selected classes with zero parse failures; semantic graph partial. No official Android execution.",
+  "layout": {
+    "seat": [
+      263,
+      343
+    ],
+    "mask": [
+      32,
+      9,
+      230,
+      330
+    ],
+    "alpha": 1,
+    "card": [
+      100,
+      141
+    ],
+    "selectionExpansion": 30,
+    "frameMs": 120,
+    "cycleMs": 360
+  },
+  "integration": "十周年UI owns turned-over DOM and player5.css; card-baby.css/equip-baby.css select three local official frames for all playing cards. 武将选择光效不改。雷的欢杀 keeps its existing frame and remembers the last hovered selectable card; filtering still falls back to the first legal card.",
+  "notes": "Independent equip bars stretch the same three textures to their existing slot bounds as local adaptation. No rules, selection arrays, confirm/cancel or replay behavior changed.",
+  "sourceUrl": "https://hlsgs.sanguosha.com/app/sgsGame2.sgs",
+  "encryptedSha256": "69bfa83774b68a4fa4eb7577a87a226fc243af2c38688976d37261acf9113049",
+  "officialCode": {
+    "CharacterCardTurnOver": "class CharacterCardTurnOver extends SeatState{constructor(e){super(e,-1),this.stateId=SeatState.DATA_IS_CHARCARD_TURN_OVER,this.needShow=!0,this.needLayout=!1,this.iconName=\"TurnOverMask\"}PlayPromptEffect(){SgsSoundManager.PlayEffectSound(\"res/assets/runtime/voice/effect/charactercardturnover.mp3\")}}",
+    "SeatTopContainer": [
+      "UpdateState(e){e.ID==SeatState.DATA_IS_CHARCARD_TURN_OVER?e.Opened?(this.tunOverMask||(this.tunOverMask=this.",
+      "layout(e=1){if(this.lightOffMask&&this.lightOffMask.posInteger(0,0),this.tunOverMask&&this.tunOverMask.drawed&&this.tunOverMask.posInteger(32,9),this.duanChangMask&&this.duanChangMask.drawed&&(this.duanChangMask.State.Seat==GameContext.SelfSeat?this.duanChangM"
+    ],
+    "NormalCardUi": [
+      "UpdateSelectedBorder(){this.selected||this.overState||this.IsAiHelp||this.IsGuideAiHelp?(this.selectedBorder||(this.selectedBorder=new SgsTexture(RES.GetRes(\"normalcard_selected_1\")),this.isFlat?this.textureContainer.addTexture(this.selectedBorder):this.addTexture(this.selectedBorder)),this.IsGuideAiHelp&&(this.guideTipBorder||(this.guideTipBorder=new SgsTexture(RES.GetRes(\"card_guide_tip\")),this.isFlat?this.textureContainer.addTexture(this.guideTipBorder):this.addTexture(this.guideTipBorder))),this.playSelectLoopEffect(),Laya.timer.loop(120,this,this.playSelectLoopEffect),this.layout()):(Laya.timer.clear(this,this.playSelectLoopEffect),this.selectedBorder&&(this.isFlat?this.textureContainer.removeTexture(this.selectedBorder):this.removeTexture(this.selectedBorder),this.selectedBorder=null),this.guideTipBorder&&(this.isFlat?this.textureContainer.removeTexture(this.guideTipBorder):this.removeTexture(this.guideTipBorder),this.guideTipBorder=null))}playSelectLoopEffect(){this.selectedBorder?(this.currentFram++,this.currentFram>3&&(this.currentFram=1),this.selectedBorder.texture=RES.GetRes(\"normalcard_selected_\"+this.currentFram)):(this.currentFram=1,Laya.timer.clear(this,this.playSelectLoopEffect))}",
+      "this.selectedBorder.x=-30,this.selectedBorder.y=-30,this.selectedBorder.width=this.width+60,this.selectedBorder.height=this.height+60),this.guideTipBorder&&(this.guideTipBorder.sca"
+    ]
+  },
+  "verification": {
+    "browser": "node verification/baby-turnover-selection-browser.cjs",
+    "shunchai": "node ../雷的欢杀/verification/card-windows-live.cjs",
+    "scope": "native noname DOM + all six styles; both player masks at 180/240 seat heights; playing-card frames sampled for >360ms on hand/dialog/equip/independent slot; unselect and face-up cleanup. Independent slot uses stretched textures as local adaptation. Not official Android or user current Electron full-game validation."
+  }
+}

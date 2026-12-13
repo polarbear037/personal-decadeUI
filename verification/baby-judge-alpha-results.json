@@ -1,0 +1,35 @@
+[
+  {
+    "name": "bing",
+    "frames": 28,
+    "durationMs": 2000.0,
+    "minimumVisibleWidthScale": 1.4166666666666665,
+    "centerPixelsChecked": 100800,
+    "transparentOuterEdges": true,
+    "solidArtworkPreserved": true,
+    "blackMatteRemoved": true,
+    "sha256": "2840e556314543df75728417f7f5a72ba7824e3ebd7127eb7ea4c8eccf6cc2e3"
+  },
+  {
+    "name": "le",
+    "frames": 28,
+    "durationMs": 2000.0,
+    "minimumVisibleWidthScale": 1.4166666666666665,
+    "centerPixelsChecked": 100800,
+    "transparentOuterEdges": true,
+    "solidArtworkPreserved": true,
+    "blackMatteRemoved": true,
+    "sha256": "feff24dee9737ef9e46c9f07915c278b54b225525cf2e2d8079121a7be8a10fb"
+  },
+  {
+    "name": "dian",
+    "frames": 28,
+    "durationMs": 2000.0,
+    "minimumVisibleWidthScale": 1.4166666666666665,
+    "centerPixelsChecked": 100800,
+    "transparentOuterEdges": true,
+    "solidArtworkPreserved": true,
+    "blackMatteRemoved": true,
+    "sha256": "0384ab23d6e94c8ce76f022ff53eaaff0e612f962e108502245e67524bf72dac"
+  }
+]

@@ -4,18 +4,6 @@
 
 @import "dialog-xinsha-frame.css";
 
-/* 选项窗口复用完整镜像底图，避免两个半透明伪元素在小数缩放处露缝。 */
-body[data-style="onlineUI"] #window > .lei-ol-option-layer > .lei-ol-option-panel::before {
-	left: calc(50% - 873px);
-	right: auto;
-	width: 1746px;
-	background-image: url("../../image/ui/dialog/dialog_ol.png");
-}
-
-body[data-style="onlineUI"] #window > .lei-ol-option-layer > .lei-ol-option-panel::after {
-	content: none;
-}
-
 /** 基本对话框 */
 
 #arena.decadeUI>.dialog {
@@ -137,9 +125,9 @@ body[data-style="onlineUI"] #window > .lei-ol-option-layer > .lei-ol-option-pane
 #arena.decadeUI[data-loading-style="othersOn"]>.dialog.scroll1:not(.dclieqiong),
 #arena.decadeUI[data-loading-style="othersOn"]>.dialog.scroll2:not(.dclieqiong),
 #arena.decadeUI[data-loading-style="othersOn"]>.dialog.addNewRow:not(.dclieqiong) {
-	width: 900px !important;
+	width: var(--game-dialog-width, 100%) !important;
 	height: 200px;
-	left: calc(50% - 450px) !important;
+	left: var(--game-dialog-left, 0px) !important;
 	white-space: normal;
 	background-image: url("../../image/ui/dialog/dialog3.png") !important;
 	background-size: 102% 100% !important;
@@ -152,9 +140,9 @@ body[data-style="onlineUI"] #window > .lei-ol-option-layer > .lei-ol-option-pane
 #arena.decadeUI[data-loading-style="othersOff"]>.dialog.scroll1:not(.dclieqiong),
 #arena.decadeUI[data-loading-style="othersOff"]>.dialog.scroll2:not(.dclieqiong),
 #arena.decadeUI[data-loading-style="othersOff"]>.dialog.addNewRow:not(.dclieqiong) {
-	width: 900px !important;
+	width: var(--game-dialog-width, 100%) !important;
 	height: 200px;
-	left: calc(50% - 450px) !important;
+	left: var(--game-dialog-left, 0px) !important;
 	white-space: normal;
 	background-image: url("../../image/ui/dialog/dialog4.png") !important;
 	background-size: 100% 100% !important;
@@ -167,9 +155,9 @@ body[data-style="onlineUI"] #window > .lei-ol-option-layer > .lei-ol-option-pane
 #arena.decadeUI[data-loading-style="onlineUI"]>.dialog.scroll1:not(.dclieqiong),
 #arena.decadeUI[data-loading-style="onlineUI"]>.dialog.scroll2:not(.dclieqiong),
 #arena.decadeUI[data-loading-style="onlineUI"]>.dialog.addNewRow:not(.dclieqiong) {
-	width: 900px !important;
+	width: var(--game-dialog-width, 100%) !important;
 	height: 200px;
-	left: calc(50% - 450px) !important;
+	left: var(--game-dialog-left, 0px) !important;
 	white-space: normal;
 	background-image: url("../../image/ui/dialog/dialog5.png") !important;
 	background-size: 100% 100% !important;

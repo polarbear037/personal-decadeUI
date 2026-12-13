@@ -17,6 +17,8 @@ function loadLateEquipStyle() {
 }
 
 function setupChooseAllForEquips() {
+	// 欢乐直接在牌桌工具栏操作实际选牌，不再创建第二个原生全选控件。
+	if (lib.config.extension_十周年UI_newDecadeStyle === "babysha") return;
 	wrapAround(ui.create, "cardChooseAll", () => {
 		const event = get.event();
 		if (!event.isMine() || !event.allowChooseAll || event.complexCard || event.complexSelect || !lib.config.choose_all_button) return null;

@@ -6,6 +6,7 @@ import { applyXinshaFactionDialog } from "../../ui/xinsha-faction-dialog.js";
 import { applyFactionDialogInteraction as applyFactionDialogInteraction } from "../../ui/faction-dialog-interaction.js";
 import { applyHuarenDialogInteraction as applyHuarenDialogInteraction } from "../../ui/huaren-dialog-interaction.js";
 import { refreshEquipLayout as refreshEquipLayout } from "../../ui/equip-layout.js";
+import { observeBabyWindows } from "../../ui/dialog-baby-portrait.js";
 function i(item, type, position, noclick) {
 	const button = ui.create.div();
 	return (
@@ -101,6 +102,7 @@ function p(item, type, position, noclick, node) {
 function h() {
 	uiUpdatez();
 	const result = getBaseUiCreateArena()?.apply(this, arguments);
+	observeBabyWindows(ui.arena, () => _status.event);
 	return (ui.arena.classList.remove("slim_player"), ui.arena.classList.remove("uslim_player"), ui.arena.classList.remove("mslim_player"), ui.arena.classList.remove("lslim_player"), ui.arena.classList.remove("oldlayout"), ui.arena.classList.remove("mobile"), ui.arena.classList.add("decadeUI"), (ui.control.id = "dui-controls"), lib.config.phonelayout ? ui.arena.setAttribute("data-phonelayout", "on") : ui.arena.setAttribute("data-phonelayout", "off"), decadeUI.config.update(), result);
 }
 function f() {

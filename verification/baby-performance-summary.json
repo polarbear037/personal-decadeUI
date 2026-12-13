@@ -1,0 +1,104 @@
+{
+  "scope": "十周年UI / babysha",
+  "hasRemoved": 12,
+  "controlledComparison": {
+    "commandBefore": "node verification/baby-performance-browser.cjs --baseline",
+    "commandAfter": "node verification/baby-performance-browser.cjs",
+    "before": {
+      "duration": 24.40000000037253,
+      "childChanges": 400,
+      "same": false,
+      "count": 2,
+      "recalcs": [
+        48,
+        46,
+        46,
+        46,
+        46,
+        46,
+        46,
+        46,
+        46,
+        46,
+        46,
+        46,
+        46,
+        46,
+        46,
+        46,
+        46,
+        46,
+        46,
+        46,
+        46,
+        46,
+        46,
+        46,
+        46,
+        46,
+        46,
+        46,
+        46,
+        46,
+        46,
+        46,
+        46,
+        46,
+        46,
+        46,
+        46,
+        46,
+        46,
+        46,
+        2,
+        2
+      ]
+    },
+    "after": {
+      "duration": 1.5,
+      "childChanges": 0,
+      "same": true,
+      "count": 2,
+      "recalcs": [
+        1
+      ]
+    }
+  },
+  "passedCommands": [
+    "node verification/baby-performance-browser.cjs --baseline",
+    "node verification/baby-performance-browser.cjs",
+    "node verification/baby-equip-browser.cjs",
+    "node verification/baby-action-buttons-browser.cjs",
+    "node verification/dialog-baby-title-browser.cjs",
+    "node verification/dialog-baby-portrait-browser.cjs",
+    "node verification/baby-prompt-engine.cjs",
+    "node verification/baby-performance-apply-current.cjs"
+  ],
+  "syntax": {
+    "command": "node --check <file>",
+    "files": [
+      "ui/skill/skins/baby.js",
+      "ui/lbtn/skins/baby.js",
+      "src/ui/equip-layout.js",
+      "src/ui/equip-baby.js",
+      "src/ui/baby-layout-state.js",
+      "src/ui/dialog-baby-portrait.js",
+      "src/overrides/ui/update.js",
+      "verification/baby-performance-browser.cjs",
+      "verification/baby-performance-current.cjs",
+      "verification/baby-performance-apply-current.cjs"
+    ]
+  },
+  "currentWindow": {
+    "applyReport": "baby-performance-apply-current-results.json",
+    "passiveProfiles": [
+      "baby-performance-current-before.json",
+      "baby-performance-current-after.json"
+    ],
+    "comparisonLimit": "采样包含不同活动与加载，不能用于计算完整牌局提速比例。"
+  },
+  "limitations": [
+    "未完成完整长局与真实联机验收。",
+    "只修改十周年UI；皮肤切换与雷霆的常驻逐帧检查仅作只读定位，未跨项目修改。"
+  ]
+}

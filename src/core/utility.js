@@ -4,6 +4,7 @@ import { getPlayerIdentity as getPlayerIdentity } from "../utils/identity.js";
 import { BoundsCache as BoundsCache, createBoundsCaches as createBoundsCaches } from "../utils/bounds.js";
 import { element as element } from "../utils/element.js";
 import { layoutHandDraws as layoutHandDraws, layoutDrawCards as layoutDrawCards } from "../ui/layout-utils.js";
+import { prepareBabyHandDraws } from "../ui/hand-gain-baby.js";
 import { cardTempSuitNum as cardTempSuitNum, tryAddPlayerCardUseTag as tryAddPlayerCardUseTag, playTrickJudgeResult as playTrickJudgeResult } from "../ui/card-utils.js";
 import { showHandTip as showHandTip } from "../ui/handtip.js";
 const h = decadeUI => {
@@ -43,7 +44,14 @@ const h = decadeUI => {
 						})));
 			}),
 			(decadeUI.layoutHand = () => decadeUI.layout.updateHand()),
-			(decadeUI.layoutHandDraws = (cards, options) => layoutHandDraws(cards, decadeUI.boundsCaches, options ?? ("onlineUI" === lib.config.extension_十周年UI_newDecadeStyle ? { fromArenaCenter: !0 } : void 0))),
+			(decadeUI.layoutHandDraws = (cards, options) => {
+				const style = lib.config.extension_十周年UI_newDecadeStyle;
+				if (style === "babysha") {
+					const gain = _status.event?.name === "gain" && _status.event.cards === cards ? _status.event : null;
+					return prepareBabyHandDraws(cards, gain, (group, settings) => layoutHandDraws(group, decadeUI.boundsCaches, settings), options);
+				}
+				return layoutHandDraws(cards, decadeUI.boundsCaches, options ?? (style === "onlineUI" ? { fromArenaCenter: true } : undefined));
+			}),
 			(decadeUI.layoutDrawCards = (cards, player, center, options) => layoutDrawCards(cards, player, center, decadeUI.boundsCaches, options)),
 			(decadeUI.layoutDiscard = () => decadeUI.layout.updateDiscard()),
 			(decadeUI.cardTempSuitNum = (card, suit, number) => cardTempSuitNum(card, suit, number, decadeUI.element)),

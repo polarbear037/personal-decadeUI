@@ -53,16 +53,17 @@
   ],
   "skill": {
     "text": "武圣",
-    "layer": 6,
+    "layer": 5,
     "inlineLayer": ""
   },
   "layers": {
-    "skill": 6,
+    "skill": 5,
     "trigger": 5,
     "full": 7,
     "order": {
-      "popup": 2,
-      "trigger": 3,
+      "popup": 3,
+      "flight": 1,
+      "trigger": 4,
       "full": 0
     }
   },
@@ -127,7 +128,7 @@
       ],
       "skill": {
         "text": "武圣",
-        "layer": 6,
+        "layer": 5,
         "inlineLayer": ""
       },
       "visible": true,
@@ -179,7 +180,7 @@
       ],
       "skill": {
         "text": "武圣",
-        "layer": 6,
+        "layer": 5,
         "inlineLayer": ""
       },
       "visible": true,
@@ -231,7 +232,7 @@
       ],
       "skill": {
         "text": "武圣",
-        "layer": 6,
+        "layer": 5,
         "inlineLayer": ""
       },
       "visible": true,
@@ -283,7 +284,7 @@
       ],
       "skill": {
         "text": "武圣",
-        "layer": 6,
+        "layer": 5,
         "inlineLayer": ""
       },
       "visible": true,
@@ -335,7 +336,7 @@
       ],
       "skill": {
         "text": "武圣",
-        "layer": 6,
+        "layer": 5,
         "inlineLayer": ""
       },
       "visible": true,
@@ -387,7 +388,7 @@
       ],
       "skill": {
         "text": "武圣",
-        "layer": 6,
+        "layer": 5,
         "inlineLayer": ""
       },
       "visible": true,
@@ -439,7 +440,7 @@
       ],
       "skill": {
         "text": "武圣",
-        "layer": 6,
+        "layer": 5,
         "inlineLayer": ""
       },
       "visible": true,
@@ -491,7 +492,7 @@
       ],
       "skill": {
         "text": "武圣",
-        "layer": 6,
+        "layer": 5,
         "inlineLayer": ""
       },
       "visible": true,
@@ -543,7 +544,7 @@
       ],
       "skill": {
         "text": "武圣",
-        "layer": 6,
+        "layer": 5,
         "inlineLayer": ""
       },
       "visible": true,
@@ -595,7 +596,7 @@
       ],
       "skill": {
         "text": "武圣",
-        "layer": 6,
+        "layer": 5,
         "inlineLayer": ""
       },
       "visible": true,
@@ -647,7 +648,7 @@
       ],
       "skill": {
         "text": "武圣",
-        "layer": 6,
+        "layer": 5,
         "inlineLayer": ""
       },
       "visible": true,
@@ -699,7 +700,7 @@
       ],
       "skill": {
         "text": "武圣",
-        "layer": 6,
+        "layer": 5,
         "inlineLayer": ""
       },
       "visible": true,
@@ -751,7 +752,7 @@
       ],
       "skill": {
         "text": "武圣",
-        "layer": 6,
+        "layer": 5,
         "inlineLayer": ""
       },
       "visible": true,
@@ -803,7 +804,7 @@
       ],
       "skill": {
         "text": "武圣",
-        "layer": 6,
+        "layer": 5,
         "inlineLayer": ""
       },
       "visible": true,
@@ -855,7 +856,7 @@
       ],
       "skill": {
         "text": "武圣",
-        "layer": 6,
+        "layer": 5,
         "inlineLayer": ""
       },
       "visible": true,
@@ -907,7 +908,7 @@
       ],
       "skill": {
         "text": "武圣",
-        "layer": 6,
+        "layer": 5,
         "inlineLayer": ""
       },
       "visible": true,
@@ -959,7 +960,7 @@
       ],
       "skill": {
         "text": "武圣",
-        "layer": 6,
+        "layer": 5,
         "inlineLayer": ""
       },
       "visible": true,
@@ -1011,7 +1012,7 @@
       ],
       "skill": {
         "text": "武圣",
-        "layer": 6,
+        "layer": 5,
         "inlineLayer": ""
       },
       "visible": true,
@@ -1063,7 +1064,7 @@
       ],
       "skill": {
         "text": "武圣",
-        "layer": 6,
+        "layer": 5,
         "inlineLayer": ""
       },
       "visible": true,
@@ -1115,7 +1116,7 @@
       ],
       "skill": {
         "text": "武圣",
-        "layer": 6,
+        "layer": 5,
         "inlineLayer": ""
       },
       "visible": true,
@@ -1167,11 +1168,11 @@
       ],
       "skill": {
         "text": "武圣",
-        "layer": 6,
+        "layer": 5,
         "inlineLayer": ""
       },
       "visible": true,
-      "animationFile": "animation.css",
+      "animationFile": "animation-baby.css",
       "records": 10,
       "broadcasts": 10,
       "numericText": "武圣"
@@ -1219,11 +1220,11 @@
       ],
       "skill": {
         "text": "武圣",
-        "layer": 6,
+        "layer": 5,
         "inlineLayer": ""
       },
       "visible": true,
-      "animationFile": "animation.css",
+      "animationFile": "animation-baby.css",
       "records": 10,
       "broadcasts": 10,
       "numericText": "武圣"
@@ -1271,11 +1272,11 @@
       ],
       "skill": {
         "text": "武圣",
-        "layer": 6,
+        "layer": 5,
         "inlineLayer": ""
       },
       "visible": true,
-      "animationFile": "animation.css",
+      "animationFile": "animation-baby.css",
       "records": 10,
       "broadcasts": 10,
       "numericText": "武圣"
@@ -1323,11 +1324,11 @@
       ],
       "skill": {
         "text": "武圣",
-        "layer": 6,
+        "layer": 5,
         "inlineLayer": ""
       },
       "visible": true,
-      "animationFile": "animation.css",
+      "animationFile": "animation-baby.css",
       "records": 10,
       "broadcasts": 10,
       "numericText": "武圣"
@@ -1375,11 +1376,11 @@
       ],
       "skill": {
         "text": "武圣",
-        "layer": 6,
+        "layer": 5,
         "inlineLayer": ""
       },
       "visible": true,
-      "animationFile": "animation.css",
+      "animationFile": "animation-baby.css",
       "records": 10,
       "broadcasts": 10,
       "numericText": "武圣"
@@ -1427,7 +1428,7 @@
       ],
       "skill": {
         "text": "武圣",
-        "layer": 6,
+        "layer": 5,
         "inlineLayer": ""
       },
       "visible": true,
@@ -1479,7 +1480,7 @@
       ],
       "skill": {
         "text": "武圣",
-        "layer": 6,
+        "layer": 5,
         "inlineLayer": ""
       },
       "visible": true,
@@ -1531,7 +1532,7 @@
       ],
       "skill": {
         "text": "武圣",
-        "layer": 6,
+        "layer": 5,
         "inlineLayer": ""
       },
       "visible": true,
@@ -1583,7 +1584,7 @@
       ],
       "skill": {
         "text": "武圣",
-        "layer": 6,
+        "layer": 5,
         "inlineLayer": ""
       },
       "visible": true,
@@ -1635,7 +1636,7 @@
       ],
       "skill": {
         "text": "武圣",
-        "layer": 6,
+        "layer": 5,
         "inlineLayer": ""
       },
       "visible": true,

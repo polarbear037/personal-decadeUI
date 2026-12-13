@@ -1,6 +1,7 @@
 import { getXinshaPlayerCardPrompt } from "./xinshaPlayerCardPrompt.js";
 import { getPrintedSkillDescription, getPrintedSkillPromptHeight } from "./printed-skill-prompt.js";
 import { lib, get } from "noname";
+import { prepareBabyPortrait } from "./dialog-baby-portrait.js";
 
 let activeLayoutObserver;
 const DIALOG_OL_LAYOUT_CLASS = "dialog-ol-layout";
@@ -340,6 +341,8 @@ function measureDialogOlLayout(dialog, content, arena) {
 	if (scaleY > 0 && viewportRect?.height > 0) {
 		dialog.style.setProperty("--dialog-ol-top-limit", `${(viewportRect.top - arenaRect.top) / scaleY}px`);
 	}
+	// 欢乐收起时只排版标题，保留展开尺寸供下一次点击立即使用。
+	if (dialog.classList.contains("dialog-baby-collapsed")) return;
 	const contentHeight = content.scrollHeight || content.offsetHeight;
 	if (!contentHeight) return;
 	dialog.style.setProperty("--dialog-ol-frame-padding", hasDialogOlFramePadding(dialog, content) ? "var(--dialog-ol-edge-bottom)" : "0px");
@@ -425,7 +428,9 @@ export function prepareDialogOlOpen(dialog, arena, skillTitle, sourceEvent) {
 		clearSkillPrompt(dialog);
 		dialogSkillTitles.set(dialog, skillTitle);
 	}
-	if (!syncDialogOlLayoutMarker(dialog, arena, true)) return false;
+	const framed = syncDialogOlLayoutMarker(dialog, arena, true);
+	if (arena?.dataset.loadingStyle === "dialog_欢杀") prepareBabyPortrait(dialog, arena, sourceEvent);
+	if (!framed) return false;
 	if (dialog.timeout && (dialog.classList.contains("removing") || dialog._onEndDelete)) {
 		clearTimeout(dialog.timeout);
 		delete dialog.timeout;

@@ -1,0 +1,370 @@
+[
+  {
+    "style": "babysha",
+    "masks": [
+      {
+        "height": 180,
+        "masks": [
+          {
+            "left": 0.12158949394316766,
+            "top": 0.02621527777777778,
+            "width": 0.8744480923808445,
+            "height": 0.9620659722222222,
+            "url": "url(\"http://127.0.0.1:9253/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/baby/TurnOverMask.png\")",
+            "opacity": "1"
+          },
+          {
+            "left": 0.12158949394316766,
+            "top": 0.02621527777777778,
+            "width": 0.8744480923808445,
+            "height": 0.9620659722222222,
+            "url": "url(\"http://127.0.0.1:9253/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/baby/TurnOverMask.png\")",
+            "opacity": "1"
+          }
+        ]
+      },
+      {
+        "height": 240,
+        "masks": [
+          {
+            "left": 0.1216298752290376,
+            "top": 0.026225998528132736,
+            "width": 0.8744437658145013,
+            "height": 0.9620659664146651,
+            "url": "url(\"http://127.0.0.1:9253/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/baby/TurnOverMask.png\")",
+            "opacity": "1"
+          },
+          {
+            "left": 0.1216298752290376,
+            "top": 0.026225998528132736,
+            "width": 0.8744437658145013,
+            "height": 0.9620659664146651,
+            "url": "url(\"http://127.0.0.1:9253/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/baby/TurnOverMask.png\")",
+            "opacity": "1"
+          }
+        ]
+      }
+    ],
+    "animation": [
+      {
+        "id": "selection-probe",
+        "samples": [
+          {
+            "image": "url(\"http://127.0.0.1:9253/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/baby/normalcard_selected_1.png\")",
+            "opacity": "1",
+            "border": "0px",
+            "animation": "baby-card-selected"
+          },
+          {
+            "image": "url(\"http://127.0.0.1:9253/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/baby/normalcard_selected_2.png\")",
+            "opacity": "1",
+            "border": "0px",
+            "animation": "baby-card-selected"
+          },
+          {
+            "image": "url(\"http://127.0.0.1:9253/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/baby/normalcard_selected_2.png\")",
+            "opacity": "1",
+            "border": "0px",
+            "animation": "baby-card-selected"
+          },
+          {
+            "image": "url(\"http://127.0.0.1:9253/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/baby/normalcard_selected_3.png\")",
+            "opacity": "1",
+            "border": "0px",
+            "animation": "baby-card-selected"
+          },
+          {
+            "image": "url(\"http://127.0.0.1:9253/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/baby/normalcard_selected_3.png\")",
+            "opacity": "1",
+            "border": "0px",
+            "animation": "baby-card-selected"
+          },
+          {
+            "image": "url(\"http://127.0.0.1:9253/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/baby/normalcard_selected_1.png\")",
+            "opacity": "1",
+            "border": "0px",
+            "animation": "baby-card-selected"
+          },
+          {
+            "image": "url(\"http://127.0.0.1:9253/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/baby/normalcard_selected_1.png\")",
+            "opacity": "1",
+            "border": "0px",
+            "animation": "baby-card-selected"
+          },
+          {
+            "image": "url(\"http://127.0.0.1:9253/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/baby/normalcard_selected_2.png\")",
+            "opacity": "1",
+            "border": "0px",
+            "animation": "baby-card-selected"
+          },
+          {
+            "image": "url(\"http://127.0.0.1:9253/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/baby/normalcard_selected_2.png\")",
+            "opacity": "1",
+            "border": "0px",
+            "animation": "baby-card-selected"
+          },
+          {
+            "image": "url(\"http://127.0.0.1:9253/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/baby/normalcard_selected_3.png\")",
+            "opacity": "1",
+            "border": "0px",
+            "animation": "baby-card-selected"
+          },
+          {
+            "image": "url(\"http://127.0.0.1:9253/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/baby/normalcard_selected_3.png\")",
+            "opacity": "1",
+            "border": "0px",
+            "animation": "baby-card-selected"
+          },
+          {
+            "image": "url(\"http://127.0.0.1:9253/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/baby/normalcard_selected_1.png\")",
+            "opacity": "1",
+            "border": "0px",
+            "animation": "baby-card-selected"
+          }
+        ]
+      },
+      {
+        "id": "dialog-selection-probe",
+        "samples": [
+          {
+            "image": "url(\"http://127.0.0.1:9253/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/baby/normalcard_selected_2.png\")",
+            "opacity": "1",
+            "border": "0px",
+            "animation": "baby-card-selected"
+          },
+          {
+            "image": "url(\"http://127.0.0.1:9253/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/baby/normalcard_selected_2.png\")",
+            "opacity": "1",
+            "border": "0px",
+            "animation": "baby-card-selected"
+          },
+          {
+            "image": "url(\"http://127.0.0.1:9253/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/baby/normalcard_selected_3.png\")",
+            "opacity": "1",
+            "border": "0px",
+            "animation": "baby-card-selected"
+          },
+          {
+            "image": "url(\"http://127.0.0.1:9253/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/baby/normalcard_selected_3.png\")",
+            "opacity": "1",
+            "border": "0px",
+            "animation": "baby-card-selected"
+          },
+          {
+            "image": "url(\"http://127.0.0.1:9253/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/baby/normalcard_selected_1.png\")",
+            "opacity": "1",
+            "border": "0px",
+            "animation": "baby-card-selected"
+          },
+          {
+            "image": "url(\"http://127.0.0.1:9253/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/baby/normalcard_selected_1.png\")",
+            "opacity": "1",
+            "border": "0px",
+            "animation": "baby-card-selected"
+          },
+          {
+            "image": "url(\"http://127.0.0.1:9253/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/baby/normalcard_selected_2.png\")",
+            "opacity": "1",
+            "border": "0px",
+            "animation": "baby-card-selected"
+          },
+          {
+            "image": "url(\"http://127.0.0.1:9253/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/baby/normalcard_selected_2.png\")",
+            "opacity": "1",
+            "border": "0px",
+            "animation": "baby-card-selected"
+          },
+          {
+            "image": "url(\"http://127.0.0.1:9253/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/baby/normalcard_selected_3.png\")",
+            "opacity": "1",
+            "border": "0px",
+            "animation": "baby-card-selected"
+          },
+          {
+            "image": "url(\"http://127.0.0.1:9253/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/baby/normalcard_selected_3.png\")",
+            "opacity": "1",
+            "border": "0px",
+            "animation": "baby-card-selected"
+          },
+          {
+            "image": "url(\"http://127.0.0.1:9253/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/baby/normalcard_selected_1.png\")",
+            "opacity": "1",
+            "border": "0px",
+            "animation": "baby-card-selected"
+          },
+          {
+            "image": "url(\"http://127.0.0.1:9253/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/baby/normalcard_selected_1.png\")",
+            "opacity": "1",
+            "border": "0px",
+            "animation": "baby-card-selected"
+          }
+        ]
+      },
+      {
+        "id": "equip-selection-probe",
+        "samples": [
+          {
+            "image": "url(\"http://127.0.0.1:9253/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/baby/normalcard_selected_2.png\")",
+            "opacity": "1",
+            "border": "0px",
+            "animation": "baby-card-selected"
+          },
+          {
+            "image": "url(\"http://127.0.0.1:9253/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/baby/normalcard_selected_2.png\")",
+            "opacity": "1",
+            "border": "0px",
+            "animation": "baby-card-selected"
+          },
+          {
+            "image": "url(\"http://127.0.0.1:9253/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/baby/normalcard_selected_3.png\")",
+            "opacity": "1",
+            "border": "0px",
+            "animation": "baby-card-selected"
+          },
+          {
+            "image": "url(\"http://127.0.0.1:9253/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/baby/normalcard_selected_3.png\")",
+            "opacity": "1",
+            "border": "0px",
+            "animation": "baby-card-selected"
+          },
+          {
+            "image": "url(\"http://127.0.0.1:9253/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/baby/normalcard_selected_1.png\")",
+            "opacity": "1",
+            "border": "0px",
+            "animation": "baby-card-selected"
+          },
+          {
+            "image": "url(\"http://127.0.0.1:9253/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/baby/normalcard_selected_1.png\")",
+            "opacity": "1",
+            "border": "0px",
+            "animation": "baby-card-selected"
+          },
+          {
+            "image": "url(\"http://127.0.0.1:9253/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/baby/normalcard_selected_2.png\")",
+            "opacity": "1",
+            "border": "0px",
+            "animation": "baby-card-selected"
+          },
+          {
+            "image": "url(\"http://127.0.0.1:9253/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/baby/normalcard_selected_2.png\")",
+            "opacity": "1",
+            "border": "0px",
+            "animation": "baby-card-selected"
+          },
+          {
+            "image": "url(\"http://127.0.0.1:9253/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/baby/normalcard_selected_3.png\")",
+            "opacity": "1",
+            "border": "0px",
+            "animation": "baby-card-selected"
+          },
+          {
+            "image": "url(\"http://127.0.0.1:9253/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/baby/normalcard_selected_3.png\")",
+            "opacity": "1",
+            "border": "0px",
+            "animation": "baby-card-selected"
+          },
+          {
+            "image": "url(\"http://127.0.0.1:9253/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/baby/normalcard_selected_1.png\")",
+            "opacity": "1",
+            "border": "0px",
+            "animation": "baby-card-selected"
+          },
+          {
+            "image": "url(\"http://127.0.0.1:9253/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/baby/normalcard_selected_1.png\")",
+            "opacity": "1",
+            "border": "0px",
+            "animation": "baby-card-selected"
+          }
+        ]
+      },
+      {
+        "id": "slot-selection-probe",
+        "samples": [
+          {
+            "image": "url(\"http://127.0.0.1:9253/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/baby/normalcard_selected_2.png\")",
+            "opacity": "1",
+            "border": "0px",
+            "animation": "baby-card-selected"
+          },
+          {
+            "image": "url(\"http://127.0.0.1:9253/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/baby/normalcard_selected_2.png\")",
+            "opacity": "1",
+            "border": "0px",
+            "animation": "baby-card-selected"
+          },
+          {
+            "image": "url(\"http://127.0.0.1:9253/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/baby/normalcard_selected_3.png\")",
+            "opacity": "1",
+            "border": "0px",
+            "animation": "baby-card-selected"
+          },
+          {
+            "image": "url(\"http://127.0.0.1:9253/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/baby/normalcard_selected_3.png\")",
+            "opacity": "1",
+            "border": "0px",
+            "animation": "baby-card-selected"
+          },
+          {
+            "image": "url(\"http://127.0.0.1:9253/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/baby/normalcard_selected_1.png\")",
+            "opacity": "1",
+            "border": "0px",
+            "animation": "baby-card-selected"
+          },
+          {
+            "image": "url(\"http://127.0.0.1:9253/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/baby/normalcard_selected_1.png\")",
+            "opacity": "1",
+            "border": "0px",
+            "animation": "baby-card-selected"
+          },
+          {
+            "image": "url(\"http://127.0.0.1:9253/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/baby/normalcard_selected_2.png\")",
+            "opacity": "1",
+            "border": "0px",
+            "animation": "baby-card-selected"
+          },
+          {
+            "image": "url(\"http://127.0.0.1:9253/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/baby/normalcard_selected_2.png\")",
+            "opacity": "1",
+            "border": "0px",
+            "animation": "baby-card-selected"
+          },
+          {
+            "image": "url(\"http://127.0.0.1:9253/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/baby/normalcard_selected_3.png\")",
+            "opacity": "1",
+            "border": "0px",
+            "animation": "baby-card-selected"
+          },
+          {
+            "image": "url(\"http://127.0.0.1:9253/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/baby/normalcard_selected_3.png\")",
+            "opacity": "1",
+            "border": "0px",
+            "animation": "baby-card-selected"
+          },
+          {
+            "image": "url(\"http://127.0.0.1:9253/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/baby/normalcard_selected_1.png\")",
+            "opacity": "1",
+            "border": "0px",
+            "animation": "baby-card-selected"
+          },
+          {
+            "image": "url(\"http://127.0.0.1:9253/extension/%E5%8D%81%E5%91%A8%E5%B9%B4UI/image/ui/baby/normalcard_selected_1.png\")",
+            "opacity": "1",
+            "border": "0px",
+            "animation": "baby-card-selected"
+          }
+        ]
+      }
+    ],
+    "errors": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "loadSpine: [effect_baguazhen] 加载失败.",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "loadSpine: [effect_baiyinshizi] 加载失败."
+    ],
+    "badAssets": []
+  }
+]
